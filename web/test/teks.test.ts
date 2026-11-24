@@ -29,6 +29,22 @@ describe('dua bahasa', () => {
   })
 })
 
+describe('ringkasan kelemahan di halaman (perbaikan dari pemeriksaan pemilik)', () => {
+  it('butir 1: mencegah sirene menyala LEBIH MURAH daripada membuat Siaga palsu (S-1), 1 dari tiap 4 update', () => {
+    expect(en.tentang.kelemahan[0]).toMatch(/Preventing a real Alert is CHEAPER than creating a false one/)
+    expect(en.tentang.kelemahan[0]).toMatch(/1 of every 4 updates/)
+    expect(en.tentang.kelemahan[0]).toMatch(/S-1/)
+    expect(id.tentang.kelemahan[0]).toMatch(/LEBIH MURAH daripada membuat Siaga palsu/)
+    expect(id.tentang.kelemahan[0]).toMatch(/1 dari tiap 4 update/)
+  })
+  it('butir 2: "stocks", bukan "markets"; versi Indonesia "saham"', () => {
+    expect(en.tentang.kelemahan[1]).toMatch(/worst-hit stocks/)
+    expect(en.tentang.kelemahan[1]).not.toMatch(/markets/)
+    expect(id.tentang.kelemahan[1]).toMatch(/saham yang paling parah/)
+    expect(id.tentang.kelemahan[1]).not.toMatch(/pasar terparah/)
+  })
+})
+
 describe('aturan kejujuran', () => {
   const inggris = semuaKalimat(en).join('\n').toLowerCase()
 

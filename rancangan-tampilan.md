@@ -1,7 +1,7 @@
 # Rancangan Tampilan Web
 
 Tampilan web untuk IndeksCuaca dan PintuCuaca.
-Versi: 24 November 2026. Status: **RANCANGAN SAJA. Belum ada kode yang dibangun.** Menunggu persetujuan pemilik.
+Versi: 24 November 2026. Status: rancangan disetujui; **sesi 1 dan 2 sudah dibangun di `web/`** (hanya fork lokal). Perubahan sesudah persetujuan dicatat di Bagian 8.
 
 Kontrak sudah dikunci (tanda git `v1-dikunci`) dan **tidak diubah** oleh pekerjaan ini. Kode web nanti ditaruh di folder terpisah `web/`.
 
@@ -79,7 +79,7 @@ Ditampilkan **berdampingan** dengan kartu status indeks: kiri "cuaca pasar", kan
 
 Kalimat penghubung yang jujur, misalnya: "The index currently shows **Alert**. You hold **1,000 USDC** in this market." Tidak ada kalimat yang menyuruh menarik atau menyetor.
 
-Aplikasi **tidak** menampilkan tombol tarik dana (di luar daftar). Bagian ini menautkan ke aplikasi Aave resmi untuk penarikan, dengan keterangan bahwa itu situs pihak lain.
+~~Aplikasi **tidak** menampilkan tombol tarik dana (di luar daftar).~~ **Diubah pemilik di sesi 2:** ada tombol tarik dana langsung ke Aave Mag-7 Spoke, tanpa lewat pintu. Lihat Bagian 8.
 
 ### Layar 3 — Setor lewat pintu
 
@@ -307,3 +307,26 @@ Yang bisa memperlambat: dokumentasi CDP yang masih tidak bisa dibuka, perubahan 
 8. **Perkiraan ±5 sesi.**
 
 Aku berhenti di sini dan menunggu persetujuanmu sebelum membangun apa pun.
+
+---
+
+## 8. Perubahan di sesi 2 (24 November 2026)
+
+### Keputusan baru dari pemilik
+
+1. **Tombol tarik dana** (menggantikan keputusan nomor 7 di Bagian 7). Penarikan langsung ke Aave Mag-7 Spoke dengan fungsi resmi `withdraw(reserveId, amount, onBehalfOf)` dari `aave/aave-v4` (commit `4885a7a`), **tidak lewat pintu**. Di layar selalu tertulis bahwa penarikan bisa gagal, beserta jumlah USDC yang saat ini bebas ditarik di Hub (`getAssetLiquidity`). Jumlah yang melebihi angka itu tidak bisa dikirim. "Tarik semua" memakai angka maksimum: menurut dokumentasi resmi `ISpoke.withdraw`, "providing an amount greater than the maximum withdrawable value signals a full withdrawal".
+2. **Panel "Simulation controls"**, khusus fork lokal, untuk latihan dan video demo. Tidak ada sama sekali di mode mainnet (diuji). Rinciannya, termasuk apa yang dipalsukan untuk membuat Siaga, ada di `web/README.md`.
+
+### Tambahan pada alur setor (Bagian 2)
+
+- Sebelum wallet diminta menandatangani, seluruh paket **disimulasikan** dari alamat wallet (`eth_simulateV1` lewat `simulateCalls` dari viem). Kalau simulasi menunjukkan paket akan gagal, tidak ada yang dikirim dan alasannya dijelaskan. **Belum dipastikan** apakah RPC Base mainnet mendukung simulasi ini; kalau tidak, langkah ini dilewati dengan catatan di layar.
+- Jumlah hanya boleh ditulis dengan titik desimal. Koma ditolak, karena "1,000" berarti seribu dalam bahasa Inggris tetapi satu dalam bahasa Indonesia.
+
+### Cacat yang ditemukan dan diperbaiki
+
+1. **Waktu blok di layar tidak pernah maju.** Di wagmi, `useBlock({ watch: { pollingInterval } })` tanpa `enabled: true` di dalam `watch` berarti tidak memantau sama sekali (`wagmi/src/hooks/useBlock.ts`). Akibatnya "Update terakhir … menit lalu" dan hitung mundur pernyataan membeku. Sudah diperbaiki di `useIndeks.ts` dan `useDompet.ts`.
+2. **Papan "berkedip" setiap blok baru.** Saat blok baru datang, data dibaca dengan kunci baru dan sempat kosong, sehingga seluruh bagian di bawah papan (termasuk formulir setor dan pesan hasilnya) dibangun ulang dan isinya hilang. Sekarang angka lama tetap tampil sampai angka baru terbaca (`keepPreviousData` dari `@tanstack/react-query`), dan untuk dompet hanya kalau wallet-nya sama.
+
+### Perkiraan biaya "Update now"
+
+Di fork, harga gas (±1 gwei) jauh di atas Base, sehingga perkiraan ±$16 menyesatkan. Di mode fork perkiraan itu sekarang diberi label "tidak mewakili Base", dan di sebelahnya ditampilkan hasil ukur untuk mainnet: ±$0,10 per update, ±$4,60 per hari bursa (sumber: `rancangan-indeks.md` Bagian 5 "Biaya").

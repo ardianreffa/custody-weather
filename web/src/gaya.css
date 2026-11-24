@@ -619,6 +619,327 @@ button[aria-pressed='true'] {
   margin-top: 0.75rem;
 }
 
+/* ---------- cuaca pasar | posisi Anda (berdampingan) ---------- */
+.berdampingan {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 0 1.5rem;
+  align-items: start;
+}
+
+.kartu-dompet {
+  border-radius: 16px;
+  padding: 1.1rem 1.25rem;
+  border: 2px solid var(--garis);
+  background: var(--kartu);
+  box-shadow: var(--bayangan);
+}
+
+.kartu-dompet.kosong {
+  border-style: dashed;
+  box-shadow: none;
+  color: var(--redup);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.kartu-dompet.kosong p {
+  margin: 0;
+}
+
+.penghubung {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.daftar-dompet {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.daftar-dompet div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--garis);
+}
+
+.daftar-dompet dt {
+  color: var(--redup);
+  font-size: var(--ukuran-kecil);
+}
+
+.daftar-dompet dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ---------- setor dan tarik ---------- */
+.bagian-aksi {
+  border-top: 1px solid var(--garis);
+  margin-top: 2rem;
+}
+
+.ringkas-setor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--kartu);
+}
+
+.ringkas-setor dt {
+  color: var(--redup);
+  font-size: var(--ukuran-kecil);
+}
+
+.ringkas-setor dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.kalimat-tetap {
+  max-width: 72ch;
+}
+
+.formulir {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 560px;
+  margin: 1rem 0 0.5rem;
+}
+
+.formulir label {
+  font-weight: 700;
+}
+
+.baris-masukan {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.baris-masukan input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  font-size: 1.05rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--garis);
+  background: var(--kartu);
+  color: var(--teks);
+}
+
+.baris-masukan input:focus-visible,
+.centang input:focus-visible {
+  outline: 3px solid var(--aksen);
+  outline-offset: 2px;
+}
+
+.centang {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-weight: 400 !important;
+}
+
+.centang input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.kotak-peringatan,
+.kotak-hasil,
+.kotak-proses {
+  max-width: 72ch;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--garis);
+  background: var(--kartu);
+}
+
+.kotak-peringatan {
+  border: 2px solid var(--waspada);
+  background: var(--waspada-latar);
+  color: var(--teks);
+}
+
+.kotak-peringatan.merah {
+  border-color: var(--siaga);
+  background: var(--siaga-latar);
+  color: var(--siaga);
+  font-weight: 700;
+}
+
+.kotak-hasil.hijau {
+  border: 2px solid var(--cerah);
+  background: var(--cerah-latar);
+  color: var(--teks);
+}
+
+.kotak-hasil.merah {
+  border: 2px solid var(--siaga);
+  background: var(--siaga-latar);
+  color: var(--teks);
+}
+
+.kotak-hasil p {
+  margin: 0 0 0.3rem;
+}
+
+.kotak-proses {
+  border-style: dashed;
+  color: var(--redup);
+}
+
+.panel-risiko {
+  max-width: 72ch;
+  margin: 1rem 0;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--siaga);
+  border-radius: 14px;
+  background: var(--siaga-latar);
+}
+
+.panel-risiko h3 {
+  margin-top: 0;
+  color: var(--siaga);
+  font-size: var(--ukuran-judul);
+}
+
+.panel-risiko ul {
+  padding-left: 1.2rem;
+}
+
+.hitung-mundur strong {
+  font-family: var(--huruf-mono);
+}
+
+/* ---------- panel simulasi (khusus fork lokal) ---------- */
+.panel-simulasi {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--simulasi);
+  border-radius: 12px;
+  background: var(--kartu);
+}
+
+.panel-simulasi > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--simulasi);
+}
+
+.deret-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.log-simulasi {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  font-size: var(--ukuran-kecil);
+}
+
+.panel-simulasi .palsu {
+  margin-top: 0.75rem;
+}
+
+.panel-simulasi .palsu summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.biaya-fork {
+  border-left: 4px solid var(--simulasi);
+  padding-left: 0.6rem;
+}
+
+/* ---------- halaman dokumen (known weaknesses, audit summary) ---------- */
+.dokumen {
+  max-width: 78ch;
+  margin: 1.5rem 0 0;
+}
+
+.isi-dokumen h1 {
+  font-size: 1.75rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.isi-dokumen h2 {
+  font-size: var(--ukuran-judul);
+  margin: 2.25rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--garis);
+}
+
+.isi-dokumen h3 {
+  margin: 1.75rem 0 0.5rem;
+}
+
+.isi-dokumen hr {
+  border: none;
+  border-top: 1px solid var(--garis);
+  margin: 2rem 0;
+}
+
+.isi-dokumen table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+}
+
+.isi-dokumen th,
+.isi-dokumen td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--garis);
+  text-align: left;
+  vertical-align: top;
+}
+
+.isi-dokumen th {
+  color: var(--redup);
+  font-size: var(--ukuran-kecil);
+}
+
+.isi-dokumen blockquote {
+  margin: 1rem 0;
+  padding: 0.25rem 1rem;
+  border-left: 4px solid var(--aksen);
+  color: var(--redup);
+}
+
+.isi-dokumen code {
+  background: var(--abu-latar);
+  padding: 0.05rem 0.3rem;
+  border-radius: 6px;
+}
+
+.kembali {
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .berdampingan {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .kepala-kanan {
     width: 100%;

@@ -105,12 +105,183 @@ export const en = {
     judul: 'Advanced: update the index yourself',
     teks: 'Anyone may refresh the index, at most once every 30 minutes and not on weekends. A bot normally does this. It costs gas and does not change any rule.',
     tombol: 'Update now',
-    biaya: (gas: string, usd: string) => `Estimated cost: about ${gas} gas (≈ ${usd})`,
+    biaya: (gas: string, gwei: string, usd: string) => `Estimated cost now: about ${gas} gas × ${gwei} gwei ≈ ${usd}`,
+    biayaFork: (gas: string, gwei: string, usd: string) =>
+      `Local fork estimate: about ${gas} gas × ${gwei} gwei ≈ ${usd}. The fork’s gas price does NOT represent Base: it is a default of the local simulator, far above what Base usually charges.`,
+    biayaTerukur: (perUpdate: string, perHari: string) =>
+      `Measured for Base mainnet: about ${perUpdate} per update, about ${perHari} per trading day (48 updates, one every 30 minutes).`,
+    biayaSumber:
+      'Source: rancangan-indeks.md, section 5 “Cost” (measured on a fork with the real tokens; gas price 0.006 gwei, ETH $1,681.67, 24 November 2026). The same figure is in the',
+    biayaSumberTautan: 'audit summary',
     biayaTidakDiketahui: 'Estimated cost: unknown',
-    belum30Menit: (menit: number) => `Not yet allowed: wait about ${menit} more minute(s).`,
+    belum30Menit: (menit: number) =>
+      menit === 1 ? 'Not yet allowed: wait about 1 more minute.' : `Not yet allowed: wait about ${menit} more minutes.`,
     akhirPekan: 'Not allowed on weekends (Saturday 00:00 – Monday 01:30 UTC).',
     perluWallet: 'Connect a wallet to send this transaction.',
     terkirim: 'Update sent.',
+  },
+
+  dompet: {
+    judul: 'Your position',
+    sambungkan: 'Connect a wallet to see your USDC position in the Aave Mag-7 Spoke next to the market weather.',
+    memuat: 'Reading your position…',
+    gagal: 'Could not read your position.',
+    penghubungA: 'The index currently shows',
+    penghubungB: 'You hold',
+    penghubungC: 'in this market.',
+    posisi: 'USDC supplied in Aave Mag-7 Spoke',
+    saldo: 'USDC in your wallet',
+    ruang: 'Deposit room left in the Spoke',
+    tanpaBatas: 'no limit',
+    pernyataan: 'Risk statement',
+    pernyataanBelum: 'none',
+    pernyataanMenunggu: (detik: number) => `recorded; active in ${detik} s (blockchain time)`,
+    pernyataanBerlaku: (sampai: string) => `valid until ${sampai}`,
+    pernyataanKedaluwarsa: (sampai: string) => `expired (${sampai})`,
+    boleh: 'Deposit allowed by the gate now?',
+    bolehYaPadam: 'yes (alert switch is off)',
+    bolehYaPernyataan: 'yes (your risk statement is valid)',
+    bolehTidak: 'no (alert switch is ON; a valid risk statement is needed)',
+    catatanAlamat: 'Read from the blockchain for wallet',
+  },
+
+  setor: {
+    judul: 'Deposit through the gate',
+    intro:
+      'A deposit is one package of three steps that your wallet runs together: (1) check the gate, (2) allow Aave to take exactly this amount of USDC, (3) supply it to Aave Mag-7 Spoke. If any step fails, the whole package is cancelled and no USDC moves.',
+    ringkasStatus: 'Status',
+    ringkasSkor: 'Score',
+    ringkasBermasalah: 'Stocks with a warning sign',
+    ringkasLemah: 'Weak pool readings',
+    tidakJaminanA: 'Passing the gate is not a guarantee of safety.',
+    tidakJaminanB: 'The gate only checks the alert switch.',
+    perluWallet: 'Connect a wallet to deposit.',
+    ditolakAtomik:
+      'This wallet cannot run the deposit steps as one package. To protect you, deposits are disabled for this wallet. Please use a wallet that supports atomic batches, such as Base Account. There is no step-by-step alternative.',
+    memeriksaAtomik: 'Checking whether this wallet can run the steps as one package…',
+    jumlah: 'Amount (USDC)',
+    maks: 'Max',
+    tombol: 'Deposit',
+    alasanJudul: 'The deposit button is off because:',
+    alasan: {
+      kosong: 'Enter an amount.',
+      'tidak-sah': 'Use digits with a dot for decimals (for example 250.5), no thousands separators, at most 6 decimals.',
+      nol: 'The amount must be more than 0.',
+      'melebihi-saldo': 'The amount is more than the USDC in your wallet.',
+      'melebihi-ruang': 'The amount is more than the deposit room left in the Spoke.',
+      'melebihi-posisi': 'The amount is more than your position.',
+      'spoke-berhenti': 'Aave has halted or deactivated this Spoke.',
+      'gerbang-tertutup': 'The alert switch is ON and this wallet has no valid risk statement yet (see above).',
+      sibuk: 'A request is in progress.',
+    },
+    periksaAlamat: (pintu: string, usdc: string, spoke: string) =>
+      `Your wallet will show three calls. Check their destinations: gate (PintuCuaca) ${pintu}, USDC ${usdc}, Aave Mag-7 Spoke ${spoke}. The same addresses are listed under “Contract addresses”.`,
+    tahap: {
+      'cek-gerbang': 'Reading the gate again (bolehSetor)…',
+      simulasi: 'Simulating the whole package from your wallet address (nothing is sent)…',
+      wallet: 'Confirm the package in your wallet…',
+      hasil: 'Package sent. Waiting for the result…',
+    },
+    simulasiTidakTersedia: 'Note: this network did not allow a full simulation. Your wallet will still check the package.',
+    berhasil: (posisi: string) => `Deposit done. Your position is now ${posisi}.`,
+    gagalSimulasi: 'Nothing was sent. A simulation shows the package would fail:',
+    gagalTerkirim: 'The package failed. No USDC moved: the whole package was cancelled.',
+    catatanR4: 'With some smart wallets (for example Base Account), a failed package may still cost a small gas fee.',
+    gerbangBerubah: 'The gate changed its answer: the alert switch is ON now. Nothing was sent.',
+    transaksi: 'Transaction',
+  },
+
+  risiko: {
+    judul: 'The alert switch is ON',
+    artiSiaga:
+      'Alert means: half or more of the counted stocks (at least 5) showed a warning sign for about 2 hours (4 updates in a row).',
+    angka: (skor: number, b: number, d: number, lemah: number) =>
+      `Right now: score ${skor}, ${b} of ${d} counted stocks with a warning sign, ${lemah} weak pool reading${lemah === 1 ? '' : 's'}.`,
+    duaArah:
+      'The siren can be wrong in both directions: it can be switched on by pushing prices in thin pools, and a real crisis can fail to switch it on.',
+    publik:
+      'Your statement is recorded publicly on the blockchain, linked to your wallet address. It is valid for 24 hours. A new statement becomes active only 60 seconds after it is recorded.',
+    bukanNasihat: 'This website is not financial advice. It does not tell you to deposit or to withdraw.',
+    centang: 'I have read this',
+    tombol: 'Record that I understand the risk',
+    catatanTombol: 'This is a separate transaction from your wallet. It costs gas and moves no funds.',
+    kedaluwarsa: (sampai: string) => `Your previous statement expired (${sampai}). A new one is needed.`,
+    mengirim: 'Confirm the statement in your wallet…',
+    menunggu: (detik: number) => `Your statement is recorded. It becomes active in ${detik} s (blockchain time).`,
+    catatanWaktu:
+      'The countdown uses the time of the latest blockchain block, not your computer clock. On Base a new block comes about every 2 seconds.',
+    catatanWaktuFork:
+      'On the local fork, blockchain time only moves when a block is made. Use “Simulation controls → Advance 60 seconds”.',
+    berlaku: (sampai: string) => `Your risk statement is active and valid until ${sampai}. The gate lets this wallet through.`,
+    gagal: 'The statement was not recorded.',
+  },
+
+  tarik: {
+    judul: 'Withdraw from Aave (directly, not through the gate)',
+    intro:
+      'Withdrawals go straight to the Aave Mag-7 Spoke with Aave’s own withdraw function. The gate is not involved: it cannot block a withdrawal and cannot help one.',
+    jujur: (likuiditas: string) =>
+      `A withdrawal can fail. For example: most of Aave’s USDC may be lent out (free to withdraw right now: ${likuiditas}), Aave may pause the market, or the hub may halt this Spoke. This page cannot force a withdrawal.`,
+    posisi: 'Your position',
+    jumlah: 'Amount (USDC)',
+    semua: 'Withdraw everything (including interest earned until the transaction runs)',
+    tombol: 'Withdraw',
+    likuiditasKurang: (likuiditas: string) => `Aave has only ${likuiditas} free right now. A withdrawal of this size would fail.`,
+    tidakAdaPosisi: 'You have no USDC position in this Spoke.',
+    mengirim: 'Simulating, then confirm the withdrawal in your wallet…',
+    berhasil: (posisi: string) => `Withdrawal done. Your position is now ${posisi}.`,
+    gagal: 'The withdrawal failed. Nothing moved.',
+    perluWallet: 'Connect a wallet to withdraw.',
+  },
+
+  galat: {
+    'ditolak-pengguna': 'You cancelled the request in your wallet. Nothing was sent.',
+    'siaga-belum-paham': 'The gate refused: the alert switch is ON and this wallet has no active, valid risk statement.',
+    'siaga-tidak-menyala': 'A risk statement can only be recorded while the alert switch is ON. The switch is off now, so none is needed.',
+    'batas-setoran': 'Aave’s deposit limit for this Spoke would be exceeded. Try a smaller amount.',
+    likuiditas: 'Aave does not have enough free USDC right now: most of it is lent out. Try a smaller amount or try later.',
+    'reserve-dijeda': 'Aave has paused this market. Deposits and withdrawals are blocked until Aave unpauses it.',
+    'reserve-dibekukan': 'Aave has frozen this market: new deposits are blocked.',
+    'spoke-berhenti': 'Aave has halted this Spoke. Deposits and withdrawals are blocked.',
+    'spoke-tidak-aktif': 'This Spoke is not active in Aave.',
+    'jumlah-tidak-sah': 'The amount is not valid.',
+    'saldo-kurang': 'Your wallet does not hold enough USDC for this amount.',
+    'izin-kurang': 'The USDC allowance for Aave was too small.',
+    'atomik-tidak-didukung':
+      'Your wallet refused to run the steps as one package. Nothing was sent. Deposits need a wallet that supports atomic batches.',
+    'tidak-diketahui': 'The request failed for a reason this page could not identify.',
+  },
+
+  panel: {
+    judul: 'Simulation controls (local fork only)',
+    intro:
+      'For practice and demo videos. These buttons only talk to the local simulator on this computer. They are not part of the real application and do not exist on mainnet.',
+    rpc: (rpc: string) => `Sends only to ${rpc}.`,
+    maju30: 'Advance 30 minutes',
+    maju60: 'Advance 60 seconds',
+    update: 'Call update()',
+    siaga: 'Create Alert state',
+    reset: 'Reset to initial state',
+    palsuJudul: 'What is faked to create the Alert state',
+    palsu: [
+      'Faked: WHO pauses the tokens. The stock tokens (B20) can only be paused by an account with their PAUSE role. On the fork, the account that holds the admin role of these tokens (0x3846…72b1, found in the public token-creation logs) is borrowed without its key, which only a local simulator allows. It gives the PAUSE role to a fork-only address, and that address pauses TRANSFER on 5 tokens: AAPLc, AMZNc, GOOGLc, METAc, MSFTc, using the tokens’ own pause function.',
+      'Then blockchain time is advanced by 30 minutes and update() is called, 4 times. The locked index contract judges this by its own unchanged rules and switches the siren on.',
+      'Real: the locked IndeksCuaca and PintuCuaca contracts, the stock tokens and their rules, the Chainlink price feeds and the Aerodrome pools as they were at the pinned block. Prices do not move on the fork, so after many hours of advanced time the reference prices look frozen and the index may answer Unknown.',
+      'Nothing like this is possible on mainnet: nobody can borrow the token admin’s account there. On mainnet only a real pause or real discounts can switch the siren on.',
+    ],
+    berjalan: 'Working…',
+    selesai: 'Done.',
+    siagaNyala: 'Done: the alert switch is ON.',
+    siagaGagal:
+      'The alert switch did not turn on. If time was advanced a lot, the reference prices may look frozen; reset to the initial state and try again.',
+    resetSelesai: 'Reset done. The page reloads; connect the simulated wallet again.',
+    tidakAdaFoto: 'No saved initial state on this fork. Restart ./web/scripts/fork-lokal.sh to get a clean fork.',
+    gagal: 'Failed:',
+  },
+
+  dokumen: {
+    kembali: 'Back to the main page',
+    catatanBahasa: '',
   },
 
   kaki: {
@@ -127,8 +298,8 @@ export const en = {
       'The index is like a weather station with 10 instruments, one per tokenized stock. Each instrument compares the onchain pool price with the reference price feed, and checks whether the token is paused. The deposit gate is like a guard at a door: when the alert switch is ON, it only lets through wallets that first recorded “I understand the risk”. The gate never holds or moves funds.',
     kelemahanJudul: 'Known weaknesses (summary)',
     kelemahan: [
-      'Pools are thin. A well-funded actor can create a false alert, or prevent a real one, at a cost.',
-      'If pools are drained before the alert turns on, the worst markets count as “not discounted” and the alert may never turn on. Always look at the weak-pool count.',
+      'Pools are thin. A well-funded actor can create a false Alert, at a cost. Preventing a real Alert is CHEAPER than creating a false one: disturbing 1 of every 4 updates is enough (audit finding S-1, accepted). Even then, the score and the number of stocks with a warning sign stay visible.',
+      'If pools are drained before the alert turns on, the worst-hit stocks count as “not discounted” and the alert may never turn on. Always look at the weak-pool count.',
       'The index does not judge on weekends or holidays. A crisis then is not visible until markets reopen.',
       'An alert that starts on Friday stays on through the weekend.',
       'The index needs someone to call update() regularly. Without that, the status becomes Unknown.',

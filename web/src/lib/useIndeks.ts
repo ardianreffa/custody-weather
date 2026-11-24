@@ -1,3 +1,4 @@
+import { keepPreviousData } from '@tanstack/react-query'
 import { useBlock, useReadContracts } from 'wagmi'
 import { indeksAbi } from '../abi/IndeksCuaca'
 import { JARINGAN, SAHAM } from '../konfigurasi'
@@ -12,7 +13,9 @@ export type DataIndeks =
 /** Membaca IndeksCuaca: ringkasan(), semuaRincian(), dan bursaTutup(waktu blok terbaru). Diperbarui tiap blok. */
 export function useIndeks(): DataIndeks {
   const alamat = JARINGAN.indeks
-  const blok = useBlock({ watch: { pollingInterval: 4_000 }, query: { enabled: alamat !== null } })
+  // `enabled: true` WAJIB ditulis: di wagmi, `watch` berbentuk objek tanpa `enabled` berarti TIDAK memantau
+  // (wagmi src/hooks/useBlock.ts). Tanpa ini, waktu blok di layar tidak pernah maju.
+  const blok = useBlock({ watch: { enabled: true, pollingInterval: 4_000 }, query: { enabled: alamat !== null } })
   const waktuBlok = blok.data ? Number(blok.data.timestamp) : 0
   const baca = useReadContracts({
     allowFailure: false,
@@ -23,7 +26,9 @@ export function useIndeks(): DataIndeks {
           { address: alamat, abi: indeksAbi, functionName: 'bursaTutup', args: [BigInt(waktuBlok)] },
         ] as const)
       : undefined,
-    query: { enabled: alamat !== null && waktuBlok > 0, refetchInterval: 8_000 },
+    // keepPreviousData: saat blok baru datang, angka lama tetap tampil sampai angka baru terbaca. Tanpa ini,
+    // seluruh papan (termasuk formulir setor dan pesannya) sempat hilang dan dibangun ulang di setiap blok.
+    query: { enabled: alamat !== null && waktuBlok > 0, refetchInterval: 8_000, placeholderData: keepPreviousData },
   })
 
   if (alamat === null) return { keadaan: 'belum-dipasang' }

@@ -1,11 +1,10 @@
 import { useBahasa } from '../lib/bahasa'
+import { RUTE_DOKUMEN } from '../lib/rute'
 import { JARINGAN } from '../konfigurasi'
 
-/** Dokumen lengkap untuk juri (terjemahan bahasa Inggris yang setia), disajikan dari web/public/docs/. */
-export const DOKUMEN = {
-  kelemahan: './docs/known-weaknesses.md',
-  audit: './docs/audit-summary.md',
-} as const
+/** Dokumen lengkap untuk juri (terjemahan bahasa Inggris yang setia), ditampilkan sebagai halaman di dalam situs
+ *  (src/dokumen/*.md, lihat HalamanDokumen.tsx), bukan file .md mentah. */
+export const DOKUMEN = RUTE_DOKUMEN
 
 export function Tentang() {
   const { t } = useBahasa()
@@ -30,12 +29,12 @@ export function Tentang() {
       <h3>{t.tentang.dokumenJudul}</h3>
       <ul data-testid="dokumen-lengkap">
         <li>
-          <a href={DOKUMEN.kelemahan} target="_blank" rel="noreferrer">
+          <a href={DOKUMEN.kelemahan}>
             {t.tentang.dokumenKelemahan}
           </a>
         </li>
         <li>
-          <a href={DOKUMEN.audit} target="_blank" rel="noreferrer">
+          <a href={DOKUMEN.audit}>
             {t.tentang.dokumenAudit}
           </a>
         </li>

@@ -105,12 +105,183 @@ export const id: Teks = {
     judul: 'Lanjutan: perbarui indeks sendiri',
     teks: 'Siapa saja boleh memperbarui indeks, paling cepat sekali tiap 30 menit dan tidak di akhir pekan. Biasanya bot yang melakukannya. Ini membayar gas dan tidak mengubah aturan apa pun.',
     tombol: 'Perbarui sekarang',
-    biaya: (gas: string, usd: string) => `Perkiraan biaya: sekitar ${gas} gas (≈ ${usd})`,
+    biaya: (gas: string, gwei: string, usd: string) => `Perkiraan biaya saat ini: sekitar ${gas} gas × ${gwei} gwei ≈ ${usd}`,
+    biayaFork: (gas: string, gwei: string, usd: string) =>
+      `Perkiraan di fork lokal: sekitar ${gas} gas × ${gwei} gwei ≈ ${usd}. Harga gas fork TIDAK mewakili Base: itu angka bawaan simulator lokal, jauh di atas harga gas Base yang biasa.`,
+    biayaTerukur: (perUpdate: string, perHari: string) =>
+      `Hasil ukur untuk Base mainnet: sekitar ${perUpdate} per update, sekitar ${perHari} per hari bursa (48 update, tiap 30 menit).`,
+    biayaSumber:
+      'Sumber: rancangan-indeks.md, Bagian 5 “Biaya” (diukur di fork dengan token asli; harga gas 0,006 gwei, ETH $1.681,67, 24 November 2026). Angka yang sama ada di',
+    biayaSumberTautan: 'ringkasan audit',
     biayaTidakDiketahui: 'Perkiraan biaya: tidak diketahui',
     belum30Menit: (menit: number) => `Belum boleh: tunggu sekitar ${menit} menit lagi.`,
     akhirPekan: 'Tidak boleh di akhir pekan (Sabtu 00:00 – Senin 01:30 UTC).',
     perluWallet: 'Sambungkan wallet untuk mengirim transaksi ini.',
     terkirim: 'Update terkirim.',
+  },
+
+  dompet: {
+    judul: 'Posisi Anda',
+    sambungkan: 'Sambungkan wallet untuk melihat posisi USDC Anda di Aave Mag-7 Spoke, di samping cuaca pasar.',
+    memuat: 'Membaca posisi Anda…',
+    gagal: 'Posisi Anda tidak bisa dibaca.',
+    penghubungA: 'Indeks saat ini menunjukkan',
+    penghubungB: 'Anda memegang',
+    penghubungC: 'di pasar ini.',
+    posisi: 'USDC yang disetor di Aave Mag-7 Spoke',
+    saldo: 'USDC di wallet Anda',
+    ruang: 'Sisa ruang setoran di Spoke',
+    tanpaBatas: 'tanpa batas',
+    pernyataan: 'Pernyataan paham risiko',
+    pernyataanBelum: 'belum ada',
+    pernyataanMenunggu: (detik: number) => `tercatat; aktif dalam ${detik} detik (waktu blockchain)`,
+    pernyataanBerlaku: (sampai: string) => `berlaku sampai ${sampai}`,
+    pernyataanKedaluwarsa: (sampai: string) => `kedaluwarsa (${sampai})`,
+    boleh: 'Pintu membolehkan setor sekarang?',
+    bolehYaPadam: 'ya (sakelar Siaga padam)',
+    bolehYaPernyataan: 'ya (pernyataan paham risiko Anda berlaku)',
+    bolehTidak: 'tidak (sakelar Siaga MENYALA; perlu pernyataan paham risiko yang berlaku)',
+    catatanAlamat: 'Dibaca dari blockchain untuk wallet',
+  },
+
+  setor: {
+    judul: 'Setor lewat pintu',
+    intro:
+      'Setoran adalah satu paket tiga langkah yang dijalankan wallet Anda bersamaan: (1) periksa pintu, (2) izinkan Aave mengambil USDC sejumlah pas, (3) setor ke Aave Mag-7 Spoke. Kalau satu langkah gagal, seluruh paket batal dan tidak ada USDC yang berpindah.',
+    ringkasStatus: 'Status',
+    ringkasSkor: 'Skor',
+    ringkasBermasalah: 'Saham dengan tanda bahaya',
+    ringkasLemah: 'Data pool lemah',
+    tidakJaminanA: 'Lolos pintu bukan jaminan aman.',
+    tidakJaminanB: 'Pintu hanya memeriksa sakelar Siaga.',
+    perluWallet: 'Sambungkan wallet untuk menyetor.',
+    ditolakAtomik:
+      'Wallet ini tidak bisa menjalankan langkah setoran sebagai satu paket. Untuk melindungi Anda, setoran dimatikan untuk wallet ini. Pakailah wallet yang mendukung paket atomik, misalnya Base Account. Tidak ada jalan pintas langkah demi langkah.',
+    memeriksaAtomik: 'Memeriksa apakah wallet ini bisa menjalankan langkah-langkah sebagai satu paket…',
+    jumlah: 'Jumlah (USDC)',
+    maks: 'Maks',
+    tombol: 'Setor',
+    alasanJudul: 'Tombol setor mati karena:',
+    alasan: {
+      kosong: 'Isi jumlahnya.',
+      'tidak-sah': 'Pakai angka dengan titik untuk desimal (misalnya 250.5), tanpa pemisah ribuan, paling banyak 6 angka desimal.',
+      nol: 'Jumlah harus lebih dari 0.',
+      'melebihi-saldo': 'Jumlahnya lebih besar daripada USDC di wallet Anda.',
+      'melebihi-ruang': 'Jumlahnya lebih besar daripada sisa ruang setoran di Spoke.',
+      'melebihi-posisi': 'Jumlahnya lebih besar daripada posisi Anda.',
+      'spoke-berhenti': 'Aave menghentikan atau menonaktifkan Spoke ini.',
+      'gerbang-tertutup': 'Sakelar Siaga MENYALA dan wallet ini belum punya pernyataan paham risiko yang berlaku (lihat di atas).',
+      sibuk: 'Ada permintaan yang sedang berjalan.',
+    },
+    periksaAlamat: (pintu: string, usdc: string, spoke: string) =>
+      `Wallet Anda akan menampilkan tiga panggilan. Periksa tujuannya: pintu (PintuCuaca) ${pintu}, USDC ${usdc}, Aave Mag-7 Spoke ${spoke}. Alamat yang sama tercantum di “Alamat kontrak”.`,
+    tahap: {
+      'cek-gerbang': 'Membaca ulang pintu (bolehSetor)…',
+      simulasi: 'Menyimulasikan seluruh paket dari alamat wallet Anda (tidak ada yang dikirim)…',
+      wallet: 'Setujui paketnya di wallet Anda…',
+      hasil: 'Paket terkirim. Menunggu hasilnya…',
+    },
+    simulasiTidakTersedia: 'Catatan: jaringan ini tidak mengizinkan simulasi penuh. Wallet Anda tetap akan memeriksa paketnya.',
+    berhasil: (posisi: string) => `Setoran selesai. Posisi Anda sekarang ${posisi}.`,
+    gagalSimulasi: 'Tidak ada yang dikirim. Simulasi menunjukkan paket ini akan gagal:',
+    gagalTerkirim: 'Paket gagal. Tidak ada USDC yang berpindah: seluruh paket dibatalkan.',
+    catatanR4: 'Dengan sebagian smart wallet (misalnya Base Account), paket yang gagal mungkin tetap membayar sedikit gas.',
+    gerbangBerubah: 'Jawaban pintu berubah: sakelar Siaga sekarang MENYALA. Tidak ada yang dikirim.',
+    transaksi: 'Transaksi',
+  },
+
+  risiko: {
+    judul: 'Sakelar Siaga MENYALA',
+    artiSiaga:
+      'Siaga artinya: separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama ±2 jam (4 update berturut-turut).',
+    angka: (skor: number, b: number, d: number, lemah: number) =>
+      `Saat ini: skor ${skor}, ${b} dari ${d} saham yang dihitung punya tanda bahaya, ${lemah} data pool lemah.`,
+    duaArah:
+      'Sirene bisa salah ke dua arah: ia bisa dinyalakan dengan menekan harga di pool yang tipis, dan krisis sungguhan bisa gagal menyalakannya.',
+    publik:
+      'Pernyataan Anda tercatat terbuka di blockchain, terhubung dengan alamat wallet Anda. Berlaku 24 jam. Pernyataan baru baru aktif 60 detik setelah tercatat.',
+    bukanNasihat: 'Situs ini bukan nasihat keuangan. Situs ini tidak menyuruh Anda menyetor atau menarik dana.',
+    centang: 'Saya sudah membaca ini',
+    tombol: 'Catat bahwa saya paham risikonya',
+    catatanTombol: 'Ini transaksi tersendiri dari wallet Anda. Membayar gas dan tidak memindahkan dana.',
+    kedaluwarsa: (sampai: string) => `Pernyataan Anda sebelumnya sudah kedaluwarsa (${sampai}). Perlu pernyataan baru.`,
+    mengirim: 'Setujui pernyataannya di wallet Anda…',
+    menunggu: (detik: number) => `Pernyataan Anda sudah tercatat. Aktif dalam ${detik} detik (waktu blockchain).`,
+    catatanWaktu:
+      'Hitung mundur memakai waktu blok blockchain terbaru, bukan jam komputer Anda. Di Base, blok baru muncul sekitar tiap 2 detik.',
+    catatanWaktuFork:
+      'Di fork lokal, waktu blockchain hanya bergerak kalau ada blok baru. Pakai “Simulation controls → Advance 60 seconds”.',
+    berlaku: (sampai: string) => `Pernyataan paham risiko Anda aktif dan berlaku sampai ${sampai}. Pintu meloloskan wallet ini.`,
+    gagal: 'Pernyataan tidak tercatat.',
+  },
+
+  tarik: {
+    judul: 'Tarik dari Aave (langsung, tidak lewat pintu)',
+    intro:
+      'Penarikan langsung ke Aave Mag-7 Spoke dengan fungsi withdraw milik Aave sendiri. Pintu tidak terlibat: pintu tidak bisa menghalangi penarikan dan tidak bisa membantunya.',
+    jujur: (likuiditas: string) =>
+      `Penarikan bisa gagal. Misalnya: sebagian besar USDC di Aave sedang dipinjamkan (yang bebas ditarik saat ini: ${likuiditas}), Aave menjeda pasar ini, atau hub menghentikan Spoke ini. Halaman ini tidak bisa memaksa penarikan.`,
+    posisi: 'Posisi Anda',
+    jumlah: 'Jumlah (USDC)',
+    semua: 'Tarik semuanya (termasuk bunga sampai transaksi dijalankan)',
+    tombol: 'Tarik',
+    likuiditasKurang: (likuiditas: string) => `Aave hanya punya ${likuiditas} yang bebas saat ini. Penarikan sebesar ini akan gagal.`,
+    tidakAdaPosisi: 'Anda tidak punya posisi USDC di Spoke ini.',
+    mengirim: 'Menyimulasikan, lalu setujui penarikannya di wallet Anda…',
+    berhasil: (posisi: string) => `Penarikan selesai. Posisi Anda sekarang ${posisi}.`,
+    gagal: 'Penarikan gagal. Tidak ada yang berpindah.',
+    perluWallet: 'Sambungkan wallet untuk menarik dana.',
+  },
+
+  galat: {
+    'ditolak-pengguna': 'Anda membatalkan permintaan di wallet. Tidak ada yang dikirim.',
+    'siaga-belum-paham': 'Pintu menolak: sakelar Siaga MENYALA dan wallet ini belum punya pernyataan paham risiko yang aktif dan berlaku.',
+    'siaga-tidak-menyala': 'Pernyataan paham risiko hanya bisa dicatat saat sakelar Siaga menyala. Sekarang sakelar padam, jadi tidak diperlukan.',
+    'batas-setoran': 'Batas setoran Aave untuk Spoke ini akan terlampaui. Coba jumlah yang lebih kecil.',
+    likuiditas: 'USDC yang bebas di Aave tidak cukup saat ini: sebagian besar sedang dipinjamkan. Coba jumlah lebih kecil atau coba lagi nanti.',
+    'reserve-dijeda': 'Aave menjeda pasar ini. Setoran dan penarikan terhalang sampai Aave mencabut jedanya.',
+    'reserve-dibekukan': 'Aave membekukan pasar ini: setoran baru terhalang.',
+    'spoke-berhenti': 'Aave menghentikan Spoke ini. Setoran dan penarikan terhalang.',
+    'spoke-tidak-aktif': 'Spoke ini tidak aktif di Aave.',
+    'jumlah-tidak-sah': 'Jumlahnya tidak sah.',
+    'saldo-kurang': 'USDC di wallet Anda tidak cukup untuk jumlah ini.',
+    'izin-kurang': 'Izin USDC untuk Aave terlalu kecil.',
+    'atomik-tidak-didukung':
+      'Wallet Anda menolak menjalankan langkah-langkah sebagai satu paket. Tidak ada yang dikirim. Setoran butuh wallet yang mendukung paket atomik.',
+    'tidak-diketahui': 'Permintaan gagal karena alasan yang tidak bisa dikenali halaman ini.',
+  },
+
+  panel: {
+    judul: 'Simulation controls (khusus fork lokal)',
+    intro:
+      'Untuk latihan dan video demo. Tombol-tombol ini hanya berbicara dengan simulator lokal di komputer ini. Ini bukan bagian dari aplikasi sungguhan dan tidak ada di mainnet.',
+    rpc: (rpc: string) => `Hanya mengirim ke ${rpc}.`,
+    maju30: 'Majukan 30 menit',
+    maju60: 'Majukan 60 detik',
+    update: 'Panggil update()',
+    siaga: 'Buat keadaan Siaga',
+    reset: 'Kembalikan ke keadaan awal',
+    palsuJudul: 'Apa yang dipalsukan untuk membuat keadaan Siaga',
+    palsu: [
+      'Yang dipalsukan: SIAPA yang menjeda token. Token saham (B20) hanya bisa dijeda oleh akun pemegang peran PAUSE. Di fork, akun pemegang peran admin token-token ini (0x3846…72b1, ditemukan di log publik saat token dibuat) dipinjam tanpa kuncinya, sesuatu yang hanya bisa dilakukan simulator lokal. Akun itu memberi peran PAUSE ke alamat khusus fork, lalu alamat itu menjeda TRANSFER pada 5 token: AAPLc, AMZNc, GOOGLc, METAc, MSFTc, dengan fungsi jeda milik token itu sendiri.',
+      'Lalu waktu blockchain dimajukan 30 menit dan update() dipanggil, 4 kali. Kontrak indeks yang dikunci menilainya dengan aturannya sendiri yang tidak diubah, lalu menyalakan sirene.',
+      'Yang asli: kontrak IndeksCuaca dan PintuCuaca yang dikunci, token saham beserta aturannya, feed harga Chainlink, dan pool Aerodrome seperti pada blok patokan. Harga tidak bergerak di fork, jadi setelah waktu dimajukan berjam-jam, harga resmi tampak beku dan indeks bisa menjawab Tidak diketahui.',
+      'Di mainnet hal seperti ini tidak mungkin: tidak ada yang bisa meminjam akun admin token di sana. Di mainnet hanya jeda sungguhan atau diskon sungguhan yang bisa menyalakan sirene.',
+    ],
+    berjalan: 'Sedang bekerja…',
+    selesai: 'Selesai.',
+    siagaNyala: 'Selesai: sakelar Siaga MENYALA.',
+    siagaGagal:
+      'Sakelar Siaga tidak menyala. Kalau waktu sudah dimajukan jauh, harga resmi bisa tampak beku; kembalikan ke keadaan awal lalu coba lagi.',
+    resetSelesai: 'Kembali ke keadaan awal. Halaman dimuat ulang; sambungkan wallet simulasi lagi.',
+    tidakAdaFoto: 'Fork ini tidak punya catatan keadaan awal. Jalankan ulang ./web/scripts/fork-lokal.sh untuk fork yang bersih.',
+    gagal: 'Gagal:',
+  },
+
+  dokumen: {
+    kembali: 'Kembali ke halaman utama',
+    catatanBahasa:
+      'Dokumen ini berbahasa Inggris: terjemahan setia untuk juri dari dokumen asli berbahasa Indonesia di repo (rancangan-indeks.md, rancangan-pintu.md, audit-independen.md).',
   },
 
   kaki: {
@@ -127,8 +298,8 @@ export const id: Teks = {
       'Indeks ini seperti stasiun cuaca dengan 10 alat ukur, satu untuk tiap saham tokenisasi. Tiap alat membandingkan harga pool di blockchain dengan harga resmi, dan memeriksa apakah tokennya dijeda. Pintu setoran seperti penjaga di depan pintu: saat sakelar Siaga menyala, ia hanya meloloskan wallet yang lebih dulu mencatat “saya paham risikonya”. Pintu tidak pernah memegang atau memindahkan dana.',
     kelemahanJudul: 'Kelemahan yang diketahui (ringkasan)',
     kelemahan: [
-      'Pool tipis. Pihak bermodal bisa membuat Siaga palsu, atau mencegah Siaga asli, dengan biaya.',
-      'Kalau pool terkuras sebelum sirene menyala, pasar terparah dihitung “tidak murah” dan sirene mungkin tidak pernah menyala. Selalu lihat jumlah pool lemah.',
+      'Pool tipis. Pihak bermodal bisa membuat Siaga palsu, dengan biaya. Mencegah sirene menyala justru LEBIH MURAH daripada membuat Siaga palsu: cukup mengganggu 1 dari tiap 4 update (temuan audit S-1, diterima). Walau begitu, skor dan jumlah saham bermasalah tetap terlihat.',
+      'Kalau pool terkuras sebelum sirene menyala, saham yang paling parah dihitung “tidak murah” dan sirene mungkin tidak pernah menyala. Selalu lihat jumlah pool lemah.',
       'Indeks tidak menilai di akhir pekan dan hari libur. Krisis pada saat itu baru terlihat setelah pasar buka.',
       'Siaga yang mulai hari Jumat tetap menyala sepanjang akhir pekan.',
       'Indeks butuh seseorang yang rutin memanggil update(). Tanpa itu, status menjadi Tidak diketahui.',

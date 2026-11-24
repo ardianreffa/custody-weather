@@ -9,5 +9,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['test/**/*.test.{ts,tsx}'],
+    // Beberapa file uji mengubah keadaan fork lokal yang sama (dengan "foto" evm_snapshot/evm_revert).
+    // Kalau berjalan bersamaan, mereka saling mengganggu. Jadi file uji dijalankan satu per satu.
+    fileParallelism: false,
   },
 })

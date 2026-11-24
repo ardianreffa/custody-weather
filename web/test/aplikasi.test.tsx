@@ -53,6 +53,20 @@ describe('aplikasi lengkap terhadap fork lokal', { timeout: 60_000 }, () => {
     expect(screen.queryByTestId('hitungan-padam')).toBeNull() // sirene padam: "Toward all-clear" tidak tampil
   })
 
+  it('biaya "Update now" di fork: diberi label tidak mewakili Base, ditambah hasil ukur mainnet dan sumbernya', async (ctx) => {
+    if (!forkJalan) ctx.skip()
+    tampilkan()
+    await waitFor(() => expect(screen.getByTestId('biaya-update').textContent).toMatch(/Local fork estimate/), { timeout: 30_000 })
+    const biaya = screen.getByTestId('biaya-update').textContent ?? ''
+    expect(biaya).toMatch(/does NOT represent Base/)
+    expect(biaya).toMatch(/≈ \$\d{1,3}(,\d{3})*\.\d{2}\./) // dolar dengan tepat 2 desimal
+    expect(biaya).toMatch(/× \d+(\.\d{1,3})? gwei/) // gwei secukupnya, bukan angka panjang
+    const terukur = screen.getByTestId('biaya-terukur')
+    expect(terukur.textContent).toMatch(/Measured for Base mainnet: about \$0\.10 per update, about \$4\.60 per trading day/)
+    expect(terukur.textContent).toMatch(/rancangan-indeks\.md, section 5/)
+    expect(within(terukur).getByRole('link').getAttribute('href')).toBe('#/docs/audit-summary')
+  })
+
   it('satu tombol "Connect wallet"; jendelanya di fork hanya berisi dua wallet simulasi', async (ctx) => {
     if (!forkJalan) ctx.skip()
     tampilkan()

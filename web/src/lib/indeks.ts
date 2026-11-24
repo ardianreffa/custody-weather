@@ -149,6 +149,32 @@ export function formatUsdc(x: bigint): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: n >= 1000 ? 0 : 2 }) + ' USDC'
 }
 
+/** USDC dengan 2 angka desimal, untuk posisi dan saldo (misalnya "1,000.00 USDC"). */
+export function formatUsdcTepat(x: bigint): string {
+  const n = Number(x) / 1e6
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USDC'
+}
+
+/** Dolar selalu dengan 2 angka di belakang titik: $0.10, $4.60, $16.00. */
+export function formatDolar(n: number): string {
+  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+}
+
+/** Gwei secukupnya: paling banyak 3 angka bermakna, tanpa nol di belakang (1, 0.006, 0.0123). */
+export function formatGwei(wei: bigint): string {
+  const gwei = Number(wei) / 1e9
+  if (gwei === 0) return '0'
+  return gwei.toLocaleString('en-US', { maximumSignificantDigits: 3 })
+}
+
+/** Biaya terukur update() di Base mainnet: rancangan-indeks.md Bagian 5 "Biaya" (cek-teknis.md 13.6). */
+export const BIAYA_TERUKUR_MAINNET = { perUpdate: 0.1, perHariBursa: 4.6 } as const
+
+/** Waktu Unix (detik) sebagai tanggal dan jam UTC, misalnya "2026-11-25 10:30 UTC". */
+export function formatWaktuUtc(detik: number): string {
+  return new Date(detik * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+}
+
 export function formatPersen(bps: number | null): string {
   if (bps === null) return '—'
   return (bps > 0 ? '+' : '') + (bps / 100).toFixed(2) + '%'

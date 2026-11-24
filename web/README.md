@@ -67,7 +67,38 @@ Semua pasangan teks/latar dicek kontrasnya: minimal 5,5 : 1 di kedua mode (stand
 
 ## Dokumen untuk juri
 
-`public/docs/known-weaknesses.md` dan `public/docs/audit-summary.md` adalah terjemahan bahasa Inggris yang setia dari dokumen asli berbahasa Indonesia (`rancangan-indeks.md` Bagian 6, `rancangan-pintu.md` Bagian 5, `audit-independen.md`). Keduanya disajikan oleh situs dan ditautkan dari bagian "About".
+`src/dokumen/known-weaknesses.md` dan `src/dokumen/audit-summary.md` adalah terjemahan bahasa Inggris yang setia dari dokumen asli berbahasa Indonesia (`rancangan-indeks.md` Bagian 6, `rancangan-pintu.md` Bagian 5, `audit-independen.md`).
+
+Keduanya tampil sebagai **halaman di dalam situs** (`#/docs/known-weaknesses` dan `#/docs/audit-summary`), dengan huruf, warna, dan mode gelap/terang yang sama. Dulu keduanya disajikan sebagai file `.md` mentah, dan peramban menebak penyandiannya keliru sehingga tanda pisah tampil sebagai "â€”". Sekarang isinya dimasukkan ke dalam kode situs saat dibangun (UTF-8) dan diubah menjadi HTML dengan paket `marked` 18.1.3 (repo resmi `github.com/markedjs/marked`). Uji `test/dokumen.test.tsx` memastikan halaman itu tidak memuat "â€".
+
+## Alur yang ada di layar
+
+| Bagian | Isi | File |
+|---|---|---|
+| Cuaca pasar \| Posisi Anda | Status indeks di kiri; di kanan posisi USDC di Aave Mag-7 Spoke, saldo USDC, sisa ruang setoran, pernyataan paham risiko, dan jawaban `bolehSetor()` | `PapanCuaca.tsx`, `CuacaDompet.tsx`, `lib/useDompet.ts` |
+| Setor lewat pintu | Paket `[cek(), approve pas, supply(7, jumlah, pengguna)]` lewat `wallet_sendCalls` dengan `atomicRequired: true`. Wallet tanpa paket atomik ditolak sejak awal. `bolehSetor()` dibaca ulang, lalu seluruh paket disimulasikan (tanpa mengirim apa pun) sebelum wallet diminta menandatangani | `Setor.tsx`, `lib/dompet.ts`, `lib/setor.ts` |
+| Sirene menyala | Penjelasan risiko, kotak centang, `nyatakanPahamRisiko()` sebagai transaksi tersendiri, hitung mundur 60 detik menurut waktu blok terbaru (bukan jam komputer) | `Setor.tsx` (`PanelRisiko`) |
+| Tarik dari Aave | `Spoke.withdraw(7, jumlah, pengguna)` langsung ke Aave, **tidak lewat pintu**. "Tarik semua" memakai angka maksimum, sesuai dokumentasi resmi `ISpoke.withdraw`. Selalu ditulis bahwa penarikan bisa gagal (misalnya likuiditas Aave sedang dipinjamkan), dengan angka likuiditas saat ini | `Tarik.tsx` |
+| Simulation controls | **Khusus fork lokal** (lihat di bawah) | `PanelSimulasi.tsx`, `simulasi/kendali.ts` |
+
+Sumber fungsi Aave: repo resmi `github.com/aave/aave-v4`, commit `4885a7a` (`ISpoke.sol`, `Spoke.sol`, `Hub.sol`). `withdraw` mengirim USDC ke pemanggil; gagal dengan `InsufficientLiquidity` kalau USDC bebas di Hub tidak cukup, dan `ReservePaused` kalau Aave menjeda pasar.
+
+**Belum dipastikan:** apakah RPC Base mainnet (`mainnet.base.org`) menjawab simulasi paket (`eth_simulateV1`). Di fork lokal berjalan. Kalau tidak tersedia, langkah simulasi dilewati dengan catatan di layar, dan wallet tetap memeriksa paketnya.
+
+## Panel "Simulation controls" (KHUSUS fork lokal)
+
+Untuk latihan dan video demo. Tombol: majukan waktu 30 menit, majukan waktu 60 detik, panggil `update()`, buat keadaan Siaga, kembalikan ke keadaan awal.
+
+- **Tidak ada sama sekali di mode mainnet.** Komponennya tidak merender apa pun kalau konfigurasi bukan simulasi. Dibuktikan `test/mainnet.test.tsx`, yang memuat seluruh aplikasi dalam mode mainnet, termasuk saat papan cuaca tampil penuh.
+- **Tidak pernah menyentuh jaringan sungguhan.** Setiap permintaan lewat `src/simulasi/kendali.ts`, yang menolak sebelum mengirim apa pun kalau konfigurasi bukan simulasi atau alamat RPC bukan komputer ini (`127.0.0.1` / `localhost`). Juga diuji.
+- **Apa yang dipalsukan untuk membuat Siaga (ditulis juga di layar):** hanya *siapa* yang menjeda token. Token saham B20 dijalankan anvil dengan aturan aslinya; fungsi jeda resminya (`pause`, dari `github.com/base/base-std` `src/interfaces/IB20.sol`, commit `b97145b`) hanya boleh dipanggil pemegang `PAUSE_ROLE`. Di fork, akun pemegang `DEFAULT_ADMIN_ROLE` kelima token (`0x38467bE0…72B1`, ditemukan di log publik `RoleGranted` saat AMZNc dibuat, blok 49.145.336) **dipinjam tanpa kunci** (anvil `--auto-impersonate`) untuk memberi `PAUSE_ROLE` ke alamat khusus fork, lalu alamat itu menjeda TRANSFER pada AAPLc, AMZNc, GOOGLc, METAc, MSFTc. Lalu 4 kali: waktu dimajukan 30 menit dan `update()` dipanggil. Kontrak indeks yang dikunci menilai sendiri dan menyalakan sirene. Di mainnet hal ini mustahil.
+- **Yang asli:** kontrak IndeksCuaca dan PintuCuaca yang dikunci, token B20, feed Chainlink, pool Aerodrome, Aave, dan Coinbase Smart Wallet seperti pada blok patokan. Harga tidak bergerak di fork; setelah waktu dimajukan berjam-jam, harga resmi tampak beku dan indeks bisa menjawab "Unknown".
+- **Kembali ke keadaan awal:** `fork-lokal.sh` mengambil "foto" keadaan (`evm_snapshot`) di akhir dan mencatat nomornya di slot 0 alamat `0x…de92` (hanya di fork). Tombol Reset kembali ke foto itu, langsung membuat foto baru, lalu memuat ulang halaman.
+- Catatan: anvil 1.10 ternyata menjalankan token B20 asli. Komentar di `test/fork/ForkDasar.sol` ("precompile … tidak dikenali") berlaku untuk mesin `forge test`, bukan untuk anvil.
+
+## Biaya `update()` di layar
+
+Di fork lokal, harga gas adalah angka bawaan simulator (±1 gwei), sehingga perkiraan biaya sekitar $16. Itu **tidak mewakili Base**, dan di layar diberi label begitu. Di sebelahnya ditampilkan hasil ukur untuk Base mainnet: **±$0,10 per update, ±$4,60 per hari bursa** (48 update). Sumber: `rancangan-indeks.md` Bagian 5 "Biaya" (diukur di fork dengan token asli, harga gas 0,006 gwei, ETH $1.681,67, 24 November 2026), dan `cek-teknis.md` 13.6.
 
 ## Isi folder
 
@@ -77,9 +108,13 @@ Semua pasangan teks/latar dicek kontrasnya: minimal 5,5 : 1 di kedua mode (stand
 | `src/teks/en.ts`, `src/teks/id.ts` | Semua teks, Inggris dan Indonesia |
 | `src/lib/indeks.ts` | Penafsiran data indeks (fungsi murni, diuji) |
 | `src/lib/useIndeks.ts` | Membaca `ringkasan()`, `semuaRincian()`, `bursaTutup()` |
+| `src/lib/useDompet.ts`, `src/lib/dompet.ts` | Cuaca dompet; pemeriksaan jumlah, paket setoran, dan penjelasan kegagalan (fungsi murni, diuji) |
+| `src/lib/setor.ts` | Mengirim ke wallet: paket setoran, pernyataan paham risiko, penarikan |
+| `src/simulasi/kendali.ts` | **Khusus fork lokal**: majukan waktu, update, Siaga, reset (dengan penjaga) |
+| `src/dokumen/` | Dokumen bahasa Inggris untuk juri, tampil sebagai halaman |
 | `src/lib/wagmi.ts` | Sambungan wallet dan builder code |
 | `src/lib/walletSimulasi.ts` | Wallet simulasi **khusus fork lokal** (Coinbase Smart Wallet sungguhan di fork, `executeBatch`) |
 | `src/komponen/` | Layar: kepala, papan cuaca, tabel saham, lanjutan (update), tentang dan kaki |
 | `src/abi/` | ABI: `IndeksCuaca.ts` dan `PintuCuaca.ts` dibuat otomatis; `luar.ts` dari sumber resmi Aave V4 |
-| `scripts/fork-lokal.sh` | Fork lokal: memasang kontrak, smart wallet uji, dan 10.000 USDC uji |
+| `scripts/fork-lokal.sh` | Fork lokal: memasang kontrak, smart wallet uji, 10.000 USDC uji, dan "foto" keadaan awal |
 | `test/` | Uji otomatis |

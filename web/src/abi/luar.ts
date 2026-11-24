@@ -33,6 +33,7 @@ export const hubAbi = parseAbi([
   'struct SpokeConfig { uint40 addCap; uint40 drawCap; uint24 riskPremiumThreshold; bool active; bool halted; }',
   'function getSpokeConfig(uint256 assetId, address spoke) view returns (SpokeConfig)',
   'error InsufficientLiquidity(uint256 liquidity)',
+  'error AddCapExceeded(uint256 addCap)',
   'error SpokeNotActive()',
   'error SpokeHalted()',
   'error InvalidAmount()',

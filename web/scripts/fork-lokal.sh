@@ -73,6 +73,14 @@ echo "Smart wallet uji: $WALLET_HARUS (USDC: $(cast call "$USDC" 'balanceOf(addr
 echo
 echo "Ringkasan indeks: $(cast call "$INDEKS_HARUS" 'ringkasan()(uint8,uint8,uint64,uint8,uint8,uint32,uint32,bool,uint8,bool)' -r "$F" | tr '\n' ' ')"
 echo
+
+# "Foto" keadaan awal untuk tombol "Reset to initial state" di panel simulasi (khusus fork).
+# Nomor foto + 1 dicatat di slot 0 alamat pencatat (alamat tanpa kode, hanya ada artinya di fork ini).
+PENCATAT=0x000000000000000000000000000000000000De92
+FOTO=$(cast rpc evm_snapshot -r "$F" | tr -d '"')
+cast rpc anvil_setStorageAt "$PENCATAT" 0x0 "$(cast to-uint256 $((FOTO + 1)))" -r "$F" >/dev/null
+echo "Foto keadaan awal: $FOTO (untuk tombol Reset di panel simulasi)"
+echo
 echo "SIAP. Jalankan tampilan web di terminal lain:  cd web && npm run dev"
 echo "Tekan Ctrl+C untuk mematikan fork."
 wait $APID
