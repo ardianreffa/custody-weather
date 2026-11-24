@@ -89,6 +89,8 @@ describe('halaman dokumen di dalam situs', () => {
       screen.getByTestId('bukan-nasihat').compareDocumentPosition(screen.getByTestId('garis-kaki')) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
     expect(screen.queryByTestId('daftar-alamat')).toBeNull()
+    // garis kaki selebar layar juga di halaman dokumen: kaki halaman di luar wadah berlebar tetap
+    expect(screen.getByTestId('kaki').closest('.halaman')).toBeNull()
     expect(screen.getByTestId('tombol-tema')).toBeTruthy()
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(screen.queryByTestId('tabel-saham')).toBeNull()

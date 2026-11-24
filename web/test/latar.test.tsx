@@ -346,7 +346,8 @@ describe('D. penutup di atas kertas, tepat di atas garis kaki halaman (sesi pole
     expect(sebelum(screen.getByTestId('bukan-nasihat'), screen.getByTestId('garis-kaki'))).toBe(true)
     expect(screen.queryByTestId('daftar-alamat')).toBeNull()
     expect(screen.queryByTestId('alamat-kontrak')).toBeNull()
-    expect(screen.getByTestId('penutup').className).not.toContain('dua-kolom-penutup')
+    expect(screen.getByTestId('penutup').className).not.toContain('dengan-alamat')
+    expect(screen.getByTestId('penutup').children).toHaveLength(1) // hanya kalimat besar, lalu garis
     // di bawah garis tetap: tidak berafiliasi, tautan kelemahan dan ringkasan audit, versi kontrak
     const garis = screen.getByTestId('garis-kaki')
     expect(garis.textContent).toMatch(/Not affiliated with/)
@@ -357,24 +358,101 @@ describe('D. penutup di atas kertas, tepat di atas garis kaki halaman (sesi pole
     expect(garis.textContent).toMatch(/Contracts: v1-locked/)
   })
 
-  it('gaya: kalimat besar huruf judul 600 tinta; dua kolom rata bawah; garis tinta di bawahnya; alamat tanpa garis', () => {
+  // Sejak sesi poles 5C penutup tidak lagi dua kolom berdampingan, melainkan "tangga" (lihat bagian E).
+  it('gaya: kalimat besar huruf judul 600 tinta, rata kiri; garis tinta di bawah penutup; alamat tanpa garis', () => {
     const kalimat = aturan('.kalimat-penutup')
     expect(kalimat).toMatch(/font-family:\s*var\(--huruf-judul\)/)
     expect(kalimat).toMatch(/font-weight:\s*600/)
     expect(kalimat).toMatch(/color:\s*var\(--teks\)/)
-    expect(kalimat).toMatch(/font-size:\s*clamp\(1\.75rem, [^)]+, 3rem\)/)
+    // tetap besar: paling besar 2,75 rem (44 px), turun sedikit dari 3 rem supaya muat 2 baris di 1440 px
+    expect(kalimat).toMatch(/font-size:\s*clamp\(1\.75rem, [^)]+, 2\.75rem\)/)
     expect(kalimat).not.toMatch(/text-align:\s*(center|right)/)
-    expect(aturan('.penutup')).toMatch(/align-items:\s*end/)
     expect(aturan('.kaki-bawah')).toMatch(/border-top:\s*2px solid var\(--teks\)/)
     expect(aturan('.kaki')).not.toMatch(/border/)
-    // daftar alamat: tanpa garis, tanpa latar, tanpa bayangan (bukan kartu, bukan tabel)
-    for (const s of ['.daftar-alamat', '.alamat-kontrak h3']) expect(aturan(s)).not.toMatch(/border|box-shadow|background/)
-    expect(berapaKali('.daftar-alamat li {')).toBe(0)
+    // daftar alamat: tanpa garis, tanpa latar, tanpa bayangan (bukan kartu, bukan tabel), juga di antara barisnya
+    for (const s of ['.daftar-alamat', '.daftar-alamat li', '.alamat-kontrak', '.alamat-kontrak h3'])
+      expect(aturan(s), s).not.toMatch(/border|box-shadow|background/)
     // nama di atas alamat, supaya alamat panjang tidak meluber
     expect(aturan('.daftar-alamat li > span:first-child')).toMatch(/display:\s*block/)
     // tidak ada warna baru: penutup hanya memakai tinta
     const penutup = ['.penutup', '.kalimat-penutup', '.alamat-kontrak h3', '.daftar-alamat', '.kaki-bawah'].map(aturan).join('\n')
     expect(penutup).not.toMatch(/jingga|aksen|siaga|waspada|cerah|oklch/)
+  })
+})
+
+// ===================================================================================================
+describe('E. penutup "tangga" dan garis kaki selebar layar (sesi poles 5C)', () => {
+  /** Isi blok @media untuk layar lebar (desktop). */
+  const desktop = /@media \(min-width: 961px\) \{([\s\S]*?)\n\}\n/.exec(gaya)?.[1] ?? ''
+  /** Isi satu aturan di dalam blok desktop itu. */
+  const aturanDesktop = (selektor: string) => new RegExp(`\\n  ${selektor.replace(/[.:#]/g, '\\$&')} \\{([^}]*)\\}`).exec(desktop)?.[1] ?? ''
+
+  it('tangga: kalimat besar di baris atas (lebar maksimum ±80% isi), alamat di baris bawah, satu kelompok penutup', () => {
+    render(bungkus(<Kaki alamat />))
+    const penutup = screen.getByTestId('penutup')
+    // dua anak, berurutan: kalimat dulu, lalu alamat (di ponsel urutan ini juga yang tampil)
+    expect([...penutup.children].map((e) => (e as HTMLElement).dataset.testid)).toEqual(['bukan-nasihat', 'alamat-kontrak'])
+    expect(penutup.className).toContain('dengan-alamat')
+    // satu kolom saja: kalimat dan alamat bertumpuk (bukan berdampingan)
+    expect(aturan('.penutup')).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\)/)
+    expect(desktop).not.toMatch(/\.penutup[^{]*\{[^}]*grid-template-columns/)
+    expect(aturan('.kalimat-penutup')).toMatch(/max-width:\s*82%/)
+    // jarak lega antara dua baris itu
+    expect(aturan('.penutup')).toMatch(/gap:\s*3\.5rem/)
+  })
+
+  it('daftar alamat DUA kolom di desktop (kolom 1: IndeksCuaca, PintuCuaca; kolom 2: USDC, Aave), rata kanan', () => {
+    const daftar = aturanDesktop('.daftar-alamat')
+    expect(daftar).toMatch(/grid-template-columns:\s*repeat\(2, /)
+    // mengisi kolom dulu, dua baris per kolom: butir 1–2 di kolom pertama, butir 3–4 di kolom kedua
+    expect(daftar).toMatch(/grid-template-rows:\s*repeat\(2, auto\)/)
+    expect(daftar).toMatch(/grid-auto-flow:\s*column/)
+    expect(aturanDesktop('.alamat-kontrak')).toMatch(/justify-self:\s*end/)
+    // urutan butir di halaman tetap IndeksCuaca, PintuCuaca, USDC, Aave V4 Mag-7 Spoke
+    render(bungkus(<Kaki alamat />))
+    expect([...screen.getByTestId('daftar-alamat').querySelectorAll('li')].map((li) => li.firstElementChild?.textContent)).toEqual([
+      'IndeksCuaca',
+      'PintuCuaca',
+      'USDC',
+      'Aave V4 Mag-7 Spoke',
+    ])
+  })
+
+  it('daftar alamat SATU kolom di ponsel: aturan dasarnya satu kolom, dan dua kolom hanya ada di blok layar lebar', () => {
+    const dasar = aturan('.daftar-alamat')
+    expect(dasar).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\)/)
+    expect(dasar).not.toMatch(/grid-auto-flow/)
+    expect(aturan('.alamat-kontrak')).toMatch(/justify-self:\s*start/)
+    // aturan dua kolom tidak muncul di tempat lain selain blok @media (min-width: 961px)
+    expect(berapaKali('grid-auto-flow: column')).toBe(1)
+    expect(desktop).toContain('grid-auto-flow: column')
+    // "(local fork)" tidak dipecah di tengah; kalau tidak muat, turun utuh ke baris sendiri
+    expect(aturan('.daftar-alamat .catatan')).toMatch(/white-space:\s*nowrap/)
+  })
+
+  it('garis kaki halaman SELEBAR LAYAR: elemen bergaris tidak dibatasi lebarnya; isinya yang dibatasi', () => {
+    render(bungkus(<Kaki alamat />))
+    const garis = screen.getByTestId('garis-kaki')
+    const isi = screen.getByTestId('isi-kaki-bawah')
+    expect(garis.className).toBe('kaki-bawah')
+    expect(isi.parentElement).toBe(garis)
+    expect(isi.className).toContain('isi-kaki')
+    expect(screen.getByTestId('penutup').className).toContain('isi-kaki')
+    // garis ada di elemen luar (tanpa batas lebar dan tanpa tepi samping), tebalnya tetap 2 px
+    const luar = aturan('.kaki-bawah')
+    expect(luar).toMatch(/border-top:\s*2px solid var\(--teks\)/)
+    expect(luar).not.toMatch(/max-width|margin|padding-left|padding-right/)
+    expect(aturan('.kaki')).not.toMatch(/max-width|margin/)
+    // isi di bawah garis rata dengan isi halaman: batas lebar dan tepi yang sama dengan .halaman dan .kepala
+    const dalam = aturan('.isi-kaki')
+    expect(dalam).toMatch(/max-width:\s*1240px/)
+    expect(dalam).toMatch(/margin:\s*0 auto/)
+    expect(dalam).toMatch(/padding-left:\s*20px/)
+    expect(aturan('.halaman')).toMatch(/max-width:\s*1240px/)
+    // isi di bawah garis tetap lengkap
+    expect(isi.textContent).toMatch(/Not affiliated with/)
+    expect(within(isi).getAllByRole('link')).toHaveLength(2)
+    expect(isi.textContent).toMatch(/Contracts: v1-locked/)
   })
 })
 

@@ -77,7 +77,8 @@ export function Kaki({ alamat = false }: { alamat?: boolean }) {
   ] as const
   return (
     <footer className="kaki" data-testid="kaki">
-      <div className={`penutup ${alamat ? 'dua-kolom-penutup' : ''}`} data-testid="penutup">
+      {/* Susunan "tangga": kalimat besar di baris atas rata kiri; alamat kontrak di baris bawah rata kanan. */}
+      <div className={`isi-kaki penutup ${alamat ? 'dengan-alamat' : ''}`} data-testid="penutup">
         <p className="kalimat-penutup" data-testid="bukan-nasihat">
           {t.kaki.bukanNasihat}
         </p>
@@ -107,13 +108,16 @@ export function Kaki({ alamat = false }: { alamat?: boolean }) {
           </div>
         )}
       </div>
-      {/* garis tinta kaki halaman, lalu keterangan kecil di bawahnya */}
+      {/* Garis tinta kaki halaman SELEBAR LAYAR PENUH (seperti garis di bawah kepala halaman); isi di bawahnya
+          tetap rata dengan isi halaman. */}
       <div className="kaki-bawah" data-testid="garis-kaki">
-        <p>{t.kaki.independen}</p>
-        <p>
-          <a href="#kelemahan">{t.kaki.kelemahan}</a> · <a href={DOKUMEN.audit}>{t.kaki.audit}</a> ·{' '}
-          <span className="mono">{t.versi}</span>
-        </p>
+        <div className="isi-kaki" data-testid="isi-kaki-bawah">
+          <p>{t.kaki.independen}</p>
+          <p>
+            <a href="#kelemahan">{t.kaki.kelemahan}</a> · <a href={DOKUMEN.audit}>{t.kaki.audit}</a> ·{' '}
+            <span className="mono">{t.versi}</span>
+          </p>
+        </div>
       </div>
     </footer>
   )

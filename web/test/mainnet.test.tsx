@@ -74,6 +74,9 @@ describe('mode MAINNET', () => {
     expect(daftar.closest('.kartu-tentang, .pita')).toBeNull()
     expect(daftar.closest('[data-testid="penutup"]')).toBeTruthy()
     expect(screen.getAllByTestId('blok-jingga')).toHaveLength(1)
+    // kaki halaman berada di luar wadah berlebar tetap, supaya garis tintanya membentang selebar layar
+    expect(screen.getByTestId('kaki').closest('.halaman')).toBeNull()
+    expect(document.querySelector('.halaman')?.nextElementSibling).toBe(screen.getByTestId('kaki'))
   })
 
   it('walaupun papan cuaca tampil penuh (data dibaca dari fork), panel simulasi TETAP tidak ada', async (ctx) => {

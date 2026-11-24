@@ -43,8 +43,10 @@ const browser = await chromium.launch({ headless: true })
 const ditolak = new Set()
 const galat = []
 
-async function halamanBaru(tema, layar, rute = '') {
+async function halamanBaru(tema, layar, rute = '', bahasa = null) {
   const ctx = await browser.newContext({ ...LAYAR[layar], colorScheme: tema === 'gelap' ? 'dark' : 'light', reducedMotion: 'reduce' })
+  // Pilihan bahasa disimpan situs di penyimpanan peramban (kunci 'cuaca-bahasa'); profil ini kosong, jadi ditulis dulu.
+  if (bahasa) await ctx.addInitScript((b) => localStorage.setItem('cuaca-bahasa', b), bahasa)
   await ctx.route('**/*', (route) => {
     const url = route.request().url()
     if (BOLEH.test(url) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue()
@@ -105,43 +107,83 @@ if (process.argv.includes('--menu-bahasa')) {
 // --bawah → tangkapan BAGIAN PALING BAWAH halaman utama (terang dan gelap, desktop dan ponsel): akhir blok jingga,
 // penutup, dan kaki halaman. Sekaligus MENGUKUR susunannya (dalam px layar).
 // --bawah=dokumen → sama, untuk halaman dokumen #/docs/known-weaknesses (terang, desktop dan ponsel).
+// Bahasa: EN dan ID (pilihan bahasa ditulis ke penyimpanan peramban profil kosong itu sebelum halaman dimuat).
+// Yang HARUS benar (kalau tidak, skrip berakhir dengan kode 1):
+//   - kalimat penutup 2 baris di desktop 1440 (EN dan ID);
+//   - garis kaki halaman membentang dari x = 0 sampai lebar jendela;
+//   - tidak ada isi meluber (tidak ada gulir ke samping);
+//   - halaman utama: alamat 2 kolom di desktop dan 1 kolom di ponsel, rata kanan di desktop, sesudah kalimat.
 const bawah = process.argv.find((a) => a === '--bawah' || a.startsWith('--bawah='))
 if (bawah) {
   const dokumen = bawah === '--bawah=dokumen'
-  for (const tema of dokumen ? ['terang'] : ['terang', 'gelap']) {
-    for (const layar of ['desktop', 'ponsel']) {
-      const { ctx, page } = await halamanBaru(tema, layar, dokumen ? '#/docs/known-weaknesses' : '')
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-      await page.waitForTimeout(500)
-      const ukur = await page.evaluate(() => {
-        const kotak = (id) => {
-          const el = document.querySelector(`[data-testid="${id}"]`)
-          return el ? el.getBoundingClientRect() : null
-        }
-        const b = (r) => (r ? Math.round(r.bottom) : null)
-        const kartu = [...document.querySelectorAll('[data-testid="blok-jingga"] .kartu-tentang')].pop()
-        return {
-          kartuTerakhirDiJingga: kartu ? kartu.dataset.kartu : null,
-          bawahKartuTerakhir: kartu ? Math.round(kartu.getBoundingClientRect().bottom) : null,
-          bawahJingga: b(kotak('blok-jingga')),
-          bawahKalimat: b(kotak('bukan-nasihat')),
-          bawahAlamat: b(kotak('alamat-kontrak')),
-          garisKaki: kotak('garis-kaki') ? Math.round(kotak('garis-kaki').top) : null,
-          jumlahKalimat: document.querySelectorAll('[data-testid="bukan-nasihat"]').length,
-          barisKalimat: Math.round(kotak('bukan-nasihat').height / parseFloat(getComputedStyle(document.querySelector('[data-testid="bukan-nasihat"]')).lineHeight)),
-          lebarIsi: document.documentElement.scrollWidth,
-          lebarLayar: window.innerWidth,
-        }
-      })
-      const berkas = join(folder, `${keadaan}-${tema}-bawah-${dokumen ? 'dokumen' : 'utama'}-${layar}.png`)
-      await page.screenshot({ path: berkas })
-      console.log(berkas, JSON.stringify(ukur), ukur.lebarIsi > ukur.lebarLayar ? '<-- MELUBER' : '')
-      await ctx.close()
+  const gagal = []
+  for (const bahasa of ['en', 'id']) {
+    for (const tema of dokumen ? ['terang'] : ['terang', 'gelap']) {
+      for (const layar of ['desktop', 'ponsel']) {
+        const { ctx, page } = await halamanBaru(tema, layar, dokumen ? '#/docs/known-weaknesses' : '', bahasa)
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+        await page.waitForTimeout(500)
+        const ukur = await page.evaluate(() => {
+          const el = (id) => document.querySelector(`[data-testid="${id}"]`)
+          const kotak = (id) => (el(id) ? el(id).getBoundingClientRect() : null)
+          const bulat = (n) => Math.round(n * 10) / 10
+          const kalimat = el('bukan-nasihat')
+          const garis = kotak('garis-kaki')
+          const isi = kotak('penutup')
+          const gayaIsi = getComputedStyle(el('penutup'))
+          const kiriIsi = isi.left + parseFloat(gayaIsi.paddingLeft)
+          const kananIsi = isi.right - parseFloat(gayaIsi.paddingRight)
+          const butir = [...document.querySelectorAll('[data-testid="daftar-alamat"] li')]
+          const kolom = [...new Set(butir.map((li) => Math.round(li.getBoundingClientRect().left)))].sort((a, b) => a - b)
+          const perKolom = kolom.map((x) => butir.filter((li) => Math.round(li.getBoundingClientRect().left) === x).map((li) => li.firstElementChild.textContent))
+          const kartu = [...document.querySelectorAll('[data-testid="blok-jingga"] .kartu-tentang')].pop()
+          // elemen di kaki halaman yang melewati tepi kanan jendela (seharusnya tidak ada)
+          const lewat = [...document.querySelectorAll('[data-testid="kaki"] *')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5).length
+          return {
+            bahasaHalaman: document.documentElement.lang,
+            ukuranHuruf: getComputedStyle(kalimat).fontSize,
+            barisKalimat: Math.round(kalimat.getBoundingClientRect().height / parseFloat(getComputedStyle(kalimat).lineHeight)),
+            lebarKalimatPersen: Math.round((kalimat.getBoundingClientRect().width / (kananIsi - kiriIsi)) * 100),
+            kiriKalimat: bulat(kalimat.getBoundingClientRect().left - kiriIsi),
+            jumlahKalimat: document.querySelectorAll('[data-testid="bukan-nasihat"]').length,
+            kolomAlamat: kolom.length,
+            isiKolom: perKolom,
+            kananAlamatKeTepiIsi: kotak('alamat-kontrak') ? bulat(kananIsi - kotak('alamat-kontrak').right) : null,
+            jarakKalimatKeAlamat: kotak('alamat-kontrak') ? Math.round(kotak('alamat-kontrak').top - kalimat.getBoundingClientRect().bottom) : null,
+            alamatSesudahKalimat: kotak('alamat-kontrak') ? kotak('alamat-kontrak').top >= kalimat.getBoundingClientRect().bottom : null,
+            garisKiri: bulat(garis.left),
+            garisKanan: bulat(garis.right),
+            tebalGaris: getComputedStyle(el('garis-kaki')).borderTopWidth,
+            kiriIsiDiBawahGaris: bulat(el('isi-kaki-bawah').getBoundingClientRect().left + parseFloat(getComputedStyle(el('isi-kaki-bawah')).paddingLeft) - kiriIsi),
+            lebarJendela: window.innerWidth,
+            lebarIsi: document.documentElement.scrollWidth,
+            elemenMelewatiTepi: lewat,
+            sisaJinggaDiBawahKartu: kartu ? Math.round(kotak('blok-jingga').bottom - kartu.getBoundingClientRect().bottom) : null,
+          }
+        })
+        const nama = `${keadaan}-${bahasa}-${tema}-bawah-${dokumen ? 'dokumen' : 'utama'}-${layar}`
+        const salah = []
+        if (ukur.bahasaHalaman !== bahasa) salah.push(`bahasa halaman ${ukur.bahasaHalaman}`)
+        if (ukur.jumlahKalimat !== 1) salah.push(`kalimat muncul ${ukur.jumlahKalimat} kali`)
+        if (layar === 'desktop' && ukur.barisKalimat !== 2) salah.push(`kalimat ${ukur.barisKalimat} baris (harus 2)`)
+        if (ukur.garisKiri !== 0 || ukur.garisKanan !== ukur.lebarJendela) salah.push(`garis kaki ${ukur.garisKiri}..${ukur.garisKanan} (harus 0..${ukur.lebarJendela})`)
+        if (ukur.lebarIsi > ukur.lebarJendela || ukur.elemenMelewatiTepi > 0) salah.push('isi MELUBER')
+        if (!dokumen) {
+          if (ukur.kolomAlamat !== (layar === 'desktop' ? 2 : 1)) salah.push(`alamat ${ukur.kolomAlamat} kolom`)
+          if (!ukur.alamatSesudahKalimat) salah.push('alamat tidak di bawah kalimat')
+          if (layar === 'desktop' && Math.abs(ukur.kananAlamatKeTepiIsi) > 1) salah.push('alamat tidak rata kanan')
+        } else if (ukur.kolomAlamat !== 0) salah.push('halaman dokumen memuat daftar alamat')
+        if (salah.length) gagal.push(`${nama}: ${salah.join('; ')}`)
+        await page.screenshot({ path: join(folder, `${nama}.png`) })
+        console.log(`${nama}.png ${salah.length ? 'GAGAL' : 'LULUS'} ${JSON.stringify(ukur)}`)
+        await ctx.close()
+      }
     }
   }
   await browser.close()
   console.log('Galat di konsol peramban:', galat.length ? '\n  ' + [...new Set(galat)].join('\n  ') : 'tidak ada')
-  process.exit(0)
+  console.log(gagal.length ? `PENGUKURAN GAGAL:\n  ${gagal.join('\n  ')}` : 'Semua pengukuran LULUS.')
+  process.exit(gagal.length ? 1 : 0)
 }
 
 // --gulir=saham → satu tangkapan (terang, desktop) setelah digulir ke bagian itu, dan MENGUKUR apakah bagian yang

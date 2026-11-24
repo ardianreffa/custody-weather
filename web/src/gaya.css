@@ -2356,35 +2356,51 @@ summary {
 }
 
 /* =====================================================================================
-   PENUTUP + KAKI HALAMAN (semua halaman). Di atas kertas, tepat di atas garis tinta kaki halaman:
-   kiri = kalimat "Not financial advice…" ditulis besar; kanan = alamat kontrak sebagai teks biasa (hanya di
-   halaman utama). Kedua kolom rata bawah, "duduk" di atas garis. Hanya tinta dan kertas; tidak ada warna baru.
+   PENUTUP + KAKI HALAMAN (semua halaman). Di atas kertas, tepat di atas garis tinta kaki halaman, bersusun
+   "tangga": baris atas = kalimat "Not financial advice…" ditulis besar, rata kiri, 2 baris di layar 1440 px;
+   baris bawah = alamat kontrak sebagai teks biasa, rata kanan, dua kolom (hanya di halaman utama).
+   Garis kaki halaman membentang selebar layar penuh. Hanya tinta dan kertas; tidak ada warna baru.
    ===================================================================================== */
 .kaki {
-  padding: 0 0 5rem;
+  padding: 0;
 }
 
+/* lebar dan tepi yang sama dengan isi halaman (.halaman), karena kaki halaman berada di luar wadah itu */
+.isi-kaki {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Susunan "tangga": baris atas = kalimat besar rata kiri; baris bawah = alamat kontrak rata kanan. */
 .penutup {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem 3.5rem;
-  align-items: end;
-  padding: 5rem 0 2rem;
+  gap: 3.5rem;
+  padding-top: 5rem;
+  padding-bottom: 2rem;
 }
 
 .kalimat-penutup {
   margin: 0;
-  max-width: 21ch;
+  max-width: 82%;
   font-family: var(--huruf-judul);
   font-weight: 600;
-  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
   letter-spacing: var(--rapat-judul);
   line-height: 1.05;
   color: var(--teks);
   text-wrap: balance;
 }
 
-/* alamat kontrak: TANPA kartu dan tanpa tampilan tabel. Judul kecil, lalu nama di atas alamatnya. */
+/* alamat kontrak: TANPA kartu dan tanpa tampilan tabel. Judul kecil, lalu nama di atas alamatnya.
+   Di desktop rata kanan dan dua kolom (lihat aturan layar lebar di bawah); di ponsel satu kolom. */
+.alamat-kontrak {
+  justify-self: start;
+  min-width: 0;
+}
+
 .alamat-kontrak h3 {
   margin: 0 0 0.75rem;
   font-family: var(--huruf-teks);
@@ -2399,9 +2415,14 @@ summary {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem 3rem;
   font-size: var(--ukuran-kecil);
   line-height: 1.45;
+}
+
+.daftar-alamat li {
+  min-width: 0;
 }
 
 .daftar-alamat li > span:first-child {
@@ -2409,13 +2430,19 @@ summary {
   font-weight: 500;
 }
 
+/* "(local fork)" tidak dipecah di tengah; kalau tidak muat di samping alamat, turun utuh ke baris sendiri */
+.daftar-alamat .catatan {
+  white-space: nowrap;
+}
+
 .versi-kontrak {
   margin: 1rem 0 0;
 }
 
-/* garis tinta kaki halaman, lalu keterangan kecil */
+/* garis tinta kaki halaman SELEBAR LAYAR PENUH (elemen ini tidak dibatasi lebarnya; isinya yang dibatasi
+   oleh .isi-kaki), lalu keterangan kecil */
 .kaki-bawah {
-  padding-top: 1.25rem;
+  padding: 1.25rem 0 5rem;
   border-top: 2px solid var(--teks);
   color: var(--teks-2);
   font-size: var(--ukuran-kecil);
@@ -2627,9 +2654,16 @@ summary {
     grid-column: 2;
   }
 
-  /* penutup dua kolom (halaman utama): kalimat besar di kiri, alamat kontrak di kanan, rata bawah */
-  .penutup.dua-kolom-penutup {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  /* penutup "tangga" (halaman utama): alamat kontrak rata kanan, dibagi DUA kolom. Urutan mengisi kolom dulu:
+     kolom 1 = IndeksCuaca, PintuCuaca; kolom 2 = USDC, Aave V4 Mag-7 Spoke. */
+  .alamat-kontrak {
+    justify-self: end;
+  }
+
+  .daftar-alamat {
+    grid-template-columns: repeat(2, minmax(0, auto));
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
   }
 
   .pita-jingga > .judul-kelompok {
@@ -2845,8 +2879,17 @@ summary {
     grid-column: 2;
     max-width: 130px;
   }
-  .daftar-alamat li > span:first-child {
-    display: block;
+  /* kaki halaman: tepi sama dengan isi halaman di ponsel; kalimat besar boleh memakai seluruh lebar */
+  .isi-kaki {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .penutup {
+    gap: 2.5rem;
+    padding-top: 3.5rem;
+  }
+  .kalimat-penutup {
+    max-width: none;
   }
   .panel-simulasi {
     right: 10px;
