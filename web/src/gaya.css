@@ -2356,10 +2356,11 @@ summary {
 }
 
 /* =====================================================================================
-   PENUTUP + KAKI HALAMAN (semua halaman). Di atas kertas, tepat di atas garis tinta kaki halaman, bersusun
-   "tangga": baris atas = kalimat "Not financial advice…" ditulis besar, rata kiri, 2 baris di layar 1440 px;
-   baris bawah = alamat kontrak sebagai teks biasa, rata kanan, dua kolom (hanya di halaman utama).
-   Garis kaki halaman membentang selebar layar penuh. Hanya tinta dan kertas; tidak ada warna baru.
+   PENUTUP + KAKI HALAMAN (semua halaman). Di atas kertas, tepat di atas garis tinta kaki halaman:
+   baris atas = kalimat "Not financial advice…" SEBESAR judul "About" (token --ukuran-kelompok), rata kiri;
+   baris bawah = alamat kontrak sebagai teks biasa, dua kolom sama lebar dari tepi kiri yang sama (hanya di
+   halaman utama). Tidak ada blok yang rata kanan. Garis kaki halaman membentang selebar layar penuh.
+   Hanya tinta dan kertas; tidak ada warna baru.
    ===================================================================================== */
 .kaki {
   padding: 0;
@@ -2373,7 +2374,8 @@ summary {
   padding-right: 20px;
 }
 
-/* Susunan "tangga": baris atas = kalimat besar rata kiri; baris bawah = alamat kontrak rata kanan. */
+/* SATU tepi kiri untuk seluruh penutup: kalimat besar, judul alamat, kolom alamat pertama, versi kontrak, dan
+   teks di bawah garis kaki. Jarak memakai kelipatan 8 px (3,5 rem = 56 px, 5 rem = 80 px, 2 rem = 32 px). */
 .penutup {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2382,27 +2384,27 @@ summary {
   padding-bottom: 2rem;
 }
 
+/* Kalimat penutup SEBESAR judul "About": token ukuran yang sama (--ukuran-kelompok), jenis huruf, tebal, dan
+   jarak antarhuruf yang sama. Kalau ukuran judul About berubah, kalimat ini ikut berubah. */
 .kalimat-penutup {
   margin: 0;
-  max-width: 82%;
   font-family: var(--huruf-judul);
   font-weight: 600;
-  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
+  font-size: var(--ukuran-kelompok);
   letter-spacing: var(--rapat-judul);
-  line-height: 1.05;
+  line-height: 0.98;
   color: var(--teks);
   text-wrap: balance;
 }
 
 /* alamat kontrak: TANPA kartu dan tanpa tampilan tabel. Judul kecil, lalu nama di atas alamatnya.
-   Di desktop rata kanan dan dua kolom (lihat aturan layar lebar di bawah); di ponsel satu kolom. */
+   Mengisi lebar isi halaman dari tepi kiri: dua kolom sama lebar di desktop, satu kolom di ponsel. */
 .alamat-kontrak {
-  justify-self: start;
   min-width: 0;
 }
 
 .alamat-kontrak h3 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
   font-family: var(--huruf-teks);
   font-size: var(--ukuran-kecil);
   font-weight: 700;
@@ -2416,7 +2418,7 @@ summary {
   margin: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem 3rem;
+  gap: 1rem 3rem;
   font-size: var(--ukuran-kecil);
   line-height: 1.45;
 }
@@ -2430,13 +2432,8 @@ summary {
   font-weight: 500;
 }
 
-/* "(local fork)" tidak dipecah di tengah; kalau tidak muat di samping alamat, turun utuh ke baris sendiri */
-.daftar-alamat .catatan {
-  white-space: nowrap;
-}
-
 .versi-kontrak {
-  margin: 1rem 0 0;
+  margin: 1.5rem 0 0;
 }
 
 /* garis tinta kaki halaman SELEBAR LAYAR PENUH (elemen ini tidak dibatasi lebarnya; isinya yang dibatasi
@@ -2654,14 +2651,11 @@ summary {
     grid-column: 2;
   }
 
-  /* penutup "tangga" (halaman utama): alamat kontrak rata kanan, dibagi DUA kolom. Urutan mengisi kolom dulu:
-     kolom 1 = IndeksCuaca, PintuCuaca; kolom 2 = USDC, Aave V4 Mag-7 Spoke. */
-  .alamat-kontrak {
-    justify-self: end;
-  }
-
+  /* penutup (halaman utama): alamat kontrak DUA kolom SAMA LEBAR yang mengisi lebar isi halaman, mulai dari tepi
+     kiri yang sama dengan kalimat besar. Urutan mengisi kolom dulu: kolom 1 = IndeksCuaca, PintuCuaca;
+     kolom 2 = USDC, Aave V4 Mag-7 Spoke. */
   .daftar-alamat {
-    grid-template-columns: repeat(2, minmax(0, auto));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, auto);
     grid-auto-flow: column;
   }
@@ -2887,9 +2881,6 @@ summary {
   .penutup {
     gap: 2.5rem;
     padding-top: 3.5rem;
-  }
-  .kalimat-penutup {
-    max-width: none;
   }
   .panel-simulasi {
     right: 10px;

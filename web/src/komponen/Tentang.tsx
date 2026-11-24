@@ -77,14 +77,23 @@ export function Kaki({ alamat = false }: { alamat?: boolean }) {
   ] as const
   return (
     <footer className="kaki" data-testid="kaki">
-      {/* Susunan "tangga": kalimat besar di baris atas rata kiri; alamat kontrak di baris bawah rata kanan. */}
+      {/* Satu tepi kiri untuk semuanya: kalimat sebesar judul "About", lalu alamat kontrak dua kolom sama lebar. */}
       <div className={`isi-kaki penutup ${alamat ? 'dengan-alamat' : ''}`} data-testid="penutup">
         <p className="kalimat-penutup" data-testid="bukan-nasihat">
           {t.kaki.bukanNasihat}
         </p>
         {alamat && (
           <div className="alamat-kontrak" data-testid="alamat-kontrak">
-            <h3 id="judul-alamat">{t.tentang.alamat}</h3>
+            {/* "(local fork)" ditulis SEKALI di judul (khusus fork), bukan diulang di tiap baris. */}
+            <h3 id="judul-alamat" data-testid="judul-alamat">
+              {t.tentang.alamat}
+              {JARINGAN.simulasi && (
+                <>
+                  {' '}
+                  <span data-testid="tanda-fork">{t.tentang.alamatFork}</span>
+                </>
+              )}
+            </h3>
             <ul className="daftar-alamat" aria-labelledby="judul-alamat" data-testid="daftar-alamat">
               {daftar.map(([n, a]) => (
                 <li key={n}>
@@ -98,7 +107,6 @@ export function Kaki({ alamat = false }: { alamat?: boolean }) {
                   ) : (
                     <span className="mono">{a}</span>
                   )}
-                  {JARINGAN.simulasi && a !== null && <span className="catatan"> {t.tentang.alamatFork}</span>}
                 </li>
               ))}
             </ul>

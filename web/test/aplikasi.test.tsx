@@ -49,7 +49,11 @@ describe('aplikasi lengkap terhadap fork lokal', { timeout: 60_000 }, () => {
     expect(screen.getByTestId('basi-AAPLc').textContent).toBe('stale')
     expect(screen.getAllByText(/v1-locked/).length).toBeGreaterThan(0)
     expect(screen.getByTestId('kaki').textContent).toMatch(/Not financial advice/)
-    expect(within(screen.getByTestId('daftar-alamat')).getAllByText('(local fork)').length).toBe(4)
+    // Sejak sesi poles 5D "(local fork)" ditulis sekali di judul daftar alamat, tidak diulang di keempat baris.
+    expect(screen.getByTestId('judul-alamat').textContent).toBe('Contract addresses (local fork)')
+    expect(within(screen.getByTestId('alamat-kontrak')).getAllByText('(local fork)').length).toBe(1)
+    expect(within(screen.getByTestId('daftar-alamat')).queryByText('(local fork)')).toBeNull()
+    expect(screen.getByTestId('daftar-alamat').querySelectorAll('li')).toHaveLength(4)
     expect(screen.queryByTestId('hitungan-padam')).toBeNull() // sirene padam: "Toward all-clear" tidak tampil
   })
 

@@ -12,7 +12,7 @@ import { PenyediaBahasa } from '../src/lib/bahasa'
 import type { Rincian, Ringkasan } from '../src/lib/indeks'
 import { garisTenang } from '../src/lib/peta'
 import type { DataRiwayat } from '../src/lib/useRiwayat'
-import { SAHAM } from '../src/konfigurasi'
+import { JARINGAN, SAHAM } from '../src/konfigurasi'
 import { PapanCuaca } from '../src/komponen/PapanCuaca'
 import { TabelSaham } from '../src/komponen/TabelSaham'
 import { RiwayatSkor } from '../src/komponen/RiwayatSkor'
@@ -325,14 +325,19 @@ describe('D. penutup di atas kertas, tepat di atas garis kaki halaman (sesi pole
     expect(sebelum(screen.getByTestId('bukan-nasihat'), alamat)).toBe(true) // ponsel: kalimat dulu, lalu alamat
     // judul tetap elemen judul untuk pembaca layar, dan menamai daftarnya
     const judul = within(alamat).getByRole('heading', { level: 3 })
-    expect(judul.textContent).toBe('Contract addresses')
+    // Sejak sesi poles 5D "(local fork)" ditulis SEKALI di judul (khusus fork), tidak diulang di tiap baris.
+    expect(JARINGAN.simulasi).toBe(true)
+    expect(judul.textContent).toBe('Contract addresses (local fork)')
+    expect(within(judul).getByTestId('tanda-fork').textContent).toBe(en.tentang.alamatFork)
+    expect((alamat.textContent ?? '').split('(local fork)').length - 1).toBe(1)
     expect(daftar.getAttribute('aria-labelledby')).toBe(judul.id)
-    // empat baris: nama, alamat dengan huruf mono, dan "(local fork)" di fork
+    // empat baris: nama di atas, alamat dengan huruf mono di bawah; tanpa "(local fork)" di baris
     const baris = [...daftar.querySelectorAll('li')]
     expect(baris.map((li) => li.firstElementChild?.textContent)).toEqual(['IndeksCuaca', 'PintuCuaca', 'USDC', 'Aave V4 Mag-7 Spoke'])
     for (const li of baris) {
       expect(li.querySelector('.mono')?.textContent).toMatch(/^0x[0-9a-fA-F]{40}$/)
-      expect(li.textContent).toMatch(/\(local fork\)$/)
+      expect(li.textContent).not.toMatch(/local fork/)
+      expect(li.children).toHaveLength(2) // nama dan alamat saja
     }
     // versi kontrak pindah ke bawah daftar ini, dan tetap ada di bawah garis kaki halaman
     expect(daftar.nextElementSibling).toBe(screen.getByTestId('versi-kontrak'))
@@ -364,8 +369,8 @@ describe('D. penutup di atas kertas, tepat di atas garis kaki halaman (sesi pole
     expect(kalimat).toMatch(/font-family:\s*var\(--huruf-judul\)/)
     expect(kalimat).toMatch(/font-weight:\s*600/)
     expect(kalimat).toMatch(/color:\s*var\(--teks\)/)
-    // tetap besar: paling besar 2,75 rem (44 px), turun sedikit dari 3 rem supaya muat 2 baris di 1440 px
-    expect(kalimat).toMatch(/font-size:\s*clamp\(1\.75rem, [^)]+, 2\.75rem\)/)
+    // sebesar judul "About": token ukuran yang sama (lihat bagian F), bukan angka sendiri
+    expect(kalimat).toMatch(/font-size:\s*var\(--ukuran-kelompok\)/)
     expect(kalimat).not.toMatch(/text-align:\s*(center|right)/)
     expect(aturan('.kaki-bawah')).toMatch(/border-top:\s*2px solid var\(--teks\)/)
     expect(aturan('.kaki')).not.toMatch(/border/)
@@ -387,7 +392,8 @@ describe('E. penutup "tangga" dan garis kaki selebar layar (sesi poles 5C)', () 
   /** Isi satu aturan di dalam blok desktop itu. */
   const aturanDesktop = (selektor: string) => new RegExp(`\\n  ${selektor.replace(/[.:#]/g, '\\$&')} \\{([^}]*)\\}`).exec(desktop)?.[1] ?? ''
 
-  it('tangga: kalimat besar di baris atas (lebar maksimum ±80% isi), alamat di baris bawah, satu kelompok penutup', () => {
+  // Sejak sesi poles 5D kalimat memakai lebar penuh isi halaman dan alamat tidak lagi rata kanan (lihat bagian F).
+  it('kalimat besar di baris atas, alamat di baris bawah, satu kelompok penutup', () => {
     render(bungkus(<Kaki alamat />))
     const penutup = screen.getByTestId('penutup')
     // dua anak, berurutan: kalimat dulu, lalu alamat (di ponsel urutan ini juga yang tampil)
@@ -396,18 +402,23 @@ describe('E. penutup "tangga" dan garis kaki selebar layar (sesi poles 5C)', () 
     // satu kolom saja: kalimat dan alamat bertumpuk (bukan berdampingan)
     expect(aturan('.penutup')).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\)/)
     expect(desktop).not.toMatch(/\.penutup[^{]*\{[^}]*grid-template-columns/)
-    expect(aturan('.kalimat-penutup')).toMatch(/max-width:\s*82%/)
+    expect(aturan('.kalimat-penutup')).not.toMatch(/max-width/) // lebar penuh isi halaman
     // jarak lega antara dua baris itu
     expect(aturan('.penutup')).toMatch(/gap:\s*3\.5rem/)
   })
 
-  it('daftar alamat DUA kolom di desktop (kolom 1: IndeksCuaca, PintuCuaca; kolom 2: USDC, Aave), rata kanan', () => {
+  it('daftar alamat DUA kolom SAMA LEBAR di desktop (kolom 1: IndeksCuaca, PintuCuaca; kolom 2: USDC, Aave)', () => {
     const daftar = aturanDesktop('.daftar-alamat')
-    expect(daftar).toMatch(/grid-template-columns:\s*repeat\(2, /)
+    // dua kolom sama lebar yang mengisi lebar isi halaman (1fr dan 1fr), bukan selebar isinya
+    expect(daftar).toMatch(/grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/)
     // mengisi kolom dulu, dua baris per kolom: butir 1–2 di kolom pertama, butir 3–4 di kolom kedua
     expect(daftar).toMatch(/grid-template-rows:\s*repeat\(2, auto\)/)
     expect(daftar).toMatch(/grid-auto-flow:\s*column/)
-    expect(aturanDesktop('.alamat-kontrak')).toMatch(/justify-self:\s*end/)
+    // TIDAK ada aturan rata kanan untuk alamat: tidak di blok layar lebar, tidak di aturan dasar
+    expect(aturanDesktop('.alamat-kontrak')).toBe('')
+    for (const s of ['.alamat-kontrak', '.alamat-kontrak h3', '.daftar-alamat', '.daftar-alamat li', '.versi-kontrak'])
+      expect(aturan(s), s).not.toMatch(/justify-self|text-align|margin-left|float/)
+    expect(gaya).not.toMatch(/\.alamat-kontrak[^{]*\{[^}]*justify-self:\s*end/)
     // urutan butir di halaman tetap IndeksCuaca, PintuCuaca, USDC, Aave V4 Mag-7 Spoke
     render(bungkus(<Kaki alamat />))
     expect([...screen.getByTestId('daftar-alamat').querySelectorAll('li')].map((li) => li.firstElementChild?.textContent)).toEqual([
@@ -422,12 +433,13 @@ describe('E. penutup "tangga" dan garis kaki selebar layar (sesi poles 5C)', () 
     const dasar = aturan('.daftar-alamat')
     expect(dasar).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\)/)
     expect(dasar).not.toMatch(/grid-auto-flow/)
-    expect(aturan('.alamat-kontrak')).toMatch(/justify-self:\s*start/)
+    expect(aturan('.alamat-kontrak')).not.toMatch(/justify-self/) // mengisi lebar, mulai dari tepi kiri
     // aturan dua kolom tidak muncul di tempat lain selain blok @media (min-width: 961px)
     expect(berapaKali('grid-auto-flow: column')).toBe(1)
     expect(desktop).toContain('grid-auto-flow: column')
-    // "(local fork)" tidak dipecah di tengah; kalau tidak muat, turun utuh ke baris sendiri
-    expect(aturan('.daftar-alamat .catatan')).toMatch(/white-space:\s*nowrap/)
+    // "(local fork)" tidak lagi ada di dalam baris (pindah ke judul), jadi tidak ada lagi yang bisa meluber di sana
+    render(bungkus(<Kaki alamat />))
+    expect(screen.getByTestId('daftar-alamat').querySelector('.catatan')).toBeNull()
   })
 
   it('garis kaki halaman SELEBAR LAYAR: elemen bergaris tidak dibatasi lebarnya; isinya yang dibatasi', () => {
@@ -453,6 +465,75 @@ describe('E. penutup "tangga" dan garis kaki selebar layar (sesi poles 5C)', () 
     expect(isi.textContent).toMatch(/Not affiliated with/)
     expect(within(isi).getAllByRole('link')).toHaveLength(2)
     expect(isi.textContent).toMatch(/Contracts: v1-locked/)
+  })
+})
+
+// ===================================================================================================
+describe('F. kalimat penutup sebesar judul "About"; alamat satu tepi kiri (sesi poles 5D)', () => {
+  it('kalimat memakai TOKEN ukuran yang sama dengan judul "About" (--ukuran-kelompok), bukan angka sendiri', () => {
+    const kalimat = aturan('.kalimat-penutup')
+    // judul "About" = .judul-kelompok (aturan bersama dengan .judul-lembar)
+    const judul = /\.judul-lembar,\n\.judul-kelompok \{([^}]*)\}/.exec(gaya)?.[1] ?? ''
+    expect(judul).toMatch(/font-size:\s*var\(--ukuran-kelompok\)/)
+    expect(kalimat).toMatch(/font-size:\s*var\(--ukuran-kelompok\)/)
+    // tidak ada ukuran lain untuk kalimat ini di mana pun (misalnya di aturan ponsel)
+    expect([...gaya.matchAll(/\.kalimat-penutup \{([^}]*)\}/g)].filter((m) => /font-size/.test(m[1]))).toHaveLength(1)
+    expect(kalimat).not.toMatch(/clamp|rem;|px;/)
+    // token itu sendiri hanya didefinisikan sekali
+    expect(berapaKali('--ukuran-kelompok:')).toBe(1)
+  })
+
+  it('jenis huruf, tebal, jarak antarhuruf, dan tinggi baris sama dengan judul "About"', () => {
+    const kalimat = aturan('.kalimat-penutup')
+    const judul = /\.judul-lembar,\n\.judul-kelompok \{([^}]*)\}/.exec(gaya)?.[1] ?? ''
+    const semuaJudul = /\nh1,\nh2,\nh3 \{([^}]*)\}/.exec(gaya)?.[1] ?? '' // judul "About" adalah <h2>
+    const nilai = (isi: string, sifat: string) => new RegExp(`${sifat}:\\s*([^;]+);`).exec(isi)?.[1]
+    for (const sifat of ['font-family', 'font-weight', 'letter-spacing']) {
+      expect(nilai(semuaJudul, sifat), sifat).toBeTruthy()
+      expect(nilai(kalimat, sifat), sifat).toBe(nilai(semuaJudul, sifat))
+    }
+    expect(nilai(kalimat, 'font-family')).toBe('var(--huruf-judul)')
+    expect(nilai(kalimat, 'font-weight')).toBe('600')
+    expect(nilai(kalimat, 'letter-spacing')).toBe('var(--rapat-judul)')
+    expect(nilai(kalimat, 'line-height')).toBe(nilai(judul, 'line-height'))
+    // tinta di atas kertas, rata kiri, baris seimbang, lebar penuh isi halaman
+    expect(nilai(kalimat, 'color')).toBe('var(--teks)')
+    expect(nilai(kalimat, 'text-wrap')).toBe('balance')
+    expect(kalimat).not.toMatch(/max-width|text-align/)
+  })
+
+  it('"(local fork)" sekali di judul memakai teks alamatFork di kedua bahasa; elemen judul tetap <h3>', () => {
+    for (const [bahasa, teks] of [
+      ['en', en],
+      ['id', id],
+    ] as const) {
+      render(bungkus(<Kaki alamat />, bahasa))
+      const judul = screen.getByTestId('judul-alamat')
+      expect(judul.tagName).toBe('H3')
+      expect(judul.textContent).toBe(`${teks.tentang.alamat} ${teks.tentang.alamatFork}`)
+      expect((screen.getByTestId('kaki').textContent ?? '').split(teks.tentang.alamatFork).length - 1).toBe(1)
+      cleanup()
+    }
+    expect(en.tentang.alamatFork).toBe('(local fork)')
+    expect(id.tentang.alamatFork).toBe('(fork lokal)')
+  })
+
+  it('jarak penutup memakai kelipatan 8 px', () => {
+    // 1 rem = 16 px, jadi kelipatan 0,5 rem = kelipatan 8 px
+    const kelipatan8 = (teks: string) => [...teks.matchAll(/(\d*\.?\d+)rem/g)].every((m) => (Number(m[1]) * 16) % 8 === 0)
+    const sifat = (isi: string, nama: string) => new RegExp(`\\n\\s*${nama}:\\s*([^;]+);`).exec(isi)?.[1] ?? ''
+    for (const nama of ['gap', 'padding-top', 'padding-bottom']) {
+      expect(sifat(aturan('.penutup'), nama), nama).toMatch(/rem/)
+      expect(kelipatan8(sifat(aturan('.penutup'), nama)), nama).toBe(true)
+    }
+    for (const [s, nama] of [
+      ['.alamat-kontrak h3', 'margin'],
+      ['.daftar-alamat', 'gap'],
+      ['.versi-kontrak', 'margin'],
+    ] as const) {
+      expect(sifat(aturan(s), nama), s).toMatch(/rem/)
+      expect(kelipatan8(sifat(aturan(s), nama)), s).toBe(true)
+    }
   })
 })
 

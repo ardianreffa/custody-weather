@@ -74,6 +74,10 @@ describe('mode MAINNET', () => {
     expect(daftar.closest('.kartu-tentang, .pita')).toBeNull()
     expect(daftar.closest('[data-testid="penutup"]')).toBeTruthy()
     expect(screen.getAllByTestId('blok-jingga')).toHaveLength(1)
+    // di mainnet judul daftar alamat TANPA "(local fork)", dan tulisan itu tidak ada di mana pun di halaman
+    expect(screen.getByTestId('judul-alamat').textContent).toBe('Contract addresses')
+    expect(screen.queryByTestId('tanda-fork')).toBeNull()
+    expect(document.body.textContent ?? '').not.toMatch(/\(local fork\)/)
     // kaki halaman berada di luar wadah berlebar tetap, supaya garis tintanya membentang selebar layar
     expect(screen.getByTestId('kaki').closest('.halaman')).toBeNull()
     expect(document.querySelector('.halaman')?.nextElementSibling).toBe(screen.getByTestId('kaki'))

@@ -115,23 +115,25 @@ Uji: `test/latar.test.tsx`. Tangkapan: `tangkapan/sesudah-5/`.
 - Garis angin tenang di atas jingga hanya hiasan: tanpa pusaran, tidak bergerak, disembunyikan dari pembaca layar.
 - Kontras terukur: judul "About" di atas jingga 6,54 : 1 (terang) dan 7,26 : 1 (terakota, gelap).
 
-### Penutup di atas garis kaki halaman (sesi poles 5B, dirapikan di 5C)
+### Penutup di atas garis kaki halaman (sesi poles 5B, dirapikan di 5C dan 5D)
 
-Komponen `Kaki` (di `Tentang.tsx`) dirender di SEMUA halaman, di luar wadah berlebar tetap, dan berisi dua bagian. Tangkapan terbaru: `tangkapan/sesudah-5c/` (`node scripts/tangkap-halaman.mjs clear --ke=sesudah-5c --bawah`, dan `--bawah=dokumen`). `tangkapan/sesudah-5b/` memperlihatkan susunan sebelum dirapikan (kalimat dan alamat berdampingan).
+Komponen `Kaki` (di `Tentang.tsx`) dirender di SEMUA halaman, di luar wadah berlebar tetap, dan berisi dua bagian. Tangkapan terbaru: `tangkapan/sesudah-5d/` (`node scripts/tangkap-halaman.mjs clear --ke=sesudah-5d --bawah`, dan `--bawah=dokumen`). `tangkapan/sesudah-5b/` dan `sesudah-5c/` memperlihatkan susunan sebelumnya (berdampingan, lalu "tangga" dengan alamat rata kanan).
 
-**Susunan "tangga" (sesi poles 5C).** Di sesi 5B kalimat besar (3 baris) dan daftar alamat (8 baris) berdampingan dan tampak menumpuk. Sekarang:
+**Susunan sekarang (sesi poles 5D): satu tepi kiri.**
 
-- **Baris atas, rata kiri:** kalimat besar, lebar maksimum 82% isi halaman, **2 baris di layar 1440 px** untuk EN dan ID. Hurufnya paling besar 2,75 rem (44 px); turun dari 3 rem karena kalimat Inggris (97 huruf) tidak muat 2 baris pada 3 rem.
-- **Baris bawah, rata kanan:** alamat kontrak **dua kolom** (kolom 1: IndeksCuaca, PintuCuaca; kolom 2: USDC, Aave V4 Mag-7 Spoke). "(local fork)" tidak dipecah di tengah; kalau tidak muat di samping alamat, turun utuh ke baris sendiri (terjadi di ponsel).
-- **Garis kaki halaman selebar layar penuh**, tebal tetap 2 px; isi di bawahnya tetap rata dengan isi halaman.
-- **Ponsel:** kalimat 4 baris (EN) atau 3 baris (ID), alamat satu kolom, urutan kalimat, alamat, garis.
-- **Halaman dokumen:** hanya kalimat besar (2 baris di desktop), lalu garis.
+- **Kalimat sebesar judul "About".** Memakai token ukuran yang sama (`--ukuran-kelompok`), jenis huruf, tebal, jarak antarhuruf, dan tinggi baris yang sama; kalau ukuran judul About diubah, kalimat ikut berubah. Tinta di atas kertas, rata kiri, baris seimbang (`text-wrap: balance`), lebar penuh isi halaman. Di 1440 px ukurannya 64 px: **3 baris (EN), 2 baris (ID)**. Di ponsel 40 px: 6 baris (EN), 5 baris (ID). Huruf tidak dikecilkan demi jumlah baris.
+- **Alamat kontrak di bawahnya, dari tepi kiri yang sama:** dua kolom **sama lebar** yang mengisi lebar isi halaman (kolom 1: IndeksCuaca, PintuCuaca; kolom 2: USDC, Aave V4 Mag-7 Spoke); nama di atas, alamat mono di bawah. Tidak ada lagi blok yang rata kanan.
+- **"(local fork)" sekali di judul** (khusus fork; teks `tentang.alamatFork` di kedua bahasa), misalnya "Contract addresses (local fork)". Tidak diulang di tiap baris. Di mainnet tulisan itu tidak ada (diuji).
+- **Jarak kelipatan 8 px:** kalimat ke judul alamat 56 px, judul ke daftar 16 px, antar baris 16 px, antar kolom 48 px, daftar ke versi kontrak 24 px.
+- **Garis kaki halaman selebar layar penuh**, tebal tetap 2 px; isi di bawahnya rata dengan tepi kiri yang sama.
+- **Ponsel:** alamat satu kolom, urutan kalimat, alamat, garis.
+- **Halaman dokumen:** hanya kalimat besar, lalu garis.
 
-`--bawah` sekarang juga **mengukur dan menilai** (keluar dengan kode 1 kalau salah): jumlah baris kalimat di desktop harus 2 (EN dan ID), garis kaki harus dari x = 0 sampai lebar jendela, alamat harus 2 kolom di desktop dan 1 di ponsel dan rata kanan di desktop, dan tidak boleh ada isi meluber. Hasil 25 November 2026: 8 tangkapan halaman utama (EN dan ID, terang dan gelap, desktop dan ponsel) dan 4 tangkapan halaman dokumen (EN dan ID, desktop dan ponsel), semuanya lulus.
+`--bawah` **mengukur dan menilai** (keluar dengan kode 1 kalau salah): (1) ukuran huruf kalimat = ukuran judul About dalam px; (2) tepi kiri kalimat, judul alamat, kolom alamat pertama, versi kontrak, dan teks di bawah garis sama (selisih paling banyak 1 px); (3) dua kolom alamat sama lebar di desktop, satu kolom di ponsel; (4) garis kaki dari x = 0 sampai lebar jendela; (5) tidak ada isi meluber. Jumlah baris kalimat hanya dilaporkan. Hasil 25 November 2026: 8 tangkapan halaman utama dan 4 tangkapan halaman dokumen, semuanya lulus (tepi kiri 120 px di desktop dan 16 px di ponsel; kolom 576 px dan 576 px).
 
 | Bagian | Isi |
 |---|---|
-| Penutup, di atas kertas, tepat DI ATAS garis tinta | **Kiri:** kalimat "Not financial advice. This is an experimental project that has not been audited by a third party." ditulis besar (Red Hat Display 600, tinta, rata kiri). Teksnya tidak berubah di kedua bahasa. **Di bawahnya, rata kanan (hanya halaman utama):** "Contract addresses" tanpa kartu dan tanpa tampilan tabel: judul kecil (`<h3>`), lalu daftar teks biasa dengan nama di atas alamatnya (huruf mono; tautan ke penjelajah bila ada; "(local fork)" di fork), lalu "Contracts: v1-locked" |
+| Penutup, di atas kertas, tepat DI ATAS garis tinta | **Kiri:** kalimat "Not financial advice. This is an experimental project that has not been audited by a third party." ditulis sebesar judul "About" (Red Hat Display 600, tinta, rata kiri). Teksnya tidak berubah di kedua bahasa. **Di bawahnya, dari tepi kiri yang sama (hanya halaman utama):** "Contract addresses" tanpa kartu dan tanpa tampilan tabel: judul kecil (`<h3>`, dengan "(local fork)" sekali di fork), lalu daftar teks biasa dua kolom dengan nama di atas alamatnya (huruf mono; tautan ke penjelajah bila ada), lalu "Contracts: v1-locked" |
 | Di bawah garis tinta | Keterangan tidak berafiliasi, tautan Known weaknesses dan Audit summary, "Contracts: v1-locked" |
 
 - Karena kalimat itu ada di komponen yang dirender di semua halaman, ia muncul **tepat sekali** di halaman utama dan di halaman dokumen `#/docs/...` (diuji). Di halaman dokumen penutup hanya berisi kalimat itu (tanpa daftar alamat).
