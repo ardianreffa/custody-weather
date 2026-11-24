@@ -40,31 +40,22 @@ export function PapanCuaca({
   const tambahanLemah = lemah && r.status !== 'Siaga' && r.status !== 'TidakDiketahui'
 
   return (
-    <section className="papan" aria-labelledby="judul-papan">
-      {/* Lembar catatan (seperti halaman buku catatan petugas): kepala tinta, status besar, lalu sel-sel angka. */}
+    <section className="lembar pembuka papan" aria-labelledby="judul-papan">
+      {/* KIRI: status sebagai judul sangat besar, jumlah pool lemah tepat di sampingnya, satu kalimat, tombol ajakan. */}
       <div
         className={`kartu-status varian-${varian} ${berubah && !kurangi ? 'baru-berubah' : ''}`}
         data-testid="kartu-status"
         data-varian={varian}
         data-berubah={berubah ? `${berubah.dari}>${berubah.ke}` : undefined}
       >
-        <div className="kepala-catatan">
-          <h2 id="judul-papan">{t.papan.judul}</h2>
-          <p>
-            {t.papan.updateTerakhir}:{' '}
-            <span data-testid="update-terakhir">
-              {teksUmur}
-              {umur > BATAS_UMUR_INDEKS && <span className="tanda-basi"> · {t.papan.basi}</span>}
-            </span>
-          </p>
-        </div>
         <div className="isi-status">
+          {/* Cap status: satu-satunya tempat warna status di sisi kiri (ikon + arsir/garis untuk varian). */}
+          <span className="ikon-status">
+            <IkonCuaca varian={varian} />
+          </span>
           <div className="baris-status">
-            <span className="ikon-status">
-              <IkonCuaca varian={varian} />
-            </span>
             <h1 className="nama-status" data-testid="nama-status">
-              {t.status[r.status]}
+              <span className="kata-status">{t.status[r.status]}</span>
               {tambahanLemah && (
                 <span className="tambahan-lemah">
                   {/* Tanda pisah tetap ada di teks (untuk pembaca layar dan uji), tetapi tidak digambar. */}
@@ -87,10 +78,35 @@ export function PapanCuaca({
           <p className="status-berubah" aria-live="polite" data-testid="status-berubah">
             {berubah ? t.barometer.statusBerubah(t.status[berubah.dari], t.status[berubah.ke]) : ''}
           </p>
+          {/* Ajakan: melihat data, bukan menyetor. Hanya tombol pertama yang berwarna jingga. */}
+          <p className="ajakan">
+            <a className="tombol tombol-utama" href="#saham" data-testid="ajakan-saham">
+              {t.pembuka.lihatSaham}
+            </a>
+            <a className="tombol" href="#cara-kerja" data-testid="ajakan-cara-kerja">
+              {t.pembuka.caraKerja}
+            </a>
+          </p>
+          <p className="subjudul">{t.subjudul}</p>
         </div>
-        {/* Lampu menuju sirene: langsung di bawah status, karena keduanya satu cerita. */}
-        <LampuSirene r={r} waktuNilaiTerakhir={waktuNilaiTerakhir} waktuBlok={waktuBlok} />
-        <dl className="angka">
+      </div>
+
+      {/* KANAN: barometer di atas peta isobar, dengan kartu catatan yang mengapung di atasnya. */}
+      <div className="instrumen">
+        <PetaIsobar />
+        <Barometer r={r} />
+        <div className="kartu-catatan" data-testid="kartu-catatan">
+          <div className="kepala-catatan">
+            <h2 id="judul-papan">{t.papan.judul}</h2>
+            <p>
+              {t.papan.updateTerakhir}:{' '}
+              <span data-testid="update-terakhir">
+                {teksUmur}
+                {umur > BATAS_UMUR_INDEKS && <span className="tanda-basi"> · {t.papan.basi}</span>}
+              </span>
+            </p>
+          </div>
+          <dl className="angka">
           <div>
             <dt>{t.papan.skor}</dt>
             <dd className="mono angka-besar" data-testid="skor">
@@ -117,13 +133,9 @@ export function PapanCuaca({
               {r.siagaAktif ? t.papan.sakelarMenyala : t.papan.sakelarPadam}
             </dd>
           </div>
-        </dl>
-      </div>
-
-      {/* Instrumen: barometer skor di atas peta isobar. */}
-      <div className="instrumen">
-        <PetaIsobar />
-        <Barometer r={r} />
+          </dl>
+          <LampuSirene r={r} waktuNilaiTerakhir={waktuNilaiTerakhir} waktuBlok={waktuBlok} />
+        </div>
       </div>
       {r.siagaAktif && r.status === 'TidakDiketahui' && <p className="catatan">{t.papan.sakelarCatatan}</p>}
     </section>

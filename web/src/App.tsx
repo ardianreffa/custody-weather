@@ -10,7 +10,7 @@ import { Navigasi } from './komponen/Navigasi'
 import { PapanCuaca } from './komponen/PapanCuaca'
 import { CuacaDompet } from './komponen/CuacaDompet'
 import { TabelSaham } from './komponen/TabelSaham'
-import { BatangSelisih } from './komponen/BatangSelisih'
+import { RingkasCuaca } from './komponen/RingkasCuaca'
 import { RiwayatSkor } from './komponen/RiwayatSkor'
 import { Setor } from './komponen/Setor'
 import { Tarik } from './komponen/Tarik'
@@ -63,7 +63,8 @@ function Utama() {
   )
   return (
     <>
-      <p className="subjudul">{t.subjudul}</p>
+      {/* Kalimat pembuka ada di dalam halaman pembuka (PapanCuaca). Selama data belum terbaca, ditulis di sini. */}
+      {data.keadaan !== 'siap' && <p className="subjudul">{t.subjudul}</p>}
       {/* Tempat SATU gambar utama buatan pemilik. Kosong (tidak merender apa pun) sampai GAMBAR_UTAMA diisi. */}
       {GAMBAR_UTAMA && (
         <figure className="gambar-utama" data-testid="gambar-utama">
@@ -87,27 +88,33 @@ function Utama() {
               waktuBlok={data.waktuBlok}
               waktuNilaiTerakhir={data.waktuNilaiTerakhir}
             />
-            <RiwayatSkor data={riwayat} />
-            <BatangSelisih rincian={data.rincian} />
+            {/* Halaman 2: "buku" 10 saham (batang selisih ada di dalam baris). Halaman 3: riwayat skor. */}
             <TabelSaham rincian={data.rincian} waktuBlok={data.waktuBlok} />
+            <RiwayatSkor data={riwayat} />
             <Lanjutan r={data.ringkasan} bursaTutup={data.bursaTutup} waktuBlok={data.waktuBlok} />
           </>
         )}
       </section>
 
       <section id="posisi" className="kelompok" aria-labelledby="judul-kelompok-posisi" data-testid="kelompok-posisi">
-        <h2 id="judul-kelompok-posisi" className="judul-kelompok">
-          {t.navigasi.posisi}
-        </h2>
-        {/* Pesan keadaan data hanya ditulis sekali (di "Weather"); di sini cukup tanda memuat. */}
-        {data.keadaan === 'memuat' && <p className="catatan">{t.memuat}</p>}
-        {data.keadaan === 'siap' && (
-          <>
-            <CuacaDompet data={dompet} r={data.ringkasan} />
-            <Setor data={dompet} r={data.ringkasan} atomik={atomik} />
-            <Tarik data={dompet} />
-          </>
-        )}
+        {/* Halaman 4. Kiri: penjelasan, posisi, setor, tarik. Kanan: ringkasan cuaca yang ikut menempel saat menggulir. */}
+        <div className="dua-kolom">
+          <div className="kolom-utama">
+            <h2 id="judul-kelompok-posisi" className="judul-kelompok">
+              {t.navigasi.posisi}
+            </h2>
+            {/* Pesan keadaan data hanya ditulis sekali (di "Weather"); di sini cukup tanda memuat. */}
+            {data.keadaan === 'memuat' && <p className="catatan">{t.memuat}</p>}
+            {data.keadaan === 'siap' && (
+              <>
+                <CuacaDompet data={dompet} r={data.ringkasan} />
+                <Setor data={dompet} r={data.ringkasan} atomik={atomik} />
+                <Tarik data={dompet} />
+              </>
+            )}
+          </div>
+          {data.keadaan === 'siap' && <RingkasCuaca r={data.ringkasan} />}
+        </div>
       </section>
 
       <Tentang />

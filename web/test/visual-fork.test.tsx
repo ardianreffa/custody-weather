@@ -93,7 +93,8 @@ describe('visual di fork lokal', { timeout: 300_000 }, () => {
     await waitFor(() => expect(screen.getAllByTestId('penanda-siaga').map((p) => p.dataset.ubah)).toContain('nyala'), TUNGGU)
     expect(screen.getByTestId('grafik-riwayat').textContent).toContain('Alert ON')
     // 5 token dijeda: batang tetap ada dengan tulisan PAUSED
-    expect(screen.getByTestId('batang-AAPLc').textContent).toContain('PAUSED')
+    expect(screen.getByTestId('batang-AAPLc')).toBeTruthy()
+    expect(screen.getByTestId('baris-AAPLc').textContent).toContain('PAUSED') // batang ada di dalam baris tabel
     // jarum menunjuk skor dari kontrak
     const r = await klien.readContract({ address: JARINGAN.indeks!, abi: indeksAbi, functionName: 'ringkasan' })
     expect(screen.getByTestId('barometer-skor').textContent).toBe(String(r[0]))

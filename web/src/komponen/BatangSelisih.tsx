@@ -1,91 +1,61 @@
 import { useBahasa } from '../lib/bahasa'
 import { formatPersen, type Rincian } from '../lib/indeks'
-import { BATAS_MURAH_BPS, posisiBps, susunBatang, transisi, useKurangiGerak, type Batang } from '../lib/visual'
+import { BATAS_MURAH_BPS, posisiBps, susunBatang, transisi } from '../lib/visual'
 
 /**
- * BATANG SELISIH PER SAHAM: seberapa jauh harga pool dari harga resmi, dengan garis −3% (ambang kontrak).
- * - Warna "murah" (merah + pola titik) mengikuti tanda `murah` DARI KONTRAK, bukan hitungan peramban.
- * - Saham "tidak dihitung" dan "data pool lemah" TIDAK diberi batang: jalurnya diarsir, dengan keterangan.
- * - Angka selisih selalu tertulis di samping batang. Batangnya sendiri disembunyikan dari pembaca layar,
- *   karena angkanya sudah ada sebagai teks.
+ * BATANG SELISIH, sebagai SATU SEL di dalam baris tabel saham (kolom "Difference"): angka selisih, lalu batang
+ * yang memperlihatkan seberapa jauh harga pool dari harga resmi, dengan garis −3% (ambang kontrak).
+ * - Warna "murah" (merah bata + pola titik) mengikuti tanda `murah` DARI KONTRAK, bukan hitungan peramban.
+ * - Saham "tidak dihitung" dan "data pool lemah" TIDAK diberi batang: jalurnya diarsir, dengan keterangan tertulis.
+ * - Angka selisih selalu tertulis. Batangnya sendiri disembunyikan dari pembaca layar, karena angkanya sudah ada.
  */
-export function BatangSelisih({ rincian }: { rincian: Rincian[] }) {
+export function SelBatang({ s, kurangi }: { s: Rincian; kurangi: boolean }) {
   const { t } = useBahasa()
-  const kurangi = useKurangiGerak()
+  const b = susunBatang(s)
   const garis = posisiBps(BATAS_MURAH_BPS)
-  return (
-    <section aria-labelledby="judul-batang" data-testid="batang-selisih" data-gerak={kurangi ? 'mati' : 'aktif'}>
-      <h2 id="judul-batang" className="judul-bagian">
-        {t.batang.judul}
-      </h2>
-      <p className="catatan teks-baca">{t.batang.intro}</p>
-      <ul className="legenda" aria-label={t.batang.judul}>
-        <li>
-          <span className="contoh contoh-murah" aria-hidden="true" /> {t.batang.murahKontrak}
-        </li>
-        <li>
-          <span className="contoh contoh-biasa" aria-hidden="true" /> {t.batang.tidakMurah}
-        </li>
-        <li>
-          <span className="contoh contoh-arsir" aria-hidden="true" /> {t.batang.tanpaBatang}
-        </li>
-      </ul>
-      <ul className="daftar-batang">
-        <li className="baris-batang baris-skala" aria-hidden="true">
-          <span />
-          <span className="skala-jalur">
-            <span className="skala-label merah" style={{ left: `${garis}%` }}>
-              {t.batang.garis}
-            </span>
-            <span className="skala-label" style={{ left: '50%' }}>
-              0
-            </span>
-          </span>
-          <span />
-        </li>
-        {rincian.map((s) => (
-          <BarisBatang key={s.token} b={susunBatang(s)} garis={garis} kurangi={kurangi} />
-        ))}
-      </ul>
-      <p className="catatan">{t.batang.skala}</p>
-    </section>
-  )
-}
-
-function BarisBatang({ b, garis, kurangi }: { b: Batang; garis: number; kurangi: boolean }) {
-  const { t } = useBahasa()
   const keterangan =
     b.jenis === 'tidak-dihitung' ? t.batang.tidakDihitung : b.jenis === 'pool-lemah' ? t.batang.poolLemah : b.jenis === 'tanpa-harga' ? t.batang.tanpaHarga : null
   return (
-    <li className={`baris-batang jenis-${b.jenis}`} data-testid={`batang-${b.simbol}`} data-jenis={b.jenis} data-murah={b.murah}>
-      <span className="batang-saham">{b.simbol}</span>
-      <span className="batang-jalur" aria-hidden="true">
-        <span className="batang-garis-murah" style={{ left: `${garis}%` }} />
-        <span className="batang-nol" />
-        {b.jenis === 'biasa' && (
-          <span
-            className={`batang-isi ${b.murah ? 'murah' : ''} ${b.terpotong ? 'terpotong' : ''}`}
-            data-testid={`isi-${b.simbol}`}
-            style={{
-              left: `${b.dari}%`,
-              width: `${b.sampai - b.dari}%`,
-              transition: transisi(kurangi, 'left 600ms ease, width 600ms ease'),
-            }}
-          />
-        )}
+    <td className={`sel-batang jenis-${b.jenis}`} data-testid={`batang-${b.simbol}`} data-jenis={b.jenis} data-murah={b.murah}>
+      <span className="batang-baris">
+        <span className={`mono batang-angka ${b.murah ? 'merah' : ''}`}>{b.jenis === 'biasa' ? formatPersen(b.bps) : '—'}</span>
+        <span className="batang-jalur" aria-hidden="true">
+          <span className="batang-garis-murah" style={{ left: `${garis}%` }} />
+          <span className="batang-nol" />
+          {b.jenis === 'biasa' && (
+            <span
+              className={`batang-isi ${b.murah ? 'murah' : ''} ${b.terpotong ? 'terpotong' : ''}`}
+              data-testid={`isi-${b.simbol}`}
+              style={{
+                left: `${b.dari}%`,
+                width: `${b.sampai - b.dari}%`,
+                transition: transisi(kurangi, 'left 600ms ease, width 600ms ease'),
+              }}
+            />
+          )}
+        </span>
       </span>
-      <span className="batang-nilai">
-        {b.jenis === 'biasa' ? (
-          <>
-            <span className={`mono ${b.murah ? 'merah' : ''}`}>{formatPersen(b.bps)}</span>
-            {b.terpotong && <span className="catatan"> ({t.batang.terpotong})</span>}
-            {b.murah && <span className="lencana merah jarak-kiri">{t.tabel.murah}</span>}
-          </>
-        ) : (
-          <span className="catatan">{keterangan}</span>
-        )}
-        {b.dijeda && <span className="lencana merah jarak-kiri">{t.tabel.dijeda}</span>}
+      {b.jenis === 'biasa' && b.terpotong && <span className="catatan batang-keterangan">({t.batang.terpotong})</span>}
+      {keterangan && <span className="catatan batang-keterangan">{keterangan}</span>}
+    </td>
+  )
+}
+
+/** Kepala kolom batang: skala kecil dengan tulisan "−3%" dan "0" tepat di atas garisnya. */
+export function SkalaBatang() {
+  const { t } = useBahasa()
+  const garis = posisiBps(BATAS_MURAH_BPS)
+  return (
+    <span className="batang-baris" aria-hidden="true">
+      <span className="batang-angka" />
+      <span className="skala-jalur">
+        <span className="skala-label merah" style={{ left: `${garis}%` }}>
+          {t.batang.garis}
+        </span>
+        <span className="skala-label" style={{ left: '50%' }}>
+          0
+        </span>
       </span>
-    </li>
+    </span>
   )
 }

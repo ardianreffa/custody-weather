@@ -60,7 +60,8 @@ export function Kepala() {
             <button onClick={() => disconnect()}>{t.wallet.putuskan}</button>
           </div>
         ) : (
-          <button className="tombol-utama" onClick={() => setJendela(true)} data-testid="tombol-hubungkan">
+          // Tombol biasa (bukan jingga): jingga disimpan untuk satu ajakan utama per layar.
+          <button onClick={() => setJendela(true)} data-testid="tombol-hubungkan">
             {t.wallet.hubungkan}
           </button>
         )}

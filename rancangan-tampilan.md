@@ -353,3 +353,14 @@ Tujuan: menghilangkan ciri "buatan mesin" tanpa mengubah isi, sambungan, atau ko
 - **Perubahan susunan (mengubah Bagian 9):** lampu menuju sirene pindah ke dalam lembar status (status → lampu → empat sel angka). "Update terakhir" pindah ke kepala lembar. Judul kelompok "Weather" dan judul "Your position" yang ganda sekarang hanya untuk pembaca layar.
 - **Yang tetap:** semua elemen kejujuran di `web/TODO-akhir.md` bagian 4, semua visual sesi visual beserta padanan teksnya, dua bahasa, mode gelap, "kurangi gerakan", semua `data-testid`.
 - **Belum:** lihat daftar sisa di `web/TODO-akhir.md` bagian 4.
+
+---
+
+## 11. Sesi poles 2: aturan warna dan susunan per halaman (24 November 2026, cabang `poles-furrow`)
+
+Rinciannya di `web/README.md` ("Aturan warna" dan "Susunan per halaman"). Kontrak tidak disentuh.
+
+- **Aturan warna lima tingkat:** kertas (dominan), tinta (teks dan data), jingga (hanya ajakan dan merek, satu tombol per layar), warna status (hanya elemen status, dibuat lebih lembut), ungu (hanya simulasi).
+- **Susunan (mengubah Bagian 9 dan 10):** lima halaman. Status menjadi judul halaman pembuka; lampu, skor, pasar, dan sakelar pindah ke kartu catatan yang mengapung di atas peta isobar. Bagian "Pool price vs reference price" dilebur ke dalam tabel saham (kolom "Difference"), dengan saringan All / Flagged / Weak pool / Not counted. Ringkasan cuaca di dekat setor pindah ke kolom kanan yang menempel. Panel simulasi menjadi tombol mengapung di pojok.
+- **Keputusan yang perlu diketahui pemilik:** tombol ajakan di pembuka adalah "See the 10 stocks" (melihat data), bukan ajakan menyetor; "Connect wallet" di kepala menjadi tuts biasa supaya hanya ada satu tombol jingga per layar. Warna merah pada selisih sekarang hanya mengikuti tanda `murah` dari kontrak (dulu kolom angka memakai hitungan peramban ≤ −3%).
+- **Uji:** dua uji disesuaikan karena batang pindah ke dalam baris tabel (tulisan "discounted ≥3%" dan "PAUSED" sekarang dicari di baris yang sama); dua uji baru untuk saringan. Tidak ada pemeriksaan yang dibuang.

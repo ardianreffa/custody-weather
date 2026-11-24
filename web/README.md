@@ -51,7 +51,23 @@ Sejak sesi poles (cabang `poles-furrow`) tampilan memakai **tema Furrow** dari s
 
 Skala huruf: status cuaca paling besar (3,25–6 rem), judul kelompok (2,25–3,5 rem), judul bagian (1,5–1,9 rem), isi (1 rem), keterangan (0,875 rem). Tidak ada label kecil berhuruf kapital di atas judul.
 
-**Warna** (ditulis sebagai `oklch()` di blok token paling atas `src/gaya.css`; tidak ada warna di luar blok itu):
+### Aturan warna (sesi poles 2)
+
+Ibarat gedung: **kertas** adalah dindingnya, **tinta** adalah tulisan di dinding, **jingga** adalah satu-satunya pintu yang dicat mencolok, dan **warna status** adalah lampu lalu lintas yang hanya ada di persimpangan.
+
+| Tingkat | Warna | Boleh dipakai untuk | Tidak boleh |
+|---|---|---|---|
+| 1. Primer (dominan) | Kertas manila dan variannya: `--latar`, `--kartu`, `--latar-3`, `--kisi`, `--garis`, `--kontur` (garis peta) | Latar halaman, lembar, panel, garis halus, garis isobar | |
+| 2. Tinta | `--teks`, `--teks-2`, `--redup` | Teks, garis, struktur tabel dan data (termasuk batang "not discounted", garis grafik, tuts terpilih) | |
+| 3. Sekunder | Jingga: `--aksen`, `--fokus` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo. Paling banyak satu tombol jingga per layar | Teks, status, angka, data |
+| 4. Tersier | Status: `--cerah`, `--waspada`, `--siaga`, `--abu` dan latar lembutnya | **Hanya** elemen status: cap status, ikon status, lampu, zona barometer, pita dan titik riwayat, batang/angka/baris/tanda yang ditandai kontrak, garis −3%, sakelar "ON", "Deposits allowed: no", panel risiko saat Siaga | Hiasan, tombol, pesan galat biasa |
+| 5. Ungu | `--simulasi` | Hanya penanda simulasi (spanduk, cap di navigasi, tombol panel simulasi, catatan biaya fork) | Apa pun di mainnet |
+
+Akibatnya: tombol "Connect wallet" di kepala sekarang tuts biasa (bukan jingga), pesan hasil kirim dan peringatan tarik memakai kertas dan tinta (bedanya pada tulisan dan tebal garis), dan gambar "How it works" tidak lagi memakai merah. Warna status dibuat lebih lembut (kroma diturunkan) supaya menyatu dengan kertas. Warna tetap tidak pernah menjadi satu-satunya tanda.
+
+**Pengecualian yang diketahui:** tidak ada pemakaian jingga, status, atau ungu di luar perannya. Satu hal yang perlu diketahui: `--kontur` (cokelat garis peta) dipakai juga sebagai aksen kecil di gambar "How it works"; ia termasuk keluarga kertas, bukan warna status.
+
+**Nilai warna** (ditulis sebagai `oklch()` di blok token paling atas `src/gaya.css`; tidak ada warna di luar blok itu):
 
 | Peran | Terang | Gelap ("jaga malam") |
 |---|---|---|
@@ -67,7 +83,17 @@ Tema Furrow aslinya hanya punya mode terang; mode gelap dibuat sendiri mengikuti
 
 **Ciri khas:** peta isobar (`PetaIsobar.tsx`), garis tekanan udara yang digambar dari rumus tetap. Hanya hiasan: tidak memuat data, tanpa angka, disembunyikan dari pembaca layar.
 
-**Susunan pola F:** kiri atas = lembar catatan: status besar + ikon + jumlah pool lemah tepat di sebelahnya, lalu lampu menuju sirene, lalu empat sel angka (skor, saham bermasalah, pasar, sakelar); kanan = barometer; di bawahnya riwayat, batang selisih, lalu tabel dengan nama saham di kolom paling kiri.
+**Susunan per halaman (sesi poles 2):** tiap bagian utama terasa seperti satu halaman buku catatan: di desktop kira-kira setinggi satu layar, judul besar rata kiri, visual di kanan, satu titik perhatian. Tidak ada gulir yang dipaksa melompat.
+
+| Halaman | Kiri | Kanan |
+|---|---|---|
+| 1. Pembuka (`#cuaca`) | Cap status, status sebagai judul sangat besar ("Clear."), jumlah pool lemah tepat di sampingnya, satu kalimat, tombol "See the 10 stocks" (jingga) dan "How it works" | Barometer di atas peta isobar, dengan kartu catatan mengapung: skor, saham bermasalah, pasar, sakelar, lampu menuju sirene |
+| 2. Buku saham (`#saham`) | Judul dan penjelasan batang | Saringan All / Flagged / Weak pool / Not counted (dengan jumlahnya). Di bawahnya tabel 10 saham di lembar putih; batang selisih ada di dalam baris (kolom "Difference") |
+| 3. Riwayat (`#riwayat`) | Judul, keterangan, legenda, tabel teks | Grafik garis waktu |
+| 4. Your position (`#posisi`) | Posisi, setor, tarik | Ringkasan cuaca yang ikut menempel saat menggulir (status, skor, saham bermasalah, pool lemah) |
+| 5. About (`#tentang`) | Judul | Cara kerja, kelemahan, dokumen, alamat, pada lebar baca |
+
+Panel "Simulation controls" sekarang tombol kecil berbingkai ungu putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
 
 **Tempat satu gambar utama:** `GAMBAR_UTAMA` di `src/konfigurasi.ts` (sekarang `null`, tidak tampil apa-apa). Cara mengisinya tertulis di sana.
 
@@ -124,6 +150,10 @@ node scripts/tangkap-potongan.mjs <folder> terang desktop 0,900   # potongan dar
 ```
 
 `tangkapan/sebelum/` = sebelum sesi poles Furrow, `tangkapan/sesudah/` = sesudahnya (susunan sama: Clear dan Alert, terang dan gelap, desktop dan ponsel).
+
+`tangkapan/sesudah-2/` = sesi poles 2: satu layar 1440×900 untuk tiap halaman (`node scripts/tangkap-halaman.mjs clear`, lalu `alert --buat-siaga`), plus ponsel seluruh halaman.
+
+Patokan Hallmark untuk memastikan tidak ada tautan, aksi, atau kait uji yang hilang saat susunan diubah (tanpa peramban): `node ../.claude/skills/hallmark/scripts/sloplint.mjs src --genre modern-minimal --scope app --before` sebelum mengubah, lalu `--kept` sesudahnya. Catatannya di `web/.hallmark/` (tidak disimpan di git).
 
 Memakai `playwright` 1.65.0 (devDependency, versi pasti) dengan Chromium tanpa layar milik Playwright sendiri (`npx playwright install chromium-headless-shell`). Peramban ini bukan Chrome pengguna dan selalu mulai dengan profil kosong (tanpa ekstensi, login, atau wallet). Skrip membatalkan setiap permintaan yang bukan ke `127.0.0.1`/`localhost`, lalu melaporkan permintaan yang dibatalkan, galat konsol, dan apakah isi halaman meluber ke samping.
 

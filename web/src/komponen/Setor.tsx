@@ -35,24 +35,7 @@ export function Setor({ data, r, atomik }: { data: DataDompet; r: Ringkasan; ato
         {t.setor.judul}
       </h2>
       <p className="teks-baca">{t.setor.intro}</p>
-      <dl className="ringkas-setor" data-testid="ringkas-setor">
-        <div>
-          <dt>{t.setor.ringkasStatus}</dt>
-          <dd>{t.status[r.status]}</dd>
-        </div>
-        <div>
-          <dt>{t.setor.ringkasSkor}</dt>
-          <dd className="mono">{r.skor}</dd>
-        </div>
-        <div>
-          <dt>{t.setor.ringkasBermasalah}</dt>
-          <dd>{t.papan.dariDihitung(r.jumlahBermasalah, r.jumlahSegar)}</dd>
-        </div>
-        <div>
-          <dt>{t.setor.ringkasLemah}</dt>
-          <dd className="mono">{r.jumlahPoolLemah}</dd>
-        </div>
-      </dl>
+      {/* Ringkasan status/skor/saham bermasalah/pool lemah ada di RingkasCuaca.tsx, di kolom kanan (selalu terlihat). */}
       <p className="kalimat-tetap" data-testid="bukan-jaminan">
         <strong>{t.setor.tidakJaminanA}</strong> {t.setor.tidakJaminanB}
       </p>

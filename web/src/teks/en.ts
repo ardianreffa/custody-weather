@@ -101,6 +101,20 @@ export const en = {
       'Difference is recomputed in the browser from the two prices. The contract’s own “discounted” flag is what counts.',
   },
 
+  pembuka: {
+    lihatSaham: 'See the 10 stocks',
+    caraKerja: 'How it works',
+  },
+
+  saring: {
+    label: 'Filter the stocks',
+    semua: 'All',
+    bertanda: 'Flagged',
+    lemah: 'Weak pool',
+    tidakDihitung: 'Not counted',
+    kosong: 'No stock matches this filter right now.',
+  },
+
   lanjutan: {
     judul: 'Advanced: update the index yourself',
     teks: 'Anyone may refresh the index, at most once every 30 minutes and not on weekends. A bot normally does this. It costs gas and does not change any rule.',

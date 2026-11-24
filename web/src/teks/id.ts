@@ -101,6 +101,20 @@ export const id: Teks = {
       'Selisih dihitung ulang di peramban dari dua harga. Yang menentukan tetap tanda “murah” dari kontrak.',
   },
 
+  pembuka: {
+    lihatSaham: 'Lihat 10 saham',
+    caraKerja: 'Cara kerja',
+  },
+
+  saring: {
+    label: 'Saring saham',
+    semua: 'Semua',
+    bertanda: 'Bertanda',
+    lemah: 'Pool lemah',
+    tidakDihitung: 'Tidak dihitung',
+    kosong: 'Saat ini tidak ada saham yang cocok dengan saringan ini.',
+  },
+
   lanjutan: {
     judul: 'Lanjutan: perbarui indeks sendiri',
     teks: 'Siapa saja boleh memperbarui indeks, paling cepat sekali tiap 30 menit dan tidak di akhir pekan. Biasanya bot yang melakukannya. Ini membayar gas dan tidak mengubah aturan apa pun.',
