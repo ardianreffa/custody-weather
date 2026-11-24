@@ -6,6 +6,7 @@
 /* Hallmark · dropped judul-batang · the separate bar section was merged into the stock table; its heading text is kept as the legend's label */
 /* Hallmark · dropped onClick={() => ganti('en')}, onClick={() => ganti('id')} · the two EN/ID keys became the language menu (MenuBahasa.tsx), which lists every complete translation */
 /* Hallmark · dropped nav-simulasi · the owner asked for the stamp in the menu row to go; the ink banner now sticks with the header instead */
+/* Hallmark · dropped cara-kerja, judul-tentang, kelemahan · NOT removed from the page: these ids and the cara-kerja test hook are now passed as props to KartuTentang.tsx, so the static scan cannot see them; test/latar.test.tsx checks that they exist */
 /* waive 63: the ‹ › keys at the foot of the notebook card were asked for by the owner; each has a full text label for screen readers */
 /* waive 64: axis and scale labels are figures (0, 25, 50, -3%), set in the theme's mono for figures */
 /* =====================================================================================
@@ -23,6 +24,9 @@
       cap status, lampu, zona barometer, pita riwayat, batang/baris/tanda yang ditandai kontrak, panel risiko Siaga.
       Warna tidak pernah jadi satu-satunya tanda (selalu ada tulisan, ikon, arsir, atau bentuk).
       Pengecualian yang disengaja: CINCIN jingga menandai stasiun yang sedang dipilih di peta (penanda pilihan).
+      Ditambah SATU permukaan merek: latar bagian About (--jingga-merek; terakota di mode gelap), dengan judul
+      "About" berupa tinta di atasnya (--jingga-teks) dan garis angin hiasan (--jingga-garis). Jingga TIDAK muncul
+      sebagai latar di halaman cuaca, tabel, riwayat, atau posisi.
    5. SIMULASI = TINTA (tidak ada ungu lagi): spanduk berlatar tinta dengan tulisan kertas; cap, tombol panel
       simulasi, dan catatan biaya fork bergaris tinta. Di mode gelap otomatis terbalik.
    Semua warna dan huruf lewat token di bawah ini.
@@ -41,6 +45,9 @@
   --aksen: oklch(70% 0.19 40);
   --aksen-teks: oklch(18% 0.006 60);
   --fokus: oklch(56% 0.19 40);
+  --jingga-merek: oklch(70% 0.19 40);
+  --jingga-teks: oklch(18% 0.006 60);
+  --jingga-garis: oklch(62% 0.19 40);
   --cerah: oklch(40% 0.09 150);
   --cerah-latar: oklch(93.5% 0.026 140);
   --waspada: oklch(42% 0.08 78);
@@ -71,6 +78,9 @@
   --aksen: oklch(72% 0.17 45);
   --aksen-teks: oklch(18% 0.006 60);
   --fokus: oklch(78% 0.15 55);
+  --jingga-merek: oklch(44% 0.11 40);
+  --jingga-teks: oklch(96% 0.012 85);
+  --jingga-garis: oklch(53% 0.11 40);
   --cerah: oklch(82% 0.1 150);
   --cerah-latar: oklch(26% 0.028 150);
   --waspada: oklch(85% 0.1 88);
@@ -101,6 +111,9 @@
     --kisi: oklch(26.5% 0.01 75);
     --aksen: oklch(72% 0.17 45);
     --fokus: oklch(78% 0.15 55);
+    --jingga-merek: oklch(44% 0.11 40);
+    --jingga-teks: oklch(96% 0.012 85);
+    --jingga-garis: oklch(53% 0.11 40);
     --cerah: oklch(82% 0.1 150);
     --cerah-latar: oklch(26% 0.028 150);
     --waspada: oklch(85% 0.1 88);
@@ -140,6 +153,7 @@
   /* topeng untuk garis latar: kuat = garis terlihat, lemah = hampir hilang (di belakang tulisan) */
   --topeng-kuat: oklch(0% 0 0 / 0.85);
   --topeng-lemah: oklch(0% 0 0 / 0.2);
+  --topeng-sedang: oklch(0% 0 0 / 0.45);
   --keluar: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1686,6 +1700,38 @@ button[aria-pressed='true'] {
 }
 
 /* ---------- HALAMAN 3: riwayat skor sebagai garis waktu. Kiri = judul dan keterangan; kanan = grafik ---------- */
+/* KERTAS MILIMETER: latar bagian riwayat, selebar layar penuh. Garis halus tiap 8 px, garis lebih tegas tiap
+   5 kotak (40 px), warna keluarga kertas. Samar, dan makin samar di belakang tulisan kolom kiri (topeng). */
+.lembar.riwayat {
+  position: relative;
+  isolation: isolate;
+  border-top: none;
+}
+
+.kertas-milimeter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3000px;
+  right: -3000px;
+  z-index: -1;
+  border-top: 1px solid var(--garis);
+  border-bottom: 1px solid var(--garis);
+  background:
+    linear-gradient(var(--garis) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, var(--garis) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(var(--kisi) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, var(--kisi) 1px, transparent 1px) 0 0 / 8px 8px;
+  mask-image: linear-gradient(
+    to right,
+    var(--topeng-kuat) 0,
+    var(--topeng-kuat) 2960px,
+    var(--topeng-sedang) 3000px,
+    var(--topeng-sedang) 3400px,
+    var(--topeng-kuat) 3480px
+  );
+}
+
 .riwayat > .legenda {
   flex-direction: column;
 }
@@ -2131,14 +2177,136 @@ summary {
 }
 
 /* ---------- HALAMAN 5: tentang. Judul di kiri, isi di kanan pada lebar baca ---------- */
-#tentang h3 {
-  font-size: var(--ukuran-judul);
-  letter-spacing: var(--rapat-judul);
-  margin: 3.5rem 0 0.75rem;
+/* BLOK JINGGA: satu-satunya PERMUKAAN jingga di situs (permukaan merek). Selebar layar penuh, dari atas bagian
+   About sampai TENGAH kartu "Contract addresses". Judul "About" berupa tinta di atas jingga. Isi berada di kartu
+   catatan putih (gaya kartu "Market weather"). Jingga tetap tidak pernah dipakai untuk teks, status, atau data. */
+#tentang {
+  padding: 0 0 4rem;
+  border-top: none;
 }
 
-#tentang .cara-kerja h3 {
-  margin-top: 0.5rem;
+.pita {
+  position: relative;
+  isolation: isolate;
+}
+
+.pita::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3000px;
+  right: -3000px;
+  z-index: -2;
+}
+
+.pita-jingga {
+  padding: 5rem 0 2rem;
+}
+
+.pita-jingga::before {
+  background: var(--jingga-merek);
+}
+
+/* separuh atas jingga, separuh bawah kertas: batasnya tepat di tengah kartu alamat */
+.pita-belah::before {
+  background: linear-gradient(to bottom, var(--jingga-merek) 50%, transparent 50%);
+}
+
+.pita-jingga > .judul-kelompok {
+  color: var(--jingga-teks);
+  margin-bottom: 2rem;
+}
+
+/* garis angin tenang di atas jingga: hanya hiasan, tanpa pusaran, tidak bergerak */
+.angin-jingga {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: 2600px;
+  height: 100%;
+  margin-left: -1300px;
+  pointer-events: none;
+}
+
+.angin-jingga path {
+  fill: none;
+  stroke: var(--jingga-garis);
+  stroke-width: 1;
+  stroke-dasharray: 11 12;
+  vector-effect: non-scaling-stroke;
+}
+
+.tumpukan-kartu {
+  display: grid;
+  gap: 2rem;
+}
+
+.kartu-tentang {
+  border-radius: var(--sudut-catatan);
+  background: var(--kartu);
+  box-shadow: 0 0 0 1px var(--teks), var(--bayangan-angkat);
+  overflow: hidden;
+}
+
+.kartu-tentang .kepala-catatan {
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* badan kartu: lembar putih dengan kisi yang SANGAT samar, supaya paragraf panjang tetap nyaman dibaca */
+.badan-kartu {
+  padding: 1.25rem 1.5rem 1.5rem;
+  background:
+    linear-gradient(color-mix(in oklab, var(--kisi) 35%, var(--kartu)) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, color-mix(in oklab, var(--kisi) 35%, var(--kartu)) 1px, transparent 1px) 0 0 / 8px 8px,
+    var(--kartu);
+}
+
+.badan-kartu > :first-child {
+  margin-top: 0;
+}
+
+.badan-kartu > :last-child {
+  margin-bottom: 0;
+}
+
+.badan-kartu p,
+.badan-kartu > ul:not(.daftar-alamat) li {
+  max-width: 70ch;
+}
+
+.badan-kartu > ul:not(.daftar-alamat) {
+  padding-left: 1.2rem;
+}
+
+.badan-kartu > ul:not(.daftar-alamat) li + li {
+  margin-top: 0.4rem;
+}
+
+.badan-kartu .langkah-langkah,
+.badan-kartu .daftar-alamat {
+  margin: 0;
+  border-top: none;
+}
+
+.badan-kartu .langkah:first-child {
+  padding-top: 0.25rem;
+}
+
+.badan-kartu .langkah:last-child,
+.badan-kartu .daftar-alamat li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.badan-kartu .daftar-alamat li:first-child {
+  padding-top: 0;
+}
+
+.versi-kontrak {
+  margin: 1.5rem 0 0;
 }
 
 .langkah-langkah {
@@ -2418,25 +2586,24 @@ summary {
     grid-column: 1 / -1;
   }
 
-  #tentang {
+  /* About: judul di kiri (menempel selama blok jingga terlihat), kartu-kartu di kanan */
+  .pita {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     column-gap: 3.5rem;
   }
 
-  #tentang > * {
+  .pita > .tumpukan-kartu,
+  #tentang > .versi-kontrak {
     grid-column: 2;
-    max-width: 68ch;
   }
 
-  #tentang > .cara-kerja,
-  #tentang > .daftar-alamat {
-    max-width: none;
+  #tentang > .versi-kontrak {
+    margin-left: calc((100% - 3.5rem) / 3 + 3.5rem);
   }
 
-  #tentang > .judul-kelompok {
+  .pita-jingga > .judul-kelompok {
     grid-column: 1;
-    grid-row: 1 / span 12;
     align-self: start;
     position: sticky;
     top: calc(var(--tinggi-atas) + 2rem);
@@ -2452,9 +2619,22 @@ summary {
   }
 
   .lembar,
-  #posisi,
-  #tentang {
+  #posisi {
     padding: 3.5rem 0;
+  }
+
+  .pita-jingga {
+    padding: 3.5rem 0 1.5rem;
+  }
+
+  .tumpukan-kartu {
+    gap: 1.5rem;
+  }
+
+  /* di layar sempit tulisan ada di seluruh lebar: kisi diratakan dan dibuat lebih samar */
+  .kertas-milimeter {
+    mask-image: none;
+    opacity: 0.6;
   }
 
   .pembuka {

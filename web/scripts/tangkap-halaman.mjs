@@ -99,6 +99,36 @@ if (process.argv.includes('--menu-bahasa')) {
   process.exit(0)
 }
 
+// --tengah=kartu-tentang-alamat → tangkapan (terang dan gelap, desktop dan ponsel) dengan elemen ber-data-testid itu
+// di tengah layar, dan MENGUKUR di mana batas bawah blok jingga jatuh dibanding kartu itu.
+const tengah = process.argv.find((a) => a.startsWith('--tengah='))?.slice(9)
+if (tengah) {
+  if (!/^[a-z-]+$/.test(tengah)) throw new Error(`Nama elemen tidak dikenali: ${tengah}`)
+  for (const tema of ['terang', 'gelap']) {
+    for (const layar of ['desktop', 'ponsel']) {
+      const { ctx, page } = await halamanBaru(tema, layar)
+      await page.getByTestId(tengah).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      await page.waitForTimeout(500)
+      const ukur = await page.evaluate((id) => {
+        const kartu = document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect()
+        const pita = document.querySelector('[data-testid="pita-belah"]').getBoundingClientRect()
+        return {
+          atasKartu: Math.round(kartu.top),
+          bawahKartu: Math.round(kartu.bottom),
+          tengahKartu: Math.round((kartu.top + kartu.bottom) / 2),
+          batasJingga: Math.round(pita.top + pita.height / 2), // latar pita: jingga sampai 50% tingginya
+        }
+      }, tengah)
+      const berkas = join(folder, `${keadaan}-${tema}-batas-${tengah}-${layar}.png`)
+      await page.screenshot({ path: berkas })
+      console.log(berkas, JSON.stringify(ukur), Math.abs(ukur.batasJingga - ukur.tengahKartu) <= 1 ? '→ batas jingga TEPAT di tengah kartu' : '→ batas TIDAK di tengah kartu')
+      await ctx.close()
+    }
+  }
+  await browser.close()
+  process.exit(0)
+}
+
 // --gulir=saham → satu tangkapan (terang, desktop) setelah digulir ke bagian itu, dan MENGUKUR apakah bagian yang
 // menempel benar-benar masih di tepi atas layar (bukti kepala halaman tetap menempel).
 const gulir = process.argv.find((a) => a.startsWith('--gulir='))?.slice(8)

@@ -59,7 +59,7 @@ Ibarat gedung: **kertas** adalah dindingnya, **tinta** adalah tulisan di dinding
 |---|---|---|---|
 | 1. Primer (dominan) | Kertas manila dan variannya: `--latar`, `--kartu`, `--latar-3`, `--kisi`, `--garis`, `--kontur` (garis peta) | Latar halaman, lembar, panel, garis halus, garis isobar | |
 | 2. Tinta | `--teks`, `--teks-2`, `--redup` | Teks, garis, struktur tabel dan data (termasuk batang "not discounted", garis grafik, tuts terpilih) | |
-| 3. Sekunder | Jingga: `--aksen`, `--fokus` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo, dan (sejak sesi poles 3) **cincin** penanda stasiun yang sedang dipilih di peta. Paling banyak satu tombol jingga per layar | Teks, status, angka, data, isian stasiun |
+| 3. Sekunder | Jingga: `--aksen`, `--fokus`; permukaan merek: `--jingga-merek`, `--jingga-teks`, `--jingga-garis` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo, dan (sejak sesi poles 3) **cincin** penanda stasiun yang sedang dipilih di peta. Paling banyak satu tombol jingga per layar. Ditambah (sejak sesi poles 5) **SATU permukaan merek: latar bagian About** (jingga di mode terang, terakota yang diredam di mode gelap), dengan judul "About" berupa tinta di atasnya | Teks, status, angka, data, isian stasiun. Tidak pernah menjadi latar di halaman cuaca, tabel, riwayat, atau posisi (diuji: token latar jingga hanya dipakai di dua aturan About) |
 | 4. Tersier | Status: `--cerah`, `--waspada`, `--siaga`, `--abu` dan latar lembutnya | **Hanya** elemen status: cap status, ikon status, lampu, zona barometer, pita dan titik riwayat, batang/angka/baris/tanda yang ditandai kontrak, garis −3%, sakelar "ON", "Deposits allowed: no", panel risiko saat Siaga | Hiasan, tombol, pesan galat biasa |
 | 5. Simulasi = tinta | `--teks` di atas `--latar` (ungu dihapus di sesi poles 3) | Spanduk simulasi berlatar tinta dengan tulisan kertas (di mode gelap otomatis terbalik); cap di navigasi, tombol panel simulasi, dan catatan biaya fork bergaris tinta. Yang membuatnya jelas sebagai simulasi adalah tulisannya ("SIMULATION / LOCAL FORK") dan garis putus-putus, bukan warna | Apa pun di mainnet |
 
@@ -81,7 +81,7 @@ Tema Furrow aslinya hanya punya mode terang; mode gelap dibuat sendiri mengikuti
 
 **Permukaan** (sengaja tidak seragam): hanya *lembar catatan status* dan jendela wallet yang "terangkat" (cincin tinta 1 px + bayangan); panel barometer berupa kertas tua dengan garis isobar; tabel berada di "lembar putih" bersudut 3 px; sisanya daftar bergaris langsung di atas kertas (garis tinta di atas, garis halus antar baris). Tanda persegi kecil hanya untuk hal yang menyimpang (paused, discounted, weak pool, stale, not counted); "counted" cukup tulisan.
 
-**Ciri khas (sesi poles 3): peta cuaca stasiun** (`PetaStasiun.tsx`, hitungan di `lib/peta.ts`, uji di `test/peta.test.tsx`). Menggantikan garis isobar abstrak (`PetaIsobar.tsx` tidak dipakai lagi).
+**Ciri khas (sesi poles 3): peta cuaca stasiun** (`PetaStasiun.tsx`, hitungan di `lib/peta.ts`, uji di `test/peta.test.tsx`). Menggantikan garis isobar abstrak (`PetaIsobar.tsx` sudah dihapus di sesi poles 5).
 
 - **Peta Amerika Serikat** (48 negara bagian daratan), garis tinta tipis. Data: Natural Earth 1:10m (domain publik) lewat paket `world-atlas` 2.0.2 (ISC, devDependency). `npm run peta` membuat `src/data/peta-as.ts`; peta tersimpan di dalam situs. Lisensi: `LISENSI-PETA.md`.
 - **10 stasiun**, satu per saham, di kota kantor pusat perusahaannya (`src/data/kantor-pusat.ts`, dengan tautan laporan resmi SEC tiap perusahaan). Hanya untuk orientasi: lokasi bukan bagian dari indeks, dan itu tertulis di peta. Lima kota di sekitar Teluk San Francisco dan dua di sekitar Seattle hampir berimpit, jadi tombolnya dideretkan di sebelah barat dengan garis penunjuk.
@@ -98,9 +98,23 @@ Tema Furrow aslinya hanya punya mode terang; mode gelap dibuat sendiri mengikuti
 |---|---|---|
 | 1. Pembuka (`#cuaca`) | Cap status, status sebagai judul sangat besar ("Clear."), jumlah pool lemah tepat di sampingnya, satu kalimat, tombol "See the 10 stocks" (jingga) dan "How it works", kalimat tentang proyek, lalu barometer skor | Peta cuaca stasiun dengan kartu catatan mengapung: ringkasan (skor, saham bermasalah, pasar, sakelar, lampu menuju sirene) atau rincian stasiun yang dipilih |
 | 2. Buku saham (`#saham`) | Judul dan penjelasan batang | Saringan All / Flagged / Weak pool / Not counted (dengan jumlahnya). Di bawahnya tabel 10 saham di lembar putih; batang selisih ada di dalam baris (kolom "Difference") |
-| 3. Riwayat (`#riwayat`) | Judul, keterangan, legenda, tabel teks | Grafik garis waktu |
+| 3. Riwayat (`#riwayat`) | Judul, keterangan, legenda, tabel teks | Grafik garis waktu. Latar seluruh bagian: **kertas milimeter** selebar layar (sesi poles 5) |
 | 4. Your position (`#posisi`) | Posisi, setor, tarik | Ringkasan cuaca yang ikut menempel saat menggulir (status, skor, saham bermasalah, pool lemah) |
-| 5. About (`#tentang`) | Judul | Cara kerja, kelemahan, dokumen, alamat, pada lebar baca |
+| 5. About (`#tentang`) | Judul "About" di atas **blok jingga** | Lima kartu catatan: cara kerja, tentang, kelemahan, dokumen, alamat (sesi poles 5) |
+
+### Latar "Score history" dan "About" (sesi poles 5)
+
+Uji: `test/latar.test.tsx`. Tangkapan: `tangkapan/sesudah-5/`.
+
+**Kertas milimeter (hanya bagian riwayat).** Elemen hiasan `.kertas-milimeter` di dalam bagian riwayat, selebar layar penuh: garis halus tiap 8 px (`--kisi`) dan garis lebih tegas tiap 5 kotak = 40 px (`--garis`), keduanya keluarga kertas. Di desktop kisi dibuat lebih samar di belakang tulisan kolom kiri (topeng); di layar sempit seluruhnya dibuat lebih samar. Pita 25/50 tetap tembus pandang di atas kisi, dan arsiran "tidak ada bacaan" tetap miring sehingga berbeda dari kisi yang tegak lurus. Warna teks tidak berubah.
+
+**Blok jingga dan kartu catatan (hanya About).**
+
+- Blok jingga selebar layar mulai dari atas bagian About dan berakhir **tepat di tengah kartu "Contract addresses"**. Caranya tanpa JavaScript: empat kartu pertama dan judul berada di pita jingga penuh; kartu alamat berada di pita kedua yang latarnya separuh atas jingga, separuh bawah kertas. Skrip tangkapan mengukurnya (`node scripts/tangkap-halaman.mjs clear --ke=sesudah-5 --tengah=kartu-tentang-alamat`): batas jingga = tengah kartu, di desktop dan ponsel.
+- Setiap sub-bagian adalah kartu catatan (`KartuTentang.tsx`) bergaya sama dengan kartu "Market weather": kepala blok tinta berisi sub-judul (tetap `<h3>`, dan `#cara-kerja`, `#kelemahan` tetap bekerja), badan lembar putih dengan kisi yang sangat samar, sudut 14 px, cincin tinta 1 px, dan bayangan.
+- Garis angin tenang di atas jingga hanya hiasan: tanpa pusaran, tidak bergerak, disembunyikan dari pembaca layar.
+- Kontras terukur: judul "About" di atas jingga 6,54 : 1 (terang) dan 7,26 : 1 (terakota, gelap).
+- Baris "Contracts: v1-locked" berada sesudah blok jingga, di atas kertas.
 
 Panel "Simulation controls" sekarang tombol kecil berbingkai tinta putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
 

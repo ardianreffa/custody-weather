@@ -1,7 +1,13 @@
 import { useBahasa } from '../lib/bahasa'
 import { RUTE_DOKUMEN } from '../lib/rute'
 import { JARINGAN } from '../konfigurasi'
+import { garisTenang, jalurTitik } from '../lib/peta'
 import { CaraKerja } from './CaraKerja'
+import { KartuTentang } from './KartuTentang'
+
+/** Garis angin tenang untuk blok jingga: dihitung sekali, tidak bergantung pada data apa pun (hiasan). */
+const BIDANG_JINGGA = { lebar: 2600, tinggi: 2400 } as const
+const GARIS_JINGGA = garisTenang(BIDANG_JINGGA.lebar, BIDANG_JINGGA.tinggi, 40, 24).map(jalurTitik)
 
 /** Dokumen lengkap untuk juri (terjemahan bahasa Inggris yang setia), ditampilkan sebagai halaman di dalam situs
  *  (src/dokumen/*.md, lihat HalamanDokumen.tsx), bukan file .md mentah. */
@@ -16,52 +22,69 @@ export function Tentang() {
     ['Aave V4 Mag-7 Spoke', JARINGAN.mag7Spoke],
   ] as const
   return (
-    <section id="tentang" className="kelompok" aria-labelledby="judul-kelompok-tentang" data-testid="kelompok-tentang">
-      <h2 id="judul-kelompok-tentang" className="judul-kelompok">
-        {t.navigasi.tentang}
-      </h2>
-      <CaraKerja />
-      <h3 id="judul-tentang">{t.tentang.judul}</h3>
-      <p className="teks-baca">{t.tentang.caraKerja}</p>
-      <h3 id="kelemahan">{t.tentang.kelemahanJudul}</h3>
-      <ul className="teks-baca" data-testid="daftar-kelemahan">
-        {t.tentang.kelemahan.map((k) => (
-          <li key={k}>{k}</li>
-        ))}
-      </ul>
-      <h3>{t.tentang.dokumenJudul}</h3>
-      <ul data-testid="dokumen-lengkap">
-        <li>
-          <a href={DOKUMEN.kelemahan}>
-            {t.tentang.dokumenKelemahan}
-          </a>
-        </li>
-        <li>
-          <a href={DOKUMEN.audit}>
-            {t.tentang.dokumenAudit}
-          </a>
-        </li>
-      </ul>
-      <h3>{t.tentang.alamat}</h3>
-      <ul className="daftar-alamat" data-testid="daftar-alamat">
-        {alamat.map(([n, a]) => (
-          <li key={n}>
-            <span>{n}</span>{' '}
-            {a === null ? (
-              '—'
-            ) : JARINGAN.penjelajah ? (
-              <a className="mono" href={`${JARINGAN.penjelajah}/address/${a}`} target="_blank" rel="noreferrer">
-                {a}
-              </a>
-            ) : (
-              <span className="mono">{a}</span>
-            )}
-            {JARINGAN.simulasi && a !== null && <span className="catatan"> {t.tentang.alamatFork}</span>}
-          </li>
-        ))}
-      </ul>
-      {/* Versi kontrak: dulu di kepala halaman, sekarang di sini dan di kaki halaman. */}
-      <p className="catatan mono" data-testid="versi-kontrak">
+    <section id="tentang" className="kelompok tentang" aria-labelledby="judul-kelompok-tentang" data-testid="kelompok-tentang">
+      {/* BLOK JINGGA selebar layar: satu-satunya permukaan jingga di situs (permukaan merek). Berisi judul dan
+          semua kartu kecuali kartu alamat. Garis angin di atasnya tenang dan hanya hiasan (tanpa pusaran). */}
+      <div className="pita pita-jingga" data-testid="blok-jingga">
+        <svg className="angin-jingga" viewBox={`0 0 ${BIDANG_JINGGA.lebar} ${BIDANG_JINGGA.tinggi}`} preserveAspectRatio="xMidYMin slice" aria-hidden="true" data-testid="angin-jingga">
+          {GARIS_JINGGA.map((d, i) => (
+            <path key={i} d={d} />
+          ))}
+        </svg>
+        <h2 id="judul-kelompok-tentang" className="judul-kelompok">
+          {t.navigasi.tentang}
+        </h2>
+        <div className="tumpukan-kartu">
+          <CaraKerja />
+          <KartuTentang nama="tentang" judul={t.tentang.judul} idJudul="judul-tentang">
+            <p>{t.tentang.caraKerja}</p>
+          </KartuTentang>
+          <KartuTentang nama="kelemahan" judul={t.tentang.kelemahanJudul} idJudul="kelemahan">
+            <ul data-testid="daftar-kelemahan">
+              {t.tentang.kelemahan.map((k) => (
+                <li key={k}>{k}</li>
+              ))}
+            </ul>
+          </KartuTentang>
+          <KartuTentang nama="dokumen" judul={t.tentang.dokumenJudul} idJudul="judul-dokumen">
+            <ul data-testid="dokumen-lengkap">
+              <li>
+                <a href={DOKUMEN.kelemahan}>{t.tentang.dokumenKelemahan}</a>
+              </li>
+              <li>
+                <a href={DOKUMEN.audit}>{t.tentang.dokumenAudit}</a>
+              </li>
+            </ul>
+          </KartuTentang>
+        </div>
+      </div>
+      {/* PITA BELAH: separuh atas jingga, separuh bawah kertas. Kartu alamat berdiri tepat di batasnya, sehingga
+          blok jingga berakhir di TENGAH kartu ini. */}
+      <div className="pita pita-belah" data-testid="pita-belah">
+        <div className="tumpukan-kartu">
+          <KartuTentang nama="alamat" judul={t.tentang.alamat} idJudul="judul-alamat">
+            <ul className="daftar-alamat" data-testid="daftar-alamat">
+              {alamat.map(([n, a]) => (
+                <li key={n}>
+                  <span>{n}</span>{' '}
+                  {a === null ? (
+                    '—'
+                  ) : JARINGAN.penjelajah ? (
+                    <a className="mono" href={`${JARINGAN.penjelajah}/address/${a}`} target="_blank" rel="noreferrer">
+                      {a}
+                    </a>
+                  ) : (
+                    <span className="mono">{a}</span>
+                  )}
+                  {JARINGAN.simulasi && a !== null && <span className="catatan"> {t.tentang.alamatFork}</span>}
+                </li>
+              ))}
+            </ul>
+          </KartuTentang>
+        </div>
+      </div>
+      {/* Versi kontrak: dulu di kepala halaman, sekarang di sini (di atas kertas) dan di kaki halaman. */}
+      <p className="catatan mono versi-kontrak" data-testid="versi-kontrak">
         {t.versi}
       </p>
     </section>
