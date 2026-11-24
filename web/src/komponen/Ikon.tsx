@@ -107,6 +107,24 @@ export function IkonWallet({ ukuran = 22 }: P) {
   )
 }
 
+/** Bola dunia (menu bahasa): lingkaran, garis khatulistiwa, dan dua garis bujur. Buatan sendiri. */
+export function IkonBolaDunia({ ukuran = 20 }: P) {
+  return (
+    <Bingkai ukuran={ukuran}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+    </Bingkai>
+  )
+}
+
+export function IkonCentang({ ukuran = 16 }: P) {
+  return (
+    <Bingkai ukuran={ukuran}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </Bingkai>
+  )
+}
+
 export function IkonMatahari({ ukuran = 20 }: P) {
   return (
     <Bingkai ukuran={ukuran}>

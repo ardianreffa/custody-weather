@@ -5,8 +5,7 @@ import { useDompet } from './lib/useDompet'
 import { useAtomik } from './lib/atomik'
 import { useRiwayat } from './lib/useRiwayat'
 import { dokumenDariHash, useHash } from './lib/rute'
-import { Kepala, SpandukSimulasi } from './komponen/Kepala'
-import { Navigasi } from './komponen/Navigasi'
+import { AtasLengket } from './komponen/Kepala'
 import { PapanCuaca } from './komponen/PapanCuaca'
 import { CuacaDompet } from './komponen/CuacaDompet'
 import { TabelSaham } from './komponen/TabelSaham'
@@ -29,10 +28,9 @@ export function App() {
   }, [hash, dokumen])
   return (
     <>
-      <SpandukSimulasi />
+      {/* Menempel di atas saat digulir: spanduk simulasi (khusus fork) + kepala halaman satu baris. */}
+      <AtasLengket />
       <div className="halaman">
-        <Kepala />
-        <Navigasi />
         <main>{dokumen ? <HalamanDokumen nama={dokumen} /> : <Utama />}</main>
         <Kaki />
       </div>

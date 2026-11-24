@@ -4,6 +4,8 @@
 /* Hallmark · pre-emit critique: weakest: the long honesty texts make the page wordier than Hallmark's 80 words a screen; kept on purpose, set in ruled lists at reading width */
 /* waive 19: the dash inside the status name is fixed wording checked by tests; it is hidden visually */
 /* Hallmark · dropped judul-batang · the separate bar section was merged into the stock table; its heading text is kept as the legend's label */
+/* Hallmark · dropped onClick={() => ganti('en')}, onClick={() => ganti('id')} · the two EN/ID keys became the language menu (MenuBahasa.tsx), which lists every complete translation */
+/* Hallmark · dropped nav-simulasi · the owner asked for the stamp in the menu row to go; the ink banner now sticks with the header instead */
 /* waive 63: the ‹ › keys at the foot of the notebook card were asked for by the owner; each has a full text label for screen readers */
 /* waive 64: axis and scale labels are figures (0, 25, 50, -3%), set in the theme's mono for figures */
 /* =====================================================================================
@@ -133,7 +135,11 @@
   --sudut-catatan: 14px;
   --sudut-tombol: 6px;
   --sudut-lembar: 3px;
-  --tinggi-nav: 3rem;
+  /* tinggi bagian yang menempel di atas; diukur ulang oleh Kepala.tsx (AtasLengket) */
+  --tinggi-atas: 5.5rem;
+  /* topeng untuk garis latar: kuat = garis terlihat, lemah = hampir hilang (di belakang tulisan) */
+  --topeng-kuat: oklch(0% 0 0 / 0.85);
+  --topeng-lemah: oklch(0% 0 0 / 0.2);
   --keluar: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -324,51 +330,130 @@ button[aria-pressed='true'] {
   padding: 0 0.5rem;
 }
 
-/* ---------- spanduk simulasi ---------- */
+/* =====================================================================================
+   BAGIAN YANG MENEMPEL DI ATAS (semua halaman): spanduk simulasi (khusus fork) + kepala satu baris.
+   Satu garis tinta tipis selebar layar penuh di bawahnya.
+   ===================================================================================== */
+.atas-lengket {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--latar);
+  border-bottom: 1px solid var(--teks);
+}
+
+/* spanduk simulasi: latar tinta, tulisan kertas (di mode gelap terbalik sendiri) */
 .spanduk-simulasi {
   background: var(--teks);
   color: var(--latar);
   text-align: center;
-  padding: 0.5rem 20px;
-  font-size: var(--ukuran-kecil);
+  padding: 0.3rem 20px;
+  font-size: var(--ukuran-label);
+  line-height: 1.4;
 }
 
-/* ---------- kepala ---------- */
+/* kepala: kiri logo tulisan, tengah menu, kanan ikon dan wallet */
 .kepala {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 1rem 0 0.75rem;
+  gap: 0 1.5rem;
+  max-width: 1240px;
+  min-height: 3.5rem;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
-.merek {
-  display: flex;
+.logo-teks {
+  justify-self: start;
+  display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-}
-
-.nama-proyek {
-  margin: 0;
+  min-height: 44px;
   font-family: var(--huruf-judul);
   font-weight: 600;
   font-size: 1.375rem;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.versi {
-  margin: 0;
-  color: var(--redup);
-  font-size: var(--ukuran-label);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--teks);
+  text-decoration: none;
 }
 
 .kepala-kanan {
+  justify-self: end;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.kepala-kanan > button:last-child,
+.kepala-kanan > .wallet-tersambung {
+  margin-left: 0.5rem;
+}
+
+/* ikon tanpa kotak (bahasa, gelap/terang): area sentuh 44 px, cincin fokus tetap ada */
+.tombol-polos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--sudut-tombol);
+  background: none;
+  box-shadow: none;
+  color: var(--teks);
+}
+
+.tombol-polos:hover:not(:disabled),
+.tombol-polos[aria-expanded='true'] {
+  background: var(--latar-3);
+}
+
+/* menu bahasa: daftar kecil di bawah ikon bola dunia */
+.menu-bahasa {
+  position: relative;
+}
+
+.daftar-bahasa {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 2;
+  min-width: 13rem;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: var(--sudut-kartu);
+  background: var(--kartu);
+  box-shadow: 0 0 0 1px var(--teks), var(--bayangan);
+}
+
+.daftar-bahasa button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px 0 8px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  font-weight: 400;
+}
+
+.daftar-bahasa button:hover:not(:disabled) {
+  background: var(--latar-3);
+}
+
+.daftar-bahasa button[aria-checked='true'] {
+  font-weight: 700;
+}
+
+.centang-bahasa {
+  display: inline-flex;
+  width: 16px;
 }
 
 /* tuts yang menyatu: pilihan bahasa dan saringan tabel */
@@ -414,8 +499,8 @@ button[aria-pressed='true'] {
 }
 
 .status-atomik {
-  flex-basis: 100%;
-  margin: 0;
+  grid-column: 1 / -1;
+  margin: 0 0 0.4rem;
   text-align: right;
   font-size: var(--ukuran-kecil);
   color: var(--redup);
@@ -446,36 +531,32 @@ button[aria-pressed='true'] {
   border-radius: var(--sudut-kartu);
 }
 
-/* ---------- navigasi lengket ---------- */
+/* ---------- menu di tengah kepala ---------- */
 .navigasi {
-  position: sticky;
-  top: 0;
-  z-index: 5;
+  align-self: stretch;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 1rem;
-  flex-wrap: wrap;
-  min-height: var(--tinggi-nav);
-  background: var(--latar);
-  border-bottom: 1px solid var(--teks);
 }
 
 .navigasi ul {
   display: flex;
-  gap: 0 1.75rem;
+  gap: 0 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  flex-wrap: wrap;
+}
+
+.navigasi li {
+  display: flex;
 }
 
 .navigasi a {
-  display: inline-block;
-  padding: 0.7rem 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--redup);
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .navigasi a:hover {
@@ -488,16 +569,6 @@ button[aria-pressed='true'] {
   box-shadow: inset 0 -3px 0 var(--aksen);
 }
 
-/* tanda simulasi: seperti cap karet persegi */
-.nav-simulasi {
-  font-size: var(--ukuran-label);
-  font-weight: 500;
-  padding: 0.1rem 0.5rem;
-  border: 1.5px solid var(--teks);
-  border-radius: var(--sudut-lembar);
-  color: var(--teks);
-}
-
 /* =====================================================================================
    HALAMAN-HALAMAN: tiap bagian utama terasa seperti satu halaman buku catatan.
    Di desktop kira-kira setinggi satu layar, judul besar rata kiri, satu titik perhatian. Tanpa scroll-snap.
@@ -508,7 +579,7 @@ button[aria-pressed='true'] {
 #cara-kerja,
 #setor,
 #tarik {
-  scroll-margin-top: var(--tinggi-nav);
+  scroll-margin-top: var(--tinggi-atas);
 }
 
 .lembar,
@@ -548,7 +619,12 @@ button[aria-pressed='true'] {
   grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   gap: 1.5rem 3.5rem;
   align-items: start;
-  padding: 1.5rem 0 3rem;
+  padding: 2rem 0 3rem;
+  /* wadah untuk garis latar: garisnya di belakang isi, dan dipotong di batas atas/bawah halaman pembuka */
+  position: relative;
+  isolation: isolate;
+  overflow-x: visible;
+  overflow-y: clip;
 }
 
 .pembuka > .catatan {
@@ -724,11 +800,41 @@ button[aria-pressed='true'] {
   position: relative;
 }
 
+/* Di desktop peta TANPA kotak: garis angin latar halaman pembuka bersambung langsung dengan garis angin peta. */
 .peta-stasiun {
   position: relative;
-  border-radius: var(--sudut-kartu);
-  background: var(--latar-3);
-  overflow: hidden;
+}
+
+/* LATAR halaman pembuka: garis angin tenang selebar layar, lebih samar, tanpa pusaran. Hanya hiasan.
+   Makin samar di belakang tulisan kolom kiri (topeng). Dipotong di batas atas dan bawah halaman pembuka. */
+.latar-angin {
+  position: absolute;
+  z-index: -1;
+  height: auto;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to right,
+    var(--topeng-kuat) 0%,
+    var(--topeng-kuat) 22%,
+    var(--topeng-lemah) 26.5%,
+    var(--topeng-lemah) 40.5%,
+    var(--topeng-kuat) 42.8%,
+    var(--topeng-kuat) 100%
+  );
+}
+
+.latar-angin path {
+  fill: none;
+  stroke: var(--kontur);
+  stroke-width: 1;
+  stroke-dasharray: 11 12;
+  opacity: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* sangat pelan; hanya saat terlihat dan "kurangi gerakan" tidak aktif */
+.jalan .latar-angin path {
+  animation: aliran-angin 9s linear infinite;
 }
 
 .peta-gambar {
@@ -738,7 +844,7 @@ button[aria-pressed='true'] {
 }
 
 .daratan {
-  fill: var(--latar);
+  fill: var(--kartu);
   stroke: var(--teks);
   stroke-width: 1;
   stroke-linejoin: round;
@@ -893,7 +999,7 @@ button[aria-pressed='true'] {
 .label-stasiun {
   padding: 1px 4px;
   border-radius: 2px;
-  background: color-mix(in oklab, var(--latar-3) 82%, transparent);
+  background: color-mix(in oklab, var(--latar) 88%, transparent);
   font-size: 0.75rem;
 }
 
@@ -925,7 +1031,7 @@ button[aria-pressed='true'] {
   width: 29%;
   padding: 8px 12px 12px;
   border-radius: var(--sudut-tombol);
-  background: var(--latar-3);
+  background: var(--latar);
   font-size: 0.75rem;
   line-height: 1.4;
   color: var(--teks-2);
@@ -1723,7 +1829,7 @@ summary {
 
 .ringkas-cuaca {
   position: sticky;
-  top: calc(var(--tinggi-nav) + 2rem);
+  top: calc(var(--tinggi-atas) + 2rem);
   border-radius: var(--sudut-catatan);
   background: var(--kartu);
   box-shadow: 0 0 0 1px var(--teks), var(--bayangan);
@@ -2276,12 +2382,12 @@ summary {
 /* ---------- desktop: tiap halaman kira-kira setinggi satu layar; kiri judul, kanan visual ---------- */
 @media (min-width: 961px) {
   .pembuka {
-    min-height: calc(100svh - 10.5rem);
+    min-height: calc(100svh - var(--tinggi-atas));
   }
 
   .lembar.buku,
   .lembar.riwayat {
-    min-height: calc(100svh - var(--tinggi-nav));
+    min-height: calc(100svh - var(--tinggi-atas));
   }
 
   .lembar.buku {
@@ -2333,7 +2439,7 @@ summary {
     grid-row: 1 / span 12;
     align-self: start;
     position: sticky;
-    top: calc(var(--tinggi-nav) + 2rem);
+    top: calc(var(--tinggi-atas) + 2rem);
   }
 }
 
@@ -2366,6 +2472,17 @@ summary {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+  }
+
+  /* Di layar sempit peta kembali berkotak, dan garis latar halaman tidak digambar (hanya garis angin peta). */
+  .peta-stasiun {
+    border-radius: var(--sudut-kartu);
+    background: var(--latar-3);
+    overflow: hidden;
+  }
+
+  .latar-angin {
+    display: none;
   }
 
   .kartu-catatan {
@@ -2439,15 +2556,55 @@ summary {
   .halaman {
     padding: 0 16px;
   }
+  /* Ponsel: baris 1 = logo kiri, ikon dan wallet kanan; baris 2 = menu rata tengah. Spanduk satu baris. */
+  .kepala {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'logo kanan'
+      'menu menu';
+    gap: 0 0.5rem;
+    min-height: 0;
+    padding: 0 12px;
+  }
+  .logo-teks {
+    grid-area: logo;
+    font-size: 1.125rem;
+  }
   .kepala-kanan {
-    width: 100%;
-    justify-content: flex-end;
+    grid-area: kanan;
+    gap: 0;
+  }
+  .kepala-kanan > button:last-child {
+    margin-left: 0.25rem;
+    padding: 0 0.7rem;
+    font-size: var(--ukuran-kecil);
+  }
+  .navigasi {
+    grid-area: menu;
+    justify-content: center;
+    overflow-x: auto;
+  }
+  .navigasi a {
+    min-height: 40px;
+  }
+  .spanduk-simulasi {
+    padding: 0.2rem 12px;
+    white-space: nowrap;
+  }
+  /* kalimat panjang spanduk tetap ada untuk pembaca layar, tetapi tidak digambar di layar sempit */
+  .spanduk-teks {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .status-atomik {
     text-align: left;
   }
   .navigasi ul {
-    gap: 0 1.1rem;
+    gap: 0 1.5rem;
   }
   .barometer {
     grid-template-columns: minmax(0, 1fr);

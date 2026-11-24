@@ -1,6 +1,6 @@
 // Bahasa Indonesia, supaya pemilik bisa memeriksa isi tampilan. Kuncinya harus sama persis dengan en.ts
 // (dipaksa oleh tipe `Teks`).
-import type { Teks } from './en'
+import type { InfoBahasa, Teks } from './en'
 
 export const id: Teks = {
   bahasa: 'Bahasa',
@@ -439,3 +439,6 @@ export const id: Teks = {
       'Selama sirene menyala, pintu setoran hanya meloloskan wallet yang sudah mencatat "saya paham risikonya" (aktif setelah 60 detik, berlaku 24 jam). Pintu tidak pernah memegang dana. Lolos pintu bukan jaminan aman.',
   },
 }
+
+/** Pendaftaran bahasa (lihat penjelasan di en.ts): nama bahasa ditulis dalam bahasanya sendiri. */
+export const bahasa: InfoBahasa = { kode: 'id', nama: 'Bahasa Indonesia', teks: id }

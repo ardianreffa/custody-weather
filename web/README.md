@@ -104,6 +104,30 @@ Tema Furrow aslinya hanya punya mode terang; mode gelap dibuat sendiri mengikuti
 
 Panel "Simulation controls" sekarang tombol kecil berbingkai tinta putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
 
+### Kepala halaman dan latar halaman pembuka (sesi poles 4)
+
+**Kepala halaman** (`Kepala.tsx`, `MenuBahasa.tsx`; uji di `test/kepala.test.tsx`): satu baris yang **menempel di atas** saat digulir, di semua halaman (termasuk halaman dokumen), dengan satu garis tinta tipis selebar layar penuh di bawahnya.
+
+| Tempat | Isi |
+|---|---|
+| Kiri | Logo berupa tulisan saja: "CustodyWeather" (`NAMA_MEREK` di `konfigurasi.ts`), sama di semua bahasa. Klik = kembali ke atas halaman pembuka. Ikon tab peramban tetap `public/logo.svg` |
+| Tengah | Menu Weather / Your position / About; penanda menu aktif tetap garis jingga |
+| Kanan | Ikon bola dunia (menu bahasa) dan ikon gelap/terang, keduanya tanpa kotak, lalu Connect wallet. Ikon punya label pembaca layar, keterangan saat diarahkan, area sentuh 44 px, dan cincin fokus |
+
+- **Spanduk simulasi** (khusus fork) berada di dalam bagian yang menempel, di atas kepala, jadi selalu terlihat saat digulir. Cap "SIMULATION / LOCAL FORK" di baris menu dihapus. Di mainnet tidak ada spanduk (diuji).
+- **"Contracts: v1-locked"** pindah dari kepala ke kaki halaman, dan disebut di akhir About.
+- **Tinggi bagian yang menempel** diukur dan disimpan di variabel CSS `--tinggi-atas`, supaya tautan `#saham`, `#posisi`, dan lainnya berhenti tepat di bawahnya. Terukur: 85 px di desktop, 110 px di ponsel (dengan spanduk).
+- **Ponsel:** baris 1 = logo dan ikon + Connect wallet; baris 2 = menu rata tengah. Spanduk dipendekkan menjadi satu baris (kalimat panjangnya tetap ada untuk pembaca layar).
+
+**Menu bahasa.** Klik bola dunia → daftar bahasa, tiap bahasa ditulis dalam bahasanya sendiri, dengan centang pada yang aktif. Keyboard: Enter/Spasi membuka, panah/Home/End berpindah, Esc menutup dan mengembalikan fokus; klik di luar menutup. **Cara menambah bahasa:** tambahkan SATU berkas di `src/teks/` (salin `id.ts`, terjemahkan, dan di akhir berkas ekspor `bahasa = { kode, nama, teks }` dengan `nama` dalam bahasa itu sendiri). Berkas itu otomatis muncul di menu; tidak ada daftar lain yang perlu diubah. Bahasa yang kuncinya belum lengkap tidak ditampilkan. Jangan menambah terjemahan mesin.
+
+**Latar halaman pembuka** (hanya halaman 1; `garisLatar()` di `lib/peta.ts`): garis angin bergaya sama dengan garis angin peta, membentang selebar layar di belakang kolom kiri dan kanan. Di desktop peta tidak lagi berkotak, dan garis latar berangkat dari titik yang sama dengan garis peta, jadi keduanya bersambung.
+
+- Garis latar **selalu tenang**: fungsinya tidak menerima pusaran sama sekali, dan gambarnya tidak berubah oleh tanda apa pun (diuji). Pusaran tetap hanya di peta, di sekitar stasiun yang ditandai kontrak.
+- Lebih samar daripada garis peta, dan makin samar di belakang tulisan kolom kiri (topeng CSS). Warna teks tidak berubah, jadi kontras teks tetap seperti yang diukur `cek-kontras.mjs`.
+- Bergerak sangat pelan (9 detik per siklus), diam total saat "kurangi gerakan", berhenti saat tidak terlihat.
+- Halaman 2–5 tetap kertas polos. Di ponsel garis latar tidak digambar (peta kembali berkotak dengan garis anginnya sendiri).
+
 **Tempat satu gambar utama:** `GAMBAR_UTAMA` di `src/konfigurasi.ts` (sekarang `null`, tidak tampil apa-apa). Cara mengisinya tertulis di sana.
 
 **Hallmark di proyek ini:** disalin ke `../.claude/skills/hallmark/` (hanya proyek ini, bukan global, tanpa hook). Yang disalin: petunjuk, tema Furrow, `sloplint.mjs`, `sloplint-render.mjs`, `theme.mjs`. Yang sengaja tidak disalin: skrip pemasang dan hook, `imagegen.mjs` (mengirim ke server luar), `capture.mjs`/`picture.mjs` (membuka Chrome). Pemeriksaan statis: `node ../.claude/skills/hallmark/scripts/sloplint.mjs src --genre modern-minimal --scope app`. Pemeriksaan peramban (`--render`) tidak dipakai karena mencari Chrome pengguna dan `puppeteer-core` global; gantinya `scripts/tangkap-layar.mjs`.
@@ -132,7 +156,7 @@ Sumber fungsi Aave: repo resmi `github.com/aave/aave-v4`, commit `4885a7a` (`ISp
 
 ## Visual yang menjelaskan (sesi visual)
 
-Halaman dibagi tiga kelompok dengan navigasi lengket di atas: **Weather** (`#cuaca`), **Your position** (`#posisi`), **About** (`#tentang`). Hanya tautan pagar biasa; situs tetap statis dan `#/docs/...` tetap bekerja. Di fork, tanda SIMULATION ikut menempel di navigasi.
+Halaman dibagi tiga kelompok dengan menu di kepala halaman yang menempel di atas: **Weather** (`#cuaca`), **Your position** (`#posisi`), **About** (`#tentang`). Hanya tautan pagar biasa; situs tetap statis dan `#/docs/...` tetap bekerja. Di fork, tanda SIMULATION ikut menempel di navigasi.
 
 | Visual | Data dari kontrak | File |
 |---|---|---|
@@ -188,7 +212,7 @@ Di fork lokal, harga gas adalah angka bawaan simulator (±1 gwei), sehingga perk
 | File | Isi |
 |---|---|
 | `src/konfigurasi.ts` | Satu-satunya file konfigurasi |
-| `src/teks/en.ts`, `src/teks/id.ts` | Semua teks, Inggris dan Indonesia |
+| `src/teks/en.ts`, `src/teks/id.ts` | Semua teks, Inggris dan Indonesia. Tiap berkas di folder ini = satu bahasa di menu bahasa (`src/lib/bahasa.tsx`) |
 | `src/lib/indeks.ts` | Penafsiran data indeks (fungsi murni, diuji) |
 | `src/lib/useIndeks.ts` | Membaca `ringkasan()`, `semuaRincian()`, `bursaTutup()` |
 | `src/lib/useDompet.ts`, `src/lib/dompet.ts` | Cuaca dompet; pemeriksaan jumlah, paket setoran, dan penjelasan kegagalan (fungsi murni, diuji) |

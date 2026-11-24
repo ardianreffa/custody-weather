@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useBahasa } from '../lib/bahasa'
-import { JARINGAN } from '../konfigurasi'
 
 export const KELOMPOK = ['cuaca', 'posisi', 'tentang'] as const
 export type Kelompok = (typeof KELOMPOK)[number]
 
 /**
- * Navigasi sederhana yang tetap terlihat saat menggulir (CSS position: sticky). Hanya tautan pagar biasa
- * (#cuaca, #posisi, #tentang): situs tetap statis, dan alamat dokumen (#/docs/...) tetap bekerja.
- * Di fork lokal, tanda SIMULATION ikut menempel di navigasi supaya tidak pernah hilang dari layar.
+ * Menu di tengah kepala halaman (kepala itu yang menempel saat menggulir; lihat Kepala.tsx). Hanya tautan pagar
+ * biasa (#cuaca, #posisi, #tentang): situs tetap statis, dan alamat dokumen (#/docs/...) tetap bekerja.
+ * Tanda simulasi tidak lagi di sini: di fork lokal, spanduk tinta di atas kepala ikut menempel.
  */
 export function Navigasi() {
   const { t } = useBahasa()
@@ -24,11 +23,6 @@ export function Navigasi() {
           </li>
         ))}
       </ul>
-      {JARINGAN.simulasi && (
-        <span className="nav-simulasi" data-testid="nav-simulasi">
-          {t.simulasi.label}
-        </span>
-      )}
     </nav>
   )
 }
@@ -43,7 +37,7 @@ function useKelompokAktif(): Kelompok | null {
         const terlihat = isi.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
         if (terlihat[0]) setAktif(terlihat[0].target.id as Kelompok)
       },
-      { rootMargin: '-80px 0px -55% 0px' },
+      { rootMargin: '-130px 0px -55% 0px' },
     )
     const pasang = () => {
       for (const k of KELOMPOK) {

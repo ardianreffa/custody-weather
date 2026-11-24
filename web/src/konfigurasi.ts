@@ -25,6 +25,9 @@ export const BUILDER_CODE: string | null = null
  */
 export const GAMBAR_UTAMA: { berkas: string; alt: string } | null = null as { berkas: string; alt: string } | null
 
+/** Logo berupa tulisan di kepala halaman: nama merek, tanpa spasi, TIDAK diterjemahkan (sama di semua bahasa). */
+export const NAMA_MEREK = 'CustodyWeather'
+
 /** Nama aplikasi yang ditampilkan wallet saat menyambung. */
 export const NAMA_APLIKASI = 'Custody Weather'
 

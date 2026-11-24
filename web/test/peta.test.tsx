@@ -5,7 +5,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { PenyediaBahasa } from '../src/lib/bahasa'
 import type { Rincian, Ringkasan } from '../src/lib/indeks'
-import { PAPAN, arahAngin, garisAngin, jenisStasiun, titikPapan } from '../src/lib/peta'
+import { LATAR, PAPAN, arahAngin, garisAngin, garisLatar, jenisStasiun, titikPapan } from '../src/lib/peta'
+import { TabelSaham } from '../src/komponen/TabelSaham'
+import { RiwayatSkor } from '../src/komponen/RiwayatSkor'
 import { KANTOR_PUSAT } from '../src/data/kantor-pusat'
 import { JALUR_AS, LEBAR_PETA, TINGGI_PETA } from '../src/data/peta-as'
 import { SAHAM } from '../src/konfigurasi'
@@ -325,6 +327,68 @@ describe('4. garis angin dan pusaran', () => {
     tampil(sepuluh({ AAPLc: { dijeda: true, bermasalah: true }, GOOGLc: { dijeda: true, bermasalah: true }, NVDAc: { dijeda: true, bermasalah: true } }))
     expect(screen.getAllByTestId(/^pusaran-/)).toHaveLength(3)
     expect(screen.getByTestId('peta-stasiun').dataset.pusaran).toBe('1') // tiga stasiun, satu lokasi (Teluk San Francisco)
+  })
+})
+
+// ===================================================================================================
+describe('4b. garis angin LATAR halaman pembuka (sesi poles 4)', () => {
+  it('tenang: setiap garis selalu maju ke timur; fungsinya tidak menerima pusaran sama sekali', () => {
+    const garis = garisLatar()
+    expect(garis.length).toBeGreaterThan(30)
+    expect(garisLatar.length).toBe(0) // tidak ada parameter wajib: tidak ada cara memasukkan pusaran
+    for (const g of garis) for (let i = 1; i < g.length; i++) expect(g[i][0]).toBeGreaterThan(g[i - 1][0])
+    // membentang jauh di kiri dan kanan papan peta (selebar layar)
+    expect(Math.min(...garis.flat().map((t) => t[0]))).toBeLessThanOrEqual(LATAR.kiri)
+    expect(Math.max(...garis.flat().map((t) => t[0]))).toBeGreaterThanOrEqual(LATAR.kanan)
+  })
+
+  it('bersambung dengan garis peta: garis latar berakhir tepat di titik awal garis peta (tepi kiri papan)', () => {
+    const awalPeta = garisAngin([]).map((g) => g.titik[0])
+    const ujungLatar = garisLatar()
+      .map((g) => g[g.length - 1])
+      .filter(([x]) => x === 0)
+    for (const [x, y] of awalPeta) expect(ujungLatar.some(([lx, ly]) => lx === x && ly === y)).toBe(true)
+    // dan di dalam papan sendiri garis latar tidak digambar (di sana garis peta yang bercerita)
+    for (const g of garisLatar()) for (const [x, y] of g) if (y > 30 && y < PAPAN.tinggi - 30) expect(x <= 0 || x >= PAPAN.lebar).toBe(true)
+  })
+
+  it('ada di halaman pembuka, hanya hiasan, tanpa pusaran, dan TIDAK berubah oleh tanda apa pun', () => {
+    tampil(sepuluh())
+    const latar = screen.getByTestId('latar-angin')
+    expect(latar.closest('.pembuka')).toBeTruthy()
+    expect(latar.getAttribute('aria-hidden')).toBe('true')
+    const tenang = [...latar.querySelectorAll('path')].map((p) => p.getAttribute('d'))
+    expect(tenang.length).toBeGreaterThan(30)
+    cleanup()
+    tampil(sepuluh({ AMZNc: { dijeda: true, bermasalah: true }, TSLAc: { murah: true, bermasalah: true }, AAPLc: { dijeda: true, bermasalah: true } }))
+    const latar2 = screen.getByTestId('latar-angin')
+    expect([...latar2.querySelectorAll('path')].map((p) => p.getAttribute('d'))).toEqual(tenang)
+    expect(latar2.querySelector('.tertangkap, .mata-pusaran, [data-testid^="pusaran-"]')).toBeNull()
+    // pusaran tetap hanya di peta
+    expect(screen.getByTestId('peta-gambar').querySelectorAll('[data-testid^="pusaran-"]')).toHaveLength(3)
+  })
+
+  it('halaman 2 dan 3 (tabel saham, riwayat) tetap kertas polos: tidak ada garis latar', () => {
+    render(
+      <PenyediaBahasa awal="en">
+        <TabelSaham rincian={sepuluh()} waktuBlok={SENIN} />
+        <RiwayatSkor data={{ keadaan: 'tidak-tersedia' }} />
+      </PenyediaBahasa>,
+    )
+    expect(screen.queryByTestId('latar-angin')).toBeNull()
+  })
+
+  it('diam total saat "kurangi gerakan": garis latar ikut kelas gerak peta yang sama', () => {
+    aturKurangiGerak(true)
+    tampil(sepuluh())
+    const peta = screen.getByTestId('peta-stasiun')
+    expect(peta.contains(screen.getByTestId('latar-angin'))).toBe(true)
+    expect(peta.className).not.toContain('jalan')
+    expect(peta.dataset.jalan).toBe('false')
+    cleanup()
+    aturKurangiGerak(false)
+    tampil(sepuluh())
+    expect(screen.getByTestId('peta-stasiun').className).toContain('jalan')
   })
 })
 

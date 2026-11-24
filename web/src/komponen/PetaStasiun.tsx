@@ -3,7 +3,7 @@ import { useBahasa } from '../lib/bahasa'
 import { formatPersen, type Rincian } from '../lib/indeks'
 import { JALUR_AS } from '../data/peta-as'
 import { KANTOR_PUSAT } from '../data/kantor-pusat'
-import { LETAK_AS, PAPAN, garisAngin, jalurGaris, jenisStasiun, selisihStasiun, titikPapan, type JenisStasiun, type Pusaran } from '../lib/peta'
+import { LATAR, LETAK_AS, PAPAN, garisAngin, garisLatar, jalurGaris, jalurTitik, jenisStasiun, selisihStasiun, titikPapan, type JenisStasiun, type Pusaran } from '../lib/peta'
 
 /**
  * PETA CUACA STASIUN (halaman pembuka). Amerika Serikat digambar garis tinta tipis; 10 stasiun, satu per saham, di kota
@@ -39,6 +39,8 @@ const TATA_BAWAAN: Tata = { label: 'kanan', kaca: { dx: 96, dy: 0, besar: 7 }, t
  */
 export const DAERAH_KARTU = { kiri: 200, bawah: 452 } as const
 const JARI_KACA = 66
+/** Garis latar dihitung sekali: tidak bergantung pada data apa pun. */
+const GARIS_LATAR = garisLatar().map(jalurTitik)
 /** Saat tidak ada stasiun yang aktif, kaca pembesar beristirahat di gugus Teluk San Francisco (lima stasiun berdekatan). */
 const ISTIRAHAT = 'GOOGLc'
 
@@ -125,6 +127,22 @@ export function PetaStasiun({
       data-jalan={jalan}
       data-pusaran={pusaran.length}
     >
+      {/* LATAR halaman pembuka: garis angin tenang yang sama, selebar layar, lebih samar, TANPA pusaran (hiasan). */}
+      <svg
+        className="latar-angin"
+        viewBox={`${LATAR.kiri} ${LATAR.atas} ${LATAR.kanan - LATAR.kiri} ${LATAR.bawah - LATAR.atas}`}
+        aria-hidden="true"
+        data-testid="latar-angin"
+        style={{
+          left: `${(LATAR.kiri / PAPAN.lebar) * 100}%`,
+          width: `${((LATAR.kanan - LATAR.kiri) / PAPAN.lebar) * 100}%`,
+          top: `${(LATAR.atas / PAPAN.tinggi) * 100}%`,
+        }}
+      >
+        {GARIS_LATAR.map((d, i) => (
+          <path key={i} d={d} style={{ animationDelay: `${-(i % 5) * 2.3}s` }} />
+        ))}
+      </svg>
       <svg className="peta-gambar" viewBox={`0 0 ${PAPAN.lebar} ${PAPAN.tinggi}`} aria-hidden="true" data-testid="peta-gambar">
         <defs>
           <clipPath id="klip-kaca">

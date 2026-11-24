@@ -105,4 +105,44 @@ export function garisAngin(pusaran: readonly Pusaran[], jarak = 30, langkah = 5)
   return hasil
 }
 
+// ---------------------------------------------------------------------------------------------------
+// GARIS LATAR halaman pembuka: arus TENANG yang sama, membentang jauh ke kiri dan kanan papan peta, sehingga
+// peta dan latar terlihat menyatu. TIDAK menerima pusaran sama sekali (tidak ada parameternya): latar tidak boleh
+// terbaca sebagai data. Garis latar berangkat dari titik-titik yang sama dengan garis peta (tepi kiri papan), jadi
+// tepat bersambung dengan garis peta. Di dalam papan sendiri garis latar tidak digambar (di sana ada garis peta).
+// ---------------------------------------------------------------------------------------------------
+export const LATAR = { kiri: -1800, kanan: 2400, atas: -120, bawah: PAPAN.tinggi + 210 } as const
+
+function telusur(y0: number, arah: 1 | -1, sampaiX: number, langkah: number): [number, number][] {
+  let x = 0
+  let y = y0
+  const titik: [number, number][] = [[x, y]]
+  while (arah === 1 ? x < sampaiX : x > sampaiX) {
+    const [vx, vy] = arahAngin(x, y, [])
+    x += arah * vx * langkah
+    y += arah * vy * langkah
+    titik.push([x, y])
+  }
+  return titik
+}
+
+/** Garis-garis latar (tanpa pusaran). Tiap garis: daftar titik dari kiri ke kanan. */
+export function garisLatar(jarak = 30, langkah = 20): [number, number][][] {
+  const hasil: [number, number][][] = []
+  // deret y yang sama dengan garis peta (12, 42, 72, …), diteruskan ke atas dan ke bawah papan
+  const awal = 12 - Math.ceil((12 - LATAR.atas) / jarak) * jarak
+  for (let y0 = awal; y0 < LATAR.bawah; y0 += jarak) {
+    const kiri = telusur(y0, -1, LATAR.kiri, langkah).reverse()
+    const kanan = telusur(y0, 1, LATAR.kanan, langkah)
+    if (y0 >= 0 && y0 < PAPAN.tinggi) {
+      // sebaris dengan papan: hanya bagian di kiri papan dan di kanan papan
+      hasil.push(kiri)
+      hasil.push(kanan.filter(([x]) => x >= PAPAN.lebar))
+    } else hasil.push([...kiri, ...kanan.slice(1)])
+  }
+  return hasil
+}
+
+export const jalurTitik = (t: readonly [number, number][]) => 'M' + t.map(([x, y]) => `${x.toFixed(0)} ${y.toFixed(1)}`).join('L')
+
 export const jalurGaris = (g: GarisAngin) => 'M' + g.titik.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')

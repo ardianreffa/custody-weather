@@ -65,7 +65,12 @@ describe('visual di fork lokal', { timeout: 300_000 }, () => {
     // spanduk simulasi dan panel simulasi tetap ada
     expect(screen.getByTestId('spanduk-simulasi')).toBeTruthy()
     expect(screen.getByTestId('panel-simulasi')).toBeTruthy()
-    expect(screen.getByTestId('nav-simulasi')).toBeTruthy()
+    // tanda simulasi yang selalu terlihat: spanduk ikut menempel bersama kepala halaman (dulu cap di baris menu)
+    expect(within(screen.getByTestId('atas-lengket')).getByTestId('spanduk-simulasi').textContent).toMatch(/SIMULATION \/ LOCAL FORK/)
+    expect(within(screen.getByTestId('atas-lengket')).getByTestId('navigasi')).toBeTruthy()
+    // garis angin latar hanya ada satu, di halaman pembuka
+    expect(screen.getAllByTestId('latar-angin')).toHaveLength(1)
+    expect(screen.getByTestId('latar-angin').closest('.pembuka')).toBeTruthy()
 
     const r = await klien.readContract({ address: JARINGAN.indeks!, abi: indeksAbi, functionName: 'ringkasan' })
     expect(screen.getByTestId('barometer-skor').textContent).toBe(String(r[0]))

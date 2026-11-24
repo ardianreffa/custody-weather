@@ -22,6 +22,7 @@ import { LampuSirene } from '../src/komponen/LampuSirene'
 import { RiwayatSkor } from '../src/komponen/RiwayatSkor'
 import { CaraKerja } from '../src/komponen/CaraKerja'
 import { Navigasi } from '../src/komponen/Navigasi'
+import { SpandukSimulasi } from '../src/komponen/Kepala'
 import { PapanCuaca } from '../src/komponen/PapanCuaca'
 import { en } from '../src/teks/en'
 import { id } from '../src/teks/id'
@@ -412,7 +413,9 @@ describe('5. cara kerja (3 langkah)', () => {
 
 // ===================================================================================================
 describe('6. navigasi tiga bagian', () => {
-  it('tiga tautan pagar biasa (situs tetap statis) dan tanda SIMULATION di fork', () => {
+  // Sejak sesi poles 4, tanda SIMULATION tidak lagi berupa cap di baris menu: spanduk tinta di atas kepala ikut
+  // menempel (diuji di test/kepala.test.tsx dan test/visual-fork.test.tsx).
+  it('tiga tautan pagar biasa (situs tetap statis); tanda SIMULATION ada di spanduk, bukan di baris menu', () => {
     render(bungkus(<Navigasi />))
     const nav = screen.getByTestId('navigasi')
     expect(within(nav).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
@@ -420,7 +423,10 @@ describe('6. navigasi tiga bagian', () => {
       ['Your position', '#posisi'],
       ['About', '#tentang'],
     ])
-    expect(screen.getByTestId('nav-simulasi').textContent).toBe('SIMULATION / LOCAL FORK')
+    expect(screen.queryByTestId('nav-simulasi')).toBeNull()
+    cleanup()
+    render(bungkus(<SpandukSimulasi />))
+    expect(screen.getByTestId('spanduk-simulasi').textContent).toMatch(/^SIMULATION \/ LOCAL FORK\./)
   })
 })
 

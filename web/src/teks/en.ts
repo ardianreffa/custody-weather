@@ -450,3 +450,11 @@ type Lebarkan<T> = T extends string
 
 /** Bentuk teks untuk semua bahasa: kunci sama persis dengan bahasa Inggris. */
 export type Teks = Lebarkan<typeof en>
+
+/**
+ * Pendaftaran bahasa. SETIAP berkas di folder ini mengekspor `bahasa` seperti di bawah, dan otomatis muncul di menu
+ * bahasa (lihat src/lib/bahasa.tsx): `kode` = kode bahasa (dipakai juga sebagai atribut lang), `nama` = nama bahasa
+ * DALAM BAHASANYA SENDIRI. Bahasa yang kuncinya tidak lengkap tidak ditampilkan. Jangan menambah terjemahan mesin.
+ */
+export type InfoBahasa = { kode: string; nama: string; teks: Teks }
+export const bahasa: InfoBahasa = { kode: 'en', nama: 'English', teks: en }

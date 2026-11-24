@@ -57,6 +57,12 @@ describe('mode MAINNET', () => {
     await muatAplikasi()
     expect(screen.getByText(/not deployed on this network yet/)).toBeTruthy()
     tanpaJejakSimulasi()
+    // kepala halaman yang menempel tetap ada di mainnet, TANPA spanduk simulasi di dalamnya
+    const lengket = screen.getByTestId('atas-lengket')
+    expect(lengket.querySelector('[data-testid="kepala"]')).toBeTruthy()
+    expect(lengket.querySelector('[data-testid="spanduk-simulasi"]')).toBeNull()
+    expect(lengket.firstElementChild).toBe(screen.getByTestId('kepala'))
+    expect(screen.getByTestId('logo-teks').textContent).toBe('CustodyWeather')
   })
 
   it('walaupun papan cuaca tampil penuh (data dibaca dari fork), panel simulasi TETAP tidak ada', async (ctx) => {

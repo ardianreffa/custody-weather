@@ -86,6 +86,47 @@ if (arahkan) {
   process.exit(0)
 }
 
+// --menu-bahasa → satu tangkapan halaman pembuka (terang, desktop) dengan menu bahasa terbuka, lalu selesai.
+if (process.argv.includes('--menu-bahasa')) {
+  const { ctx, page } = await halamanBaru('terang', 'desktop')
+  await page.getByTestId('tombol-bahasa').click()
+  await page.getByTestId('daftar-bahasa').waitFor()
+  const berkas = join(folder, `${keadaan}-terang-menu-bahasa.png`)
+  await page.screenshot({ path: berkas })
+  console.log(berkas, '| pilihan:', (await page.getByTestId('daftar-bahasa').innerText()).replace(/\n/g, ' / '))
+  await ctx.close()
+  await browser.close()
+  process.exit(0)
+}
+
+// --gulir=saham → satu tangkapan (terang, desktop) setelah digulir ke bagian itu, dan MENGUKUR apakah bagian yang
+// menempel benar-benar masih di tepi atas layar (bukti kepala halaman tetap menempel).
+const gulir = process.argv.find((a) => a.startsWith('--gulir='))?.slice(8)
+if (gulir) {
+  if (!/^[a-z-]+$/.test(gulir)) throw new Error(`Nama bagian tidak dikenali: ${gulir}`)
+  for (const layar of ['desktop', 'ponsel']) {
+    const { ctx, page } = await halamanBaru('terang', layar)
+    await page.evaluate((id) => document.getElementById(id).scrollIntoView(), gulir)
+    await page.waitForTimeout(500)
+    const ukur = await page.evaluate((id) => {
+      const k = document.querySelector('[data-testid="atas-lengket"]').getBoundingClientRect()
+      return {
+        gulirY: Math.round(window.scrollY),
+        atasKepala: Math.round(k.top),
+        tinggiMenempel: Math.round(k.height),
+        atasBagian: Math.round(document.getElementById(id).getBoundingClientRect().top),
+        spanduk: !!document.querySelector('[data-testid="atas-lengket"] [data-testid="spanduk-simulasi"]'),
+      }
+    }, gulir)
+    const berkas = join(folder, `${keadaan}-terang-gulir-${gulir}-${layar}.png`)
+    await page.screenshot({ path: berkas })
+    console.log(berkas, JSON.stringify(ukur), ukur.atasKepala === 0 && ukur.gulirY > 300 ? '→ MENEMPEL' : '→ TIDAK MENEMPEL')
+    await ctx.close()
+  }
+  await browser.close()
+  process.exit(0)
+}
+
 for (const tema of ['terang', 'gelap']) {
   {
     const { ctx, page } = await halamanBaru(tema, 'desktop')

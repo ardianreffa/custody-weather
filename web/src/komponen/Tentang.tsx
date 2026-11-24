@@ -60,6 +60,10 @@ export function Tentang() {
           </li>
         ))}
       </ul>
+      {/* Versi kontrak: dulu di kepala halaman, sekarang di sini dan di kaki halaman. */}
+      <p className="catatan mono" data-testid="versi-kontrak">
+        {t.versi}
+      </p>
     </section>
   )
 }
