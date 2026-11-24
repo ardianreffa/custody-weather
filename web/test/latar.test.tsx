@@ -154,7 +154,9 @@ describe('B. blok jingga dan kartu catatan di "About"', () => {
     expect(latar).toMatch(/bottom:\s*0/)
     // jarak bawah pita = sisa jingga di bawah kartu "Full documents" (permintaan: kira-kira 4–5 rem)
     expect(aturan('.pita-jingga')).toMatch(/padding:\s*5rem 0 4\.5rem/)
-    expect(berapaKali('pita-belah')).toBe(0)
+    // tidak ada lagi aturan gaya untuk pita belah (kata itu hanya tersisa di catatan Hallmark di awal berkas)
+    expect(berapaKali('.pita-belah')).toBe(0)
+    expect(gaya).not.toMatch(/var\(--jingga-merek\) 50%/)
     // bagian About sendiri tidak menambah jarak, jadi kertas mulai tepat di akhir pita
     expect(aturan('#tentang')).toMatch(/padding:\s*0;/)
     // judul "About" = tinta khusus di atas jingga
