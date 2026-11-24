@@ -1,0 +1,48 @@
+# Pekerjaan tahap akhir (BELUM dikerjakan)
+
+Dicatat 24 November 2026, setelah sesi 2 tampilan web digabung ke `main`.
+Semua aturan kerja tetap berlaku: kontrak dikunci (`v1-dikunci`, folder `src/` tidak diubah), tidak ada deploy atau transaksi sungguhan tanpa keputusan pemilik, file ditulis dengan Write/Edit, nama fungsi/paket/alamat hanya dari sumber resmi (kalau tidak bisa dipastikan, tulis "belum dipastikan").
+
+## 1. Klaim tentang Base Account yang BELUM dipastikan
+
+Teks di layar sekarang memuat dua klaim yang belum dipastikan dari sumber resmi untuk mainnet:
+
+| Klaim | Tempat (kunci teks di `src/teks/en.ts` dan `id.ts`) |
+|---|---|
+| Base Account mendukung paket atomik (dipakai sebagai contoh) | `wallet.baseAccountCatatan`, `setor.ditolakAtomik` ("such as Base Account") |
+| Paket yang gagal di Base Account tetap membayar gas | `setor.catatanR4` ("for example Base Account") |
+
+Yang harus dilakukan: pastikan keduanya dari dokumentasi resmi (docs.base.org / dokumentasi Base Account / CDP). Kalau tidak bisa dipastikan, ubah kalimatnya supaya tidak mengklaim (misalnya "a wallet that reports atomic batch support"). Ubah versi Inggris dan Indonesia bersamaan, lalu sesuaikan ujinya.
+
+Catatan: klaim gas pada paket gagal berasal dari temuan audit R-4 (`audit-independen.md`), yang diuji lewat EntryPoint dengan kunci uji, bukan dengan Base Account sungguhan.
+
+## 2. Simulasi paket di RPC Base mainnet
+
+Pastikan apakah RPC Base mainnet (`https://mainnet.base.org`) mendukung `eth_simulateV1`, yang dipakai `simulateCalls` dari viem di `src/lib/setor.ts`. Di fork lokal (anvil 1.10) berjalan. Kalau tidak didukung, layar sekarang menampilkan catatan dan melewati langkah itu. Catat hasilnya di `web/README.md` dan `rancangan-tampilan.md` Bagian 8.
+
+## 3. Bagian cerita di situs
+
+- **"Under the hood":** cara kerja indeks dan pintu, dengan tautan Basescan ke kedua kontrak dan ke kontrak pihak lain yang dibaca.
+- **"Fair questions":** pertanyaan jujur yang mungkin diajukan juri atau pengguna, misalnya "kenapa tidak diaudit pihak luar?", "apa yang terjadi kalau sumber data mati?", dan "siapa yang memanggil update()?". Setiap jawaban berpasangan Inggris/Indonesia.
+- **"Proof":** transaksi nyata di Basescan.
+
+Catatan: "Proof" dan tautan Basescan butuh kontrak yang sudah dipasang di mainnet. Itu **keputusan terpisah dari pemilik** (`rancangan-tampilan.md` Bagian 7, nomor 6) dan saat ini dilarang aturan.
+
+## 4. Poles tampilan dengan skill Hallmark
+
+Sumber: `github.com/Nutlope/hallmark`. Isi dan cara pakainya belum dibaca, jadi **belum dipastikan**.
+
+- Kerjakan di **cabang terpisah**.
+- Audit dulu, dan laporkan hasilnya sebelum mengubah apa pun.
+- Pakai mode custom bertema cuaca (warna, huruf, dan logo yang sudah ada di `web/README.md` sebagai titik awal).
+- **Semua uji wajib lulus** (uji web dan uji kontrak).
+- **Elemen kejujuran tetap ada:**
+  - spanduk simulasi;
+  - jumlah data pool lemah di samping status;
+  - tampilan khusus "Cerah dengan pool lemah";
+  - skor dan jumlah saham bermasalah selalu terlihat;
+  - "Not financial advice" dan pernyataan tidak berafiliasi di kaki halaman;
+  - kalimat "Passing the gate is not a guarantee of safety";
+  - peringatan bahwa penarikan bisa gagal;
+  - status selalu ditulis dengan teks dan ikon, bukan hanya warna;
+  - tidak memakai logo pihak lain dan tidak memakai kata terlarang.
