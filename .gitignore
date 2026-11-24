@@ -1,0 +1,4 @@
+# hasil kompilasi dan cache Foundry (bisa dibuat ulang dengan `forge build`)
+out/
+cache/
+.DS_Store
