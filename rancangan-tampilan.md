@@ -330,3 +330,14 @@ Aku berhenti di sini dan menunggu persetujuanmu sebelum membangun apa pun.
 ### Perkiraan biaya "Update now"
 
 Di fork, harga gas (±1 gwei) jauh di atas Base, sehingga perkiraan ±$16 menyesatkan. Di mode fork perkiraan itu sekarang diberi label "tidak mewakili Base", dan di sebelahnya ditampilkan hasil ukur untuk mainnet: ±$0,10 per update, ±$4,60 per hari bursa (sumber: `rancangan-indeks.md` Bagian 5 "Biaya").
+
+---
+
+## 9. Sesi visual (24 November 2026, cabang `sesi-visual`)
+
+Tujuan: indeks bisa dipahami dalam 10 detik. Setiap gambar hanya memperlihatkan data kontrak. Rinciannya ada di `web/README.md` ("Visual yang menjelaskan").
+
+- **Susunan baru:** tiga kelompok (Weather / Your position / About) dengan navigasi lengket. **Ini mengubah Bagian 1 Layar 2:** cuaca dompet tidak lagi berdampingan dengan kartu status, melainkan pindah ke kelompok "Your position" bersama setor dan tarik. Kotak ringkas di dekat tombol setor (status, skor, saham bermasalah, pool lemah) tetap ada.
+- **Barometer, lampu, batang selisih, riwayat, cara kerja:** lihat `web/README.md`. Riwayat dibaca dari event `IndeksDiperbarui` dan `SiagaBerubah`; tidak ada data yang dikarang.
+- Baris "Toward alert" / "Toward all-clear" di deretan angka diganti lampu (hitungan tetap tertulis).
+- **Belum dipastikan:** pembacaan riwayat di RPC publik Base mainnet (batas rentang `eth_getLogs`).

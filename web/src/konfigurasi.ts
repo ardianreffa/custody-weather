@@ -32,6 +32,9 @@ export type Jaringan = {
   /** Kontrak kita. null = belum dipasang di jaringan ini. */
   indeks: Address | null
   pintu: Address | null
+  /** Blok tempat IndeksCuaca dipasang: riwayat skor dibaca dari event mulai blok ini. null = belum diketahui
+   *  (riwayat tidak ditampilkan, dan layar mengatakannya). */
+  blokAwalLog: bigint | null
   /** Kontrak pihak lain (sumber: aave-address-book src/AaveV4Base.sol; USDC dari docs.base.org). */
   usdc: Address
   mag7Spoke: Address
@@ -60,6 +63,9 @@ export const DAFTAR_JARINGAN: Record<NamaJaringan, Jaringan> = {
     // Alamat pasti yang dihasilkan web/scripts/fork-lokal.sh (skrip itu memeriksa kecocokannya).
     indeks: '0xe7043B8095D51285734643E7a7811aDE60eF5F1D',
     pintu: '0xEf4157E2F714616e49109928e18De834079f0Fc5',
+    // fork-lokal.sh mematok fork di blok 61.620.000 dan memasang kontrak di blok sesudahnya. Membaca mulai
+    // blok berikutnya juga mencegah anvil meneruskan permintaan log ke RPC Base sungguhan.
+    blokAwalLog: 61_620_001n,
   },
   'base-mainnet': {
     ...ALAMAT_BERSAMA,
@@ -69,6 +75,9 @@ export const DAFTAR_JARINGAN: Record<NamaJaringan, Jaringan> = {
     penjelajah: 'https://basescan.org',
     indeks: null, // BELUM DIPASANG. Pemasangan ke mainnet belum diizinkan.
     pintu: null, // BELUM DIPASANG.
+    // Isi dengan nomor blok pemasangan IndeksCuaca. BELUM DIPASTIKAN: berapa rentang blok yang boleh diminta
+    // sekaligus dari RPC publik Base (eth_getLogs); mungkin perlu dibaca bertahap.
+    blokAwalLog: null,
   },
 }
 

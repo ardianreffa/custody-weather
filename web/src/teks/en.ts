@@ -313,6 +313,96 @@ export const en = {
     alamat: 'Contract addresses',
     alamatFork: '(local fork)',
   },
+
+  navigasi: {
+    label: 'Page sections',
+    cuaca: 'Weather',
+    posisi: 'Your position',
+    tentang: 'About',
+  },
+
+  barometer: {
+    judul: 'Score gauge',
+    aria: (skor: number) => `Score ${skor} out of 100. Caution starts at 25. The alert line is at 50.`,
+    ariaTidakMenilai: (skor: number) =>
+      `The index is not judging right now. The last score, ${skor}, is not a current reading.`,
+    waspada: 'Caution',
+    siaga: 'Alert line',
+    skorKini: 'score now',
+    tidakMenilai: 'Not judging now',
+    skorLama: (skor: number) => `Last score ${skor} is not a current reading.`,
+    catatan:
+      'A score of 50 alone does not switch the siren on. It needs 4 updates in a row at 50 or more, with at least 5 stocks showing a warning sign.',
+    statusBerubah: (dari: string, ke: string) => `Status changed: ${dari} → ${ke}`,
+  },
+
+  lampu: {
+    penjelasanSiaga:
+      'One lamp per update in a row with a score of 50 or more and at least 5 stocks with a warning sign. 4 lamps switch the siren ON.',
+    penjelasanPadam: 'One lamp per clearly normal update in a row. 4 lamps switch the siren off.',
+    beku: 'Frozen, up to 2 hours',
+    bekuRinci: (sampai: string) =>
+      `The last update could not be judged (market closed, too few stocks counted, or the result depends on weak pool readings). The count is held, not reset, until ${sampai} at the latest.`,
+    tidakDinilai: 'The last update could not be judged. No lamp was added.',
+    diulangPadam: 'The last update could not be judged, so the all-clear count restarted from zero.',
+    akanDiulang: 'More than 2 hours since the last judged update: the count restarts from zero at the next update.',
+  },
+
+  batang: {
+    judul: 'Pool price vs reference price',
+    intro:
+      'Each bar shows how far the pool price is from the reference price. The dashed line is −3%, the contract’s threshold. A red bar means the contract itself flagged the stock as discounted.',
+    garis: '−3%',
+    murahKontrak: 'discounted (contract flag)',
+    tidakMurah: 'not discounted',
+    tanpaBatang: 'no bar: not counted, or weak pool reading',
+    tidakDihitung: 'Not counted by the contract (reference price too old, or pause status unreadable).',
+    poolLemah: 'Weak pool reading (pool price invalid or pool too thin). Counted as “not discounted”.',
+    tanpaHarga: 'No difference: one of the two prices is missing.',
+    terpotong: 'beyond scale',
+    skala: 'Scale: −6% to +6%. The number always shows the full value.',
+  },
+
+  riwayat: {
+    judul: 'Score history',
+    intro: (n: number) =>
+      `The last ${n === 1 ? 'update' : `${n} updates`}, read from the contract’s own events (IndeksDiperbarui and SiagaBerubah).`,
+    memuat: 'Reading the history from the blockchain…',
+    gagal: 'Could not read the history from this network.',
+    tidakTersedia: 'History is not available: the contract’s start block is not configured for this network.',
+    kosong: 'No updates recorded yet.',
+    satu: 'Only one update so far. The line appears from the second update.',
+    akhirPekan: 'weekend',
+    tanpaUpdate: 'no update for over 2 hours',
+    tidakDiketahui: 'Unknown (not judging)',
+    siagaNyala: 'Alert ON',
+    siagaPadam: 'Alert off',
+    legendaCelah:
+      'Hatched = no current reading (weekend, missing updates, or status Unknown). The line is broken there on purpose.',
+    legendaPenanda: 'Vertical marker = the alert switch changed at that update.',
+    aria: (n: number) =>
+      `Line chart of the score over the last ${n} updates, with bands at 25 and 50. The full data is in the table below.`,
+    tabel: 'Show as a table',
+    kolomNomor: 'Update #',
+    kolomWaktu: 'Time (UTC)',
+    kolomSkor: 'Score',
+    kolomStatus: 'Status',
+    kolomSakelar: 'Alert switch',
+    celahBaris: (jam: string) => `gap of ${jam} h`,
+  },
+
+  caraKerja: {
+    judul: 'How it works',
+    langkah1Judul: 'Weather station: 10 instruments',
+    langkah1Teks:
+      'One instrument per stock token. At each update (at most every 30 minutes) it compares the pool price with the reference price (3% cheaper or more = warning sign) and checks whether the token is paused. Score = stocks with a warning sign ÷ stocks counted.',
+    langkah2Judul: 'Siren: 4 updates in a row',
+    langkah2Teks:
+      'The siren switches ON after 4 updates in a row (about 2 hours) with a score of 50 or more and at least 5 stocks with a warning sign. It switches off only after 4 clearly normal updates in a row.',
+    langkah3Judul: 'Gatekeeper: “I understand the risk”',
+    langkah3Teks:
+      'While the siren is ON, the deposit gate only lets through wallets that recorded “I understand the risk” (active after 60 seconds, valid for 24 hours). The gate never holds funds. Passing it is not a guarantee of safety.',
+  },
 } as const
 
 type Lebarkan<T> = T extends string

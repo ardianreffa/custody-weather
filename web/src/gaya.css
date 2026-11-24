@@ -934,9 +934,668 @@ button[aria-pressed='true'] {
   font-weight: 700;
 }
 
+/* =====================================================================================
+   SESI VISUAL: navigasi, tiga kelompok, barometer, lampu, batang selisih, riwayat, cara kerja.
+   Setiap visual punya padanan teks; warna tidak pernah jadi satu-satunya tanda (bentuk, arsir, tulisan).
+   ===================================================================================== */
+
+/* ---------- navigasi lengket + tiga kelompok ---------- */
+.navigasi {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+  background: var(--latar);
+  border-bottom: 1px solid var(--garis);
+}
+
+.navigasi ul {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.navigasi a {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--teks);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navigasi a:hover {
+  border-color: var(--garis);
+}
+
+.navigasi a[aria-current] {
+  border-color: var(--aksen);
+  color: var(--aksen);
+  font-weight: 800;
+}
+
+.nav-simulasi {
+  font-size: var(--ukuran-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--simulasi);
+  color: var(--simulasi-teks);
+}
+
+.kelompok {
+  scroll-margin-top: 4.5rem;
+  margin-top: 2.5rem;
+}
+
+.judul-kelompok {
+  font-size: var(--ukuran-judul);
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--teks);
+}
+
+.kelompok > .judul-kelompok + section > .label-bagian:first-child,
+.kelompok > .judul-kelompok + .papan > .label-bagian:first-child {
+  margin-top: 1rem;
+}
+
+#kelemahan,
+#cara-kerja {
+  scroll-margin-top: 4.5rem;
+}
+
+/* kartu status: perubahan status terasa (sekali, singkat) */
+.status-berubah {
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+  min-height: 0;
+}
+
+.status-berubah:empty {
+  display: none;
+}
+
+.baru-berubah {
+  animation: sorot-status 1.6s ease-out 1;
+}
+
+@keyframes sorot-status {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--teks) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+/* ---------- instrumen: barometer | lampu ---------- */
+.instrumen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.barometer,
+.lampu-sirene {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  background: var(--kartu);
+}
+
+.barometer svg {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.baro-zona {
+  fill: none;
+  stroke-width: 14;
+}
+
+.zona-cerah {
+  stroke: color-mix(in srgb, var(--cerah) 40%, var(--kartu));
+}
+
+.zona-waspada {
+  stroke: color-mix(in srgb, var(--waspada) 45%, var(--kartu));
+}
+
+.zona-siaga {
+  stroke: color-mix(in srgb, var(--siaga) 45%, var(--kartu));
+}
+
+.baro-skala {
+  stroke: var(--redup);
+  stroke-width: 1;
+}
+
+.baro-batas {
+  stroke: var(--teks);
+  stroke-width: 2.5;
+}
+
+.baro-label {
+  font-family: var(--huruf-teks);
+  font-size: 11px;
+  font-weight: 700;
+  fill: currentColor;
+}
+
+.baro-label.kuning {
+  fill: var(--waspada);
+}
+
+.baro-label.merah {
+  fill: var(--siaga);
+}
+
+.baro-ujung {
+  font-family: var(--huruf-mono);
+  font-size: 10px;
+  fill: var(--redup);
+}
+
+.baro-jarum line {
+  stroke: var(--teks);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.baro-poros {
+  fill: var(--teks);
+}
+
+/* Unknown: jarum redup dan putus-putus, supaya skor lama tidak tampak sebagai bacaan yang berlaku */
+.barometer.tidak-menilai .baro-jarum {
+  opacity: 0.35;
+}
+
+.barometer.tidak-menilai .baro-jarum line {
+  stroke-dasharray: 5 5;
+}
+
+.barometer.tidak-menilai .baro-zona {
+  opacity: 0.45;
+}
+
+.barometer figcaption {
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+.baro-angka {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.baro-tidak-menilai {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border: 2px dotted var(--abu);
+  border-radius: 999px;
+}
+
+.baro-catatan {
+  display: block;
+  margin-top: 0.35rem;
+  text-align: left;
+}
+
+/* ---------- lampu menuju sirene ---------- */
+.lampu-judul {
+  margin: 0 0 0.6rem;
+}
+
+.deret-lampu {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.lampu {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--redup);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lampu-nomor {
+  font-family: var(--huruf-mono);
+  font-size: 0.8rem;
+  color: var(--redup);
+}
+
+/* menyala: penuh + titik tengah putih (bentuk berbeda, bukan hanya warna) */
+.arah-siaga .lampu.nyala {
+  background: var(--siaga);
+  border-color: var(--siaga);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--siaga) 25%, transparent);
+}
+
+.arah-padam .lampu.nyala {
+  background: var(--cerah);
+  border-color: var(--cerah);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cerah) 25%, transparent);
+}
+
+.lampu.nyala .lampu-nomor {
+  color: var(--kartu);
+  font-weight: 800;
+}
+
+/* dibekukan: bingkai putus-putus, lampu yang menyala diarsir */
+.lampu-sirene.beku .lampu {
+  border-style: dashed;
+}
+
+.lampu-sirene.beku .lampu.nyala {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--kartu) 55%, transparent) 4px 8px);
+}
+
+.lampu-penjelasan {
+  margin: 0.6rem 0 0;
+}
+
+.lampu-beku {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  margin: 0.5rem 0 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px dashed var(--abu);
+  border-radius: 10px;
+  font-size: var(--ukuran-kecil);
+}
+
+.ikon-jam {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+/* ---------- legenda bersama ---------- */
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+  font-size: var(--ukuran-kecil);
+}
+
+.legenda li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.contoh {
+  display: inline-block;
+  width: 1.6rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  flex: none;
+}
+
+.contoh-murah {
+  background: var(--siaga);
+  background-image: radial-gradient(color-mix(in srgb, var(--kartu) 70%, transparent) 1px, transparent 1.5px);
+  background-size: 5px 5px;
+}
+
+.contoh-biasa {
+  background: var(--aksen);
+}
+
+.contoh-arsir {
+  border: 1px solid var(--abu);
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--abu) 3px 4px);
+}
+
+.contoh-penanda {
+  width: 0.2rem;
+  height: 1rem;
+  background: var(--siaga);
+}
+
+/* ---------- batang selisih ---------- */
+.daftar-batang {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--kartu);
+}
+
+.baris-batang {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 15rem);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.baris-batang:last-child {
+  border-bottom: none;
+}
+
+.batang-saham {
+  font-weight: 700;
+}
+
+.batang-jalur,
+.skala-jalur {
+  position: relative;
+  height: 1.35rem;
+}
+
+.batang-jalur {
+  background: color-mix(in srgb, var(--garis) 45%, transparent);
+  border-radius: 4px;
+}
+
+.batang-nol {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  border-left: 2px solid var(--redup);
+}
+
+.batang-garis-murah {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border-left: 2px dashed var(--siaga);
+}
+
+.batang-isi {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  background: var(--aksen);
+  border-radius: 3px;
+}
+
+/* "murah" menurut kontrak: merah + pola titik (bentuk tambahan selain warna) */
+.batang-isi.murah {
+  background-color: var(--siaga);
+  background-image: radial-gradient(color-mix(in srgb, var(--kartu) 70%, transparent) 1px, transparent 1.5px);
+  background-size: 5px 5px;
+}
+
+.batang-isi.terpotong {
+  border-radius: 0;
+}
+
+/* tanpa batang: jalur diarsir */
+.jenis-tidak-dihitung .batang-jalur,
+.jenis-pool-lemah .batang-jalur,
+.jenis-tanpa-harga .batang-jalur {
+  background: none;
+  border: 1px dashed var(--abu);
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--abu) 45%, transparent) 5px 6.5px);
+}
+
+.batang-nilai {
+  font-size: 0.9rem;
+}
+
+.baris-skala {
+  padding: 0 0 0.1rem;
+}
+
+.skala-label {
+  position: absolute;
+  top: 0.1rem;
+  transform: translateX(-50%);
+  font-family: var(--huruf-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--redup);
+}
+
+.skala-label.merah {
+  color: var(--siaga);
+}
+
+/* ---------- riwayat skor ---------- */
+.bingkai-grafik {
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--kartu);
+  padding: 0.5rem;
+}
+
+.grafik-riwayat {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pita-waspada {
+  fill: color-mix(in srgb, var(--waspada) 12%, transparent);
+}
+
+.pita-siaga {
+  fill: color-mix(in srgb, var(--siaga) 10%, transparent);
+}
+
+.garis-pita {
+  stroke: var(--redup);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.garis-sumbu {
+  stroke: var(--garis);
+  stroke-width: 1;
+}
+
+.label-sumbu {
+  font-family: var(--huruf-mono);
+  font-size: 11px;
+  fill: var(--redup);
+}
+
+.arsir-latar {
+  fill: color-mix(in srgb, var(--abu) 8%, transparent);
+}
+
+.arsir-garis {
+  stroke: color-mix(in srgb, var(--abu) 55%, transparent);
+  stroke-width: 1.5;
+}
+
+.garis-skor {
+  fill: none;
+  stroke: var(--teks);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.titik-skor {
+  fill: var(--kartu);
+  stroke: var(--teks);
+  stroke-width: 2;
+}
+
+.titik-skor.status-Siaga {
+  fill: var(--siaga);
+  stroke: var(--siaga);
+}
+
+.titik-skor.status-Waspada {
+  fill: var(--waspada);
+  stroke: var(--waspada);
+}
+
+.penanda line {
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+
+.penanda-nyala line,
+.penanda-nyala path {
+  stroke: var(--siaga);
+  fill: var(--siaga);
+}
+
+.penanda-padam line,
+.penanda-padam path {
+  stroke: var(--cerah);
+  fill: var(--cerah);
+}
+
+.label-penanda {
+  font-family: var(--huruf-teks);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--teks);
+}
+
+.tabel-riwayat {
+  margin-top: 0.5rem;
+}
+
+.tabel-riwayat summary {
+  cursor: pointer;
+  color: var(--aksen);
+  font-weight: 600;
+}
+
+.baris-celah td,
+.baris-celah th {
+  color: var(--redup);
+  font-style: italic;
+}
+
+/* ---------- cara kerja: 3 langkah ---------- */
+.langkah-langkah {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  counter-reset: langkah;
+}
+
+.langkah {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  background: var(--kartu);
+}
+
+/* panah antar langkah (layar lebar) */
+.langkah:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -0.72rem;
+  top: 2.6rem;
+  font-weight: 800;
+  color: var(--redup);
+  background: var(--latar);
+  line-height: 1;
+}
+
+.langkah-gambar {
+  color: var(--teks);
+}
+
+.langkah-gambar svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.aksen-gambar {
+  stroke: var(--aksen);
+}
+
+.lampu-gambar {
+  stroke: var(--siaga);
+}
+
+.langkah-nomor {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  font-weight: 800;
+  color: var(--redup);
+}
+
+.langkah-teks {
+  font-size: 0.93rem;
+}
+
+/* ---------- "kurangi gerakan": semua gerak dimatikan ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (max-width: 860px) {
   .berdampingan {
     grid-template-columns: 1fr;
+  }
+  .instrumen {
+    grid-template-columns: 1fr;
+  }
+  .langkah-langkah {
+    grid-template-columns: 1fr;
+  }
+  .langkah:not(:last-child)::after {
+    content: '↓';
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -0.72rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .baris-batang {
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+  }
+  .batang-nilai {
+    grid-column: 2;
+  }
+  .baris-skala > span:last-child {
+    display: none;
   }
 }
 

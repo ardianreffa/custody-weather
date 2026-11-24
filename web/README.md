@@ -85,6 +85,36 @@ Sumber fungsi Aave: repo resmi `github.com/aave/aave-v4`, commit `4885a7a` (`ISp
 
 **Belum dipastikan:** apakah RPC Base mainnet (`mainnet.base.org`) menjawab simulasi paket (`eth_simulateV1`). Di fork lokal berjalan. Kalau tidak tersedia, langkah simulasi dilewati dengan catatan di layar, dan wallet tetap memeriksa paketnya.
 
+## Visual yang menjelaskan (sesi visual)
+
+Halaman dibagi tiga kelompok dengan navigasi lengket di atas: **Weather** (`#cuaca`), **Your position** (`#posisi`), **About** (`#tentang`). Hanya tautan pagar biasa; situs tetap statis dan `#/docs/...` tetap bekerja. Di fork, tanda SIMULATION ikut menempel di navigasi.
+
+| Visual | Data dari kontrak | File |
+|---|---|---|
+| Barometer skor 0–100, batas 25 dan 50 bertulisan. Unknown: jarum redup putus-putus + "Not judging now" | `ringkasan()` | `Barometer.tsx` |
+| Lampu "Toward alert" (4); saat sirene menyala diganti "Toward all-clear". Hitungan dibekukan: ikon jam + batas waktunya | `ringkasan()` + `waktuNilaiTerakhir()` | `LampuSirene.tsx` |
+| Batang selisih per saham dengan garis −3%. Merah = tanda `murah` kontrak. "Not counted" dan "pool lemah": tanpa batang, jalur diarsir + keterangan | `semuaRincian()` | `BatangSelisih.tsx` |
+| Riwayat skor (32 update terakhir), pita 25/50, penanda sakelar Siaga, celah berarsir untuk akhir pekan, jeda > 2 jam, dan status Unknown; tabel teks lengkap | event `IndeksDiperbarui` dan `SiagaBerubah` | `RiwayatSkor.tsx`, `lib/useRiwayat.ts` |
+| "How it works" 3 langkah bergambar | teks rancangan | `CaraKerja.tsx` |
+
+Perhitungan ada di `src/lib/visual.ts` (fungsi murni, diuji di `test/visual.test.tsx`; uji di fork: `test/visual-fork.test.tsx`).
+
+**Hitungan "dibekukan"** dikenali dari fungsi baca `waktuNilaiTerakhir()`: kalau lebih lama dari waktu update terakhir, update terakhir tidak bisa dinilai (aturan `_majukanHitungan` di kontrak).
+
+**Gerak:** jarum bergerak ke skor baru, lampu yang baru menyala menyala satu per satu, kartu status disorot sebentar saat status berubah (plus pengumuman untuk pembaca layar). Semua gerak mati kalau pengaturan "kurangi gerakan" aktif (diperiksa lewat `matchMedia`, ditambah aturan CSS `prefers-reduced-motion`).
+
+**Tangkapan layar** (`web/tangkapan/`, keadaan Clear dan Alert, terang dan gelap, desktop 1280 px dan ponsel 390 px):
+
+```bash
+cd web
+node scripts/tangkap-layar.mjs clear               # keadaan fork sekarang
+node scripts/tangkap-layar.mjs alert --buat-siaga  # klik "Create Alert state" di panel simulasi, lalu tangkap
+```
+
+Memakai `playwright` 1.65.0 (devDependency, versi pasti) dengan Chromium tanpa layar milik Playwright sendiri (`npx playwright install chromium-headless-shell`). Peramban ini bukan Chrome pengguna dan selalu mulai dengan profil kosong (tanpa ekstensi, login, atau wallet). Skrip membatalkan setiap permintaan yang bukan ke `127.0.0.1`/`localhost`, lalu melaporkan permintaan yang dibatalkan, galat konsol, dan apakah isi halaman meluber ke samping.
+
+**Belum dipastikan:** riwayat di mainnet. `blokAwalLog` mainnet masih `null` (kontrak belum dipasang), dan belum diketahui berapa rentang blok yang boleh diminta sekaligus dari RPC publik Base (`eth_getLogs`). Mungkin perlu dibaca bertahap. Sampai itu diatur, layar menulis "History is not available".
+
 ## Panel "Simulation controls" (KHUSUS fork lokal)
 
 Untuk latihan dan video demo. Tombol: majukan waktu 30 menit, majukan waktu 60 detik, panggil `update()`, buat keadaan Siaga, kembalikan ke keadaan awal.

@@ -1,14 +1,31 @@
+import { useEffect, useRef, useState } from 'react'
 import { useBahasa } from '../lib/bahasa'
-import { BATAS_UMUR_INDEKS, keadaanPasar, varianStatus, type Ringkasan } from '../lib/indeks'
+import { BATAS_UMUR_INDEKS, keadaanPasar, varianStatus, type NamaStatus, type Ringkasan } from '../lib/indeks'
+import { useKurangiGerak } from '../lib/visual'
 import { IkonCuaca } from './Ikon'
+import { Barometer } from './Barometer'
+import { LampuSirene } from './LampuSirene'
 
 /**
  * Pola F: (1) kiri atas = status cuaca besar + ikon, dengan jumlah data pool lemah TEPAT di sebelahnya;
- * (2) baris kedua = angka-angka kunci berderet. Warna tidak pernah jadi satu-satunya tanda: selalu ada
- * nama status (teks) dan ikon.
+ * (2) instrumen: barometer skor dan lampu menuju sirene; (3) angka-angka kunci berderet.
+ * Warna tidak pernah jadi satu-satunya tanda: selalu ada nama status (teks) dan ikon.
+ * `waktuNilaiTerakhir` (fungsi baca kontrak) dipakai lampu untuk tahu apakah hitungan sedang dibekukan.
  */
-export function PapanCuaca({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTutup: boolean; waktuBlok: number }) {
+export function PapanCuaca({
+  r,
+  bursaTutup,
+  waktuBlok,
+  waktuNilaiTerakhir = r.waktuUpdateTerakhir,
+}: {
+  r: Ringkasan
+  bursaTutup: boolean
+  waktuBlok: number
+  waktuNilaiTerakhir?: number
+}) {
   const { t } = useBahasa()
+  const kurangi = useKurangiGerak()
+  const berubah = useStatusBerubah(r.status)
   const varian = varianStatus(r)
   const pasar = keadaanPasar(r, bursaTutup)
   const umur = r.waktuUpdateTerakhir ? waktuBlok - r.waktuUpdateTerakhir : -1
@@ -27,7 +44,12 @@ export function PapanCuaca({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTu
         {t.papan.judul}
       </h2>
 
-      <div className={`kartu-status varian-${varian}`} data-testid="kartu-status" data-varian={varian}>
+      <div
+        className={`kartu-status varian-${varian} ${berubah && !kurangi ? 'baru-berubah' : ''}`}
+        data-testid="kartu-status"
+        data-varian={varian}
+        data-berubah={berubah ? `${berubah.dari}>${berubah.ke}` : undefined}
+      >
         <div className="baris-status">
           <span className="ikon-status">
             <IkonCuaca varian={varian} />
@@ -46,6 +68,15 @@ export function PapanCuaca({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTu
             {t.peringatanPoolLemah}
           </p>
         )}
+        {/* Perubahan status diumumkan untuk pembaca layar, dan tertulis sebentar di kartu. */}
+        <p className="status-berubah" aria-live="polite" data-testid="status-berubah">
+          {berubah ? t.barometer.statusBerubah(t.status[berubah.dari], t.status[berubah.ke]) : ''}
+        </p>
+      </div>
+
+      <div className="instrumen">
+        <Barometer r={r} />
+        <LampuSirene r={r} waktuNilaiTerakhir={waktuNilaiTerakhir} waktuBlok={waktuBlok} />
       </div>
 
       <dl className="angka">
@@ -82,18 +113,22 @@ export function PapanCuaca({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTu
             {r.siagaAktif ? t.papan.sakelarMenyala : t.papan.sakelarPadam}
           </dd>
         </div>
-        <div>
-          <dt>{t.papan.hitunganSiaga}</dt>
-          <dd>{t.papan.dariEmpat(r.hitunganSiaga)}</dd>
-        </div>
-        {r.siagaAktif && (
-          <div data-testid="hitungan-padam">
-            <dt>{t.papan.hitunganPadam}</dt>
-            <dd>{t.papan.dariEmpat(r.hitunganPadam)}</dd>
-          </div>
-        )}
       </dl>
       {r.siagaAktif && r.status === 'TidakDiketahui' && <p className="catatan">{t.papan.sakelarCatatan}</p>}
     </section>
   )
+}
+
+/** Status sebelumnya → status sekarang, selama 6 detik setelah berubah (bukan saat halaman pertama dimuat). */
+function useStatusBerubah(status: NamaStatus): { dari: NamaStatus; ke: NamaStatus } | null {
+  const sebelum = useRef(status)
+  const [berubah, setBerubah] = useState<{ dari: NamaStatus; ke: NamaStatus } | null>(null)
+  useEffect(() => {
+    if (sebelum.current === status) return
+    setBerubah({ dari: sebelum.current, ke: status })
+    sebelum.current = status
+    const id = setTimeout(() => setBerubah(null), 6000)
+    return () => clearTimeout(id)
+  }, [status])
+  return berubah
 }

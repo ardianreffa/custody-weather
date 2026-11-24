@@ -28,7 +28,13 @@ Pastikan apakah RPC Base mainnet (`https://mainnet.base.org`) mendukung `eth_sim
 
 Catatan: "Proof" dan tautan Basescan butuh kontrak yang sudah dipasang di mainnet. Itu **keputusan terpisah dari pemilik** (`rancangan-tampilan.md` Bagian 7, nomor 6) dan saat ini dilarang aturan.
 
+## 3b. Riwayat skor di mainnet (dari sesi visual)
+
+Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak dipasang, lalu pastikan batas rentang `eth_getLogs` di RPC publik Base. Kalau ada batas, baca event bertahap di `src/lib/useRiwayat.ts`.
+
 ## 4. Poles tampilan dengan skill Hallmark
+
+- Elemen visual dari sesi visual (barometer, lampu, batang, riwayat, cara kerja, navigasi) juga wajib dipertahankan, beserta padanan teksnya.
 
 Sumber: `github.com/Nutlope/hallmark`. Isi dan cara pakainya belum dibaca, jadi **belum dipastikan**.
 

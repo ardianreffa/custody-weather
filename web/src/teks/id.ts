@@ -313,4 +313,94 @@ export const id: Teks = {
     alamat: 'Alamat kontrak',
     alamatFork: '(fork lokal)',
   },
+
+  navigasi: {
+    label: 'Bagian halaman',
+    cuaca: 'Cuaca',
+    posisi: 'Posisi Anda',
+    tentang: 'Tentang',
+  },
+
+  barometer: {
+    judul: 'Barometer skor',
+    aria: (skor: number) => `Skor ${skor} dari 100. Waspada mulai 25. Garis Siaga di 50.`,
+    ariaTidakMenilai: (skor: number) =>
+      `Indeks sedang tidak menilai. Skor terakhir, ${skor}, bukan bacaan yang berlaku.`,
+    waspada: 'Waspada',
+    siaga: 'Garis Siaga',
+    skorKini: 'skor sekarang',
+    tidakMenilai: 'Sedang tidak menilai',
+    skorLama: (skor: number) => `Skor terakhir ${skor} bukan bacaan yang berlaku.`,
+    catatan:
+      'Skor 50 saja tidak menyalakan sirene. Perlu 4 update berturut-turut dengan skor 50 atau lebih, dan minimal 5 saham bertanda bahaya.',
+    statusBerubah: (dari: string, ke: string) => `Status berubah: ${dari} → ${ke}`,
+  },
+
+  lampu: {
+    penjelasanSiaga:
+      'Satu lampu untuk tiap update berturut-turut dengan skor 50 atau lebih dan minimal 5 saham bertanda bahaya. 4 lampu menyalakan sirene.',
+    penjelasanPadam: 'Satu lampu untuk tiap update berturut-turut yang jelas normal. 4 lampu memadamkan sirene.',
+    beku: 'Dibekukan, paling lama 2 jam',
+    bekuRinci: (sampai: string) =>
+      `Update terakhir tidak bisa dinilai (pasar tutup, saham yang dihitung terlalu sedikit, atau hasilnya bergantung pada data pool lemah). Hitungan ditahan, tidak diulang, paling lama sampai ${sampai}.`,
+    tidakDinilai: 'Update terakhir tidak bisa dinilai. Tidak ada lampu yang bertambah.',
+    diulangPadam: 'Update terakhir tidak bisa dinilai, jadi hitungan menuju padam diulang dari nol.',
+    akanDiulang: 'Sudah lebih dari 2 jam sejak update terakhir yang bisa dinilai: hitungan mulai dari nol di update berikutnya.',
+  },
+
+  batang: {
+    judul: 'Harga pool dibanding harga resmi',
+    intro:
+      'Tiap batang menunjukkan seberapa jauh harga pool dari harga resmi. Garis putus-putus adalah −3%, ambang kontrak. Batang merah berarti kontrak sendiri menandai saham itu "murah".',
+    garis: '−3%',
+    murahKontrak: 'murah (tanda dari kontrak)',
+    tidakMurah: 'tidak murah',
+    tanpaBatang: 'tanpa batang: tidak dihitung, atau data pool lemah',
+    tidakDihitung: 'Tidak dihitung kontrak (harga resmi terlalu lama, atau status jeda tidak terbaca).',
+    poolLemah: 'Data pool lemah (harga pool tidak sah atau pool terlalu dangkal). Dihitung sebagai "tidak murah".',
+    tanpaHarga: 'Tidak ada selisih: salah satu dari dua harga tidak ada.',
+    terpotong: 'di luar skala',
+    skala: 'Skala: −6% sampai +6%. Angkanya selalu nilai lengkap.',
+  },
+
+  riwayat: {
+    judul: 'Riwayat skor',
+    intro: (n: number) =>
+      `${n === 1 ? 'Update' : `${n} update`} terakhir, dibaca dari event kontrak sendiri (IndeksDiperbarui dan SiagaBerubah).`,
+    memuat: 'Membaca riwayat dari blockchain…',
+    gagal: 'Riwayat tidak bisa dibaca dari jaringan ini.',
+    tidakTersedia: 'Riwayat tidak tersedia: blok awal kontrak belum diatur untuk jaringan ini.',
+    kosong: 'Belum ada update yang tercatat.',
+    satu: 'Baru ada satu update. Garis muncul mulai update kedua.',
+    akhirPekan: 'akhir pekan',
+    tanpaUpdate: 'tidak ada update lebih dari 2 jam',
+    tidakDiketahui: 'Tidak diketahui (tidak menilai)',
+    siagaNyala: 'Siaga MENYALA',
+    siagaPadam: 'Siaga padam',
+    legendaCelah:
+      'Arsir = tidak ada bacaan yang berlaku (akhir pekan, update terlewat, atau status Tidak diketahui). Garisnya sengaja diputus di situ.',
+    legendaPenanda: 'Penanda tegak = sakelar Siaga berubah pada update itu.',
+    aria: (n: number) =>
+      `Grafik garis skor dari ${n} update terakhir, dengan pita 25 dan 50. Data lengkap ada di tabel di bawahnya.`,
+    tabel: 'Tampilkan sebagai tabel',
+    kolomNomor: 'Update ke-',
+    kolomWaktu: 'Waktu (UTC)',
+    kolomSkor: 'Skor',
+    kolomStatus: 'Status',
+    kolomSakelar: 'Sakelar Siaga',
+    celahBaris: (jam: string) => `celah ${jam} jam`,
+  },
+
+  caraKerja: {
+    judul: 'Cara kerja',
+    langkah1Judul: 'Stasiun cuaca: 10 alat ukur',
+    langkah1Teks:
+      'Satu alat ukur untuk tiap token saham. Di setiap update (paling sering tiap 30 menit) alat itu membandingkan harga pool dengan harga resmi (3% lebih murah atau lebih = tanda bahaya) dan memeriksa apakah tokennya dijeda. Skor = saham bertanda bahaya ÷ saham yang dihitung.',
+    langkah2Judul: 'Sirene: 4 update berturut-turut',
+    langkah2Teks:
+      'Sirene menyala setelah 4 update berturut-turut (sekitar 2 jam) dengan skor 50 atau lebih dan minimal 5 saham bertanda bahaya. Sirene hanya padam setelah 4 update berturut-turut yang jelas normal.',
+    langkah3Judul: 'Penjaga pintu: "saya paham risikonya"',
+    langkah3Teks:
+      'Selama sirene menyala, pintu setoran hanya meloloskan wallet yang sudah mencatat "saya paham risikonya" (aktif setelah 60 detik, berlaku 24 jam). Pintu tidak pernah memegang dana. Lolos pintu bukan jaminan aman.',
+  },
 }

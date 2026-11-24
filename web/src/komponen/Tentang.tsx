@@ -1,6 +1,7 @@
 import { useBahasa } from '../lib/bahasa'
 import { RUTE_DOKUMEN } from '../lib/rute'
 import { JARINGAN } from '../konfigurasi'
+import { CaraKerja } from './CaraKerja'
 
 /** Dokumen lengkap untuk juri (terjemahan bahasa Inggris yang setia), ditampilkan sebagai halaman di dalam situs
  *  (src/dokumen/*.md, lihat HalamanDokumen.tsx), bukan file .md mentah. */
@@ -15,10 +16,12 @@ export function Tentang() {
     ['Aave V4 Mag-7 Spoke', JARINGAN.mag7Spoke],
   ] as const
   return (
-    <section id="tentang" aria-labelledby="judul-tentang">
-      <h2 id="judul-tentang" className="label-bagian">
-        {t.tentang.judul}
+    <section id="tentang" className="kelompok" aria-labelledby="judul-kelompok-tentang" data-testid="kelompok-tentang">
+      <h2 id="judul-kelompok-tentang" className="judul-kelompok">
+        {t.navigasi.tentang}
       </h2>
+      <CaraKerja />
+      <h3 id="judul-tentang">{t.tentang.judul}</h3>
       <p className="teks-baca">{t.tentang.caraKerja}</p>
       <h3 id="kelemahan">{t.tentang.kelemahanJudul}</h3>
       <ul className="teks-baca" data-testid="daftar-kelemahan">

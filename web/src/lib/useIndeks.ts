@@ -8,9 +8,19 @@ export type DataIndeks =
   | { keadaan: 'belum-dipasang' }
   | { keadaan: 'memuat' }
   | { keadaan: 'gagal'; pesan: string }
-  | { keadaan: 'siap'; ringkasan: Ringkasan; rincian: Rincian[]; bursaTutup: boolean; waktuBlok: number }
+  | {
+      keadaan: 'siap'
+      ringkasan: Ringkasan
+      rincian: Rincian[]
+      bursaTutup: boolean
+      waktuBlok: number
+      /** waktuNilaiTerakhir(): update terakhir yang BISA DINILAI. Lebih lama dari waktu update terakhir =
+       *  update terakhir tidak bisa dinilai (hitungan menuju Siaga dibekukan). */
+      waktuNilaiTerakhir: number
+    }
 
-/** Membaca IndeksCuaca: ringkasan(), semuaRincian(), dan bursaTutup(waktu blok terbaru). Diperbarui tiap blok. */
+/** Membaca IndeksCuaca: ringkasan(), semuaRincian(), bursaTutup(waktu blok terbaru), dan waktuNilaiTerakhir().
+ *  Diperbarui tiap blok. */
 export function useIndeks(): DataIndeks {
   const alamat = JARINGAN.indeks
   // `enabled: true` WAJIB ditulis: di wagmi, `watch` berbentuk objek tanpa `enabled` berarti TIDAK memantau
@@ -24,6 +34,7 @@ export function useIndeks(): DataIndeks {
           { address: alamat, abi: indeksAbi, functionName: 'ringkasan' },
           { address: alamat, abi: indeksAbi, functionName: 'semuaRincian' },
           { address: alamat, abi: indeksAbi, functionName: 'bursaTutup', args: [BigInt(waktuBlok)] },
+          { address: alamat, abi: indeksAbi, functionName: 'waktuNilaiTerakhir' },
         ] as const)
       : undefined,
     // keepPreviousData: saat blok baru datang, angka lama tetap tampil sampai angka baru terbaca. Tanpa ini,
@@ -34,12 +45,13 @@ export function useIndeks(): DataIndeks {
   if (alamat === null) return { keadaan: 'belum-dipasang' }
   if (baca.error || blok.error) return { keadaan: 'gagal', pesan: String((baca.error ?? blok.error)?.message ?? '') }
   if (!baca.data || !waktuBlok) return { keadaan: 'memuat' }
-  const [r, semua, tutup] = baca.data
+  const [r, semua, tutup, nilaiTerakhir] = baca.data
   return {
     keadaan: 'siap',
     ringkasan: bacaRingkasan(r),
     rincian: bacaRincian(semua[0], semua[1], SAHAM),
     bursaTutup: tutup,
     waktuBlok,
+    waktuNilaiTerakhir: Number(nilaiTerakhir),
   }
 }
