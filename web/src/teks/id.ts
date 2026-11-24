@@ -115,6 +115,27 @@ export const id: Teks = {
     kosong: 'Saat ini tidak ada saham yang cocok dengan saringan ini.',
   },
 
+  peta: {
+    aria: 'Peta stasiun Amerika Serikat: satu stasiun untuk tiap token saham, di kota kantor pusat perusahaannya. Data lengkapnya ada di tabel di bawah.',
+    daftar: 'Stasiun',
+    pin: 'Pin menandai kantor pusat perusahaan, hanya untuk orientasi. Lokasi bukan bagian dari indeks.',
+    angin: 'Garis angin menggambar ulang tanda yang sama sebagai gambar; bukan data pasar.',
+    legendaBertanda: 'Segitiga: ditandai oleh kontrak',
+    legendaBiasa: 'Lingkaran: dihitung, tanpa tanda',
+    legendaTanpa: 'Lingkaran putus-putus: tidak dihitung atau data pool lemah',
+    keadaanBertanda: 'Ditandai oleh kontrak',
+    keadaanBiasa: 'Dihitung, tanpa tanda bahaya',
+    keadaanTanpa: 'Tidak dihitung atau data pool lemah',
+    stasiunAria: (simbol: string, kota: string) => `Stasiun ${simbol}, ${kota}`,
+    ringkasan: 'Ringkasan',
+    sebelumnya: 'Stasiun sebelumnya',
+    berikutnya: 'Stasiun berikutnya',
+    nomor: (k: number, n: number) => `Stasiun ${k} dari ${n}`,
+    kota: 'Kantor pusat (hanya orientasi)',
+    kotaBelum: 'belum dipastikan',
+    tanpaTanda: 'tanpa tanda',
+  },
+
   lanjutan: {
     judul: 'Lanjutan: perbarui indeks sendiri',
     teks: 'Siapa saja boleh memperbarui indeks, paling cepat sekali tiap 30 menit dan tidak di akhir pekan. Biasanya bot yang melakukannya. Ini membayar gas dan tidak mengubah aturan apa pun.',

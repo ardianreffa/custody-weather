@@ -115,6 +115,27 @@ export const en = {
     kosong: 'No stock matches this filter right now.',
   },
 
+  peta: {
+    aria: 'Station map of the United States: one station per stock token, at the city of each company’s headquarters. The full data is in the table below.',
+    daftar: 'Stations',
+    pin: 'Pins mark company headquarters, for orientation only. Location is not part of the index.',
+    angin: 'Wind lines redraw the same flags as a picture; they are not market data.',
+    legendaBertanda: 'Triangle: flagged by the contract',
+    legendaBiasa: 'Circle: counted, no flag',
+    legendaTanpa: 'Dashed circle: not counted or weak pool reading',
+    keadaanBertanda: 'Flagged by the contract',
+    keadaanBiasa: 'Counted, no warning sign',
+    keadaanTanpa: 'Not counted or weak pool reading',
+    stasiunAria: (simbol: string, kota: string) => `Station ${simbol}, ${kota}`,
+    ringkasan: 'Summary',
+    sebelumnya: 'Previous station',
+    berikutnya: 'Next station',
+    nomor: (k: number, n: number) => `Station ${k} of ${n}`,
+    kota: 'Headquarters (orientation only)',
+    kotaBelum: 'not confirmed',
+    tanpaTanda: 'no flag',
+  },
+
   lanjutan: {
     judul: 'Advanced: update the index yourself',
     teks: 'Anyone may refresh the index, at most once every 30 minutes and not on weekends. A bot normally does this. It costs gas and does not change any rule.',

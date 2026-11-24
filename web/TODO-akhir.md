@@ -40,6 +40,7 @@ Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak dipasang, lalu
 - Batang selisih masih bergerak lewat `left`/`width` (Hallmark meminta `transform`). Gerak ini diperiksa uji, jadi belum diubah.
 - Hallmark menyarankan paling banyak ±80 kata per layar. Teks kejujuran (kelemahan, peringatan) sengaja tidak dipangkas.
 - **Sesi poles 2 (aturan warna + susunan per halaman) sudah dikerjakan di cabang yang sama.** Sisa dari sesi itu: halaman "Per-stock details" sedikit lebih tinggi dari satu layar kalau ada baris dengan keterangan panjang; halaman About memang panjang (±2 layar); di ponsel tabel digulir ke samping; grafik riwayat tingginya tetap 210 px.
+- **Sesi poles 3 (halaman pembuka: peta cuaca stasiun) sudah dikerjakan di cabang yang sama.** Sisa dari sesi itu: kartu catatan menutupi sebagian utara peta (Montana sampai Maine; tidak ada stasiun di sana); pusaran di pantai barat agak kecil karena berada di tepi kiri peta; di dalam kaca pembesar label kota yang sangat berdekatan (Cupertino dan Santa Clara) bisa bersinggungan; koordinat kota adalah pusat kota dari pengetahuan umum, belum dicocokkan dengan sumber resmi koordinat; `PetaIsobar.tsx` tidak dipakai lagi tetapi filenya belum dihapus (menunggu izin pemilik).
 - Belum ada gambar utama (tempatnya sudah ada: `GAMBAR_UTAMA`).
 - Belum dicoba dengan wallet tersambung di peramban sungguhan oleh pemilik (formulir setor/tarik, panel risiko).
 - Tangkapan lama di `web/tangkapan/*.png` (dari sesi visual) masih ada; boleh dihapus kalau pemilik setuju.

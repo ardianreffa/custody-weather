@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: weakest: the long honesty texts make the page wordier than Hallmark's 80 words a screen; kept on purpose, set in ruled lists at reading width */
 /* waive 19: the dash inside the status name is fixed wording checked by tests; it is hidden visually */
 /* Hallmark · dropped judul-batang · the separate bar section was merged into the stock table; its heading text is kept as the legend's label */
+/* waive 63: the ‹ › keys at the foot of the notebook card were asked for by the owner; each has a full text label for screen readers */
 /* waive 64: axis and scale labels are figures (0, 25, 50, -3%), set in the theme's mono for figures */
 /* =====================================================================================
    GAYA TAMPILAN — Custody Weather / Cuaca Kustodian
@@ -19,7 +20,9 @@
    4. TERSIER = warna status (--cerah, --waspada, --siaga, --abu dan latar lembutnya). HANYA pada elemen status:
       cap status, lampu, zona barometer, pita riwayat, batang/baris/tanda yang ditandai kontrak, panel risiko Siaga.
       Warna tidak pernah jadi satu-satunya tanda (selalu ada tulisan, ikon, arsir, atau bentuk).
-   5. UNGU    = --simulasi. Hanya penanda simulasi (khusus fork lokal).
+      Pengecualian yang disengaja: CINCIN jingga menandai stasiun yang sedang dipilih di peta (penanda pilihan).
+   5. SIMULASI = TINTA (tidak ada ungu lagi): spanduk berlatar tinta dengan tulisan kertas; cap, tombol panel
+      simulasi, dan catatan biaya fork bergaris tinta. Di mode gelap otomatis terbalik.
    Semua warna dan huruf lewat token di bawah ini.
    ===================================================================================== */
 
@@ -44,8 +47,6 @@
   --siaga-latar: oklch(93% 0.026 35);
   --abu: oklch(44% 0.012 60);
   --abu-latar: oklch(91% 0.008 85);
-  --simulasi: oklch(38% 0.15 305);
-  --simulasi-teks: oklch(99.5% 0.005 85);
   --kontur: oklch(62% 0.07 58);
   --tirai: oklch(18% 0.006 60 / 0.5);
   --tepi-terang: oklch(100% 0 0 / 0.55);
@@ -76,8 +77,6 @@
   --siaga-latar: oklch(27% 0.04 30);
   --abu: oklch(75% 0.014 80);
   --abu-latar: oklch(27% 0.008 75);
-  --simulasi: oklch(82% 0.1 305);
-  --simulasi-teks: oklch(18% 0.006 60);
   --kontur: oklch(52% 0.05 58);
   --tirai: oklch(8% 0.006 60 / 0.65);
   --tepi-terang: oklch(100% 0 0 / 0.1);
@@ -108,8 +107,6 @@
     --siaga-latar: oklch(27% 0.04 30);
     --abu: oklch(75% 0.014 80);
     --abu-latar: oklch(27% 0.008 75);
-    --simulasi: oklch(82% 0.1 305);
-    --simulasi-teks: oklch(18% 0.006 60);
     --kontur: oklch(52% 0.05 58);
     --tirai: oklch(8% 0.006 60 / 0.65);
     --tepi-terang: oklch(100% 0 0 / 0.1);
@@ -125,7 +122,7 @@
   --huruf-judul: 'Red Hat Display Variable', 'Red Hat Text Variable', ui-sans-serif, sans-serif;
   --huruf-teks: 'Red Hat Text Variable', ui-sans-serif, system-ui, sans-serif;
   --huruf-mono: 'Red Hat Mono Variable', ui-monospace, Menlo, monospace;
-  --ukuran-status: clamp(3.5rem, 1.5rem + 7.5vw, 8rem); /* status cuaca: judul halaman pembuka */
+  --ukuran-status: clamp(3.5rem, 1.5rem + 7vw, 7.75rem); /* status cuaca: judul halaman pembuka */
   --ukuran-kelompok: clamp(2.5rem, 1.6rem + 3vw, 4rem); /* judul tiap halaman */
   --ukuran-judul: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem); /* judul bagian di dalam halaman */
   --ukuran-isi: 1rem;
@@ -329,8 +326,8 @@ button[aria-pressed='true'] {
 
 /* ---------- spanduk simulasi ---------- */
 .spanduk-simulasi {
-  background: var(--simulasi);
-  color: var(--simulasi-teks);
+  background: var(--teks);
+  color: var(--latar);
   text-align: center;
   padding: 0.5rem 20px;
   font-size: var(--ukuran-kecil);
@@ -432,8 +429,8 @@ button[aria-pressed='true'] {
 .subjudul {
   color: var(--redup);
   font-size: var(--ukuran-kecil);
-  max-width: 46ch;
-  margin: 1.25rem 0 0;
+  max-width: 52ch;
+  margin: 0.9rem 0 0;
 }
 
 /* Tempat satu gambar utama milik pemilik (kosong sampai GAMBAR_UTAMA diisi di konfigurasi.ts). */
@@ -496,9 +493,9 @@ button[aria-pressed='true'] {
   font-size: var(--ukuran-label);
   font-weight: 500;
   padding: 0.1rem 0.5rem;
-  border: 1.5px solid var(--simulasi);
+  border: 1.5px solid var(--teks);
   border-radius: var(--sudut-lembar);
-  color: var(--simulasi);
+  color: var(--teks);
 }
 
 /* =====================================================================================
@@ -549,9 +546,9 @@ button[aria-pressed='true'] {
 .pembuka {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: 2rem 3.5rem;
-  align-items: center;
-  padding: 2.5rem 0 4rem;
+  gap: 1.5rem 3.5rem;
+  align-items: start;
+  padding: 1.5rem 0 3rem;
 }
 
 .pembuka > .catatan {
@@ -569,15 +566,15 @@ button[aria-pressed='true'] {
 .isi-status > .ikon-status {
   display: grid;
   place-items: center;
-  width: 4.75rem;
-  height: 4.75rem;
-  margin-bottom: 1.75rem;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1rem;
   border-radius: var(--sudut-kartu);
   background-color: var(--abu-latar);
 }
 
 .isi-status > .ikon-status svg {
-  width: 2.75rem;
+  width: 2.1rem;
   height: auto;
 }
 
@@ -676,9 +673,9 @@ button[aria-pressed='true'] {
 }
 
 .penjelasan-status {
-  margin: 1.75rem 0 0;
-  max-width: 38ch;
-  font-size: 1.3125rem;
+  margin: 1.4rem 0 0;
+  max-width: 40ch;
+  font-size: 1.25rem;
   line-height: 1.4;
   color: var(--teks-2);
   text-wrap: pretty;
@@ -716,46 +713,252 @@ button[aria-pressed='true'] {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
-  margin: 2.25rem 0 0;
+  margin: 1.4rem 0 0;
 }
 
-/* Kanan: panel kertas tua dengan peta isobar; barometer di kiri atas, kartu catatan mengapung di kanan bawah. */
+/* =====================================================================================
+   KANAN: PETA CUACA STASIUN. Amerika Serikat garis tinta tipis di atas kertas tua; 10 stasiun (tombol);
+   garis angin yang berpusar di stasiun bertanda; kaca pembesar; kartu catatan mengapung di atasnya.
+   ===================================================================================== */
 .instrumen {
   position: relative;
-  display: grid;
-  align-content: center;
-  padding: 2rem 2rem 2.25rem;
+}
+
+.peta-stasiun {
+  position: relative;
   border-radius: var(--sudut-kartu);
   background: var(--latar-3);
   overflow: hidden;
 }
 
-/* Ciri khas: garis isobar (peta tekanan udara) digambar sebagai SVG; hanya hiasan, tidak memuat data. */
-.peta-isobar {
-  position: absolute;
-  inset: 0;
+.peta-gambar {
+  display: block;
   width: 100%;
-  height: 100%;
-  pointer-events: none;
+  height: auto;
 }
 
-.peta-isobar path {
+.daratan {
+  fill: var(--latar);
+  stroke: var(--teks);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Garis angin: warna garis peta (keluarga kertas). Yang tertangkap pusaran ikut warna status Siaga. */
+.angin path {
   fill: none;
   stroke: var(--kontur);
-  stroke-width: 0.8;
-  opacity: 0.5;
-}
-
-.peta-isobar path.tebal {
-  stroke-width: 1.5;
+  stroke-width: 1;
+  stroke-dasharray: 11 12;
   opacity: 0.6;
 }
 
-.barometer {
-  position: relative;
-  justify-self: start;
-  width: min(330px, 100%);
+.angin path.tertangkap {
+  stroke: var(--siaga);
+}
+
+/* Bergerak perlahan hanya saat peta terlihat dan "kurangi gerakan" tidak aktif (kelas .jalan dari komponen). */
+.jalan .angin path {
+  animation: aliran-angin 3.2s linear infinite;
+}
+
+@keyframes aliran-angin {
+  to {
+    stroke-dashoffset: -23;
+  }
+}
+
+.mata-pusaran {
+  fill: none;
+  stroke: var(--siaga);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.penunjuk {
+  stroke: var(--redup);
+  stroke-width: 0.75;
+}
+
+/* Tiga bentuk stasiun: segitiga merah bata, lingkaran hijau, lingkaran putus-putus abu (tidak pernah hijau). */
+.bentuk-bertanda {
+  fill: var(--siaga);
+}
+
+.bentuk-biasa {
+  fill: var(--cerah);
+}
+
+.bentuk-tanpa {
+  fill: var(--kartu);
+  stroke: var(--abu);
+  stroke-width: 1.5;
+  stroke-dasharray: 2.5 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.ikon-bentuk {
+  flex: none;
+  overflow: visible;
+}
+
+/* kaca pembesar: lingkaran berbingkai tinta yang berpindah halus ke stasiun aktif */
+.kaca {
+  transition: transform 480ms var(--keluar);
+}
+
+.kaca-latar {
+  fill: var(--latar-3);
+}
+
+.kaca-bingkai {
+  fill: none;
+  stroke: var(--teks);
+  stroke-width: 2;
+}
+
+.gagang-kaca {
+  stroke: var(--teks);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.titik-kaca text {
+  font-family: var(--huruf-mono);
+  font-weight: 500;
+  fill: var(--teks);
+}
+
+/* stasiun aktif: CINCIN jingga (penanda pilihan), bukan isian jingga */
+.cincin-pilih {
+  fill: none;
+  stroke: var(--aksen);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* tombol stasiun, ditaruh di atas peta (desktop) */
+.daftar-stasiun {
+  position: absolute;
+  inset: 0;
+  list-style: none;
   margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.tempat-stasiun {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-10px, -50%);
+}
+
+.tempat-stasiun.label-kiri {
+  transform: translate(calc(-100% + 10px), -50%);
+}
+
+.tempat-stasiun.label-bawah {
+  transform: translate(-50%, -10px);
+}
+
+.stasiun {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 2px;
+  border: none;
+  border-radius: var(--sudut-lembar);
+  background: none;
+  box-shadow: none;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.label-kiri .stasiun {
+  flex-direction: row-reverse;
+}
+
+.label-bawah .stasiun {
+  flex-direction: column;
+}
+
+.stasiun[aria-pressed='true'] {
+  background: none;
+  color: var(--teks);
+}
+
+.label-stasiun {
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--latar-3) 82%, transparent);
+  font-size: 0.75rem;
+}
+
+.stasiun.jenis-bertanda .nilai-stasiun {
+  color: var(--siaga);
+  font-weight: 700;
+}
+
+.stasiun.jenis-tanpa .nilai-stasiun {
+  color: var(--teks-2);
+}
+
+.stasiun.aktif .ikon-bentuk,
+.stasiun[aria-pressed='true'] .ikon-bentuk {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--aksen);
+}
+
+.stasiun.aktif .label-stasiun {
+  background: var(--kartu);
+  box-shadow: 0 0 0 1px var(--teks);
+}
+
+/* legenda dan dua keterangan jujur, di sudut kiri atas peta */
+.keterangan-peta {
+  position: absolute;
+  left: 8px;
+  top: 4.25rem;
+  width: 29%;
+  padding: 8px 12px 12px;
+  border-radius: var(--sudut-tombol);
+  background: var(--latar-3);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--teks-2);
+}
+
+.keterangan-peta p {
+  margin: 0.6rem 0 0;
+}
+
+.legenda-peta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.legenda-peta li {
+  display: flex;
+  gap: 0.35rem;
+  align-items: flex-start;
+}
+
+/* barometer: di kolom kiri, mendatar (piringan di kiri, angka dan catatan di kanan) */
+.barometer {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  max-width: 36rem;
+  margin: 1.75rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--teks);
 }
 
 .barometer svg {
@@ -833,12 +1036,17 @@ button[aria-pressed='true'] {
   margin-top: 0.25rem;
 }
 
+.barometer figcaption {
+  text-align: left;
+  margin-top: 0;
+}
+
 .barometer figcaption .catatan {
   color: var(--teks-2);
 }
 
 .baro-angka {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 500;
   line-height: 1;
 }
@@ -859,14 +1067,95 @@ button[aria-pressed='true'] {
 
 /* Kartu catatan: satu-satunya permukaan yang "terangkat" di halaman pembuka (cincin tinta 1px + bayangan). */
 .kartu-catatan {
-  position: relative;
-  justify-self: end;
-  width: min(400px, 100%);
-  margin-top: 1rem;
+  position: absolute;
+  top: 4.25rem;
+  right: 12px;
+  width: min(368px, 64%);
+  min-height: 20.75rem;
+  display: flex;
+  flex-direction: column;
   border-radius: var(--sudut-catatan);
   background: var(--kartu);
   box-shadow: 0 0 0 1px var(--teks), var(--bayangan-angkat);
   overflow: hidden;
+}
+
+.kepala-catatan .ikon-bentuk {
+  vertical-align: -3px;
+}
+
+/* halaman kartu untuk satu stasiun: baris bergaris di kertas berkisi */
+.baris-rincian {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  background: var(--teks);
+}
+
+.baris-rincian div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.9rem;
+  align-items: baseline;
+  padding: 0.45rem 1.1rem;
+  background:
+    linear-gradient(var(--kisi) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, var(--kisi) 1px, transparent 1px) 0 0 / 8px 8px,
+    var(--kartu);
+}
+
+.baris-rincian dt {
+  color: var(--redup);
+  font-size: var(--ukuran-label);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.baris-rincian dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+
+.baris-rincian .lencana {
+  margin: 0 0 0 0.3rem;
+}
+
+.selisih-murah {
+  color: var(--siaga);
+  font-weight: 700;
+}
+
+/* kaki kartu: ‹ halaman › */
+.kaki-kartu {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  margin-top: auto;
+  border-top: 1px solid var(--teks);
+}
+
+.kaki-kartu button {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.kaki-kartu button:first-child {
+  border-right: 1px solid var(--teks);
+}
+
+.kaki-kartu button:last-child {
+  border-left: 1px solid var(--teks);
+}
+
+.halaman-kartu {
+  text-align: center;
+  font-size: var(--ukuran-kecil);
+  font-weight: 500;
 }
 
 .kepala-catatan {
@@ -1686,7 +1975,7 @@ summary {
   max-width: min(460px, calc(100vw - 32px));
   max-height: min(78vh, 680px);
   overflow: auto;
-  border: 2px dashed var(--simulasi);
+  border: 2px dashed var(--teks);
   border-radius: var(--sudut-tombol);
   background: var(--kartu);
   color: var(--teks);
@@ -1695,7 +1984,7 @@ summary {
 
 .panel-simulasi > summary {
   padding: 0.55rem 0.9rem;
-  color: var(--simulasi);
+  color: var(--teks);
   font-size: var(--ukuran-kecil);
   font-weight: 700;
 }
@@ -1731,7 +2020,7 @@ summary {
 
 .biaya-fork {
   padding: 0.6rem 0.8rem;
-  border: 1px dashed var(--simulasi);
+  border: 1px dashed var(--teks);
   border-radius: var(--sudut-tombol);
 }
 
@@ -2002,10 +2291,6 @@ summary {
     padding: 3rem 0;
   }
 
-  .instrumen {
-    padding: 1.5rem 2rem;
-  }
-
   .riwayat {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -2075,14 +2360,78 @@ summary {
     grid-row: 1;
   }
 
-  .kartu-catatan {
-    justify-self: stretch;
-    width: 100%;
-    margin-top: 1.25rem;
+  /* Ponsel: kartu dulu, lalu peta; tanpa kaca pembesar. Tombol stasiun menjadi daftar dua kolom di bawah peta:
+     ketuk stasiun, kartu berganti. */
+  .instrumen {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
 
-  .barometer {
-    justify-self: center;
+  .kartu-catatan {
+    position: static;
+    order: -1;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .peta-gambar {
+    margin-top: -60%;
+  }
+
+  .kaca {
+    display: none;
+  }
+
+  .penunjuk {
+    display: none;
+  }
+
+  .daftar-stasiun {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 12px 12px;
+    pointer-events: auto;
+  }
+
+  .tempat-stasiun,
+  .tempat-stasiun.label-kiri,
+  .tempat-stasiun.label-bawah {
+    position: static;
+    transform: none;
+  }
+
+  .stasiun,
+  .label-kiri .stasiun,
+  .label-bawah .stasiun {
+    flex-direction: row;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    gap: 8px;
+    border: 1px solid var(--garis);
+    background: var(--kartu);
+  }
+
+  .stasiun[aria-pressed='true'] {
+    background: var(--kartu);
+    border-color: var(--teks);
+  }
+
+  .label-stasiun,
+  .stasiun.aktif .label-stasiun {
+    background: none;
+    box-shadow: none;
+    font-size: 0.8125rem;
+  }
+
+  .keterangan-peta {
+    position: static;
+    width: auto;
+    padding: 0 12px 12px;
+    font-size: var(--ukuran-label);
   }
 }
 
@@ -2100,8 +2449,11 @@ summary {
   .navigasi ul {
     gap: 0 1.1rem;
   }
-  .instrumen {
-    padding: 1.25rem 1rem 1rem;
+  .barometer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .barometer svg {
+    max-width: 280px;
   }
   .penjelasan-status {
     font-size: 1.125rem;

@@ -31,6 +31,9 @@ const HALAMAN = [
   ['4-posisi', 'posisi'],
   ['5-tentang', 'tentang'],
 ]
+// --halaman=1 → hanya halaman bernomor itu (misalnya hanya pembuka)
+const hanya = process.argv.find((a) => a.startsWith('--halaman='))?.slice(10)
+if (hanya) HALAMAN.splice(0, HALAMAN.length, ...HALAMAN.filter(([nama]) => nama.startsWith(`${hanya}-`)))
 const LAYAR = {
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
   ponsel: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
@@ -65,6 +68,22 @@ if (buatSiaga) {
   await page.getByTestId('log-simulasi').getByText(/alert switch is ON|did not turn on|Failed/).waitFor({ timeout: 300_000 })
   console.log('Panel simulasi:', (await page.getByTestId('log-simulasi').innerText()).split('\n').slice(-1)[0])
   await ctx.close()
+}
+
+// --arahkan=NVDAc → satu tangkapan halaman pembuka (terang, desktop) dengan kursor di atas stasiun itu
+// (kaca pembesar aktif dan kartu berganti ke rincian sahamnya), lalu selesai.
+const arahkan = process.argv.find((a) => a.startsWith('--arahkan='))?.slice(10)
+if (arahkan) {
+  if (!/^[A-Za-z]+$/.test(arahkan)) throw new Error(`Nama stasiun tidak dikenali: ${arahkan}`)
+  const { ctx, page } = await halamanBaru('terang', 'desktop')
+  await page.getByTestId(`stasiun-${arahkan}`).hover()
+  await page.waitForTimeout(900)
+  const berkas = join(folder, `${keadaan}-terang-1-pembuka-kaca-${arahkan}.png`)
+  await page.screenshot({ path: berkas })
+  console.log(berkas, '| kartu:', await page.getByTestId('kartu-catatan').getAttribute('data-halaman'))
+  await ctx.close()
+  await browser.close()
+  process.exit(0)
 }
 
 for (const tema of ['terang', 'gelap']) {

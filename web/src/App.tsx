@@ -87,6 +87,7 @@ function Utama() {
               bursaTutup={data.bursaTutup}
               waktuBlok={data.waktuBlok}
               waktuNilaiTerakhir={data.waktuNilaiTerakhir}
+              rincian={data.rincian}
             />
             {/* Halaman 2: "buku" 10 saham (batang selisih ada di dalam baris). Halaman 3: riwayat skor. */}
             <TabelSaham rincian={data.rincian} waktuBlok={data.waktuBlok} />

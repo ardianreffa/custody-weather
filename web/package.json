@@ -9,7 +9,8 @@
     "periksa": "tsc --noEmit -p .",
     "preview": "vite preview",
     "test": "vitest run",
-    "abi": "node scripts/buat-abi.mjs"
+    "abi": "node scripts/buat-abi.mjs",
+    "peta": "node scripts/buat-peta.mjs"
   },
   "dependencies": {
     "@base-org/account": "2.6.0",
@@ -39,6 +40,7 @@
     "playwright": "1.65.0",
     "typescript": "7.0.2",
     "vite": "8.3.8",
-    "vitest": "5.1.1"
+    "vitest": "5.1.1",
+    "world-atlas": "2.0.2"
   }
 }

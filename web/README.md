@@ -17,7 +17,7 @@ npm install
 npm run dev        # buka alamat yang ditampilkan (biasanya http://localhost:5173)
 ```
 
-Saat terhubung ke fork, halaman menampilkan spanduk ungu **"SIMULATION / LOCAL FORK"**, dan hanya wallet simulasi yang ditawarkan. Base Account dan wallet peramban sengaja tidak ditawarkan di fork, karena fork memakai nomor jaringan yang sama dengan Base sungguhan (8453), sehingga wallet sungguhan bisa mengirim transaksi sungguhan.
+Saat terhubung ke fork, halaman menampilkan spanduk berlatar tinta **"SIMULATION / LOCAL FORK"**, dan hanya wallet simulasi yang ditawarkan. Base Account dan wallet peramban sengaja tidak ditawarkan di fork, karena fork memakai nomor jaringan yang sama dengan Base sungguhan (8453), sehingga wallet sungguhan bisa mengirim transaksi sungguhan.
 
 ## Uji
 
@@ -59,13 +59,13 @@ Ibarat gedung: **kertas** adalah dindingnya, **tinta** adalah tulisan di dinding
 |---|---|---|---|
 | 1. Primer (dominan) | Kertas manila dan variannya: `--latar`, `--kartu`, `--latar-3`, `--kisi`, `--garis`, `--kontur` (garis peta) | Latar halaman, lembar, panel, garis halus, garis isobar | |
 | 2. Tinta | `--teks`, `--teks-2`, `--redup` | Teks, garis, struktur tabel dan data (termasuk batang "not discounted", garis grafik, tuts terpilih) | |
-| 3. Sekunder | Jingga: `--aksen`, `--fokus` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo. Paling banyak satu tombol jingga per layar | Teks, status, angka, data |
+| 3. Sekunder | Jingga: `--aksen`, `--fokus` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo, dan (sejak sesi poles 3) **cincin** penanda stasiun yang sedang dipilih di peta. Paling banyak satu tombol jingga per layar | Teks, status, angka, data, isian stasiun |
 | 4. Tersier | Status: `--cerah`, `--waspada`, `--siaga`, `--abu` dan latar lembutnya | **Hanya** elemen status: cap status, ikon status, lampu, zona barometer, pita dan titik riwayat, batang/angka/baris/tanda yang ditandai kontrak, garis −3%, sakelar "ON", "Deposits allowed: no", panel risiko saat Siaga | Hiasan, tombol, pesan galat biasa |
-| 5. Ungu | `--simulasi` | Hanya penanda simulasi (spanduk, cap di navigasi, tombol panel simulasi, catatan biaya fork) | Apa pun di mainnet |
+| 5. Simulasi = tinta | `--teks` di atas `--latar` (ungu dihapus di sesi poles 3) | Spanduk simulasi berlatar tinta dengan tulisan kertas (di mode gelap otomatis terbalik); cap di navigasi, tombol panel simulasi, dan catatan biaya fork bergaris tinta. Yang membuatnya jelas sebagai simulasi adalah tulisannya ("SIMULATION / LOCAL FORK") dan garis putus-putus, bukan warna | Apa pun di mainnet |
 
 Akibatnya: tombol "Connect wallet" di kepala sekarang tuts biasa (bukan jingga), pesan hasil kirim dan peringatan tarik memakai kertas dan tinta (bedanya pada tulisan dan tebal garis), dan gambar "How it works" tidak lagi memakai merah. Warna status dibuat lebih lembut (kroma diturunkan) supaya menyatu dengan kertas. Warna tetap tidak pernah menjadi satu-satunya tanda.
 
-**Pengecualian yang diketahui:** tidak ada pemakaian jingga, status, atau ungu di luar perannya. Satu hal yang perlu diketahui: `--kontur` (cokelat garis peta) dipakai juga sebagai aksen kecil di gambar "How it works"; ia termasuk keluarga kertas, bukan warna status.
+**Pengecualian yang diketahui:** tidak ada pemakaian jingga atau warna status di luar perannya. Dua hal yang perlu diketahui: (1) `--kontur` (cokelat garis peta) dipakai untuk garis angin yang tenang dan sebagai aksen kecil di gambar "How it works"; ia termasuk keluarga kertas, bukan warna status. (2) Garis angin yang tertangkap pusaran dan lingkaran mata pusaran berwarna merah bata: itu gambar ulang dari tanda kontrak (elemen status), bukan hiasan.
 
 **Nilai warna** (ditulis sebagai `oklch()` di blok token paling atas `src/gaya.css`; tidak ada warna di luar blok itu):
 
@@ -75,25 +75,34 @@ Akibatnya: tombol "Connect wallet" di kepala sekarang tuts biasa (bukan jingga),
 | Tinta (teks, garis, batang, tautan) | `oklch(18% 0.006 60)` | `oklch(94% 0.012 85)` |
 | Jingga sinyal | `oklch(70% 0.19 40)`: **hanya isian** tombol utama dan jarum logo, tidak pernah warna tulisan | `oklch(72% 0.17 45)` |
 | Cerah / Waspada / Siaga / Tidak diketahui | hijau / kuning tua / merah bata / abu kabut, masing-masing dengan latar lembutnya | versi terang di atas latar gelap |
-| Simulasi | ungu, sengaja berbeda dari semua warna status | ungu muda |
+| Simulasi | tinta (latar tinta, tulisan kertas) | terbalik otomatis (latar terang, tulisan gelap) |
 
 Tema Furrow aslinya hanya punya mode terang; mode gelap dibuat sendiri mengikuti bahan yang sama. Kontras dihitung dengan `node scripts/cek-kontras.mjs` (membaca token dari `gaya.css`): 33 pasangan teks/latar di tiap mode, semuanya minimal 4,5 : 1. Warna tidak pernah menjadi satu-satunya tanda: setiap status punya nama (teks) dan ikon cuaca. "Cerah dengan pool lemah" juga punya garis putus-putus dan arsir; "Tidak diketahui" punya garis bertitik.
 
 **Permukaan** (sengaja tidak seragam): hanya *lembar catatan status* dan jendela wallet yang "terangkat" (cincin tinta 1 px + bayangan); panel barometer berupa kertas tua dengan garis isobar; tabel berada di "lembar putih" bersudut 3 px; sisanya daftar bergaris langsung di atas kertas (garis tinta di atas, garis halus antar baris). Tanda persegi kecil hanya untuk hal yang menyimpang (paused, discounted, weak pool, stale, not counted); "counted" cukup tulisan.
 
-**Ciri khas:** peta isobar (`PetaIsobar.tsx`), garis tekanan udara yang digambar dari rumus tetap. Hanya hiasan: tidak memuat data, tanpa angka, disembunyikan dari pembaca layar.
+**Ciri khas (sesi poles 3): peta cuaca stasiun** (`PetaStasiun.tsx`, hitungan di `lib/peta.ts`, uji di `test/peta.test.tsx`). Menggantikan garis isobar abstrak (`PetaIsobar.tsx` tidak dipakai lagi).
+
+- **Peta Amerika Serikat** (48 negara bagian daratan), garis tinta tipis. Data: Natural Earth 1:10m (domain publik) lewat paket `world-atlas` 2.0.2 (ISC, devDependency). `npm run peta` membuat `src/data/peta-as.ts`; peta tersimpan di dalam situs. Lisensi: `LISENSI-PETA.md`.
+- **10 stasiun**, satu per saham, di kota kantor pusat perusahaannya (`src/data/kantor-pusat.ts`, dengan tautan laporan resmi SEC tiap perusahaan). Hanya untuk orientasi: lokasi bukan bagian dari indeks, dan itu tertulis di peta. Lima kota di sekitar Teluk San Francisco dan dua di sekitar Seattle hampir berimpit, jadi tombolnya dideretkan di sebelah barat dengan garis penunjuk.
+- **Tiap stasiun adalah tombol** (kursor, klik, sentuh, Tab) berlabel, misalnya "NVDAc +0.87%". Tiga keadaan dari tanda kontrak, dibedakan bentuk + warna + tulisan: segitiga merah bata = ditandai kontrak; lingkaran hijau = dihitung dan tidak bermasalah; lingkaran putus-putus abu = tidak dihitung atau pool lemah (tidak pernah hijau).
+- **Garis angin** tenang kalau tidak ada tanda, dan berpusar di sekitar stasiun yang ditandai kontrak. Ini gambar ulang dari tanda yang sama, bukan data pasar (tertulis di peta). Bergerak perlahan; diam saat "kurangi gerakan" dan saat peta tidak terlihat di layar.
+- **Kaca pembesar** memperbesar peta di sekitar stasiun aktif (21× di gugus kota yang berimpit, 7× di kota lain) dan berpindah halus. Stasiun aktif diberi cincin jingga.
+- **Kartu catatan** mengapung di kanan atas peta: halaman pertama = ringkasan "Market weather"; saat stasiun diarahkan atau dipilih, berganti ke rincian saham itu (harga resmi, harga pool, selisih, kedalaman pool, tanda, kota). Tombol ‹ › berpindah antar stasiun dan kembali ke ringkasan. Uji memastikan tidak ada stasiun di daerah yang ditutup kartu.
+- **Ponsel:** tanpa kaca pembesar; stasiun menjadi daftar tombol dua kolom di bawah peta (ketuk stasiun, kartu berganti).
+- Seluruh gambar SVG disembunyikan dari pembaca layar; tiap tombol stasiun punya label lengkap, dan tabel di halaman 2 adalah padanan teks lengkapnya.
 
 **Susunan per halaman (sesi poles 2):** tiap bagian utama terasa seperti satu halaman buku catatan: di desktop kira-kira setinggi satu layar, judul besar rata kiri, visual di kanan, satu titik perhatian. Tidak ada gulir yang dipaksa melompat.
 
 | Halaman | Kiri | Kanan |
 |---|---|---|
-| 1. Pembuka (`#cuaca`) | Cap status, status sebagai judul sangat besar ("Clear."), jumlah pool lemah tepat di sampingnya, satu kalimat, tombol "See the 10 stocks" (jingga) dan "How it works" | Barometer di atas peta isobar, dengan kartu catatan mengapung: skor, saham bermasalah, pasar, sakelar, lampu menuju sirene |
+| 1. Pembuka (`#cuaca`) | Cap status, status sebagai judul sangat besar ("Clear."), jumlah pool lemah tepat di sampingnya, satu kalimat, tombol "See the 10 stocks" (jingga) dan "How it works", kalimat tentang proyek, lalu barometer skor | Peta cuaca stasiun dengan kartu catatan mengapung: ringkasan (skor, saham bermasalah, pasar, sakelar, lampu menuju sirene) atau rincian stasiun yang dipilih |
 | 2. Buku saham (`#saham`) | Judul dan penjelasan batang | Saringan All / Flagged / Weak pool / Not counted (dengan jumlahnya). Di bawahnya tabel 10 saham di lembar putih; batang selisih ada di dalam baris (kolom "Difference") |
 | 3. Riwayat (`#riwayat`) | Judul, keterangan, legenda, tabel teks | Grafik garis waktu |
 | 4. Your position (`#posisi`) | Posisi, setor, tarik | Ringkasan cuaca yang ikut menempel saat menggulir (status, skor, saham bermasalah, pool lemah) |
 | 5. About (`#tentang`) | Judul | Cara kerja, kelemahan, dokumen, alamat, pada lebar baca |
 
-Panel "Simulation controls" sekarang tombol kecil berbingkai ungu putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
+Panel "Simulation controls" sekarang tombol kecil berbingkai tinta putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
 
 **Tempat satu gambar utama:** `GAMBAR_UTAMA` di `src/konfigurasi.ts` (sekarang `null`, tidak tampil apa-apa). Cara mengisinya tertulis di sana.
 

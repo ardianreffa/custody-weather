@@ -46,7 +46,7 @@ const PASANGAN = [
   ['teks', 'waspada-latar'], ['teks-2', 'waspada-latar'], ['waspada', 'waspada-latar'], ['waspada', 'latar'], ['waspada', 'kartu'],
   ['teks', 'siaga-latar'], ['teks-2', 'siaga-latar'], ['siaga', 'siaga-latar'], ['siaga', 'latar'], ['siaga', 'kartu'], ['kartu', 'siaga'], ['kartu', 'cerah'],
   ['teks', 'abu-latar'], ['teks-2', 'abu-latar'],
-  ['simulasi-teks', 'simulasi'], ['simulasi', 'latar'], ['simulasi', 'kartu'],
+  ['siaga', 'latar-3'], ['cerah', 'latar-3'], ['abu', 'latar-3'], // tulisan dan bentuk stasiun di atas peta
 ]
 
 let gagal = 0
