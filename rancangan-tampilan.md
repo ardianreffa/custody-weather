@@ -1,0 +1,309 @@
+# Rancangan Tampilan Web
+
+Tampilan web untuk IndeksCuaca dan PintuCuaca.
+Versi: 24 November 2026. Status: **RANCANGAN SAJA. Belum ada kode yang dibangun.** Menunggu persetujuan pemilik.
+
+Kontrak sudah dikunci (tanda git `v1-dikunci`) dan **tidak diubah** oleh pekerjaan ini. Kode web nanti ditaruh di folder terpisah `web/`.
+
+Dokumen terkait: `rancangan-indeks.md` (Bagian 8: kewajiban tampilan), `rancangan-pintu.md` (Bagian 2: syarat bagi aplikasi), `rencana-pindah.md`.
+
+---
+
+## 0. Gambaran besar: papan pengumuman di depan gedung
+
+Kontrak indeks adalah stasiun cuaca, dan kontrak pintu adalah penjaga. Tampilan web adalah **papan pengumuman** di depan gedung:
+
+- Ia **membacakan** apa yang dicatat stasiun cuaca, tanpa menambah atau mengurangi.
+- Ia **menyiapkan formulir** setoran untuk pengguna. Pengguna sendiri yang menandatangani formulir itu di wallet-nya.
+- Ia **tidak pernah memegang uang**, tidak punya server yang menyimpan data pengguna, dan tidak punya kunci wallet.
+
+Kalau papan ini salah tulis, akibat terburuknya adalah paket setoran gagal atau pengguna melihat angka yang salah. Kontrak di blockchain tetap menjadi penentu terakhir: pintu tetap menolak setoran yang tidak memenuhi syarat, apa pun yang ditampilkan web.
+
+---
+
+## 1. Daftar layar dan isinya
+
+Satu halaman dengan tiga bagian, ditambah bagian "Tentang". Bahasa utama Inggris, dengan tombol **EN / ID** di pojok kanan atas.
+
+### Layar 1 — Papan cuaca (hanya membaca, tanpa perlu wallet)
+
+**Kartu status besar di atas:**
+
+| Isi | Sumber di kontrak | Catatan |
+|---|---|---|
+| Status: Clear / Watch / Alert / Unknown (Cerah / Waspada / Siaga / Tidak diketahui) | `ringkasan()` → `status_` | Warna dan ikon: hijau / kuning / merah / abu-abu. Selalu disertai tulisan, tidak hanya warna |
+| **Jumlah "data pool lemah"**, tepat di samping status | `jumlahPoolLemah_` | **Wajib terlihat** (keputusan pemilik nomor 6). Ditampilkan walau nilainya 0 |
+| Skor (0–100) | `skor_` | |
+| Saham bermasalah / saham dihitung (misalnya "2 dari 9") | `jumlahBermasalah_`, `jumlahSegar_` | **Selalu terlihat**, termasuk saat sirene padam (keputusan pemilik nomor 5) |
+| Pasar buka atau tutup | `pasarBuka_`, dan `bursaTutup(sekarang)` untuk akhir pekan | Dua alasan "tutup" dibedakan: "akhir pekan" dan "harga resmi tidak bergerak (mungkin hari libur)" |
+| Waktu update terakhir, dan berapa menit yang lalu | `waktuUpdateTerakhir_` | Kalau lebih dari 2 jam, ditandai "basi" |
+| Sakelar Siaga: menyala atau padam | `siagaAktif_` | Ditampilkan terpisah dari status, karena di akhir pekan status "Unknown" padahal sakelar bisa masih menyala |
+| Hitungan menuju Siaga dan menuju padam (misalnya "2 dari 4") | `updateSkorTinggiBeruntun_`, `updateSkorRendahBeruntun_` | Supaya orang melihat sirene yang "hampir menyala" |
+
+**"Cerah dengan pool lemah" harus tampak berbeda dari "Cerah" biasa.** Kalau status Cerah atau Waspada **dan** `jumlahPoolLemah` lebih dari 0:
+
+- Kartu status diberi **garis putus-putus** dan pola arsir, bukan warna penuh.
+- Label berubah menjadi "Clear — **with 2 weak pool readings**" ("Cerah — **dengan 2 data pool lemah**").
+- Di bawahnya muncul kalimat: "Some markets could not be read reliably. A clear status does not mean those markets are healthy."
+
+Analogi: ramalan "cerah" dari stasiun yang dua termometernya pecah tidak sama dengan "cerah" dari stasiun yang semua alatnya utuh. Papan harus jujur soal itu.
+
+**Tabel rincian per saham** (10 baris):
+
+| Kolom | Sumber | Catatan |
+|---|---|---|
+| Saham (ticker saja, misalnya AAPLc) | `semuaRincian()` → alamat token, dicocokkan dengan daftar | Tanpa logo perusahaan |
+| Harga resmi | `hargaChainlink` (8 desimal) | |
+| Harga pasar (30 menit) | `hargaTwap` | Kosong kalau data pool lemah atau tidak sah |
+| Selisih (%) | dihitung di web: (pasar − resmi) ÷ resmi | Merah kalau ≤ −3% |
+| Umur harga resmi | sekarang − `waktuChainlink` | Ditandai kalau lebih dari 12 jam |
+| Kedalaman pool | `kedalamanPool` (USDC, 6 desimal) | |
+| Tanda: dihitung / murah / **dijeda** / **data pool lemah** | `segar`, `murah`, `dijeda`, `poolLemah` | Tanda berupa tulisan pendek, bukan hanya ikon |
+| Total pasokan | `totalPasokan` | Info saja |
+
+Selisih yang ditampilkan dihitung ulang di web dari dua angka kontrak, sehingga bisa berbeda sedikit dari pembulatan kontrak. Yang menentukan "murah" tetap tanda `murah` dari kontrak.
+
+**Tombol "Update now" (opsional, untuk siapa saja):** memanggil `update()` sebagai transaksi biasa. Tombol ini aktif hanya kalau sudah lewat 30 menit sejak update terakhir dan bukan akhir pekan. Dijelaskan bahwa ini membayar gas (±$0,10). Biasanya bot yang melakukannya. Ini **opsional**; kalau tidak disetujui, tombolnya dihapus.
+
+### Layar 2 — Cuaca dompet (perlu wallet tersambung)
+
+Ditampilkan **berdampingan** dengan kartu status indeks: kiri "cuaca pasar", kanan "posisi Anda".
+
+| Isi | Sumber | Status sumber |
+|---|---|---|
+| Posisi USDC di Aave Mag-7 Spoke | `Spoke.getUserSuppliedAssets(7, wallet)` | Sudah dipakai di uji fork (`test/fork/PintuFork.t.sol`) dan cocok dengan repo resmi `aave/aave-v4` |
+| Saldo USDC di wallet | `USDC.balanceOf(wallet)` | Standar ERC-20 |
+| Sisa ruang setoran di Spoke | `Hub.getSpokeConfig(7, Spoke).addCap` dan `Hub.getSpokeAddedAssets(7, Spoke)` | Sudah dicek di `cek-teknis.md` Bagian 7 |
+| Pernyataan paham risiko: belum ada / menunggu aktif (hitung mundur) / berlaku sampai … / kedaluwarsa | `Pintu.pernyataan(wallet)`, `Pintu.berlakuSampai(wallet)` | |
+| "Boleh setor sekarang?" | `Pintu.bolehSetor(wallet)` | |
+
+Kalimat penghubung yang jujur, misalnya: "The index currently shows **Alert**. You hold **1,000 USDC** in this market." Tidak ada kalimat yang menyuruh menarik atau menyetor.
+
+Aplikasi **tidak** menampilkan tombol tarik dana (di luar daftar). Bagian ini menautkan ke aplikasi Aave resmi untuk penarikan, dengan keterangan bahwa itu situs pihak lain.
+
+### Layar 3 — Setor lewat pintu
+
+Formulir jumlah USDC, lalu alur di Bagian 2. Tombol setor **tidak aktif** sampai semua pemeriksaan lolos. Alasannya selalu ditulis, misalnya: "Your wallet cannot run all steps together. Deposits are disabled for this wallet."
+
+Di dekat tombol setor selalu terlihat (keputusan pemilik 5 dan 6): status, skor, jumlah saham bermasalah, dan jumlah data pool lemah. Kalimat tetap: "**Passing the gate is not a guarantee of safety.** The gate only checks the alert switch."
+
+### Layar 4 — Tentang dan kelemahan
+
+- Penjelasan singkat cara kerja indeks dan pintu, dengan analogi stasiun cuaca dan penjaga.
+- **Daftar kelemahan:** ringkasan dari `rancangan-indeks.md` Bagian 6 dan `rancangan-pintu.md` Bagian 5, dengan tautan ke dokumen lengkapnya di repo.
+- Alamat kedua kontrak, dengan tautan ke penjelajah blok.
+- Tautan ke kode sumber dan tanda `v1-dikunci`.
+
+### Yang selalu terlihat di setiap layar (kaki halaman)
+
+- "**Not financial advice.** This is an experimental, unaudited project." / "**Bukan nasihat keuangan.** Ini proyek percobaan yang belum diaudit pihak luar."
+- "**Independent project.** Not affiliated with, endorsed by, or sponsored by Coinbase, Base, Aave, Chainlink, Aerodrome, the token issuers, or any company whose stock is referenced."
+- Tautan "Known weaknesses" ke Layar 4.
+
+### Aturan kejujuran untuk semua teks
+
+- Tidak memakai logo Coinbase, Base, Aave, Chainlink, Aerodrome, atau perusahaan yang sahamnya disebut. Nama mereka hanya muncul sebagai keterangan fakta (misalnya "price feed: Chainlink", "wallet: Base Account").
+- Tidak ada kata "safe", "guaranteed", "protected", "official", atau "approved". Yang dipakai: "warning light", "signal", "not a guarantee".
+- Saham hanya disebut dengan ticker token (AAPLc, NVDAc, …), bukan nama perusahaan sebagai merek.
+- Status "Unknown" dijelaskan sebagai "the index cannot judge right now", bukan "everything is fine".
+- Semua teks Inggris dan Indonesia ditulis berpasangan di satu file, supaya pemilik bisa memeriksa isinya kalimat demi kalimat.
+
+---
+
+## 2. Alur setor langkah demi langkah
+
+Analogi: pengguna mengisi **satu formulir tiga baris** ("periksa penjaga", "izinkan Aave mengambil jumlah pas", "setor"). Formulir itu hanya sah kalau ketiga barisnya berhasil. Web memeriksa dulu semua yang bisa diperiksa sebelum formulir diserahkan, supaya pengguna tidak membayar gas untuk formulir yang pasti ditolak.
+
+### Langkah 1 — Sambungkan wallet
+
+- Pilihan utama: **Base Account** (konektor `baseAccount` dari wagmi, memakai paket `@base-org/account`).
+- Pilihan kedua: wallet peramban lain (konektor `injected`), supaya pemeriksaan di Langkah 2 bisa menolaknya dengan jelas kalau tidak mendukung paket atomik.
+- Jaringan harus Base (chainId 8453). Kalau bukan, web meminta pindah jaringan dan tidak melanjutkan.
+
+### Langkah 2 — Periksa apakah wallet bisa menjalankan paket atomik
+
+- Web memanggil `wallet_getCapabilities` (lewat `useCapabilities` di wagmi).
+- Dilihat kemampuan `atomic` untuk chainId 8453:
+  - `supported` → lanjut.
+  - `ready` → lanjut. Menurut EIP-5792, wallet wajib meng-upgrade dirinya sebelum menjalankan paket dengan `atomicRequired: true`.
+  - `unsupported`, tidak ada, atau panggilannya gagal → **DITOLAK.** Pesan: "This wallet cannot run the deposit steps as one package. To protect you, deposits are disabled for this wallet. Please use a wallet that supports atomic batches, such as Base Account." Tidak ada jalan pintas yang menjalankan langkah satu per satu.
+- Dasar resminya: EIP-5792 (status Final) mendefinisikan `atomicRequired` dan kemampuan `atomic`. Dokumentasi Base (`sdks/base-earn/execute-calls`) menulis: "do not silently fall back to sequential transactions for an atomic plan".
+
+### Langkah 3 — Pengguna mengisi jumlah, web memeriksa
+
+Semuanya dibaca dari blockchain, tanpa transaksi:
+
+1. Jumlah lebih dari 0 dan tidak melebihi saldo USDC wallet.
+2. Jumlah tidak melebihi sisa ruang setoran di Spoke.
+3. **`Pintu.bolehSetor(wallet)`**:
+   - `boleh = true` → ke Langkah 5.
+   - `boleh = false` (artinya sirene menyala) → ke Langkah 4.
+4. Simulasi paket (`eth_call` dari alamat wallet) kalau wallet sudah berupa kontrak. Kalau simulasinya gagal, pesan errornya diterjemahkan (misalnya `SiagaBelumPahamRisiko`) dan tombol tidak aktif. Untuk Base Account yang belum pernah dipakai (wallet-nya belum dibuat di blockchain), simulasi ini tidak bisa dilakukan dan langkah ini dilewati.
+
+### Langkah 4 — Kalau sirene menyala: pernyataan paham risiko
+
+1. **Penjelasan risiko** yang jelas dan pendek, dalam bahasa yang dipilih:
+   - apa arti Siaga (setengah pasar yang diamati menunjukkan tanda bahaya selama ±2 jam),
+   - angka saat ini (skor, saham bermasalah, pool lemah),
+   - bahwa sirene bisa salah ke dua arah,
+   - bahwa pernyataan tercatat publik di blockchain dan berlaku 24 jam,
+   - bahwa web ini bukan nasihat keuangan.
+2. Kotak centang "I have read this", lalu tombol **"Record that I understand the risk"**.
+3. Tombol ini mengirim `Pintu.nyatakanPahamRisiko()` sebagai **transaksi tersendiri** dari wallet pengguna, bukan bagian dari paket setoran.
+4. Setelah transaksi terkonfirmasi, web membaca `Pintu.pernyataan(wallet)` → `aktifMulai`, lalu menampilkan **hitung mundur sampai `aktifMulai`** (biasanya 60 detik).
+   - Hitung mundur memakai waktu dari blockchain (`aktifMulai` dan waktu blok terbaru), bukan jam komputer pengguna. Jam komputer bisa meleset.
+   - Kalau pengguna memperbarui pernyataan yang masih berlaku, `aktifMulai` lama dipertahankan oleh kontrak, jadi hitung mundurnya bisa langsung nol. Web cukup membaca angkanya.
+5. Setelah hitung mundur selesai, `bolehSetor` diperiksa ulang. Kalau `true`, lanjut ke Langkah 5.
+
+### Langkah 5 — Kirim paket setoran
+
+Satu permintaan `wallet_sendCalls` (lewat `useSendCalls` di wagmi) dengan:
+
+| Isi | Nilai |
+|---|---|
+| `chainId` | 8453 (Base) |
+| `atomicRequired` | `true` (di viem/wagmi: `forceAtomic: true`; fallback ke langkah satu per satu dimatikan) |
+| Panggilan 1 | `to: PintuCuaca`, `data: cek()` |
+| Panggilan 2 | `to: USDC`, `data: approve(Mag7Spoke, jumlah)`, jumlah **pas** |
+| Panggilan 3 | `to: Mag7Spoke`, `data: supply(7, jumlah, wallet)` |
+| `capabilities.dataSuffix` | Builder code (Bagian 4), `optional: true` |
+
+Aturan penting:
+
+- `cek()` dipanggil **langsung oleh wallet pengguna** sebagai panggilan pertama di paketnya. Web **tidak pernah** membungkus panggilan lewat Multicall, router, atau kontrak perantara apa pun (syarat di `rancangan-pintu.md` Bagian 2).
+- Alamat Spoke, USDC, PintuCuaca, dan nomor reserve 7 **ditulis tetap di kode web**, tidak pernah diambil dari masukan pengguna atau URL.
+- Wallet akan menampilkan ketiga panggilan. Web mengingatkan pengguna untuk memeriksa bahwa tujuannya sesuai dengan alamat yang tertulis di Layar 4.
+
+### Langkah 6 — Tunggu hasil
+
+- Web menunggu status paket (`useWaitForCallsStatus` / `wallet_getCallsStatus`).
+- Berhasil → tampilkan posisi Aave yang baru dan tautan transaksi.
+- Gagal → tampilkan alasannya. Jelaskan bahwa **tidak ada USDC yang berpindah** karena paket batal seluruhnya. Lewat Base Account, operasi yang gagal mungkin tetap membayar gas kecil (temuan audit R-4).
+- Ditolak pengguna di wallet (kode `4001`) → kembali ke formulir tanpa pesan yang menakutkan.
+
+### Hal-hal yang sengaja tidak dilakukan web
+
+- Tidak meminta izin USDC "tak terbatas".
+- Tidak menjalankan langkah satu per satu, dalam keadaan apa pun.
+- Tidak menyimpan data pengguna di server. Pilihan bahasa disimpan di peramban saja.
+- Tidak memanggil `update()` otomatis atas nama pengguna.
+
+---
+
+## 3. Pilihan teknologi dan sumber resminya
+
+| Bagian | Pilihan | Versi terbaru (npm, 24 Nov 2026) | Sumber resmi | Status |
+|---|---|---|---|---|
+| Sambungan wallet, baca kontrak, kirim paket | **wagmi** (React) | 3.7.11 | `github.com/wevm/wagmi`; disarankan docs.base.org (`sdks/migrated-products`): "Build wallet connection, reads, and transactions directly with wagmi and viem" | Dipastikan |
+| Pustaka Ethereum di bawahnya | **viem** | 2.58.6 | `github.com/wevm/viem`. Fungsi `sendCalls`, `getCapabilities`, `waitForCallsStatus` ada di `src/actions/wallet/` | Dipastikan |
+| Konektor Base Account | `baseAccount` dari **`@wagmi/connectors`** | 8.2.4 | `packages/connectors/src/baseAccount.ts` di repo wagmi (id `baseAccount`, nama "Base Account") | Dipastikan |
+| SDK Base Account | **`@base-org/account`** | 2.6.0 | docs.base.org (`sdks/migrated-products`): "The package is still `@base-org/account`, and Coinbase Developer Platform recommends it until the next-generation Coinbase Wallet SDK is ready." Repo: `github.com/base/account-sdk` | Dipastikan dari docs.base.org dan repo. **Halaman dokumentasi CDP (`docs.cdp.coinbase.com`) belum bisa dibuka dari komputer ini**, jadi isinya belum dibaca langsung |
+| Builder code | **`ox`** (`Attribution.toDataSuffix` dari `ox/erc8021`) | 1.8.21 | docs.base.org `specifications/builder-codes/for-app-developers` | Dipastikan |
+| Penyimpan data baca (dipakai wagmi) | `@tanstack/react-query` | 5.108.4 | Diwajibkan wagmi | Dipastikan |
+| Kerangka halaman | **Vite + React + TypeScript**, situs statis tanpa server | Vite 8.3.8 | `github.com/vitejs/vite` | Pilihanku. Alasannya: tidak butuh server, jadi tidak ada data pengguna yang tersimpan, dan bisa dipasang di hosting statis mana pun |
+| Dua bahasa | File teks sederhana `en.ts` dan `id.ts` dengan kunci yang sama, tanpa pustaka tambahan | — | — | Pilihanku. Pemeriksaan otomatis memastikan setiap kunci punya dua terjemahan |
+| ABI kontrak | Dibuat dari `out/` hasil `forge build` atas tanda `v1-dikunci` | — | Repo ini | Dipastikan |
+
+**Tidak dipakai:** OnchainKit. docs.base.org menyatakannya "Retired… no longer maintained", dan repo-nya diarsipkan.
+
+**Belum dipastikan:**
+
+1. Apakah Base Account melaporkan `atomic: supported` di Base mainnet. Kodenya mendukung, tetapi pernyataan resmi CDP belum terbaca. Ini akan terlihat saat pertama kali menyambungkan Base Account sungguhan.
+2. Apakah Base Account mendukung kemampuan `dataSuffix`. Docs.base.org menulis bahwa wallet EIP-5792 "can use the `DataSuffixCapability`", tetapi tidak menyebut Base Account secara khusus. Karena itu dipasang dengan `optional: true`: kalau wallet tidak mendukung, paket tetap jalan tanpa builder code.
+3. Tempat hosting web. Belum diputuskan.
+
+---
+
+## 4. Builder codes (cara resmi dari docs.base.org)
+
+**Apa itu:** kode unik (contoh di dokumentasi: `bc_b7k3p9da`) yang ditempelkan di ujung data transaksi, supaya Base bisa mencatat bahwa transaksi itu datang dari aplikasi kita. Standarnya ERC-8021. Kontrak tidak perlu diubah: menurut dokumentasi, "Smart contracts execute normally and ignore the extra data".
+
+Analogi: cap toko di bagian bawah struk. Isi belanjaannya tidak berubah, tetapi semua orang tahu struk itu dari toko mana.
+
+**Langkah resmi:**
+
+1. **Pemilik** mendaftarkan proyek di **Base Dashboard** (`dashboard.base.org`). Kode ada di **Settings → Project Settings → Builder Code**. Ini butuh akun pemilik, jadi **harus dilakukan pemilik**, bukan asisten.
+2. Di web: `const DATA_SUFFIX = Attribution.toDataSuffix({ codes: ["<kode>"] })` dari `ox/erc8021`. Butuh viem 2.45.0 atau lebih baru.
+3. Untuk paket setoran (`useSendCalls`): kirim lewat kemampuan `capabilities: { dataSuffix: { value: DATA_SUFFIX, optional: true } }`.
+4. Untuk transaksi biasa (`nyatakanPahamRisiko()` dan tombol `update()`): kirim `dataSuffix: DATA_SUFFIX` di **setiap** panggilan. Dokumentasi memperingatkan bahwa `dataSuffix` di `createConfig` wagmi **tidak** ikut terkirim lewat wallet yang tersambung (wagmi issue #5248).
+5. Periksa hasilnya: 16 byte terakhir data transaksi berisi `8021` berulang. Bisa juga dicek dengan alat resmi yang ditautkan dokumentasi, Builder Code Validation (`builder-code-checker.vercel.app`).
+
+**Catatan dari dokumentasi resmi:**
+
+- Builder code hanya untuk **pencatatan dan analitik**, bukan untuk pembagian uang. Pencetakan kode di registry on-chain sedang dijeda, dan itu tidak memengaruhi pencatatan.
+- Builder code tidak membuka identitas pengguna.
+- Biaya tambahannya sangat kecil (16 gas per byte).
+- Selama kode belum ada, web berjalan tanpa builder code. Kode ditaruh di satu file pengaturan.
+
+---
+
+## 5. Cara menguji di fork lokal
+
+Semua uji berjalan di salinan lokal Base (anvil, blok dipatok seperti uji kontrak). Tidak ada transaksi sungguhan, tidak ada uang sungguhan. Akun uji bawaan anvil hanya dipakai di fork lokal.
+
+### Catatan penting: kontrak belum ada di mainnet
+
+IndeksCuaca dan PintuCuaca **belum dipasang di mainnet**. Jadi web untuk sementara hanya bisa menampilkan data dari **fork lokal**, tempat kedua kontrak dipasang oleh skrip uji. Untuk menampilkan data sungguhan kepada juri, kontrak harus dipasang di mainnet, dan itu keputusan terpisah (Bagian 7).
+
+### Yang bisa diuji di lokal
+
+| Uji | Cara |
+|---|---|
+| **Papan cuaca dengan data asli** | Anvil fork Base di blok patokan → pasang IndeksCuaca dengan `DaftarSaham.semua()` → panggil `update()` → web membaca dari anvil. Angkanya bisa dicocokkan dengan `script/uji-fork.sh` |
+| **Semua keadaan tampilan** | Dengan token tiruan di fork (5 token dijeda, seperti uji fork), lalu memajukan waktu anvil: Cerah, Waspada, Siaga, Tidak diketahui (akhir pekan dan pasar tutup), dan **Cerah dengan pool lemah** |
+| **Uji otomatis isi layar** | Uji komponen (Vitest) dengan hasil `ringkasan()` dan `semuaRincian()` yang dibuat-buat: memastikan jumlah pool lemah selalu tampil di samping status, "Cerah dengan pool lemah" memakai tampilan berbeda, dan footer selalu ada |
+| **Cuaca dompet** | Coinbase Smart Wallet sungguhan dibuat di fork lewat pabrik resminya, diberi USDC uji, lalu posisinya di Aave Mag-7 Spoke dibaca |
+| **Isi paket setoran** | Uji otomatis: paket yang disusun web harus persis `[cek(), approve(Spoke, jumlah), supply(7, jumlah, wallet)]`, dengan alamat yang tertulis tetap dan `atomicRequired: true`. Paket itu lalu dijalankan lewat `executeBatch` smart wallet di fork, seperti di `test/fork/PintuFork.t.sol` |
+| **Penolakan wallet non-atomik** | Uji otomatis dengan konektor tiruan wagmi (`mock`) yang melaporkan `atomic: unsupported` (atau tidak melaporkan apa-apa): tombol setor harus mati, pesan penolakan harus muncul, dan **tidak ada** permintaan kirim apa pun |
+| **Alur sirene menyala** | Di fork: sirene dinyalakan → `bolehSetor` salah → pernyataan dikirim → hitung mundur dibaca dari `aktifMulai` → setelah 60 detik waktu anvil, `bolehSetor` benar → paket berhasil |
+| **Builder code** | Uji otomatis bahwa suffix ikut di setiap panggilan, dan diakhiri `8021…8021` |
+| **Dua bahasa** | Uji otomatis bahwa setiap kunci teks punya versi Inggris dan Indonesia, dan teks wajib (bukan nasihat keuangan, tidak berafiliasi) ada di keduanya |
+| **Kata terlarang** | Uji otomatis yang mencari "safe", "guaranteed", "official", dan sejenisnya di semua teks Inggris |
+
+### Yang TIDAK bisa diuji di lokal
+
+| Bagian | Kenapa |
+|---|---|
+| **Popup Base Account** (jendela `keys.coinbase.com`, passkey, tanda tangan sungguhan) | Popup itu dijalankan Coinbase di jaringan sungguhan dan butuh passkey pengguna. Fork lokal tidak bisa menirunya |
+| **Jawaban `wallet_getCapabilities` dari Base Account sungguhan** | Hanya diketahui saat wallet sungguhan tersambung. Di lokal ditiru |
+| **Apakah Base Account menempelkan builder code** (`dataSuffix`) | Hanya bisa dilihat di transaksi sungguhan |
+| **Bundler dan paymaster Coinbase** | Layanan jaringan sungguhan. Jalur EntryPoint sudah diuji terpisah di `test/audit/AuditEntryPoint.t.sol`, tetapi dengan tanda tangan kunci uji, bukan passkey |
+| **Tampilan di dalam aplikasi Coinbase Wallet** (peramban di dalam aplikasi) | Butuh ponsel dan aplikasi sungguhan |
+| **Pencatatan builder code di Base Dashboard** | Butuh transaksi sungguhan dan akun pemilik |
+
+Bagian-bagian ini hanya bisa diperiksa dengan uji kecil di mainnet memakai wallet dan uang sungguhan, setelah kontrak dipasang. Itu **di luar aturan saat ini** dan butuh keputusan pemilik.
+
+---
+
+## 6. Perkiraan lama pengerjaan
+
+Perkiraan dalam "sesi kerja" seperti sesi-sesi sebelumnya (masing-masing beberapa jam), dengan pemeriksaan oleh pemilik di antaranya.
+
+| Tahap | Isi | Perkiraan |
+|---|---|---|
+| 1 | Kerangka `web/`, pengaturan wagmi dan dua bahasa, ABI dari `v1-dikunci`, skrip fork lokal untuk web | 0,5 sesi |
+| 2 | Layar 1 (papan cuaca) dan Layar 4 (tentang dan kelemahan), dengan uji tampilan semua keadaan | 1 sesi |
+| 3 | Layar 2 (cuaca dompet) | 0,5 sesi |
+| 4 | Layar 3 (alur setor): pemeriksaan atomik, `bolehSetor`, pernyataan, hitung mundur, paket, builder code, dengan uji di fork | 1,5 sesi |
+| 5 | Teks Inggris dan Indonesia lengkap, pemeriksaan kata terlarang, aksesibilitas dasar (warna dan tulisan, tampilan ponsel) | 0,5 sesi |
+| 6 | Uji ujung ke ujung di fork, perbaikan, dokumen `web/README.md` | 1 sesi |
+| **Jumlah** | | **±5 sesi** |
+
+Yang bisa memperlambat: dokumentasi CDP yang masih tidak bisa dibuka, perubahan di wagmi atau `@base-org/account`, dan pemeriksaan teks dua bahasa oleh pemilik.
+
+---
+
+## 7. Yang perlu kamu setujui sebelum aku membangun
+
+1. **Rancangan layar** (Bagian 1), termasuk tampilan khusus "Cerah dengan pool lemah" (garis putus-putus + label tambahan).
+2. **Tombol "Update now"** untuk siapa saja. Kalau tidak setuju, tombolnya dihapus dan hanya bot yang memanggil `update()`.
+3. **Wallet yang didukung:** Base Account sebagai pilihan utama, ditambah wallet peramban lain yang akan ditolak kalau tidak mendukung paket atomik.
+4. **Teknologi:** Vite + React + TypeScript + wagmi + viem + `@base-org/account` + `ox`, situs statis tanpa server.
+5. **Builder code:** kamu perlu mendaftar di Base Dashboard dan memberiku kodenya. Sampai itu ada, web berjalan tanpa kode.
+6. **Data untuk juri:** kontrak belum ada di mainnet, jadi web hanya bisa menampilkan data fork lokal. Pilihannya:
+   - (a) demo dari fork lokal saja (rekaman layar atau dijalankan di komputer), atau
+   - (b) pemasangan kontrak ke mainnet. Itu butuh keputusan terpisah, skrip pemasangan, dan wallet milikmu, dan saat ini dilarang aturan.
+7. **Tidak ada tombol tarik dana.** Bagian dompet hanya menautkan ke aplikasi Aave.
+8. **Perkiraan ±5 sesi.**
+
+Aku berhenti di sini dan menunggu persetujuanmu sebelum membangun apa pun.

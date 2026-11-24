@@ -2,3 +2,6 @@
 out/
 cache/
 .DS_Store
+# tampilan web: paket unduhan dan hasil build (bisa dibuat ulang dengan `npm install` dan `npm run build`)
+web/node_modules/
+web/dist/

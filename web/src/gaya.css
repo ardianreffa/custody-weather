@@ -1,0 +1,630 @@
+/* =====================================================================================
+   GAYA TAMPILAN — Custody Weather / Cuaca Kustodian
+   Huruf (keduanya SIL Open Font License 1.1, dipasang di dalam situs lewat @fontsource):
+   - Teks: Atkinson Hyperlegible Next — dibuat Braille Institute supaya huruf yang mirip (I/l/1, O/0)
+     mudah dibedakan. Cocok untuk pembaca yang bukan penutur asli dan untuk teks peringatan.
+   - Angka & alamat: JetBrains Mono — monospace dengan 0 bergaris; setiap digit sama lebar.
+   Warna: sendiri, bertema cuaca (kabut, hijau-biru laut, amber, merah bata). Semua pasangan teks/latar
+   dicek kontras ≥ 5,5:1 (WCAG AA butuh 4,5:1) di mode terang dan gelap.
+   ===================================================================================== */
+
+:root,
+:root[data-theme='light'] {
+  --latar: #f3f5f2;
+  --kartu: #ffffff;
+  --teks: #15201b;
+  --redup: #4a5852;
+  --garis: #d5ddd8;
+  --aksen: #0b6b66;
+  --aksen-teks: #ffffff;
+  --cerah: #1d6b3a;
+  --cerah-latar: #e2f1e6;
+  --waspada: #7a4a00;
+  --waspada-latar: #fcefcc;
+  --siaga: #a3211a;
+  --siaga-latar: #fbe3e0;
+  --abu: #4a5852;
+  --abu-latar: #e6ebe8;
+  --simulasi: #5b2a86;
+  --simulasi-teks: #ffffff;
+  --bayangan: 0 1px 2px rgb(21 32 27 / 0.06), 0 4px 16px rgb(21 32 27 / 0.06);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --latar: #0f1513;
+  --kartu: #18201d;
+  --teks: #e5ece8;
+  --redup: #a2b0aa;
+  --garis: #2c3833;
+  --aksen: #5ccabe;
+  --aksen-teks: #0f1513;
+  --cerah: #7ad6a0;
+  --cerah-latar: #15291d;
+  --waspada: #f0c25e;
+  --waspada-latar: #33270c;
+  --siaga: #ff958a;
+  --siaga-latar: #3a1714;
+  --abu: #a2b0aa;
+  --abu-latar: #222b27;
+  --simulasi: #cfa8f2;
+  --simulasi-teks: #0f1513;
+  --bayangan: none;
+  color-scheme: dark;
+}
+
+/* Kalau JavaScript tidak jalan: tetap ikuti pengaturan komputer. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --latar: #0f1513;
+    --kartu: #18201d;
+    --teks: #e5ece8;
+    --redup: #a2b0aa;
+    --garis: #2c3833;
+    --aksen: #5ccabe;
+    --aksen-teks: #0f1513;
+    --simulasi: #cfa8f2;
+    --simulasi-teks: #0f1513;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- skala huruf ---------- */
+:root {
+  --huruf-teks: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --huruf-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  --ukuran-status: clamp(2rem, 1.4rem + 2.6vw, 3rem); /* status cuaca besar */
+  --ukuran-judul: 1.25rem; /* judul bagian */
+  --ukuran-isi: 1rem; /* isi */
+  --ukuran-kecil: 0.85rem; /* keterangan */
+  --ukuran-label: 0.75rem; /* label bagian huruf kapital */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--teks);
+  font-family: var(--huruf-teks);
+  font-size: var(--ukuran-isi);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.halaman {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--ukuran-isi);
+  margin: 1.5rem 0 0.5rem;
+}
+
+a {
+  color: var(--aksen);
+  text-underline-offset: 3px;
+}
+
+.mono,
+code {
+  font-family: var(--huruf-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.catatan {
+  color: var(--redup);
+  font-size: var(--ukuran-kecil);
+}
+
+.teks-baca {
+  max-width: 72ch;
+}
+
+/* label bagian: kecil, kapital, berjarak — sengaja lebih kecil dari status supaya status yang dominan */
+.label-bagian {
+  font-size: var(--ukuran-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--redup);
+  margin: 2.25rem 0 0.75rem;
+}
+
+/* ---------- tombol ---------- */
+button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--garis);
+  background: var(--kartu);
+  color: var(--teks);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--redup);
+}
+
+button:focus-visible,
+a:focus-visible,
+.jendela:focus-visible {
+  outline: 3px solid var(--aksen);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button[aria-pressed='true'] {
+  font-weight: 700;
+  border-color: var(--teks);
+}
+
+.tombol-utama {
+  background: var(--aksen);
+  color: var(--aksen-teks);
+  border-color: var(--aksen);
+  font-weight: 700;
+}
+
+.tombol-ikon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+}
+
+.tombol-teks {
+  border: none;
+  background: none;
+  color: var(--aksen);
+  padding: 0.25rem 0.5rem;
+}
+
+/* ---------- spanduk simulasi ---------- */
+.spanduk-simulasi {
+  background: var(--simulasi);
+  color: var(--simulasi-teks);
+  text-align: center;
+  padding: 0.5rem 16px;
+  font-size: var(--ukuran-kecil);
+}
+
+/* ---------- kepala ---------- */
+.kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.merek {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nama-proyek {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.versi {
+  margin: 0;
+  color: var(--redup);
+  font-size: var(--ukuran-label);
+}
+
+.kepala-kanan {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pilih-bahasa {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.wallet-tersambung {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-atomik {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: right;
+  font-size: var(--ukuran-kecil);
+  color: var(--redup);
+}
+
+.subjudul {
+  color: var(--redup);
+  max-width: 68ch;
+  margin: 1.25rem 0 0;
+}
+
+/* ---------- kartu status (pola F: kiri atas) ---------- */
+.kartu-status {
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--garis);
+  background: var(--kartu);
+  box-shadow: var(--bayangan);
+}
+
+.baris-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+.ikon-status {
+  display: inline-flex;
+}
+
+.nama-status {
+  font-size: var(--ukuran-status);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.tambahan-lemah {
+  font-size: 0.5em;
+  font-weight: 600;
+}
+
+.penjelasan-status {
+  margin: 0.5rem 0 0;
+  max-width: 70ch;
+}
+
+.varian-cerah {
+  border-color: var(--cerah);
+  background: var(--cerah-latar);
+}
+
+.varian-cerah .ikon-status {
+  color: var(--cerah);
+}
+
+.varian-waspada {
+  border-color: var(--waspada);
+  background: var(--waspada-latar);
+}
+
+.varian-waspada .ikon-status,
+.varian-waspada-lemah .ikon-status {
+  color: var(--waspada);
+}
+
+.varian-siaga {
+  border-color: var(--siaga);
+  background: var(--siaga-latar);
+}
+
+.varian-siaga .ikon-status {
+  color: var(--siaga);
+}
+
+.varian-tidak-diketahui {
+  border-color: var(--abu);
+  border-style: dotted;
+  background: var(--abu-latar);
+}
+
+.varian-tidak-diketahui .ikon-status {
+  color: var(--abu);
+}
+
+/* "Cerah dengan pool lemah": garis putus-putus + arsir, sengaja berbeda dari Cerah biasa. */
+.varian-cerah-lemah,
+.varian-waspada-lemah {
+  border-style: dashed;
+  border-width: 3px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--waspada) 14%, transparent) 10px 20px
+  );
+}
+
+.varian-cerah-lemah {
+  border-color: var(--cerah);
+  background-color: var(--cerah-latar);
+}
+
+.varian-cerah-lemah .ikon-status {
+  color: var(--cerah);
+}
+
+.varian-waspada-lemah {
+  border-color: var(--waspada);
+  background-color: var(--waspada-latar);
+}
+
+/* jumlah pool lemah: selalu di samping status */
+.lencana-lemah {
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--garis);
+  background: var(--kartu);
+  white-space: nowrap;
+}
+
+.lencana-lemah.ada {
+  border: 2px solid var(--waspada);
+  color: var(--waspada);
+}
+
+.peringatan-lemah {
+  margin: 0.5rem 0 0;
+  font-weight: 700;
+  max-width: 70ch;
+}
+
+/* ---------- angka kunci (pola F: baris kedua) ---------- */
+.angka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin: 0.9rem 0 0;
+}
+
+.angka div {
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+}
+
+.angka dt {
+  color: var(--redup);
+  font-size: var(--ukuran-kecil);
+}
+
+.angka dd {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+}
+
+.angka-besar {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.sakelar-menyala {
+  color: var(--siaga);
+}
+
+.tanda-basi {
+  color: var(--siaga);
+  font-weight: 400;
+}
+
+/* ---------- tabel (pola F: di bawah) ---------- */
+.gulir-tabel {
+  overflow-x: auto;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--kartu);
+}
+
+.tabel-saham {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.93rem;
+}
+
+.tabel-saham th,
+.tabel-saham td {
+  padding: 0.55rem 0.7rem;
+  text-align: right;
+  border-bottom: 1px solid var(--garis);
+  white-space: nowrap;
+}
+
+.tabel-saham thead th {
+  font-size: var(--ukuran-kecil);
+  color: var(--redup);
+  font-weight: 600;
+  white-space: normal;
+  vertical-align: bottom;
+  min-width: 7rem;
+}
+
+.tabel-saham tbody tr:last-child th,
+.tabel-saham tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabel-saham th:first-child,
+.tabel-saham td.tanda {
+  text-align: left;
+}
+
+.nama-saham {
+  font-weight: 700;
+  position: sticky;
+  left: 0;
+  background: var(--kartu);
+}
+
+.baris-bermasalah,
+.baris-bermasalah .nama-saham {
+  background: var(--siaga-latar);
+}
+
+.lencana {
+  display: inline-block;
+  font-size: 0.78rem;
+  padding: 0.05rem 0.5rem;
+  margin-right: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.jarak-kiri {
+  margin-left: 0.5rem;
+}
+
+.hijau {
+  color: var(--cerah);
+}
+
+.kuning {
+  color: var(--waspada);
+}
+
+.merah {
+  color: var(--siaga);
+}
+
+.abu {
+  color: var(--abu);
+}
+
+/* ---------- lain-lain ---------- */
+.kotak-info {
+  padding: 1rem;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--kartu);
+}
+
+.lanjutan {
+  margin-top: 2rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--kartu);
+}
+
+.lanjutan summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.daftar-alamat {
+  list-style: none;
+  padding: 0;
+}
+
+.daftar-alamat li {
+  margin: 0.25rem 0;
+}
+
+.daftar-alamat li > span:first-child {
+  display: inline-block;
+  min-width: 11rem;
+  color: var(--redup);
+}
+
+.kaki {
+  margin-top: 3rem;
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--garis);
+  color: var(--redup);
+  font-size: var(--ukuran-kecil);
+}
+
+/* ---------- jendela pilihan wallet ---------- */
+.latar-jendela {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 16px 16px;
+  z-index: 10;
+}
+
+.jendela {
+  width: min(440px, 100%);
+  background: var(--kartu);
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  padding: 1rem 1.25rem 1.25rem;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+}
+
+.jendela-kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jendela-kepala h2 {
+  font-size: var(--ukuran-judul);
+  margin: 0;
+}
+
+.daftar-wallet {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pilihan-wallet {
+  width: 100%;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.75rem;
+}
+
+.pilihan-wallet span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.pilihan-wallet small {
+  color: var(--redup);
+}
+
+.pilihan-wallet.utama {
+  display: block;
+  padding: 0;
+  border: none;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .kepala-kanan {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .status-atomik {
+    text-align: left;
+  }
+}
