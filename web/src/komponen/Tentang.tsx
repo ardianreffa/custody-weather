@@ -15,12 +15,6 @@ export const DOKUMEN = RUTE_DOKUMEN
 
 export function Tentang() {
   const { t } = useBahasa()
-  const alamat = [
-    ['IndeksCuaca', JARINGAN.indeks],
-    ['PintuCuaca', JARINGAN.pintu],
-    ['USDC', JARINGAN.usdc],
-    ['Aave V4 Mag-7 Spoke', JARINGAN.mag7Spoke],
-  ] as const
   return (
     <section id="tentang" className="kelompok tentang" aria-labelledby="judul-kelompok-tentang" data-testid="kelompok-tentang">
       {/* BLOK JINGGA selebar layar: satu-satunya permukaan jingga di situs (permukaan merek). Berisi judul dan
@@ -58,13 +52,40 @@ export function Tentang() {
           </KartuTentang>
         </div>
       </div>
-      {/* PITA BELAH: separuh atas jingga, separuh bawah kertas. Kartu alamat berdiri tepat di batasnya, sehingga
-          blok jingga berakhir di TENGAH kartu ini. */}
-      <div className="pita pita-belah" data-testid="pita-belah">
-        <div className="tumpukan-kartu">
-          <KartuTentang nama="alamat" judul={t.tentang.alamat} idJudul="judul-alamat">
-            <ul className="daftar-alamat" data-testid="daftar-alamat">
-              {alamat.map(([n, a]) => (
+      {/* Blok jingga berakhir di sini, sedikit di bawah kartu "Full documents". Daftar alamat kontrak dan versi
+          kontrak ada di PENUTUP di atas kertas, tepat di atas garis kaki halaman (lihat Kaki di bawah). */}
+    </section>
+  )
+}
+
+/** Kaki halaman: selalu terlihat di semua layar. */
+/**
+ * PENUTUP + KAKI HALAMAN, di setiap halaman (halaman utama dan halaman dokumen).
+ * - PENUTUP (di atas kertas, tepat DI ATAS garis tinta kaki halaman): di kiri kalimat "Not financial advice…"
+ *   ditulis besar; di kanan (hanya kalau `alamat`, yaitu di halaman utama sebagai penutup bagian About) daftar
+ *   alamat kontrak sebagai teks biasa, tanpa kartu, lalu versi kontrak.
+ * - DI BAWAH GARIS: keterangan tidak berafiliasi, tautan kelemahan dan ringkasan audit, dan versi kontrak.
+ * Karena kalimat itu ada di komponen yang dirender di semua halaman, ia muncul TEPAT SEKALI di setiap halaman.
+ */
+export function Kaki({ alamat = false }: { alamat?: boolean }) {
+  const { t } = useBahasa()
+  const daftar = [
+    ['IndeksCuaca', JARINGAN.indeks],
+    ['PintuCuaca', JARINGAN.pintu],
+    ['USDC', JARINGAN.usdc],
+    ['Aave V4 Mag-7 Spoke', JARINGAN.mag7Spoke],
+  ] as const
+  return (
+    <footer className="kaki" data-testid="kaki">
+      <div className={`penutup ${alamat ? 'dua-kolom-penutup' : ''}`} data-testid="penutup">
+        <p className="kalimat-penutup" data-testid="bukan-nasihat">
+          {t.kaki.bukanNasihat}
+        </p>
+        {alamat && (
+          <div className="alamat-kontrak" data-testid="alamat-kontrak">
+            <h3 id="judul-alamat">{t.tentang.alamat}</h3>
+            <ul className="daftar-alamat" aria-labelledby="judul-alamat" data-testid="daftar-alamat">
+              {daftar.map(([n, a]) => (
                 <li key={n}>
                   <span>{n}</span>{' '}
                   {a === null ? (
@@ -80,30 +101,20 @@ export function Tentang() {
                 </li>
               ))}
             </ul>
-          </KartuTentang>
-        </div>
+            <p className="catatan mono versi-kontrak" data-testid="versi-kontrak">
+              {t.versi}
+            </p>
+          </div>
+        )}
       </div>
-      {/* Versi kontrak: dulu di kepala halaman, sekarang di sini (di atas kertas) dan di kaki halaman. */}
-      <p className="catatan mono versi-kontrak" data-testid="versi-kontrak">
-        {t.versi}
-      </p>
-    </section>
-  )
-}
-
-/** Kaki halaman: selalu terlihat di semua layar. */
-export function Kaki() {
-  const { t } = useBahasa()
-  return (
-    <footer className="kaki" data-testid="kaki">
-      <p>
-        <strong>{t.kaki.bukanNasihat}</strong>
-      </p>
-      <p>{t.kaki.independen}</p>
-      <p>
-        <a href="#kelemahan">{t.kaki.kelemahan}</a> · <a href={DOKUMEN.audit}>{t.kaki.audit}</a> ·{' '}
-        <span className="mono">{t.versi}</span>
-      </p>
+      {/* garis tinta kaki halaman, lalu keterangan kecil di bawahnya */}
+      <div className="kaki-bawah" data-testid="garis-kaki">
+        <p>{t.kaki.independen}</p>
+        <p>
+          <a href="#kelemahan">{t.kaki.kelemahan}</a> · <a href={DOKUMEN.audit}>{t.kaki.audit}</a> ·{' '}
+          <span className="mono">{t.versi}</span>
+        </p>
+      </div>
     </footer>
   )
 }

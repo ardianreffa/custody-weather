@@ -32,7 +32,8 @@ export function App() {
       <AtasLengket />
       <div className="halaman">
         <main>{dokumen ? <HalamanDokumen nama={dokumen} /> : <Utama />}</main>
-        <Kaki />
+        {/* Di halaman utama, penutup memuat juga daftar alamat kontrak (penutup bagian About). */}
+        <Kaki alamat={!dokumen} />
       </div>
     </>
   )

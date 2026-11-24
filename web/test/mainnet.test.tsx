@@ -63,6 +63,17 @@ describe('mode MAINNET', () => {
     expect(lengket.querySelector('[data-testid="spanduk-simulasi"]')).toBeNull()
     expect(lengket.firstElementChild).toBe(screen.getByTestId('kepala'))
     expect(screen.getByTestId('logo-teks').textContent).toBe('CustodyWeather')
+    // halaman utama (seluruh aplikasi): "Not financial advice…" tepat sekali, di atas garis kaki halaman;
+    // daftar alamat ada di penutup, bukan di kartu dan bukan di atas jingga
+    expect(screen.getAllByTestId('bukan-nasihat')).toHaveLength(1)
+    expect((document.body.textContent ?? '').split('Not financial advice').length - 1).toBe(1)
+    expect(
+      screen.getByTestId('bukan-nasihat').compareDocumentPosition(screen.getByTestId('garis-kaki')) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    const daftar = screen.getByTestId('daftar-alamat')
+    expect(daftar.closest('.kartu-tentang, .pita')).toBeNull()
+    expect(daftar.closest('[data-testid="penutup"]')).toBeTruthy()
+    expect(screen.getAllByTestId('blok-jingga')).toHaveLength(1)
   })
 
   it('walaupun papan cuaca tampil penuh (data dibaca dari fork), panel simulasi TETAP tidak ada', async (ctx) => {

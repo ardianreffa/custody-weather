@@ -59,7 +59,7 @@ Ibarat gedung: **kertas** adalah dindingnya, **tinta** adalah tulisan di dinding
 |---|---|---|---|
 | 1. Primer (dominan) | Kertas manila dan variannya: `--latar`, `--kartu`, `--latar-3`, `--kisi`, `--garis`, `--kontur` (garis peta) | Latar halaman, lembar, panel, garis halus, garis isobar | |
 | 2. Tinta | `--teks`, `--teks-2`, `--redup` | Teks, garis, struktur tabel dan data (termasuk batang "not discounted", garis grafik, tuts terpilih) | |
-| 3. Sekunder | Jingga: `--aksen`, `--fokus`; permukaan merek: `--jingga-merek`, `--jingga-teks`, `--jingga-garis` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo, dan (sejak sesi poles 3) **cincin** penanda stasiun yang sedang dipilih di peta. Paling banyak satu tombol jingga per layar. Ditambah (sejak sesi poles 5) **SATU permukaan merek: latar bagian About** (jingga di mode terang, terakota yang diredam di mode gelap), dengan judul "About" berupa tinta di atasnya | Teks, status, angka, data, isian stasiun. Tidak pernah menjadi latar di halaman cuaca, tabel, riwayat, atau posisi (diuji: token latar jingga hanya dipakai di dua aturan About) |
+| 3. Sekunder | Jingga: `--aksen`, `--fokus`; permukaan merek: `--jingga-merek`, `--jingga-teks`, `--jingga-garis` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo, dan (sejak sesi poles 3) **cincin** penanda stasiun yang sedang dipilih di peta. Paling banyak satu tombol jingga per layar. Ditambah (sejak sesi poles 5) **SATU permukaan merek: latar bagian About** (jingga di mode terang, terakota yang diredam di mode gelap), dari atas bagian itu sampai sedikit di bawah kartu "Full documents", dengan judul "About" berupa tinta di atasnya | Teks, status, angka, data, isian stasiun. Tidak pernah menjadi latar di halaman cuaca, tabel, riwayat, atau posisi (diuji: token latar jingga hanya dipakai di satu aturan, yaitu pita jingga About) |
 | 4. Tersier | Status: `--cerah`, `--waspada`, `--siaga`, `--abu` dan latar lembutnya | **Hanya** elemen status: cap status, ikon status, lampu, zona barometer, pita dan titik riwayat, batang/angka/baris/tanda yang ditandai kontrak, garis −3%, sakelar "ON", "Deposits allowed: no", panel risiko saat Siaga | Hiasan, tombol, pesan galat biasa |
 | 5. Simulasi = tinta | `--teks` di atas `--latar` (ungu dihapus di sesi poles 3) | Spanduk simulasi berlatar tinta dengan tulisan kertas (di mode gelap otomatis terbalik); cap di navigasi, tombol panel simulasi, dan catatan biaya fork bergaris tinta. Yang membuatnya jelas sebagai simulasi adalah tulisannya ("SIMULATION / LOCAL FORK") dan garis putus-putus, bukan warna | Apa pun di mainnet |
 
@@ -100,7 +100,7 @@ Tema Furrow aslinya hanya punya mode terang; mode gelap dibuat sendiri mengikuti
 | 2. Buku saham (`#saham`) | Judul dan penjelasan batang | Saringan All / Flagged / Weak pool / Not counted (dengan jumlahnya). Di bawahnya tabel 10 saham di lembar putih; batang selisih ada di dalam baris (kolom "Difference") |
 | 3. Riwayat (`#riwayat`) | Judul, keterangan, legenda, tabel teks | Grafik garis waktu. Latar seluruh bagian: **kertas milimeter** selebar layar (sesi poles 5) |
 | 4. Your position (`#posisi`) | Posisi, setor, tarik | Ringkasan cuaca yang ikut menempel saat menggulir (status, skor, saham bermasalah, pool lemah) |
-| 5. About (`#tentang`) | Judul "About" di atas **blok jingga** | Lima kartu catatan: cara kerja, tentang, kelemahan, dokumen, alamat (sesi poles 5) |
+| 5. About (`#tentang`) | Judul "About" di atas **blok jingga** | Empat kartu catatan: cara kerja, tentang, kelemahan, dokumen (sesi poles 5). Sesudah blok jingga, di atas kertas: penutup (kalimat besar + alamat kontrak), lalu garis kaki halaman (sesi poles 5B) |
 
 ### Latar "Score history" dan "About" (sesi poles 5)
 
@@ -110,11 +110,23 @@ Uji: `test/latar.test.tsx`. Tangkapan: `tangkapan/sesudah-5/`.
 
 **Blok jingga dan kartu catatan (hanya About).**
 
-- Blok jingga selebar layar mulai dari atas bagian About dan berakhir **tepat di tengah kartu "Contract addresses"**. Caranya tanpa JavaScript: empat kartu pertama dan judul berada di pita jingga penuh; kartu alamat berada di pita kedua yang latarnya separuh atas jingga, separuh bawah kertas. Skrip tangkapan mengukurnya (`node scripts/tangkap-halaman.mjs clear --ke=sesudah-5 --tengah=kartu-tentang-alamat`): batas jingga = tengah kartu, di desktop dan ponsel.
-- Setiap sub-bagian adalah kartu catatan (`KartuTentang.tsx`) bergaya sama dengan kartu "Market weather": kepala blok tinta berisi sub-judul (tetap `<h3>`, dan `#cara-kerja`, `#kelemahan` tetap bekerja), badan lembar putih dengan kisi yang sangat samar, sudut 14 px, cincin tinta 1 px, dan bayangan.
+- Blok jingga selebar layar mulai dari atas bagian About dan berakhir **sedikit di bawah kartu "Full documents"** (sisa jingga 4,5 rem; kartu itu kartu terakhir di atas jingga). Di sesi poles 5 blok ini sempat membelah kartu alamat; sejak sesi poles 5B tidak lagi (tangkapan lama di `tangkapan/sesudah-5/` memperlihatkan susunan lama).
+- Setiap sub-bagian, dari "How it works" sampai "Full documents", adalah kartu catatan (`KartuTentang.tsx`) bergaya sama dengan kartu "Market weather": kepala blok tinta berisi sub-judul (tetap `<h3>`, dan `#cara-kerja`, `#kelemahan` tetap bekerja), badan lembar putih dengan kisi yang sangat samar, sudut 14 px, cincin tinta 1 px, dan bayangan.
 - Garis angin tenang di atas jingga hanya hiasan: tanpa pusaran, tidak bergerak, disembunyikan dari pembaca layar.
 - Kontras terukur: judul "About" di atas jingga 6,54 : 1 (terang) dan 7,26 : 1 (terakota, gelap).
-- Baris "Contracts: v1-locked" berada sesudah blok jingga, di atas kertas.
+
+### Penutup di atas garis kaki halaman (sesi poles 5B)
+
+Komponen `Kaki` (di `Tentang.tsx`) dirender di SEMUA halaman dan berisi dua bagian. Tangkapan: `tangkapan/sesudah-5b/` (`node scripts/tangkap-halaman.mjs clear --ke=sesudah-5b --bawah`, dan `--bawah=dokumen`).
+
+| Bagian | Isi |
+|---|---|
+| Penutup, di atas kertas, tepat DI ATAS garis tinta | **Kiri:** kalimat "Not financial advice. This is an experimental project that has not been audited by a third party." ditulis besar (Red Hat Display 600, tinta, rata kiri; 3 baris di desktop, 4 di ponsel). Teksnya tidak berubah di kedua bahasa. **Kanan (hanya halaman utama):** "Contract addresses" tanpa kartu dan tanpa tampilan tabel: judul kecil (`<h3>`), lalu daftar teks biasa dengan nama di atas alamatnya (huruf mono; tautan ke penjelajah bila ada; "(local fork)" di fork), lalu "Contracts: v1-locked". Kedua kolom rata bawah |
+| Di bawah garis tinta | Keterangan tidak berafiliasi, tautan Known weaknesses dan Audit summary, "Contracts: v1-locked" |
+
+- Karena kalimat itu ada di komponen yang dirender di semua halaman, ia muncul **tepat sekali** di halaman utama dan di halaman dokumen `#/docs/...` (diuji). Di halaman dokumen penutup hanya berisi kalimat itu (tanpa daftar alamat).
+- Ponsel: ditumpuk, urutannya kalimat besar, daftar alamat, garis kaki halaman.
+- Hanya tinta dan kertas; tidak ada warna baru. Daftar alamat tidak berada di dalam kartu dan tidak di atas jingga (diuji).
 
 Panel "Simulation controls" sekarang tombol kecil berbingkai tinta putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
 

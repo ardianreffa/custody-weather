@@ -17,6 +17,8 @@ import { PapanCuaca } from '../src/komponen/PapanCuaca'
 import { TabelSaham } from '../src/komponen/TabelSaham'
 import { RiwayatSkor } from '../src/komponen/RiwayatSkor'
 import { Kaki, Tentang } from '../src/komponen/Tentang'
+import { en } from '../src/teks/en'
+import { id } from '../src/teks/id'
 
 afterEach(cleanup)
 
@@ -121,35 +123,46 @@ describe('B. blok jingga dan kartu catatan di "About"', () => {
     ])
   })
 
-  it('blok jingga BERAKHIR di kartu "Contract addresses": kartu itu ada di pita belah tepat sesudahnya', () => {
+  // Sejak sesi poles 5B blok jingga tidak lagi membelah kartu alamat: ia berakhir sedikit di bawah kartu
+  // "Full documents", dan daftar alamat pindah ke penutup di atas kertas (lihat bagian D di bawah).
+  it('blok jingga BERAKHIR di bawah kartu "Full documents": itu kartu terakhirnya, dan sesudahnya tidak ada jingga lagi', () => {
     tampil()
     const jingga = screen.getByTestId('blok-jingga')
-    const belah = screen.getByTestId('pita-belah')
-    expect(jingga.nextElementSibling).toBe(belah)
+    const kartu = [...jingga.querySelectorAll('.kartu-tentang')] as HTMLElement[]
+    const terakhir = kartu[kartu.length - 1]
+    expect(terakhir.dataset.kartu).toBe('dokumen')
+    expect(within(terakhir).getByRole('heading', { level: 3 }).textContent).toBe(
+      'Full documents (English translations of the Indonesian originals)',
+    )
+    expect(within(terakhir).getByTestId('dokumen-lengkap').querySelectorAll('a')).toHaveLength(2)
+    // blok jingga adalah elemen terakhir bagian About: tidak ada pita lain, tidak ada pita belah
+    expect(jingga.nextElementSibling).toBeNull()
+    expect(jingga.parentElement?.lastElementChild).toBe(jingga)
+    expect(screen.queryByTestId('pita-belah')).toBeNull()
+    expect(document.querySelectorAll('.pita')).toHaveLength(1)
+    // daftar alamat tidak di atas jingga, dan tidak ada kartu alamat lagi
     expect(within(jingga).queryByTestId('daftar-alamat')).toBeNull()
-    const kartu = within(belah).getByTestId('kartu-tentang-alamat')
-    expect(belah.querySelectorAll('.kartu-tentang')).toHaveLength(1)
-    expect(within(kartu).getByRole('heading', { level: 3 }).textContent).toBe('Contract addresses')
-    expect(within(kartu).getByTestId('daftar-alamat').querySelectorAll('li')).toHaveLength(4)
-    // sesudah pita belah tidak ada jingga lagi: hanya baris versi kontrak di atas kertas
-    expect(belah.nextElementSibling).toBe(screen.getByTestId('versi-kontrak'))
-    expect(screen.getByTestId('versi-kontrak').nextElementSibling).toBeNull()
+    expect(screen.queryByTestId('kartu-tentang-alamat')).toBeNull()
   })
 
-  it('gaya: jingga penuh di pita pertama; di pita belah jingga tepat sampai 50% (tengah kartu), lalu kertas', () => {
+  it('gaya: jingga penuh selebar layar, dengan sisa jingga 4,5 rem di bawah kartu terakhir; tidak ada pita belah', () => {
     expect(aturan('.pita-jingga::before')).toMatch(/background:\s*var\(--jingga-merek\)/)
-    expect(aturan('.pita-belah::before')).toMatch(/linear-gradient\(to bottom, var\(--jingga-merek\) 50%, transparent 50%\)/)
     const latar = aturan('.pita::before')
     expect(latar).toMatch(/left:\s*-3000px/)
     expect(latar).toMatch(/right:\s*-3000px/)
-    // pita belah tidak punya jarak atas/bawah sendiri, jadi 50% tingginya = tengah kartu alamat
-    expect(aturan('.pita-belah')).toBe('')
+    expect(latar).toMatch(/top:\s*0/)
+    expect(latar).toMatch(/bottom:\s*0/)
+    // jarak bawah pita = sisa jingga di bawah kartu "Full documents" (permintaan: kira-kira 4–5 rem)
+    expect(aturan('.pita-jingga')).toMatch(/padding:\s*5rem 0 4\.5rem/)
+    expect(berapaKali('pita-belah')).toBe(0)
+    // bagian About sendiri tidak menambah jarak, jadi kertas mulai tepat di akhir pita
+    expect(aturan('#tentang')).toMatch(/padding:\s*0;/)
     // judul "About" = tinta khusus di atas jingga
     expect(aturan('.pita-jingga > .judul-kelompok')).toMatch(/color:\s*var\(--jingga-teks\)/)
   })
 
-  it('permukaan jingga HANYA di About: token latar jingga dipakai tepat di dua aturan itu', () => {
-    expect(berapaKali('var(--jingga-merek)')).toBe(2)
+  it('permukaan jingga HANYA di About: token latar jingga dipakai tepat di SATU aturan (pita jingga)', () => {
+    expect(berapaKali('var(--jingga-merek)')).toBe(1)
     expect(berapaKali('var(--jingga-garis)')).toBe(1) // garis angin hiasan di atas jingga
     expect(berapaKali('var(--jingga-teks)')).toBe(1) // judul "About"
     // jingga ajakan (--aksen) tidak menjadi latar bagian mana pun: hanya tombol utama dan garis menu aktif
@@ -178,7 +191,7 @@ describe('B. blok jingga dan kartu catatan di "About"', () => {
   it('SEMUA isi About ada di dalam kartu catatan: kepala tinta berisi sub-judul <h3>, badan = lembar putih', () => {
     tampil()
     const kartu = [...screen.getByTestId('kelompok-tentang').querySelectorAll('.kartu-tentang')] as HTMLElement[]
-    expect(kartu.map((k) => k.dataset.kartu)).toEqual(['cara-kerja', 'tentang', 'kelemahan', 'dokumen', 'alamat'])
+    expect(kartu.map((k) => k.dataset.kartu)).toEqual(['cara-kerja', 'tentang', 'kelemahan', 'dokumen'])
     for (const k of kartu) {
       const kepala = k.querySelector(':scope > .kepala-catatan')
       const badan = k.querySelector(':scope > .badan-kartu')
@@ -195,15 +208,14 @@ describe('B. blok jingga dan kartu catatan di "About"', () => {
       'About and known weaknesses',
       'Known weaknesses (summary)',
       'Full documents (English translations of the Indonesian originals)',
-      'Contract addresses',
     ])
     // isi yang sudah ada sejak dulu, sekarang semuanya di dalam badan kartu
-    for (const id of ['daftar-kelemahan', 'dokumen-lengkap', 'daftar-alamat', 'langkah-1', 'langkah-2', 'langkah-3'])
+    for (const id of ['daftar-kelemahan', 'dokumen-lengkap', 'langkah-1', 'langkah-2', 'langkah-3'])
       expect(screen.getByTestId(id).closest('.badan-kartu'), id).toBeTruthy()
-    // di luar kartu hanya ada judul "About" dan baris versi kontrak
+    // di luar kartu hanya ada judul "About" (alamat dan versi kontrak ada di penutup; lihat bagian D)
     const tentang = screen.getByTestId('kelompok-tentang')
     const diLuar = [...tentang.querySelectorAll('h2, h3, p, li')].filter((e) => !e.closest('.kartu-tentang'))
-    expect(diLuar.map((e) => e.textContent)).toEqual(['About', 'Contracts: v1-locked'])
+    expect(diLuar.map((e) => e.textContent)).toEqual(['About'])
   })
 
   it('tautan pagar tetap bekerja: #cara-kerja dan #kelemahan adalah judul di kepala kartu; kaki tetap menaut ke sana', () => {
@@ -247,8 +259,120 @@ describe('B. blok jingga dan kartu catatan di "About"', () => {
   it('dua bahasa: versi Indonesia punya susunan kartu yang sama', () => {
     tampil('id')
     const kartu = [...screen.getByTestId('kelompok-tentang').querySelectorAll('.kartu-tentang')] as HTMLElement[]
-    expect(kartu.map((k) => k.dataset.kartu)).toEqual(['cara-kerja', 'tentang', 'kelemahan', 'dokumen', 'alamat'])
+    expect(kartu.map((k) => k.dataset.kartu)).toEqual(['cara-kerja', 'tentang', 'kelemahan', 'dokumen'])
     expect(within(screen.getByTestId('blok-jingga')).getByRole('heading', { level: 2 }).textContent).toBe('Tentang')
+  })
+})
+
+// ===================================================================================================
+describe('D. penutup di atas kertas, tepat di atas garis kaki halaman (sesi poles 5B)', () => {
+  /** true kalau `a` muncul lebih dulu daripada `b` di halaman. */
+  const sebelum = (a: Element, b: Element) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+  const KALIMAT = {
+    en: 'Not financial advice. This is an experimental project that has not been audited by a third party.',
+    id: id.kaki.bukanNasihat,
+  }
+
+  it('halaman utama: kalimat "Not financial advice…" tepat sekali, ditulis besar, SEBELUM garis kaki halaman', () => {
+    render(
+      bungkus(
+        <>
+          <Tentang />
+          <Kaki alamat />
+        </>,
+      ),
+    )
+    expect(screen.getAllByTestId('bukan-nasihat')).toHaveLength(1)
+    const kalimat = screen.getByTestId('bukan-nasihat')
+    expect(kalimat.textContent).toBe(KALIMAT.en)
+    expect(kalimat.className).toContain('kalimat-penutup')
+    const garis = screen.getByTestId('garis-kaki')
+    expect(sebelum(kalimat, garis)).toBe(true)
+    expect(garis.textContent).not.toMatch(/Not financial advice/)
+    // tetap di dalam kaki halaman (komponen yang dirender di semua halaman), dan sesudah blok jingga
+    expect(kalimat.closest('[data-testid="kaki"]')).toBeTruthy()
+    expect(sebelum(screen.getByTestId('blok-jingga'), kalimat)).toBe(true)
+    expect(kalimat.closest('.pita, .kartu-tentang')).toBeNull()
+    // seluruh teks halaman memuat kalimat itu tepat sekali
+    expect((document.body.textContent ?? '').split('Not financial advice').length - 1).toBe(1)
+  })
+
+  it('teks kalimat tidak berubah di kedua bahasa', () => {
+    expect(en.kaki.bukanNasihat).toBe(KALIMAT.en)
+    render(bungkus(<Kaki alamat />, 'id'))
+    expect(screen.getByTestId('bukan-nasihat').textContent).toBe(KALIMAT.id)
+    expect(KALIMAT.id).toMatch(/^Bukan nasihat keuangan\./)
+  })
+
+  it('daftar alamat TIDAK di dalam kartu dan TIDAK di atas jingga: judul kecil + teks biasa, sebelum garis kaki', () => {
+    render(
+      bungkus(
+        <>
+          <Tentang />
+          <Kaki alamat />
+        </>,
+      ),
+    )
+    const alamat = screen.getByTestId('alamat-kontrak')
+    const daftar = within(alamat).getByTestId('daftar-alamat')
+    expect(daftar.closest('.kartu-tentang, .badan-kartu, .kepala-catatan')).toBeNull()
+    expect(daftar.closest('.pita, [data-testid="blok-jingga"]')).toBeNull()
+    expect(alamat.querySelector('.kepala-catatan, table')).toBeNull()
+    expect(alamat.closest('[data-testid="penutup"]')).toBe(screen.getByTestId('bukan-nasihat').parentElement)
+    expect(sebelum(alamat, screen.getByTestId('garis-kaki'))).toBe(true)
+    expect(sebelum(screen.getByTestId('bukan-nasihat'), alamat)).toBe(true) // ponsel: kalimat dulu, lalu alamat
+    // judul tetap elemen judul untuk pembaca layar, dan menamai daftarnya
+    const judul = within(alamat).getByRole('heading', { level: 3 })
+    expect(judul.textContent).toBe('Contract addresses')
+    expect(daftar.getAttribute('aria-labelledby')).toBe(judul.id)
+    // empat baris: nama, alamat dengan huruf mono, dan "(local fork)" di fork
+    const baris = [...daftar.querySelectorAll('li')]
+    expect(baris.map((li) => li.firstElementChild?.textContent)).toEqual(['IndeksCuaca', 'PintuCuaca', 'USDC', 'Aave V4 Mag-7 Spoke'])
+    for (const li of baris) {
+      expect(li.querySelector('.mono')?.textContent).toMatch(/^0x[0-9a-fA-F]{40}$/)
+      expect(li.textContent).toMatch(/\(local fork\)$/)
+    }
+    // versi kontrak pindah ke bawah daftar ini, dan tetap ada di bawah garis kaki halaman
+    expect(daftar.nextElementSibling).toBe(screen.getByTestId('versi-kontrak'))
+    expect(screen.getByTestId('versi-kontrak').textContent).toBe('Contracts: v1-locked')
+    expect(screen.getByTestId('garis-kaki').textContent).toMatch(/Contracts: v1-locked/)
+  })
+
+  it('halaman dokumen (kaki tanpa alamat): kalimat tetap tepat sekali dan sebelum garis; tanpa daftar alamat', () => {
+    render(bungkus(<Kaki />))
+    expect(screen.getAllByTestId('bukan-nasihat')).toHaveLength(1)
+    expect(sebelum(screen.getByTestId('bukan-nasihat'), screen.getByTestId('garis-kaki'))).toBe(true)
+    expect(screen.queryByTestId('daftar-alamat')).toBeNull()
+    expect(screen.queryByTestId('alamat-kontrak')).toBeNull()
+    expect(screen.getByTestId('penutup').className).not.toContain('dua-kolom-penutup')
+    // di bawah garis tetap: tidak berafiliasi, tautan kelemahan dan ringkasan audit, versi kontrak
+    const garis = screen.getByTestId('garis-kaki')
+    expect(garis.textContent).toMatch(/Not affiliated with/)
+    expect(within(garis).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Known weaknesses', '#kelemahan'],
+      ['Audit summary', '#/docs/audit-summary'],
+    ])
+    expect(garis.textContent).toMatch(/Contracts: v1-locked/)
+  })
+
+  it('gaya: kalimat besar huruf judul 600 tinta; dua kolom rata bawah; garis tinta di bawahnya; alamat tanpa garis', () => {
+    const kalimat = aturan('.kalimat-penutup')
+    expect(kalimat).toMatch(/font-family:\s*var\(--huruf-judul\)/)
+    expect(kalimat).toMatch(/font-weight:\s*600/)
+    expect(kalimat).toMatch(/color:\s*var\(--teks\)/)
+    expect(kalimat).toMatch(/font-size:\s*clamp\(1\.75rem, [^)]+, 3rem\)/)
+    expect(kalimat).not.toMatch(/text-align:\s*(center|right)/)
+    expect(aturan('.penutup')).toMatch(/align-items:\s*end/)
+    expect(aturan('.kaki-bawah')).toMatch(/border-top:\s*2px solid var\(--teks\)/)
+    expect(aturan('.kaki')).not.toMatch(/border/)
+    // daftar alamat: tanpa garis, tanpa latar, tanpa bayangan (bukan kartu, bukan tabel)
+    for (const s of ['.daftar-alamat', '.alamat-kontrak h3']) expect(aturan(s)).not.toMatch(/border|box-shadow|background/)
+    expect(berapaKali('.daftar-alamat li {')).toBe(0)
+    // nama di atas alamat, supaya alamat panjang tidak meluber
+    expect(aturan('.daftar-alamat li > span:first-child')).toMatch(/display:\s*block/)
+    // tidak ada warna baru: penutup hanya memakai tinta
+    const penutup = ['.penutup', '.kalimat-penutup', '.alamat-kontrak h3', '.daftar-alamat', '.kaki-bawah'].map(aturan).join('\n')
+    expect(penutup).not.toMatch(/jingga|aksen|siaga|waspada|cerah|oklch/)
   })
 })
 

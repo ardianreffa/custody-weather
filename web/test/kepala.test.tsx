@@ -9,7 +9,7 @@ import { wagmiConfig } from '../src/lib/wagmi'
 import { DAFTAR_BAHASA, PenyediaBahasa, susunDaftarBahasa, terjemahanLengkap } from '../src/lib/bahasa'
 import { PenyediaTema } from '../src/lib/tema'
 import { AtasLengket } from '../src/komponen/Kepala'
-import { Kaki, Tentang } from '../src/komponen/Tentang'
+import { Kaki } from '../src/komponen/Tentang'
 import { JARINGAN } from '../src/konfigurasi'
 import { en } from '../src/teks/en'
 import { id } from '../src/teks/id'
@@ -90,8 +90,10 @@ describe('1. kepala satu baris', () => {
     tampil('en', <Kaki />)
     expect(screen.getByTestId('kaki').textContent).toMatch(/Contracts: v1-locked/)
     cleanup()
-    tampil('en', <Tentang />)
+    // Sejak sesi poles 5B, versi kontrak di penutup About berada di bawah daftar alamat (di atas garis kaki).
+    tampil('en', <Kaki alamat />)
     expect(screen.getByTestId('versi-kontrak').textContent).toBe('Contracts: v1-locked')
+    expect(screen.getByTestId('versi-kontrak').closest('[data-testid="alamat-kontrak"]')).toBeTruthy()
   })
 })
 

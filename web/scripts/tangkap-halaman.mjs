@@ -43,7 +43,7 @@ const browser = await chromium.launch({ headless: true })
 const ditolak = new Set()
 const galat = []
 
-async function halamanBaru(tema, layar) {
+async function halamanBaru(tema, layar, rute = '') {
   const ctx = await browser.newContext({ ...LAYAR[layar], colorScheme: tema === 'gelap' ? 'dark' : 'light', reducedMotion: 'reduce' })
   await ctx.route('**/*', (route) => {
     const url = route.request().url()
@@ -54,9 +54,12 @@ async function halamanBaru(tema, layar) {
   const page = await ctx.newPage()
   page.on('console', (m) => m.type() === 'error' && galat.push(m.text()))
   page.on('pageerror', (e) => galat.push(String(e)))
-  await page.goto(ALAMAT, { waitUntil: 'domcontentloaded' })
-  await page.getByTestId('nama-status').waitFor({ timeout: 60_000 })
-  await page.locator('[data-testid="riwayat-skor"][data-keadaan="siap"]').waitFor({ timeout: 60_000 })
+  await page.goto(ALAMAT + rute, { waitUntil: 'domcontentloaded' })
+  if (rute.startsWith('#/docs')) await page.locator('.isi-dokumen').waitFor({ timeout: 60_000 })
+  else {
+    await page.getByTestId('nama-status').waitFor({ timeout: 60_000 })
+    await page.locator('[data-testid="riwayat-skor"][data-keadaan="siap"]').waitFor({ timeout: 60_000 })
+  }
   await page.waitForTimeout(800)
   return { ctx, page }
 }
@@ -99,33 +102,45 @@ if (process.argv.includes('--menu-bahasa')) {
   process.exit(0)
 }
 
-// --tengah=kartu-tentang-alamat → tangkapan (terang dan gelap, desktop dan ponsel) dengan elemen ber-data-testid itu
-// di tengah layar, dan MENGUKUR di mana batas bawah blok jingga jatuh dibanding kartu itu.
-const tengah = process.argv.find((a) => a.startsWith('--tengah='))?.slice(9)
-if (tengah) {
-  if (!/^[a-z-]+$/.test(tengah)) throw new Error(`Nama elemen tidak dikenali: ${tengah}`)
-  for (const tema of ['terang', 'gelap']) {
+// --bawah → tangkapan BAGIAN PALING BAWAH halaman utama (terang dan gelap, desktop dan ponsel): akhir blok jingga,
+// penutup, dan kaki halaman. Sekaligus MENGUKUR susunannya (dalam px layar).
+// --bawah=dokumen → sama, untuk halaman dokumen #/docs/known-weaknesses (terang, desktop dan ponsel).
+const bawah = process.argv.find((a) => a === '--bawah' || a.startsWith('--bawah='))
+if (bawah) {
+  const dokumen = bawah === '--bawah=dokumen'
+  for (const tema of dokumen ? ['terang'] : ['terang', 'gelap']) {
     for (const layar of ['desktop', 'ponsel']) {
-      const { ctx, page } = await halamanBaru(tema, layar)
-      await page.getByTestId(tengah).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      const { ctx, page } = await halamanBaru(tema, layar, dokumen ? '#/docs/known-weaknesses' : '')
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
       await page.waitForTimeout(500)
-      const ukur = await page.evaluate((id) => {
-        const kartu = document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect()
-        const pita = document.querySelector('[data-testid="pita-belah"]').getBoundingClientRect()
-        return {
-          atasKartu: Math.round(kartu.top),
-          bawahKartu: Math.round(kartu.bottom),
-          tengahKartu: Math.round((kartu.top + kartu.bottom) / 2),
-          batasJingga: Math.round(pita.top + pita.height / 2), // latar pita: jingga sampai 50% tingginya
+      const ukur = await page.evaluate(() => {
+        const kotak = (id) => {
+          const el = document.querySelector(`[data-testid="${id}"]`)
+          return el ? el.getBoundingClientRect() : null
         }
-      }, tengah)
-      const berkas = join(folder, `${keadaan}-${tema}-batas-${tengah}-${layar}.png`)
+        const b = (r) => (r ? Math.round(r.bottom) : null)
+        const kartu = [...document.querySelectorAll('[data-testid="blok-jingga"] .kartu-tentang')].pop()
+        return {
+          kartuTerakhirDiJingga: kartu ? kartu.dataset.kartu : null,
+          bawahKartuTerakhir: kartu ? Math.round(kartu.getBoundingClientRect().bottom) : null,
+          bawahJingga: b(kotak('blok-jingga')),
+          bawahKalimat: b(kotak('bukan-nasihat')),
+          bawahAlamat: b(kotak('alamat-kontrak')),
+          garisKaki: kotak('garis-kaki') ? Math.round(kotak('garis-kaki').top) : null,
+          jumlahKalimat: document.querySelectorAll('[data-testid="bukan-nasihat"]').length,
+          barisKalimat: Math.round(kotak('bukan-nasihat').height / parseFloat(getComputedStyle(document.querySelector('[data-testid="bukan-nasihat"]')).lineHeight)),
+          lebarIsi: document.documentElement.scrollWidth,
+          lebarLayar: window.innerWidth,
+        }
+      })
+      const berkas = join(folder, `${keadaan}-${tema}-bawah-${dokumen ? 'dokumen' : 'utama'}-${layar}.png`)
       await page.screenshot({ path: berkas })
-      console.log(berkas, JSON.stringify(ukur), Math.abs(ukur.batasJingga - ukur.tengahKartu) <= 1 ? '→ batas jingga TEPAT di tengah kartu' : '→ batas TIDAK di tengah kartu')
+      console.log(berkas, JSON.stringify(ukur), ukur.lebarIsi > ukur.lebarLayar ? '<-- MELUBER' : '')
       await ctx.close()
     }
   }
   await browser.close()
+  console.log('Galat di konsol peramban:', galat.length ? '\n  ' + [...new Set(galat)].join('\n  ') : 'tidak ada')
   process.exit(0)
 }
 

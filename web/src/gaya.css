@@ -7,6 +7,7 @@
 /* Hallmark · dropped onClick={() => ganti('en')}, onClick={() => ganti('id')} · the two EN/ID keys became the language menu (MenuBahasa.tsx), which lists every complete translation */
 /* Hallmark · dropped nav-simulasi · the owner asked for the stamp in the menu row to go; the ink banner now sticks with the header instead */
 /* Hallmark · dropped cara-kerja, judul-tentang, kelemahan · NOT removed from the page: these ids and the cara-kerja test hook are now passed as props to KartuTentang.tsx, so the static scan cannot see them; test/latar.test.tsx checks that they exist */
+/* Hallmark · dropped pita-belah · the owner asked for the orange block to end below the Full documents card; the address list left its card and now closes the page on paper, above the footer rule */
 /* waive 63: the ‹ › keys at the foot of the notebook card were asked for by the owner; each has a full text label for screen readers */
 /* waive 64: axis and scale labels are figures (0, 25, 50, -3%), set in the theme's mono for figures */
 /* =====================================================================================
@@ -24,7 +25,8 @@
       cap status, lampu, zona barometer, pita riwayat, batang/baris/tanda yang ditandai kontrak, panel risiko Siaga.
       Warna tidak pernah jadi satu-satunya tanda (selalu ada tulisan, ikon, arsir, atau bentuk).
       Pengecualian yang disengaja: CINCIN jingga menandai stasiun yang sedang dipilih di peta (penanda pilihan).
-      Ditambah SATU permukaan merek: latar bagian About (--jingga-merek; terakota di mode gelap), dengan judul
+      Ditambah SATU permukaan merek: latar bagian About (--jingga-merek; terakota di mode gelap), dari atas bagian
+      itu sampai sedikit di bawah kartu "Full documents" (penutup dan alamat kontrak ada di atas kertas), dengan judul
       "About" berupa tinta di atasnya (--jingga-teks) dan garis angin hiasan (--jingga-garis). Jingga TIDAK muncul
       sebagai latar di halaman cuaca, tabel, riwayat, atau posisi.
    5. SIMULASI = TINTA (tidak ada ungu lagi): spanduk berlatar tinta dengan tulisan kertas; cap, tombol panel
@@ -597,8 +599,7 @@ button[aria-pressed='true'] {
 }
 
 .lembar,
-#posisi,
-#tentang {
+#posisi {
   padding: 5rem 0;
 }
 
@@ -2178,10 +2179,12 @@ summary {
 
 /* ---------- HALAMAN 5: tentang. Judul di kiri, isi di kanan pada lebar baca ---------- */
 /* BLOK JINGGA: satu-satunya PERMUKAAN jingga di situs (permukaan merek). Selebar layar penuh, dari atas bagian
-   About sampai TENGAH kartu "Contract addresses". Judul "About" berupa tinta di atas jingga. Isi berada di kartu
-   catatan putih (gaya kartu "Market weather"). Jingga tetap tidak pernah dipakai untuk teks, status, atau data. */
+   About sampai sedikit DI BAWAH kartu "Full documents" (kartu terakhir di atas jingga). Judul "About" berupa
+   tinta di atas jingga. Isi berada di kartu catatan putih (gaya kartu "Market weather"). Sesudahnya kertas lagi:
+   penutup (kalimat besar + daftar alamat) lalu garis kaki halaman. Jingga tetap tidak pernah dipakai untuk teks,
+   status, atau data. */
 #tentang {
-  padding: 0 0 4rem;
+  padding: 0;
   border-top: none;
 }
 
@@ -2200,17 +2203,13 @@ summary {
   z-index: -2;
 }
 
+/* sisa jingga 4,5 rem di bawah kartu terakhir ("Full documents") */
 .pita-jingga {
-  padding: 5rem 0 2rem;
+  padding: 5rem 0 4.5rem;
 }
 
 .pita-jingga::before {
   background: var(--jingga-merek);
-}
-
-/* separuh atas jingga, separuh bawah kertas: batasnya tepat di tengah kartu alamat */
-.pita-belah::before {
-  background: linear-gradient(to bottom, var(--jingga-merek) 50%, transparent 50%);
 }
 
 .pita-jingga > .judul-kelompok {
@@ -2285,8 +2284,7 @@ summary {
   margin-top: 0.4rem;
 }
 
-.badan-kartu .langkah-langkah,
-.badan-kartu .daftar-alamat {
+.badan-kartu .langkah-langkah {
   margin: 0;
   border-top: none;
 }
@@ -2295,18 +2293,9 @@ summary {
   padding-top: 0.25rem;
 }
 
-.badan-kartu .langkah:last-child,
-.badan-kartu .daftar-alamat li:last-child {
+.badan-kartu .langkah:last-child {
   border-bottom: none;
   padding-bottom: 0;
-}
-
-.badan-kartu .daftar-alamat li:first-child {
-  padding-top: 0;
-}
-
-.versi-kontrak {
-  margin: 1.5rem 0 0;
 }
 
 .langkah-langkah {
@@ -2366,32 +2355,73 @@ summary {
   stroke: var(--kontur);
 }
 
+/* =====================================================================================
+   PENUTUP + KAKI HALAMAN (semua halaman). Di atas kertas, tepat di atas garis tinta kaki halaman:
+   kiri = kalimat "Not financial advice…" ditulis besar; kanan = alamat kontrak sebagai teks biasa (hanya di
+   halaman utama). Kedua kolom rata bawah, "duduk" di atas garis. Hanya tinta dan kertas; tidak ada warna baru.
+   ===================================================================================== */
+.kaki {
+  padding: 0 0 5rem;
+}
+
+.penutup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 3.5rem;
+  align-items: end;
+  padding: 5rem 0 2rem;
+}
+
+.kalimat-penutup {
+  margin: 0;
+  max-width: 21ch;
+  font-family: var(--huruf-judul);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+  letter-spacing: var(--rapat-judul);
+  line-height: 1.05;
+  color: var(--teks);
+  text-wrap: balance;
+}
+
+/* alamat kontrak: TANPA kartu dan tanpa tampilan tabel. Judul kecil, lalu nama di atas alamatnya. */
+.alamat-kontrak h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--huruf-teks);
+  font-size: var(--ukuran-kecil);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
 .daftar-alamat {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: 1px solid var(--teks);
-}
-
-.daftar-alamat li {
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--garis);
+  display: grid;
+  gap: 0.6rem;
+  font-size: var(--ukuran-kecil);
+  line-height: 1.45;
 }
 
 .daftar-alamat li > span:first-child {
-  display: inline-block;
-  min-width: 12rem;
+  display: block;
   font-weight: 500;
 }
 
-.kaki {
-  padding: 1.25rem 0 5rem;
+.versi-kontrak {
+  margin: 1rem 0 0;
+}
+
+/* garis tinta kaki halaman, lalu keterangan kecil */
+.kaki-bawah {
+  padding-top: 1.25rem;
   border-top: 2px solid var(--teks);
   color: var(--teks-2);
   font-size: var(--ukuran-kecil);
 }
 
-.kaki p {
+.kaki-bawah p {
   margin: 0.4rem 0;
   max-width: 72ch;
 }
@@ -2593,13 +2623,13 @@ summary {
     column-gap: 3.5rem;
   }
 
-  .pita > .tumpukan-kartu,
-  #tentang > .versi-kontrak {
+  .pita > .tumpukan-kartu {
     grid-column: 2;
   }
 
-  #tentang > .versi-kontrak {
-    margin-left: calc((100% - 3.5rem) / 3 + 3.5rem);
+  /* penutup dua kolom (halaman utama): kalimat besar di kiri, alamat kontrak di kanan, rata bawah */
+  .penutup.dua-kolom-penutup {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 
   .pita-jingga > .judul-kelompok {
