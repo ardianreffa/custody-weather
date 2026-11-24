@@ -23,20 +23,21 @@ function Bingkai({ ukuran = 24, judul, children }: P & { children: React.ReactNo
   )
 }
 
-/** Logo proyek (sama dengan public/logo.svg). */
-export function Logo({ ukuran = 36 }: { ukuran?: number }) {
+/** Logo proyek (bentuk sama dengan public/logo.svg): piringan tinta, garis kertas, jarum jingga.
+ *  Warnanya memakai token, sehingga ikut mode terang/gelap. */
+export function Logo({ ukuran = 40 }: { ukuran?: number }) {
   return (
     <svg width={ukuran} height={ukuran} viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="#0b6b66" />
-      <path d="M13 38 A19 19 0 0 1 51 38" fill="none" stroke="#f3f5f2" strokeWidth="4" strokeLinecap="round" />
-      <path d="M18 31 L21.5 33" stroke="#f3f5f2" strokeWidth="3" strokeLinecap="round" />
-      <path d="M32 19.5 L32 23.5" stroke="#f3f5f2" strokeWidth="3" strokeLinecap="round" />
-      <path d="M46 31 L42.5 33" stroke="#f3f5f2" strokeWidth="3" strokeLinecap="round" />
-      <path d="M32 38 L41 25" stroke="#f0c25e" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="32" cy="38" r="3.5" fill="#f3f5f2" />
+      <circle cx="32" cy="32" r="30" fill="var(--teks)" />
+      <path d="M13 38 A19 19 0 0 1 51 38" fill="none" stroke="var(--latar)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M18 31 L21.5 33" stroke="var(--latar)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M32 19.5 L32 23.5" stroke="var(--latar)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M46 31 L42.5 33" stroke="var(--latar)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M32 38 L41 25" stroke="var(--aksen)" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="32" cy="38" r="3.5" fill="var(--latar)" />
       <path
         d="M22 51 h20 a4.5 4.5 0 0 0 0 -9 a6.5 6.5 0 0 0 -12.5 -1.2 a4.6 4.6 0 0 0 -7.5 10.2 z"
-        fill="#f3f5f2"
+        fill="var(--latar)"
       />
     </svg>
   )

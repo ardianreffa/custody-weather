@@ -34,6 +34,17 @@ Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak dipasang, lalu
 
 ## 4. Poles tampilan dengan skill Hallmark
 
+**Status (24 November 2026): dikerjakan di cabang `poles-furrow`, belum digabung ke `main`.** Rincian di `web/README.md` ("Wajah tampilan") dan `rancangan-tampilan.md` Bagian 10. Sisa yang belum:
+
+- Pemeriksa Hallmark masih mencatat 1 "gagal": tanda pisah di nama status ("Clear — with 2 weak pool readings"). Sengaja dipertahankan karena kalimat itu diperiksa uji; di layar tanda pisahnya tidak digambar.
+- Batang selisih masih bergerak lewat `left`/`width` (Hallmark meminta `transform`). Gerak ini diperiksa uji, jadi belum diubah.
+- Hallmark menyarankan paling banyak ±80 kata per layar. Teks kejujuran (kelemahan, peringatan) sengaja tidak dipangkas.
+- Belum ada gambar utama (tempatnya sudah ada: `GAMBAR_UTAMA`).
+- Belum dicoba dengan wallet tersambung di peramban sungguhan oleh pemilik (formulir setor/tarik, panel risiko).
+- Tangkapan lama di `web/tangkapan/*.png` (dari sesi visual) masih ada; boleh dihapus kalau pemilik setuju.
+
+Catatan lama:
+
 - Elemen visual dari sesi visual (barometer, lampu, batang, riwayat, cara kerja, navigasi) juga wajib dipertahankan, beserta padanan teksnya.
 
 Sumber: `github.com/Nutlope/hallmark`. Isi dan cara pakainya belum dibaca, jadi **belum dipastikan**.

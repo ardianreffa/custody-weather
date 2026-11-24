@@ -12,7 +12,7 @@ export function SpandukSimulasi() {
   if (!JARINGAN.simulasi) return null
   return (
     <div className="spanduk-simulasi" role="status" data-testid="spanduk-simulasi">
-      <strong>{t.simulasi.label}</strong> — {t.simulasi.teks}
+      <strong>{t.simulasi.label}.</strong> {t.simulasi.teks}
     </div>
   )
 }

@@ -7,7 +7,8 @@
 // Pemakaian (fork lokal dan `npm run dev` harus berjalan):
 //   node scripts/tangkap-layar.mjs clear            → tangkapan keadaan sekarang, diberi nama "clear"
 //   node scripts/tangkap-layar.mjs alert --buat-siaga → klik "Create Alert state" dulu, lalu tangkap
-// Hasil: web/tangkapan/<keadaan>-<terang|gelap>-<desktop|ponsel>.png
+//   tambahkan --ke=sebelum atau --ke=sesudah untuk menyimpan di subfolder
+// Hasil: web/tangkapan/[subfolder/]<keadaan>-<terang|gelap>-<desktop|ponsel>.png
 import { chromium } from 'playwright'
 import { mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -17,7 +18,10 @@ const ALAMAT = process.env.ALAMAT_WEB ?? 'http://localhost:5173/'
 const BOLEH = /^(http|ws):\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?(\/|$)/
 const keadaan = process.argv[2] ?? 'clear'
 const buatSiaga = process.argv.includes('--buat-siaga')
-const folder = join(dirname(fileURLToPath(import.meta.url)), '..', 'tangkapan')
+// --ke=sebelum / --ke=sesudah → simpan di web/tangkapan/<nama>/ (hanya huruf kecil dan tanda hubung)
+const ke = process.argv.find((a) => a.startsWith('--ke='))?.slice(5) ?? ''
+if (ke && !/^[a-z0-9-]+$/.test(ke)) throw new Error(`Nama folder tidak dikenali: ${ke}`)
+const folder = join(dirname(fileURLToPath(import.meta.url)), '..', 'tangkapan', ke)
 mkdirSync(folder, { recursive: true })
 
 if (!BOLEH.test(ALAMAT)) throw new Error(`Menolak alamat yang bukan komputer ini: ${ALAMAT}`)

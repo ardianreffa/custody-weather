@@ -39,31 +39,41 @@ Semua yang bisa diganti ada di `src/konfigurasi.ts`:
 
 ## Wajah tampilan: huruf, warna, susunan
 
-**Huruf** (dua saja, keduanya SIL Open Font License 1.1, dipasang di dalam situs lewat paket `@fontsource-variable`, tidak dimuat dari server luar):
+Sejak sesi poles (cabang `poles-furrow`) tampilan memakai **tema Furrow** dari skill Hallmark (`github.com/Nutlope/hallmark`, lisensi MIT, commit `04977e1`), dibuat khas sebagai **buku catatan petugas stasiun cuaca**: kertas manila hangat, garis tinta, lembar catatan untuk status, dan peta isobar di belakang barometer.
 
-| Untuk | Huruf | Alasan |
+**Huruf** (tiga, semuanya SIL Open Font License 1.1, dipasang di dalam situs lewat paket `@fontsource-variable` versi 5.3.0, tidak dimuat dari server luar):
+
+| Untuk | Huruf |
+|---|---|
+| Judul dan status besar | Red Hat Display, tebal 600, huruf rapat |
+| Isi, label, tombol | Red Hat Text, 400 dan 500 |
+| Hanya angka dan alamat | Red Hat Mono (digit sama lebar, 0 bergaris) |
+
+Skala huruf: status cuaca paling besar (3,25–6 rem), judul kelompok (2,25–3,5 rem), judul bagian (1,5–1,9 rem), isi (1 rem), keterangan (0,875 rem). Tidak ada label kecil berhuruf kapital di atas judul.
+
+**Warna** (ditulis sebagai `oklch()` di blok token paling atas `src/gaya.css`; tidak ada warna di luar blok itu):
+
+| Peran | Terang | Gelap ("jaga malam") |
 |---|---|---|
-| Teks | Atkinson Hyperlegible Next | Dibuat Braille Institute supaya huruf yang mirip (I, l, 1, O, 0) mudah dibedakan. Cocok untuk peringatan dan untuk pembaca yang bukan penutur asli. |
-| Angka dan alamat | JetBrains Mono | Setiap digit sama lebar, sehingga kolom angka rapi. Angka 0 bergaris, sehingga alamat mudah dibaca. |
+| Kertas / lembar / panel | manila `oklch(96% 0.011 85)` / hampir putih / manila tua | cokelat-hitam hangat `oklch(19% 0.008 70)` |
+| Tinta (teks, garis, batang, tautan) | `oklch(18% 0.006 60)` | `oklch(94% 0.012 85)` |
+| Jingga sinyal | `oklch(70% 0.19 40)`: **hanya isian** tombol utama dan jarum logo, tidak pernah warna tulisan | `oklch(72% 0.17 45)` |
+| Cerah / Waspada / Siaga / Tidak diketahui | hijau / kuning tua / merah bata / abu kabut, masing-masing dengan latar lembutnya | versi terang di atas latar gelap |
+| Simulasi | ungu, sengaja berbeda dari semua warna status | ungu muda |
 
-Skala huruf: status cuaca besar (±2–3 rem), judul bagian (1,25 rem), isi (1 rem), keterangan (0,85 rem), label bagian kecil berhuruf kapital.
+Tema Furrow aslinya hanya punya mode terang; mode gelap dibuat sendiri mengikuti bahan yang sama. Kontras dihitung dengan `node scripts/cek-kontras.mjs` (membaca token dari `gaya.css`): 33 pasangan teks/latar di tiap mode, semuanya minimal 4,5 : 1. Warna tidak pernah menjadi satu-satunya tanda: setiap status punya nama (teks) dan ikon cuaca. "Cerah dengan pool lemah" juga punya garis putus-putus dan arsir; "Tidak diketahui" punya garis bertitik.
 
-**Warna** (milik sendiri, bertema cuaca; bukan warna proyek lain):
+**Permukaan** (sengaja tidak seragam): hanya *lembar catatan status* dan jendela wallet yang "terangkat" (cincin tinta 1 px + bayangan); panel barometer berupa kertas tua dengan garis isobar; tabel berada di "lembar putih" bersudut 3 px; sisanya daftar bergaris langsung di atas kertas (garis tinta di atas, garis halus antar baris). Tanda persegi kecil hanya untuk hal yang menyimpang (paused, discounted, weak pool, stale, not counted); "counted" cukup tulisan.
 
-| Peran | Terang | Gelap | Makna |
-|---|---|---|---|
-| Aksen | `#0b6b66` hijau-biru laut | `#5ccabe` | Tombol utama, tautan, logo |
-| Cerah | `#1d6b3a` di atas `#e2f1e6` | `#7ad6a0` di atas `#15291d` | Daun hijau |
-| Waspada | `#7a4a00` di atas `#fcefcc` | `#f0c25e` di atas `#33270c` | Amber, langit sore |
-| Siaga | `#a3211a` di atas `#fbe3e0` | `#ff958a` di atas `#3a1714` | Merah bata |
-| Tidak diketahui | abu-abu kabut | abu-abu kabut | Bingkai bertitik |
-| Simulasi | ungu `#5b2a86` | `#cfa8f2` | Sengaja berbeda dari semua warna status |
+**Ciri khas:** peta isobar (`PetaIsobar.tsx`), garis tekanan udara yang digambar dari rumus tetap. Hanya hiasan: tidak memuat data, tanpa angka, disembunyikan dari pembaca layar.
 
-Semua pasangan teks/latar dicek kontrasnya: minimal 5,5 : 1 di kedua mode (standar WCAG AA 4,5 : 1). Warna tidak pernah menjadi satu-satunya tanda: setiap status punya nama (teks) dan ikon cuaca. "Cerah dengan pool lemah" juga punya bingkai putus-putus dan arsir.
+**Susunan pola F:** kiri atas = lembar catatan: status besar + ikon + jumlah pool lemah tepat di sebelahnya, lalu lampu menuju sirene, lalu empat sel angka (skor, saham bermasalah, pasar, sakelar); kanan = barometer; di bawahnya riwayat, batang selisih, lalu tabel dengan nama saham di kolom paling kiri.
 
-**Susunan pola F:** kiri atas = status besar + ikon + jumlah pool lemah tepat di sebelahnya; baris kedua = angka-angka kunci berderet; di bawahnya = tabel dengan nama saham di kolom paling kiri.
+**Tempat satu gambar utama:** `GAMBAR_UTAMA` di `src/konfigurasi.ts` (sekarang `null`, tidak tampil apa-apa). Cara mengisinya tertulis di sana.
 
-**Logo:** buatan sendiri (`public/logo.svg`): piringan barometer dengan jarum dan awan kecil. Logo Base Account hanya muncul lewat tombol resmi `SignInWithBaseButton` dari paket `@base-org/account-ui` (repo resmi `github.com/base/account-sdk`), di mode mainnet saja. docs.base.org tidak memuat halaman pedoman merek, jadi tombol resmi itu dipakai apa adanya tanpa diubah.
+**Hallmark di proyek ini:** disalin ke `../.claude/skills/hallmark/` (hanya proyek ini, bukan global, tanpa hook). Yang disalin: petunjuk, tema Furrow, `sloplint.mjs`, `sloplint-render.mjs`, `theme.mjs`. Yang sengaja tidak disalin: skrip pemasang dan hook, `imagegen.mjs` (mengirim ke server luar), `capture.mjs`/`picture.mjs` (membuka Chrome). Pemeriksaan statis: `node ../.claude/skills/hallmark/scripts/sloplint.mjs src --genre modern-minimal --scope app`. Pemeriksaan peramban (`--render`) tidak dipakai karena mencari Chrome pengguna dan `puppeteer-core` global; gantinya `scripts/tangkap-layar.mjs`.
+
+**Logo:** buatan sendiri (`public/logo.svg`): piringan barometer dengan jarum dan awan kecil, sekarang berwarna tinta, kertas, dan jarum jingga. Logo Base Account hanya muncul lewat tombol resmi `SignInWithBaseButton` dari paket `@base-org/account-ui` (repo resmi `github.com/base/account-sdk`), di mode mainnet saja. docs.base.org tidak memuat halaman pedoman merek, jadi tombol resmi itu dipakai apa adanya tanpa diubah.
 
 ## Dokumen untuk juri
 
@@ -109,7 +119,11 @@ Perhitungan ada di `src/lib/visual.ts` (fungsi murni, diuji di `test/visual.test
 cd web
 node scripts/tangkap-layar.mjs clear               # keadaan fork sekarang
 node scripts/tangkap-layar.mjs alert --buat-siaga  # klik "Create Alert state" di panel simulasi, lalu tangkap
+# tambahkan --ke=sebelum atau --ke=sesudah untuk menyimpan di subfolder
+node scripts/tangkap-potongan.mjs <folder> terang desktop 0,900   # potongan dari dekat, untuk memeriksa kerapian
 ```
+
+`tangkapan/sebelum/` = sebelum sesi poles Furrow, `tangkapan/sesudah/` = sesudahnya (susunan sama: Clear dan Alert, terang dan gelap, desktop dan ponsel).
 
 Memakai `playwright` 1.65.0 (devDependency, versi pasti) dengan Chromium tanpa layar milik Playwright sendiri (`npx playwright install chromium-headless-shell`). Peramban ini bukan Chrome pengguna dan selalu mulai dengan profil kosong (tanpa ekstensi, login, atau wallet). Skrip membatalkan setiap permintaan yang bukan ke `127.0.0.1`/`localhost`, lalu melaporkan permintaan yang dibatalkan, galat konsol, dan apakah isi halaman meluber ke samping.
 

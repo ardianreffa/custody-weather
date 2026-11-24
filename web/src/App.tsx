@@ -18,7 +18,7 @@ import { Lanjutan } from './komponen/Lanjutan'
 import { PanelSimulasi } from './komponen/PanelSimulasi'
 import { HalamanDokumen } from './komponen/HalamanDokumen'
 import { Kaki, Tentang } from './komponen/Tentang'
-import { JARINGAN } from './konfigurasi'
+import { GAMBAR_UTAMA, JARINGAN } from './konfigurasi'
 
 export function App() {
   const hash = useHash()
@@ -64,11 +64,18 @@ function Utama() {
   return (
     <>
       <p className="subjudul">{t.subjudul}</p>
+      {/* Tempat SATU gambar utama buatan pemilik. Kosong (tidak merender apa pun) sampai GAMBAR_UTAMA diisi. */}
+      {GAMBAR_UTAMA && (
+        <figure className="gambar-utama" data-testid="gambar-utama">
+          <img src={GAMBAR_UTAMA.berkas} alt={GAMBAR_UTAMA.alt} />
+        </figure>
+      )}
       {/* Khusus fork lokal. Di mainnet baris ini tidak merender apa pun (diuji di test/mainnet.test.tsx). */}
       {JARINGAN.simulasi && <PanelSimulasi />}
 
       <section id="cuaca" className="kelompok" aria-labelledby="judul-kelompok-cuaca" data-testid="kelompok-cuaca">
-        <h2 id="judul-kelompok-cuaca" className="judul-kelompok">
+        {/* Kelompok pertama dibuka langsung oleh status besar (pola F); judulnya hanya untuk pembaca layar. */}
+        <h2 id="judul-kelompok-cuaca" className="tersembunyi">
           {t.navigasi.cuaca}
         </h2>
         {keadaanData}

@@ -31,7 +31,7 @@ export function Setor({ data, r, atomik }: { data: DataDompet; r: Ringkasan; ato
   const { t } = useBahasa()
   return (
     <section id="setor" className="bagian-aksi" aria-labelledby="judul-setor" data-testid="bagian-setor">
-      <h2 id="judul-setor" className="label-bagian">
+      <h2 id="judul-setor" className="judul-bagian">
         {t.setor.judul}
       </h2>
       <p className="teks-baca">{t.setor.intro}</p>

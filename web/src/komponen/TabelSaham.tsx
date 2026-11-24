@@ -14,7 +14,7 @@ export function TabelSaham({ rincian, waktuBlok }: { rincian: Rincian[]; waktuBl
   const { t } = useBahasa()
   return (
     <section aria-labelledby="judul-tabel">
-      <h2 id="judul-tabel" className="label-bagian">
+      <h2 id="judul-tabel" className="judul-bagian">
         {t.tabel.judul}
       </h2>
       <div className="gulir-tabel">
@@ -52,7 +52,8 @@ export function TabelSaham({ rincian, waktuBlok }: { rincian: Rincian[]; waktuBl
                   </td>
                   <td className="mono">{s.kedalaman > 0n ? formatUsdc(s.kedalaman) : '—'}</td>
                   <td className="tanda">
-                    <span className={`lencana ${s.dihitung ? 'hijau' : 'abu'}`}>
+                    {/* "Dihitung" adalah keadaan biasa: cukup tulisan. Hanya hal yang menyimpang diberi tanda persegi. */}
+                    <span className={s.dihitung ? 'tanda-biasa' : 'lencana abu'}>
                       {s.dihitung ? t.tabel.dihitung : t.tabel.tidakDihitung}
                     </span>
                     {s.murah && <span className="lencana merah">{t.tabel.murah}</span>}

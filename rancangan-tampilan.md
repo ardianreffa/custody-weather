@@ -341,3 +341,15 @@ Tujuan: indeks bisa dipahami dalam 10 detik. Setiap gambar hanya memperlihatkan 
 - **Barometer, lampu, batang selisih, riwayat, cara kerja:** lihat `web/README.md`. Riwayat dibaca dari event `IndeksDiperbarui` dan `SiagaBerubah`; tidak ada data yang dikarang.
 - Baris "Toward alert" / "Toward all-clear" di deretan angka diganti lampu (hitungan tetap tertulis).
 - **Belum dipastikan:** pembacaan riwayat di RPC publik Base mainnet (batas rentang `eth_getLogs`).
+
+---
+
+## 10. Sesi poles tema Furrow (24 November 2026, cabang `poles-furrow`)
+
+Tujuan: menghilangkan ciri "buatan mesin" tanpa mengubah isi, sambungan, atau kontrak (`src/` tidak disentuh). Rincian huruf, warna, dan permukaan ada di `web/README.md` ("Wajah tampilan").
+
+- **Audit Hallmark sebelum poles** (pemeriksa statis): 10 gagal, 3 refleks, 9 peringatan. Sesudah: 1 gagal (tanda pisah di nama status, dipertahankan demi uji), 2 refleks (angka sumbu memakai huruf mono, memang angka), 1 peringatan.
+- **Yang dihilangkan:** label kecil kapital di atas judul dan judul ganda; kotak bersudut bulat yang seragam; lencana pil; deretan kartu angka; kartu lampu dengan ruang kosong; tiga kartu "How it works" berpanah.
+- **Perubahan susunan (mengubah Bagian 9):** lampu menuju sirene pindah ke dalam lembar status (status → lampu → empat sel angka). "Update terakhir" pindah ke kepala lembar. Judul kelompok "Weather" dan judul "Your position" yang ganda sekarang hanya untuk pembaca layar.
+- **Yang tetap:** semua elemen kejujuran di `web/TODO-akhir.md` bagian 4, semua visual sesi visual beserta padanan teksnya, dua bahasa, mode gelap, "kurangi gerakan", semua `data-testid`.
+- **Belum:** lihat daftar sisa di `web/TODO-akhir.md` bagian 4.

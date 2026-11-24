@@ -11,7 +11,7 @@ export function CuacaDompet({ data, r }: { data: DataDompet; r: Ringkasan }) {
   const { t } = useBahasa()
   return (
     <section className="dompet" aria-labelledby="judul-dompet" data-testid="cuaca-dompet">
-      <h2 id="judul-dompet" className="label-bagian">
+      <h2 id="judul-dompet" className="tersembunyi">
         {t.dompet.judul}
       </h2>
       {data.keadaan === 'tidak-tersambung' && (

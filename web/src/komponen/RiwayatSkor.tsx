@@ -38,7 +38,7 @@ export function RiwayatSkor({ data }: { data: DataRiwayat }) {
   const { t } = useBahasa()
   return (
     <section aria-labelledby="judul-riwayat" data-testid="riwayat-skor" data-keadaan={data.keadaan}>
-      <h2 id="judul-riwayat" className="label-bagian">
+      <h2 id="judul-riwayat" className="judul-bagian">
         {t.riwayat.judul}
       </h2>
       {data.keadaan === 'tidak-tersedia' && <p className="kotak-info">{t.riwayat.tidakTersedia}</p>}

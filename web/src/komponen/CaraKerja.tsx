@@ -19,14 +19,16 @@ export function CaraKerja() {
       <ol className="langkah-langkah">
         {langkah.map((l, i) => (
           <li key={i} className="langkah" data-testid={`langkah-${i + 1}`}>
+            <span className="langkah-nomor" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className="langkah-isi">
+              <strong className="langkah-judul">{l.judul}</strong>
+              <span className="langkah-teks">{l.teks}</span>
+            </span>
             <span className="langkah-gambar" aria-hidden="true">
               {l.gambar}
             </span>
-            <span className="langkah-nomor mono" aria-hidden="true">
-              {i + 1}
-            </span>
-            <strong className="langkah-judul">{l.judul}</strong>
-            <span className="langkah-teks">{l.teks}</span>
           </li>
         ))}
       </ol>
@@ -39,7 +41,7 @@ const garis = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLine
 /** 10 piringan kecil (satu per saham) di atas tiang stasiun. */
 function GambarStasiun() {
   return (
-    <svg viewBox="0 0 120 80" width="120" height="80">
+    <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true">
       {Array.from({ length: 10 }, (_, i) => {
         const cx = 14 + (i % 5) * 23
         const cy = i < 5 ? 16 : 40
@@ -60,7 +62,7 @@ function GambarStasiun() {
 /** Sirene di atas 4 lampu berderet. */
 function GambarSirene() {
   return (
-    <svg viewBox="0 0 120 80" width="120" height="80">
+    <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true">
       <path d="M 44 40 V 30 A 16 16 0 0 1 76 30 V 40 Z" {...garis} />
       <path d="M 38 46 H 82" {...garis} />
       <path d="M 60 6 V 1 M 36 14 l -4 -4 M 84 14 l 4 -4" {...garis} className="aksen-gambar" />
@@ -74,7 +76,7 @@ function GambarSirene() {
 /** Pintu dengan penjaga dan selembar pernyataan. */
 function GambarPenjaga() {
   return (
-    <svg viewBox="0 0 120 80" width="120" height="80">
+    <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true">
       <path d="M 18 76 V 12 H 52 V 76" {...garis} />
       <circle cx="46" cy="46" r="2" fill="currentColor" />
       <circle cx="76" cy="26" r="7" {...garis} />

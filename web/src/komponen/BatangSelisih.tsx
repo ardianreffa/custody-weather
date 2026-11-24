@@ -15,7 +15,7 @@ export function BatangSelisih({ rincian }: { rincian: Rincian[] }) {
   const garis = posisiBps(BATAS_MURAH_BPS)
   return (
     <section aria-labelledby="judul-batang" data-testid="batang-selisih" data-gerak={kurangi ? 'mati' : 'aktif'}>
-      <h2 id="judul-batang" className="label-bagian">
+      <h2 id="judul-batang" className="judul-bagian">
         {t.batang.judul}
       </h2>
       <p className="catatan teks-baca">{t.batang.intro}</p>
