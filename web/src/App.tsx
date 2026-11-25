@@ -5,20 +5,20 @@ import { useDompet } from './lib/useDompet'
 import { useAtomik } from './lib/atomik'
 import { useRiwayat } from './lib/useRiwayat'
 import { dokumenDariHash, useHash } from './lib/rute'
-import { Kepala, SpandukSimulasi } from './komponen/Kepala'
-import { Navigasi } from './komponen/Navigasi'
+import { AtasLengket } from './komponen/Kepala'
 import { PapanCuaca } from './komponen/PapanCuaca'
 import { CuacaDompet } from './komponen/CuacaDompet'
 import { TabelSaham } from './komponen/TabelSaham'
-import { BatangSelisih } from './komponen/BatangSelisih'
+import { RingkasCuaca } from './komponen/RingkasCuaca'
 import { RiwayatSkor } from './komponen/RiwayatSkor'
 import { Setor } from './komponen/Setor'
 import { Tarik } from './komponen/Tarik'
 import { Lanjutan } from './komponen/Lanjutan'
+import { WalletPosisi } from './komponen/WalletPosisi'
 import { PanelSimulasi } from './komponen/PanelSimulasi'
 import { HalamanDokumen } from './komponen/HalamanDokumen'
 import { Kaki, Tentang } from './komponen/Tentang'
-import { JARINGAN } from './konfigurasi'
+import { GAMBAR_UTAMA, JARINGAN } from './konfigurasi'
 
 export function App() {
   const hash = useHash()
@@ -29,13 +29,14 @@ export function App() {
   }, [hash, dokumen])
   return (
     <>
-      <SpandukSimulasi />
+      {/* Menempel di atas saat digulir: spanduk simulasi (khusus fork) + kepala halaman satu baris. */}
+      <AtasLengket />
       <div className="halaman">
-        <Kepala />
-        <Navigasi />
         <main>{dokumen ? <HalamanDokumen nama={dokumen} /> : <Utama />}</main>
-        <Kaki />
       </div>
+      {/* Kaki halaman berada DI LUAR wadah berlebar tetap, supaya garis tintanya membentang selebar layar penuh.
+          Sama di semua halaman: kalimat penutup, garis, lalu keterangan kecil. */}
+      <Kaki />
     </>
   )
 }
@@ -63,12 +64,20 @@ function Utama() {
   )
   return (
     <>
-      <p className="subjudul">{t.subjudul}</p>
+      {/* Kalimat pembuka ada di dalam halaman pembuka (PapanCuaca). Selama data belum terbaca, ditulis di sini. */}
+      {data.keadaan !== 'siap' && <p className="subjudul">{t.subjudul}</p>}
+      {/* Tempat SATU gambar utama buatan pemilik. Kosong (tidak merender apa pun) sampai GAMBAR_UTAMA diisi. */}
+      {GAMBAR_UTAMA && (
+        <figure className="gambar-utama" data-testid="gambar-utama">
+          <img src={GAMBAR_UTAMA.berkas} alt={GAMBAR_UTAMA.alt} />
+        </figure>
+      )}
       {/* Khusus fork lokal. Di mainnet baris ini tidak merender apa pun (diuji di test/mainnet.test.tsx). */}
       {JARINGAN.simulasi && <PanelSimulasi />}
 
       <section id="cuaca" className="kelompok" aria-labelledby="judul-kelompok-cuaca" data-testid="kelompok-cuaca">
-        <h2 id="judul-kelompok-cuaca" className="judul-kelompok">
+        {/* Kelompok pertama dibuka langsung oleh status besar (pola F); judulnya hanya untuk pembaca layar. */}
+        <h2 id="judul-kelompok-cuaca" className="tersembunyi">
           {t.navigasi.cuaca}
         </h2>
         {keadaanData}
@@ -79,28 +88,38 @@ function Utama() {
               bursaTutup={data.bursaTutup}
               waktuBlok={data.waktuBlok}
               waktuNilaiTerakhir={data.waktuNilaiTerakhir}
+              rincian={data.rincian}
             />
-            <RiwayatSkor data={riwayat} />
-            <BatangSelisih rincian={data.rincian} />
+            {/* Halaman 2: "buku" 10 saham (batang selisih ada di dalam baris). Halaman 3: riwayat skor. */}
             <TabelSaham rincian={data.rincian} waktuBlok={data.waktuBlok} />
+            <RiwayatSkor data={riwayat} />
             <Lanjutan r={data.ringkasan} bursaTutup={data.bursaTutup} waktuBlok={data.waktuBlok} />
           </>
         )}
       </section>
 
       <section id="posisi" className="kelompok" aria-labelledby="judul-kelompok-posisi" data-testid="kelompok-posisi">
-        <h2 id="judul-kelompok-posisi" className="judul-kelompok">
-          {t.navigasi.posisi}
-        </h2>
-        {/* Pesan keadaan data hanya ditulis sekali (di "Weather"); di sini cukup tanda memuat. */}
-        {data.keadaan === 'memuat' && <p className="catatan">{t.memuat}</p>}
-        {data.keadaan === 'siap' && (
-          <>
-            <CuacaDompet data={dompet} r={data.ringkasan} />
-            <Setor data={dompet} r={data.ringkasan} atomik={atomik} />
-            <Tarik data={dompet} />
-          </>
-        )}
+        {/* Halaman 4. Kiri: penjelasan, posisi, setor, tarik. Kanan: ringkasan cuaca yang ikut menempel saat menggulir. */}
+        <div className="dua-kolom">
+          <div className="kolom-utama">
+            <h2 id="judul-kelompok-posisi" className="judul-kelompok">
+              {t.navigasi.posisi}
+            </h2>
+            {/* Layar sempit + wallet tersambung: alamat lengkap, tombol putuskan, status paket atomik (di layar
+                lebar semuanya ada di kepala halaman dan baris ini tidak merender apa pun). */}
+            <WalletPosisi />
+            {/* Pesan keadaan data hanya ditulis sekali (di "Weather"); di sini cukup tanda memuat. */}
+            {data.keadaan === 'memuat' && <p className="catatan">{t.memuat}</p>}
+            {data.keadaan === 'siap' && (
+              <>
+                <CuacaDompet data={dompet} r={data.ringkasan} />
+                <Setor data={dompet} r={data.ringkasan} atomik={atomik} />
+                <Tarik data={dompet} />
+              </>
+            )}
+          </div>
+          {data.keadaan === 'siap' && <RingkasCuaca r={data.ringkasan} />}
+        </div>
       </section>
 
       <Tentang />

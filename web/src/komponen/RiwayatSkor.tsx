@@ -37,8 +37,10 @@ const y = (skor: number) => BAWAH - (Math.min(100, Math.max(0, skor)) / 100) * (
 export function RiwayatSkor({ data }: { data: DataRiwayat }) {
   const { t } = useBahasa()
   return (
-    <section aria-labelledby="judul-riwayat" data-testid="riwayat-skor" data-keadaan={data.keadaan}>
-      <h2 id="judul-riwayat" className="label-bagian">
+    <section id="riwayat" className="lembar riwayat" aria-labelledby="judul-riwayat" data-testid="riwayat-skor" data-keadaan={data.keadaan}>
+      {/* Latar kertas milimeter selebar layar (hanya di bagian riwayat): hiasan, tidak memuat data. */}
+      <div className="kertas-milimeter" aria-hidden="true" data-testid="kertas-milimeter" />
+      <h2 id="judul-riwayat" className="judul-lembar">
         {t.riwayat.judul}
       </h2>
       {data.keadaan === 'tidak-tersedia' && <p className="kotak-info">{t.riwayat.tidakTersedia}</p>}

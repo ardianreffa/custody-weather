@@ -18,6 +18,16 @@ export const JARINGAN_AKTIF: NamaJaringan = 'fork-lokal'
  */
 export const BUILDER_CODE: string | null = null
 
+/**
+ * SATU gambar utama buatan pemilik, tampil di bawah kalimat pembuka. null = belum ada (tidak tampil apa-apa).
+ * Cara mengisi: taruh berkas di web/public/ (misalnya web/public/gambar-utama.jpg, sebaiknya lebar 2240 px,
+ * perbandingan 21:9), lalu tulis: { berkas: './gambar-utama.jpg', alt: 'keterangan gambar dalam bahasa Inggris' }.
+ */
+export const GAMBAR_UTAMA: { berkas: string; alt: string } | null = null as { berkas: string; alt: string } | null
+
+/** Logo berupa tulisan di kepala halaman: nama merek, tanpa spasi, TIDAK diterjemahkan (sama di semua bahasa). */
+export const NAMA_MEREK = 'CustodyWeather'
+
 /** Nama aplikasi yang ditampilkan wallet saat menyambung. */
 export const NAMA_APLIKASI = 'Custody Weather'
 

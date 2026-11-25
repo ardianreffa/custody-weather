@@ -19,7 +19,7 @@ export function Tarik({ data }: { data: DataDompet }) {
   const { t } = useBahasa()
   return (
     <section id="tarik" className="bagian-aksi" aria-labelledby="judul-tarik" data-testid="bagian-tarik">
-      <h2 id="judul-tarik" className="label-bagian">
+      <h2 id="judul-tarik" className="judul-bagian">
         {t.tarik.judul}
       </h2>
       <p className="teks-baca">{t.tarik.intro}</p>

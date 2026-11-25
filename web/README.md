@@ -17,7 +17,7 @@ npm install
 npm run dev        # buka alamat yang ditampilkan (biasanya http://localhost:5173)
 ```
 
-Saat terhubung ke fork, halaman menampilkan spanduk ungu **"SIMULATION / LOCAL FORK"**, dan hanya wallet simulasi yang ditawarkan. Base Account dan wallet peramban sengaja tidak ditawarkan di fork, karena fork memakai nomor jaringan yang sama dengan Base sungguhan (8453), sehingga wallet sungguhan bisa mengirim transaksi sungguhan.
+Saat terhubung ke fork, halaman menampilkan spanduk berlatar tinta **"SIMULATION / LOCAL FORK"**, dan hanya wallet simulasi yang ditawarkan. Base Account dan wallet peramban sengaja tidak ditawarkan di fork, karena fork memakai nomor jaringan yang sama dengan Base sungguhan (8453), sehingga wallet sungguhan bisa mengirim transaksi sungguhan.
 
 ## Uji
 
@@ -39,31 +39,160 @@ Semua yang bisa diganti ada di `src/konfigurasi.ts`:
 
 ## Wajah tampilan: huruf, warna, susunan
 
-**Huruf** (dua saja, keduanya SIL Open Font License 1.1, dipasang di dalam situs lewat paket `@fontsource-variable`, tidak dimuat dari server luar):
+Sejak sesi poles (cabang `poles-furrow`) tampilan memakai **tema Furrow** dari skill Hallmark (`github.com/Nutlope/hallmark`, lisensi MIT, commit `04977e1`), dibuat khas sebagai **buku catatan petugas stasiun cuaca**: kertas manila hangat, garis tinta, lembar catatan untuk status, dan peta isobar di belakang barometer.
 
-| Untuk | Huruf | Alasan |
-|---|---|---|
-| Teks | Atkinson Hyperlegible Next | Dibuat Braille Institute supaya huruf yang mirip (I, l, 1, O, 0) mudah dibedakan. Cocok untuk peringatan dan untuk pembaca yang bukan penutur asli. |
-| Angka dan alamat | JetBrains Mono | Setiap digit sama lebar, sehingga kolom angka rapi. Angka 0 bergaris, sehingga alamat mudah dibaca. |
+**Huruf** (tiga, semuanya SIL Open Font License 1.1, dipasang di dalam situs lewat paket `@fontsource-variable` versi 5.3.0, tidak dimuat dari server luar):
 
-Skala huruf: status cuaca besar (±2–3 rem), judul bagian (1,25 rem), isi (1 rem), keterangan (0,85 rem), label bagian kecil berhuruf kapital.
+| Untuk | Huruf |
+|---|---|
+| Judul dan status besar | Red Hat Display, tebal 600, huruf rapat |
+| Isi, label, tombol | Red Hat Text, 400 dan 500 |
+| Hanya angka dan alamat | Red Hat Mono (digit sama lebar, 0 bergaris) |
 
-**Warna** (milik sendiri, bertema cuaca; bukan warna proyek lain):
+Skala huruf: status cuaca paling besar (3,25–6 rem), judul kelompok (2,25–3,5 rem), judul bagian (1,5–1,9 rem), isi (1 rem), keterangan (0,875 rem). Tidak ada label kecil berhuruf kapital di atas judul.
 
-| Peran | Terang | Gelap | Makna |
+### Aturan warna (sesi poles 2)
+
+Ibarat gedung: **kertas** adalah dindingnya, **tinta** adalah tulisan di dinding, **jingga** adalah satu-satunya pintu yang dicat mencolok, dan **warna status** adalah lampu lalu lintas yang hanya ada di persimpangan.
+
+| Tingkat | Warna | Boleh dipakai untuk | Tidak boleh |
 |---|---|---|---|
-| Aksen | `#0b6b66` hijau-biru laut | `#5ccabe` | Tombol utama, tautan, logo |
-| Cerah | `#1d6b3a` di atas `#e2f1e6` | `#7ad6a0` di atas `#15291d` | Daun hijau |
-| Waspada | `#7a4a00` di atas `#fcefcc` | `#f0c25e` di atas `#33270c` | Amber, langit sore |
-| Siaga | `#a3211a` di atas `#fbe3e0` | `#ff958a` di atas `#3a1714` | Merah bata |
-| Tidak diketahui | abu-abu kabut | abu-abu kabut | Bingkai bertitik |
-| Simulasi | ungu `#5b2a86` | `#cfa8f2` | Sengaja berbeda dari semua warna status |
+| 1. Primer (dominan) | Kertas manila dan variannya: `--latar`, `--kartu`, `--latar-3`, `--kisi`, `--garis`, `--kontur` (garis peta) | Latar halaman, lembar, panel, garis halus, garis isobar | |
+| 2. Tinta | `--teks`, `--teks-2`, `--redup` | Teks, garis, struktur tabel dan data (termasuk batang "not discounted", garis grafik, tuts terpilih) | |
+| 3. Sekunder | Jingga: `--aksen`, `--fokus` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo, dan (sejak sesi poles 3) **cincin** penanda stasiun yang sedang dipilih di peta. Paling banyak satu tombol jingga per layar | Teks, status, angka, data, isian stasiun. **Tidak ada permukaan jingga di mana pun**: jingga tidak pernah menjadi latar bagian apa pun. Blok jingga di About (sesi poles 5) dihapus di sesi poles 5F beserta tokennya (diuji: `--aksen` hanya dipakai di lima aturan ajakan dan merek, dan sebagai latar hanya di tombol utama) |
+| 4. Tersier | Status: `--cerah`, `--waspada`, `--siaga`, `--abu` dan latar lembutnya | **Hanya** elemen status: cap status, ikon status, lampu, zona barometer, pita dan titik riwayat, batang/angka/baris/tanda yang ditandai kontrak, garis −3%, sakelar "ON", "Deposits allowed: no", panel risiko saat Siaga | Hiasan, tombol, pesan galat biasa |
+| 5. Simulasi = tinta | `--teks` di atas `--latar` (ungu dihapus di sesi poles 3) | Spanduk simulasi berlatar tinta dengan tulisan kertas (di mode gelap otomatis terbalik); cap di navigasi, tombol panel simulasi, dan catatan biaya fork bergaris tinta. Yang membuatnya jelas sebagai simulasi adalah tulisannya ("SIMULATION / LOCAL FORK") dan garis putus-putus, bukan warna | Apa pun di mainnet |
 
-Semua pasangan teks/latar dicek kontrasnya: minimal 5,5 : 1 di kedua mode (standar WCAG AA 4,5 : 1). Warna tidak pernah menjadi satu-satunya tanda: setiap status punya nama (teks) dan ikon cuaca. "Cerah dengan pool lemah" juga punya bingkai putus-putus dan arsir.
+Akibatnya: tombol "Connect wallet" di kepala sekarang tuts biasa (bukan jingga), pesan hasil kirim dan peringatan tarik memakai kertas dan tinta (bedanya pada tulisan dan tebal garis), dan gambar "How it works" tidak lagi memakai merah. Warna status dibuat lebih lembut (kroma diturunkan) supaya menyatu dengan kertas. Warna tetap tidak pernah menjadi satu-satunya tanda.
 
-**Susunan pola F:** kiri atas = status besar + ikon + jumlah pool lemah tepat di sebelahnya; baris kedua = angka-angka kunci berderet; di bawahnya = tabel dengan nama saham di kolom paling kiri.
+**Pengecualian yang diketahui:** tidak ada pemakaian jingga atau warna status di luar perannya. Dua hal yang perlu diketahui: (1) `--kontur` (cokelat garis peta) dipakai untuk garis angin yang tenang dan sebagai aksen kecil di gambar "How it works"; ia termasuk keluarga kertas, bukan warna status. (2) Garis angin yang tertangkap pusaran dan lingkaran mata pusaran berwarna merah bata: itu gambar ulang dari tanda kontrak (elemen status), bukan hiasan.
 
-**Logo:** buatan sendiri (`public/logo.svg`): piringan barometer dengan jarum dan awan kecil. Logo Base Account hanya muncul lewat tombol resmi `SignInWithBaseButton` dari paket `@base-org/account-ui` (repo resmi `github.com/base/account-sdk`), di mode mainnet saja. docs.base.org tidak memuat halaman pedoman merek, jadi tombol resmi itu dipakai apa adanya tanpa diubah.
+**Nilai warna** (ditulis sebagai `oklch()` di blok token paling atas `src/gaya.css`; tidak ada warna di luar blok itu):
+
+| Peran | Terang | Gelap ("jaga malam") |
+|---|---|---|
+| Kertas / lembar / panel | manila `oklch(96% 0.011 85)` / hampir putih / manila tua | cokelat-hitam hangat `oklch(19% 0.008 70)` |
+| Tinta (teks, garis, batang, tautan) | `oklch(18% 0.006 60)` | `oklch(94% 0.012 85)` |
+| Jingga sinyal | `oklch(70% 0.19 40)`: **hanya isian** tombol utama dan jarum logo, tidak pernah warna tulisan | `oklch(72% 0.17 45)` |
+| Cerah / Waspada / Siaga / Tidak diketahui | hijau / kuning tua / merah bata / abu kabut, masing-masing dengan latar lembutnya | versi terang di atas latar gelap |
+| Simulasi | tinta (latar tinta, tulisan kertas) | terbalik otomatis (latar terang, tulisan gelap) |
+
+Tema Furrow aslinya hanya punya mode terang; mode gelap dibuat sendiri mengikuti bahan yang sama. Kontras dihitung dengan `node scripts/cek-kontras.mjs` (membaca token dari `gaya.css`): 33 pasangan teks/latar di tiap mode, semuanya minimal 4,5 : 1. Warna tidak pernah menjadi satu-satunya tanda: setiap status punya nama (teks) dan ikon cuaca. "Cerah dengan pool lemah" juga punya garis putus-putus dan arsir; "Tidak diketahui" punya garis bertitik.
+
+**Permukaan** (sengaja tidak seragam): hanya *lembar catatan status* dan jendela wallet yang "terangkat" (cincin tinta 1 px + bayangan); panel barometer berupa kertas tua dengan garis isobar; tabel berada di "lembar putih" bersudut 3 px; sisanya daftar bergaris langsung di atas kertas (garis tinta di atas, garis halus antar baris). Tanda persegi kecil hanya untuk hal yang menyimpang (paused, discounted, weak pool, stale, not counted); "counted" cukup tulisan.
+
+**Ciri khas (sesi poles 3): peta cuaca stasiun** (`PetaStasiun.tsx`, hitungan di `lib/peta.ts`, uji di `test/peta.test.tsx`). Menggantikan garis isobar abstrak (`PetaIsobar.tsx` sudah dihapus di sesi poles 5).
+
+- **Peta Amerika Serikat** (48 negara bagian daratan), garis tinta tipis. Data: Natural Earth 1:10m (domain publik) lewat paket `world-atlas` 2.0.2 (ISC, devDependency). `npm run peta` membuat `src/data/peta-as.ts`; peta tersimpan di dalam situs. Lisensi: `LISENSI-PETA.md`.
+- **10 stasiun**, satu per saham, di kota kantor pusat perusahaannya (`src/data/kantor-pusat.ts`, dengan tautan laporan resmi SEC tiap perusahaan). Hanya untuk orientasi: lokasi bukan bagian dari indeks, dan itu tertulis di peta. Lima kota di sekitar Teluk San Francisco dan dua di sekitar Seattle hampir berimpit, jadi tombolnya dideretkan di sebelah barat dengan garis penunjuk.
+- **Tiap stasiun adalah tombol** (kursor, klik, sentuh, Tab) berlabel, misalnya "NVDAc +0.87%". Tiga keadaan dari tanda kontrak, dibedakan bentuk + warna + tulisan: segitiga merah bata = ditandai kontrak; lingkaran hijau = dihitung dan tidak bermasalah; lingkaran putus-putus abu = tidak dihitung atau pool lemah (tidak pernah hijau).
+- **Garis angin** tenang kalau tidak ada tanda, dan berpusar di sekitar stasiun yang ditandai kontrak. Ini gambar ulang dari tanda yang sama, bukan data pasar (tertulis di peta). Bergerak perlahan; diam saat "kurangi gerakan" dan saat peta tidak terlihat di layar.
+- **Kaca pembesar** memperbesar peta di sekitar stasiun aktif (21× di gugus kota yang berimpit, 7× di kota lain) dan berpindah halus. Stasiun aktif diberi cincin jingga.
+- **Kartu catatan** mengapung di kanan atas peta: halaman pertama = ringkasan "Market weather"; saat stasiun diarahkan atau dipilih, berganti ke rincian saham itu (harga resmi, harga pool, selisih, kedalaman pool, tanda, kota). Tombol ‹ › berpindah antar stasiun dan kembali ke ringkasan. Uji memastikan tidak ada stasiun di daerah yang ditutup kartu.
+- **Ponsel:** tanpa kaca pembesar; stasiun menjadi daftar tombol dua kolom di bawah peta (ketuk stasiun, kartu berganti).
+- Seluruh gambar SVG disembunyikan dari pembaca layar; tiap tombol stasiun punya label lengkap, dan tabel di halaman 2 adalah padanan teks lengkapnya.
+
+**Susunan per halaman (sesi poles 2):** tiap bagian utama terasa seperti satu halaman buku catatan: di desktop kira-kira setinggi satu layar, judul besar rata kiri, visual di kanan, satu titik perhatian. Tidak ada gulir yang dipaksa melompat.
+
+| Halaman | Kiri | Kanan |
+|---|---|---|
+| 1. Pembuka (`#cuaca`) | Cap status, status sebagai judul sangat besar ("Clear."), jumlah pool lemah tepat di sampingnya, satu kalimat, tombol "See the 10 stocks" (jingga) dan "How it works", kalimat tentang proyek, lalu barometer skor | Peta cuaca stasiun dengan kartu catatan mengapung: ringkasan (skor, saham bermasalah, pasar, sakelar, lampu menuju sirene) atau rincian stasiun yang dipilih |
+| 2. Buku saham (`#saham`) | Judul dan penjelasan batang | Saringan All / Flagged / Weak pool / Not counted (dengan jumlahnya). Di bawahnya tabel 10 saham di lembar putih; batang selisih ada di dalam baris (kolom "Difference") |
+| 3. Riwayat (`#riwayat`) | Judul, keterangan, legenda, tabel teks | Grafik garis waktu. Latar seluruh bagian: **kertas milimeter** selebar layar (sesi poles 5) |
+| 4. Your position (`#posisi`) | Posisi, setor, tarik | Ringkasan cuaca yang ikut menempel saat menggulir (status, skor, saham bermasalah, pool lemah) |
+| 5. About (`#tentang`) | Judul "About" (menempel saat digulir) | Di atas kertas biasa, pada lebar baca: cara kerja, tentang, kelemahan, dokumen lengkap, alamat kontrak, versi kontrak. Tanpa kartu dan tanpa latar jingga (sesi poles 5F). Sesudahnya: kalimat penutup, lalu garis kaki halaman |
+
+### Latar "Score history" dan "About" (sesi poles 5)
+
+Uji: `test/latar.test.tsx`. Tangkapan yang berlaku: `tangkapan/sesudah-5g/` (bagian bawah halaman dan About) dan `tangkapan/sesudah-5h/` (bagian Score history). Folder `tangkapan/sesudah-5/`, `sesudah-5b/`, `sesudah-5c/`, `sesudah-5d/`, `sesudah-5e/`, dan `sesudah-5f/` sudah dihapus di sesi 5I (memperlihatkan susunan yang sudah ditinggalkan); semuanya masih ada di sejarah git, terakhir di commit `cd70ae5` (lihat dengan `git show cd70ae5 --stat -- web/tangkapan/sesudah-5f`, atau ambil satu gambar dengan `git show cd70ae5:web/tangkapan/sesudah-5f/<nama berkas> > gambar.png`).
+
+**Kertas milimeter (TEPAT dua tempat: bagian riwayat dan penutup; sejak sesi poles 5G).** Elemen hiasan `.kertas-milimeter` (`aria-hidden`), selebar layar penuh: garis halus tiap 8 px (`--kisi`) dan garis lebih tegas tiap 5 kotak = 40 px (`--garis`), keduanya keluarga kertas; tidak ada warna baru. Pita 25/50 tetap tembus pandang di atas kisi, dan arsiran "tidak ada bacaan" tetap miring sehingga berbeda dari kisi yang tegak lurus. Warna teks tidak berubah.
+
+- **Satu aturan gaya bersama, bukan salinan.** Polanya ditulis sekali di aturan `.kertas-milimeter` dalam `gaya.css`; bagian riwayat (`RiwayatSkor.tsx`) dan penutup (`Kaki` di `Tentang.tsx`) sama-sama memasang elemen berkelas itu. Mengubah polanya di satu tempat mengubah keduanya.
+- **Yang khusus riwayat:** topeng "lebih samar di belakang tulisan kolom kiri" (desktop) dan garis bawah ada di aturan `.riwayat > .kertas-milimeter`, jadi tidak ikut ke penutup. Di layar sempit (≤ 960 px) topeng itu **mati** dan kedua kertas sama samarnya (`opacity: 0.6` dari aturan bersama). Karena aturan topeng ditulis dengan dua kelas, di blok layar sempit ia dimatikan dengan selektor yang sama kuatnya (`.riwayat > .kertas-milimeter { mask-image: none; }`), tanpa `!important`. Ini perbaikan sesi poles 5H: sejak sesi 5G sampai 5H topeng itu ternyata masih aktif di ponsel (aturan satu kelas kalah kuat), sehingga kisi Score history tampil kira-kira 0,27 sedangkan kisi penutup 0,6.
+- **Posisi pola sama di kedua tempat:** kedua wadah (`.lembar.riwayat` dan `.penutup`) mulai tepat di tepi kiri isi halaman, dan kertasnya direntang 3000 px ke kiri dan kanan dari sana (dipotong tepi layar). 3000 adalah kelipatan 40 dan 8, sehingga garis tegas jatuh tepat di tepi kiri isi halaman.
+- **Di penutup:** kertas mulai di tepi atas penutup dan berhenti tepat di garis tinta kaki halaman; teks kecil di bawah garis tetap di atas kertas polos. Karena `Kaki` dirender di semua halaman, kertas penutup ada juga di halaman dokumen `#/docs/...`.
+- Tidak ada di halaman pembuka, tabel saham, Your position, dan About (diuji di `test/latar.test.tsx`, `test/visual-fork.test.tsx`, `test/dokumen.test.tsx`).
+
+**About kembali di atas kertas biasa (sesi poles 5F).** Di sesi poles 5 bagian About sempat diberi blok jingga selebar layar dan kartu-kartu catatan; di sesi 5B sampai 5E penutupnya diubah beberapa kali. Pemilik memutuskan bagian bawah halaman terlalu ramai, jadi di sesi 5F:
+
+- **Blok jingga dihapus:** latar jingga, garis angin di atasnya, token `--jingga-merek`, `--jingga-teks`, `--jingga-garis`, pasangan kontrasnya, komponen `KartuTentang.tsx`, dan fungsi `garisTenang()` semuanya dibuang. Tidak ada lagi permukaan jingga di mana pun (diuji).
+- **About kembali seperti sesi poles 4** (commit `8a40f01`, ditulis ulang, bukan dipulihkan lewat git): judul "About" di kolom kiri dan menempel; isi di kolom kanan pada lebar baca. Urutannya: How it works (tiga baris bergaris dengan angka besar), About and known weaknesses, Known weaknesses (summary), Full documents, Contract addresses, "Contracts: v1-locked". Sub-judul adalah `<h3>` biasa: tanpa kartu, tanpa kepala tinta, tanpa kisi, tanpa bayangan. `#cara-kerja` dan `#kelemahan` tetap bekerja.
+- **Daftar alamat kembali ke dalam About**, bergaya daftar bergaris: garis tinta di atas, garis halus antar baris; nama dan alamat sebaris di desktop, nama di atas alamat di ponsel. Satu hal yang berbeda dari sesi poles 4: "(local fork)" ditulis **sekali di judul** daftar (khusus fork; teks `tentang.alamatFork`), tidak di tiap baris. Di mainnet tulisan itu tidak ada (diuji).
+- Tangkapan susunan lama (blok jingga, kartu, penutup "tangga", rata kiri-kanan) sudah dihapus dari folder kerja di sesi 5I dan hanya ada di sejarah git (commit `cd70ae5` dan sebelumnya); yang berlaku ada di `tangkapan/sesudah-5g/`.
+
+### Penutup di atas garis kaki halaman
+
+Komponen `Kaki` (di `Tentang.tsx`) dirender di SEMUA halaman, di luar wadah berlebar tetap, dan berisi dua bagian:
+
+| Bagian | Isi |
+|---|---|
+| Penutup, di atas kertas milimeter selebar layar (sesi poles 5G), tepat DI ATAS garis tinta | Kalimat "Not financial advice. This is an experimental project that has not been audited by a third party." Teksnya tidak berubah di kedua bahasa. Tidak memuat daftar alamat |
+| Di bawah garis tinta (garisnya selebar layar penuh, tebal 2 px) | Keterangan tidak berafiliasi, tautan Known weaknesses dan Audit summary, "Contracts: v1-locked" |
+
+- **Sebesar judul "About":** memakai token ukuran yang sama (`--ukuran-kelompok`), jenis huruf, tebal, jarak antarhuruf, dan tinggi baris yang sama; kalau ukuran judul About diubah, kalimat ikut berubah. Di 1440 px ukurannya 64 px: 3 baris (EN), 2 baris (ID). Di ponsel 40 px: 6 baris (EN), 5 baris (ID).
+- **Rata kiri di semua layar** (sesi poles 5F). Tidak ada `text-align: justify` di mana pun: di sesi 5E rata kiri-kanan membuat celah antarkata meregang sampai 6,9× spasi biasa (versi Indonesia), dan pemilik memutuskan untuk kembali ke rata kiri. Yang tetap: lebar penuh isi halaman, tanpa "baris seimbang", `hyphens: none`, dan `text-wrap: pretty` (supaya baris terakhir tidak hanya satu kata).
+- Karena kalimat itu ada di komponen yang dirender di semua halaman, ia muncul **tepat sekali** di halaman utama dan di halaman dokumen `#/docs/...` (diuji).
+- Hanya tinta dan kertas; tidak ada warna baru.
+
+**Pengukuran** (`node scripts/tangkap-halaman.mjs clear --ke=sesudah-5h --bawah`, dan `--bawah=dokumen`): skrip mengambil satu layar paling bawah dan satu gambar tinggi seluruh bagian About sampai kaki halaman, lalu **mengukur dan menilai** (keluar dengan kode 1 kalau salah): (1) ukuran huruf kalimat = ukuran judul About dalam px; (2) tepi kiri kalimat = tepi kiri teks di bawah garis kaki (selisih paling banyak 1 px); (3) kalimat rata kiri, dan celah antarkata terbesar di tiap baris paling banyak 1,1× spasi biasa (diukur kata demi kata dengan `Range.getClientRects`); (4) baris terakhir lebih dari satu kata; (5) garis kaki dari x = 0 sampai lebar jendela; (6) tidak ada isi meluber; (7) tidak ada latar jingga di bagian About (warna latar yang terhitung untuk bagian itu, semua isinya, dan elemen semunya). Sejak sesi poles 5G ditambah: (8) kertas penutup: tepi kiri yang tampak = 0 dan tepi kanan = lebar jendela; tepi atasnya di atas atau sama dengan tepi atas kalimat; tepi bawahnya = tepi atas garis kaki (selisih paling banyak 1 px); latar terhitungnya memang berpola (`background-image` bukan `none`), polanya dan titik asal mendatarnya sama dengan kertas Score history, dan garis tegasnya jatuh di tepi kiri isi halaman; jumlah kertas milimeter di halaman tepat 2 (riwayat, penutup) di halaman utama dan tepat 1 di halaman dokumen; (9) tidak ada kertas milimeter di bawah garis kaki. Sejak sesi poles 5H: (10) topeng dan kesamaran yang terhitung di peramban: di ponsel `mask-image` kertas Score history = `none` dan `opacity` kedua kertas sama; di desktop kertas Score history bertopeng dan kertas penutup tidak. Hasil 25 November 2026 (sesi 5H), sebelum → sesudah, ponsel 390 px: `mask-image` Score history topeng aktif → `none`; `opacity` 0,6 → 0,6 (penutup: `none`, 0,6, tidak berubah); desktop 1440 px tidak berubah (Score history bertopeng, `opacity` 1; penutup `none`, `opacity` 1); 12 dari 12 tangkapan lulus; bagian Score history ditangkap di `tangkapan/sesudah-5h/` (`…-riwayat-utama-…png`). Jumlah baris kalimat dilaporkan. Hasil 25 November 2026 (sesi 5G): 8 tangkapan halaman utama dan 4 tangkapan halaman dokumen, semuanya lulus; celah antarkata 1× spasi biasa di setiap baris; tidak ada satu pun latar terhitung di bagian About; contoh desktop EN: kertas penutup tampak dari x 0 sampai 1440, y 413,2 sampai 713,4, kalimat mulai y 493,2, garis kaki y 713,4, sisa garis tegas ke tepi isi 0 px. Catatan: penghitung "isi meluber" sengaja tidak menghitung elemen `.kertas-milimeter` (memang dibuat lebih lebar dari layar lalu dipotong); lebar gulir halaman tetap diperiksa.
+
+**Pemeriksaan menyeluruh** (`node scripts/periksa-menyeluruh.mjs`, sesi 5I; hasil di `tangkapan/periksa-5i/`): skrip ini hanya memotret, mengukur, dan melaporkan (tidak menilai lulus/gagal). Ia memotret seluruh halaman utama pada 390, 768, 960, 1280, 1440, dan 1920 px, kedua halaman dokumen, kepala halaman dan bagian Your position dengan wallet simulasi tersambung, panel risiko dalam keadaan Alert (lalu mengembalikan fork ke Clear lewat tombol Reset), dan judul About yang menempel. Angka ukurnya ditulis ke `tangkapan/periksa-5i/hasil-*.json`. `--bagian=1,2,4,5,menu` memilih bagian. Temuan sesi 5I dicatat di `TODO-akhir.md`.
+
+Sejak sesi 5J skrip itu juga **menilai** (keluar dengan kode 1 kalau gagal), hasil di `tangkapan/sesudah-5j/` (`node scripts/periksa-menyeluruh.mjs --ke=sesudah-5j --bagian=1,2,4,5,kepala,menu,posisi`):
+- di setiap tangkapan: tidak ada isi meluber, galat konsol, atau permintaan ke luar localhost;
+- `kepala`: di 390 px tidak ada yang bertumpang, celah logo ke ikon pertama minimal 8 px, area sentuh 44 px, tidak ada `data-testid` ganda, bagian yang menempel paling tinggi 120 px; di 1440 px tinggi bagian yang menempel sama dengan sesi 5I (84,8 dan 100,9 px, selisih paling banyak 1 px). Lebar lain (360 sampai 1280 px, atau `--lebar=…`) dilaporkan;
+- `menu`: 0 dari 10 kali buka yang salah di 1920 dan 1440 px; menu ikut berpindah saat digulir dan saat diklik di 1440 dan 390 px;
+- `posisi`: urutan judul, kartu, isi lain di 390, 920, dan 960 px; blok wallet ada dan tidak menempel; tombol Putuskan benar-benar memutus; tautan alamat pendek bekerja dari halaman dokumen.
+- `sebab-menu` merekam laporan pengamat peramban (dipakai untuk membuktikan penyebab temuan menu).
+Bukti "sebelum perbaikan" sesi 5J (folder `tangkapan/sebelum-5j/` dengan tangkapan kepala halaman dan rekaman `hasil-sebab-menu.json`, serta tiga berkas `menu-aktif-salah-1920-percobaan-*.png` di `tangkapan/sesudah-5j/`) dihapus di sesi 5K; semuanya masih ada di sejarah git, terakhir di commit `ba7796f` (misalnya `git show ba7796f:web/tangkapan/sebelum-5j/hasil-sebab-menu.json`). Tangkapan gejala menu dari sesi 5I masih ada di `tangkapan/periksa-5i/`. Catatan: kalau `--bagian=menu` dijalankan dan menu ternyata salah, skrip menyimpan tangkapan `menu-aktif-salah-…png` lagi di folder tujuan.
+
+Panel "Simulation controls" sekarang tombol kecil berbingkai tinta putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
+
+### Kepala halaman dan latar halaman pembuka (sesi poles 4)
+
+**Kepala halaman** (`Kepala.tsx`, `MenuBahasa.tsx`; uji di `test/kepala.test.tsx`): satu baris yang **menempel di atas** saat digulir, di semua halaman (termasuk halaman dokumen), dengan satu garis tinta tipis selebar layar penuh di bawahnya.
+
+| Tempat | Isi |
+|---|---|
+| Kiri | Logo berupa tulisan saja: "CustodyWeather" (`NAMA_MEREK` di `konfigurasi.ts`), sama di semua bahasa. Klik = kembali ke atas halaman pembuka. Ikon tab peramban tetap `public/logo.svg` |
+| Tengah | Menu Weather / Your position / About; penanda menu aktif tetap garis jingga |
+| Kanan | Ikon bola dunia (menu bahasa) dan ikon gelap/terang, keduanya tanpa kotak, lalu Connect wallet. Ikon punya label pembaca layar, keterangan saat diarahkan, area sentuh 44 px, dan cincin fokus |
+
+- **Spanduk simulasi** (khusus fork) berada di dalam bagian yang menempel, di atas kepala, jadi selalu terlihat saat digulir. Cap "SIMULATION / LOCAL FORK" di baris menu dihapus. Di mainnet tidak ada spanduk (diuji).
+- **"Contracts: v1-locked"** pindah dari kepala ke kaki halaman, dan disebut di akhir About.
+- **Tinggi bagian yang menempel** diukur dan disimpan di variabel CSS `--tinggi-atas`, supaya tautan `#saham`, `#posisi`, dan lainnya berhenti tepat di bawahnya. Terukur: 85 px di desktop, 110 px di ponsel (dengan spanduk).
+- **Ponsel dan layar sempit (susunan ringkas, sesi 5J).** Kepala halaman dengan wallet tersambung tidak muat di layar sempit (terukur sebelum diperbaiki: di 390 px ikon menimpa logo sampai 83,7 px dan bagian yang menempel 137,6 px; di 768 px bagian yang menempel 214,9 px). Maka ada tiga jenjang lebar:
+
+  | Lebar | Susunan | Tombol wallet di kepala |
+  |---|---|---|
+  | ≥ 921 px | Lengkap, satu baris (tidak berubah) | "Connect wallet"; kalau tersambung: alamat pendek + Disconnect, dan baris status paket atomik di bawahnya |
+  | 761–920 px | Ringkas, satu baris | SATU tombol pendek (lihat di bawah) |
+  | ≤ 760 px | Ringkas, dua baris: baris 1 = logo kiri, ikon bola dunia, ikon tema, tombol wallet; baris 2 = menu rata tengah. Spanduk satu baris (kalimat panjangnya tetap ada untuk pembaca layar) | SATU tombol pendek |
+
+  - **Tombol pendek, belum tersambung:** tulisannya "Connect" (EN) atau "Sambungkan" (ID); label untuk pembaca layar tetap lengkap ("Connect wallet" / "Sambungkan wallet"). Membuka jendela wallet yang sama.
+  - **Tombol pendek, tersambung:** alamat pendek (misalnya `0x3Fb5…55BF`) berupa **tautan ke `#posisi`**; labelnya menyebut alamat lengkap dan bahwa wallet tersambung. Bekerja juga dari halaman dokumen.
+  - **Alamat lengkap, tombol Disconnect/Putuskan, dan status paket atomik pindah ke bagian Your position** (`WalletPosisi.tsx`, tepat di bawah judul dan kartu ringkasan, sebelum formulir setor). Blok itu bagian dari isi halaman, jadi tidak ikut menempel.
+  - **Hanya satu susunan yang dirender** (dipilih komponen lewat `lib/layar.ts`, angka 920 px yang sama dengan `gaya.css`; diuji), jadi tidak ada elemen ganda untuk pembaca layar dan tidak ada `data-testid` ganda.
+  - Terukur sesudahnya: di 390 px (EN dan ID, tersambung dan belum) tidak ada yang bertumpang, celah logo ke ikon pertama 27,4 sampai 64,9 px, bagian yang menempel 109,6 px. Desktop 1440 px tetap 84,8 px (tanpa wallet) dan 100,9 px (tersambung).
+  - **Sisa di 360 px (ponsel kecil), belum diperbaiki:** dengan wallet tersambung, kotak logo dan kotak ikon bola dunia bertumpang 2,6 px (gambar ikonnya sendiri tidak menyentuh logo); versi Indonesia tanpa wallet celahnya 6 px (di bawah patokan 8 px).
+- **Menu aktif** (garis jingga di bawah nama bagian) dihitung dari posisi semua bagian saat itu, dan dihitung ulang setiap kali halaman digulir, ukuran layar berubah, atau isi halaman memanjang (`Navigasi.tsx`, fungsi `kelompokDariPosisi`). Sampai sesi 5I menu hanya membaca laporan "bagian yang baru masuk" dari peramban dan tidak pernah menghitung ulang; di layar setinggi 1080 px itu membuat menu kadang tersangkut di "About" saat halaman baru dibuka (terekam: 3 sampai 5 dari 10 kali buka). Sesudah diperbaiki: 0 dari 10 di 1920×1080 dan 1440×900.
+- **Your position di layar sempit (≤ 960 px):** urutannya judul, kartu ringkasan cuaca, lalu isi lainnya (sesi 5J; dulu kartu muncul di atas judul). Desktop tidak berubah.
+
+**Menu bahasa.** Klik bola dunia → daftar bahasa, tiap bahasa ditulis dalam bahasanya sendiri, dengan centang pada yang aktif. Keyboard: Enter/Spasi membuka, panah/Home/End berpindah, Esc menutup dan mengembalikan fokus; klik di luar menutup. **Cara menambah bahasa:** tambahkan SATU berkas di `src/teks/` (salin `id.ts`, terjemahkan, dan di akhir berkas ekspor `bahasa = { kode, nama, teks }` dengan `nama` dalam bahasa itu sendiri). Berkas itu otomatis muncul di menu; tidak ada daftar lain yang perlu diubah. Bahasa yang kuncinya belum lengkap tidak ditampilkan. Jangan menambah terjemahan mesin.
+
+**Latar halaman pembuka** (hanya halaman 1; `garisLatar()` di `lib/peta.ts`): garis angin bergaya sama dengan garis angin peta, membentang selebar layar di belakang kolom kiri dan kanan. Di desktop peta tidak lagi berkotak, dan garis latar berangkat dari titik yang sama dengan garis peta, jadi keduanya bersambung.
+
+- Garis latar **selalu tenang**: fungsinya tidak menerima pusaran sama sekali, dan gambarnya tidak berubah oleh tanda apa pun (diuji). Pusaran tetap hanya di peta, di sekitar stasiun yang ditandai kontrak.
+- Lebih samar daripada garis peta, dan makin samar di belakang tulisan kolom kiri (topeng CSS). Warna teks tidak berubah, jadi kontras teks tetap seperti yang diukur `cek-kontras.mjs`.
+- Bergerak sangat pelan (9 detik per siklus), diam total saat "kurangi gerakan", berhenti saat tidak terlihat.
+- Halaman 2–5 tetap kertas polos. Di ponsel garis latar tidak digambar (peta kembali berkotak dengan garis anginnya sendiri).
+
+**Tempat satu gambar utama:** `GAMBAR_UTAMA` di `src/konfigurasi.ts` (sekarang `null`, tidak tampil apa-apa). Cara mengisinya tertulis di sana.
+
+**Hallmark di proyek ini:** disalin ke `../.claude/skills/hallmark/` (hanya proyek ini, bukan global, tanpa hook). Yang disalin: petunjuk, tema Furrow, `sloplint.mjs`, `sloplint-render.mjs`, `theme.mjs`. Yang sengaja tidak disalin: skrip pemasang dan hook, `imagegen.mjs` (mengirim ke server luar), `capture.mjs`/`picture.mjs` (membuka Chrome). Pemeriksaan statis: `node ../.claude/skills/hallmark/scripts/sloplint.mjs src --genre modern-minimal --scope app`. Pemeriksaan peramban (`--render`) tidak dipakai karena mencari Chrome pengguna dan `puppeteer-core` global; gantinya `scripts/tangkap-layar.mjs`.
+
+**Logo:** buatan sendiri (`public/logo.svg`): piringan barometer dengan jarum dan awan kecil, sekarang berwarna tinta, kertas, dan jarum jingga. Logo Base Account hanya muncul lewat tombol resmi `SignInWithBaseButton` dari paket `@base-org/account-ui` (repo resmi `github.com/base/account-sdk`), di mode mainnet saja. docs.base.org tidak memuat halaman pedoman merek, jadi tombol resmi itu dipakai apa adanya tanpa diubah.
 
 ## Dokumen untuk juri
 
@@ -87,7 +216,7 @@ Sumber fungsi Aave: repo resmi `github.com/aave/aave-v4`, commit `4885a7a` (`ISp
 
 ## Visual yang menjelaskan (sesi visual)
 
-Halaman dibagi tiga kelompok dengan navigasi lengket di atas: **Weather** (`#cuaca`), **Your position** (`#posisi`), **About** (`#tentang`). Hanya tautan pagar biasa; situs tetap statis dan `#/docs/...` tetap bekerja. Di fork, tanda SIMULATION ikut menempel di navigasi.
+Halaman dibagi tiga kelompok dengan menu di kepala halaman yang menempel di atas: **Weather** (`#cuaca`), **Your position** (`#posisi`), **About** (`#tentang`). Hanya tautan pagar biasa; situs tetap statis dan `#/docs/...` tetap bekerja. Di fork, tanda SIMULATION ikut menempel di navigasi.
 
 | Visual | Data dari kontrak | File |
 |---|---|---|
@@ -109,7 +238,15 @@ Perhitungan ada di `src/lib/visual.ts` (fungsi murni, diuji di `test/visual.test
 cd web
 node scripts/tangkap-layar.mjs clear               # keadaan fork sekarang
 node scripts/tangkap-layar.mjs alert --buat-siaga  # klik "Create Alert state" di panel simulasi, lalu tangkap
+# tambahkan --ke=sebelum atau --ke=sesudah untuk menyimpan di subfolder
+node scripts/tangkap-potongan.mjs <folder> terang desktop 0,900   # potongan dari dekat, untuk memeriksa kerapian
 ```
+
+`tangkapan/sebelum/` = sebelum sesi poles Furrow, `tangkapan/sesudah/` = sesudahnya (susunan sama: Clear dan Alert, terang dan gelap, desktop dan ponsel).
+
+`tangkapan/sesudah-2/` = sesi poles 2: satu layar 1440×900 untuk tiap halaman (`node scripts/tangkap-halaman.mjs clear`, lalu `alert --buat-siaga`), plus ponsel seluruh halaman.
+
+Patokan Hallmark untuk memastikan tidak ada tautan, aksi, atau kait uji yang hilang saat susunan diubah (tanpa peramban): `node ../.claude/skills/hallmark/scripts/sloplint.mjs src --genre modern-minimal --scope app --before` sebelum mengubah, lalu `--kept` sesudahnya. Catatannya di `web/.hallmark/` (tidak disimpan di git).
 
 Memakai `playwright` 1.65.0 (devDependency, versi pasti) dengan Chromium tanpa layar milik Playwright sendiri (`npx playwright install chromium-headless-shell`). Peramban ini bukan Chrome pengguna dan selalu mulai dengan profil kosong (tanpa ekstensi, login, atau wallet). Skrip membatalkan setiap permintaan yang bukan ke `127.0.0.1`/`localhost`, lalu melaporkan permintaan yang dibatalkan, galat konsol, dan apakah isi halaman meluber ke samping.
 
@@ -135,7 +272,7 @@ Di fork lokal, harga gas adalah angka bawaan simulator (±1 gwei), sehingga perk
 | File | Isi |
 |---|---|
 | `src/konfigurasi.ts` | Satu-satunya file konfigurasi |
-| `src/teks/en.ts`, `src/teks/id.ts` | Semua teks, Inggris dan Indonesia |
+| `src/teks/en.ts`, `src/teks/id.ts` | Semua teks, Inggris dan Indonesia. Tiap berkas di folder ini = satu bahasa di menu bahasa (`src/lib/bahasa.tsx`) |
 | `src/lib/indeks.ts` | Penafsiran data indeks (fungsi murni, diuji) |
 | `src/lib/useIndeks.ts` | Membaca `ringkasan()`, `semuaRincian()`, `bursaTutup()` |
 | `src/lib/useDompet.ts`, `src/lib/dompet.ts` | Cuaca dompet; pemeriksaan jumlah, paket setoran, dan penjelasan kegagalan (fungsi murni, diuji) |

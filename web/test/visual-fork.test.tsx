@@ -65,7 +65,21 @@ describe('visual di fork lokal', { timeout: 300_000 }, () => {
     // spanduk simulasi dan panel simulasi tetap ada
     expect(screen.getByTestId('spanduk-simulasi')).toBeTruthy()
     expect(screen.getByTestId('panel-simulasi')).toBeTruthy()
-    expect(screen.getByTestId('nav-simulasi')).toBeTruthy()
+    // tanda simulasi yang selalu terlihat: spanduk ikut menempel bersama kepala halaman (dulu cap di baris menu)
+    expect(within(screen.getByTestId('atas-lengket')).getByTestId('spanduk-simulasi').textContent).toMatch(/SIMULATION \/ LOCAL FORK/)
+    expect(within(screen.getByTestId('atas-lengket')).getByTestId('navigasi')).toBeTruthy()
+    // kertas milimeter di SELURUH aplikasi: tepat dua (Score history dan penutup); tidak di pembuka, tabel saham,
+    // Your position, atau About
+    await waitFor(() => expect(document.querySelectorAll('.kertas-milimeter')).toHaveLength(2), TUNGGU)
+    expect(screen.getByTestId('kertas-milimeter').closest('#riwayat')).toBeTruthy()
+    expect(screen.getByTestId('kertas-penutup').closest('[data-testid="penutup"]')).toBeTruthy()
+    for (const wadah of ['.pembuka', '#saham', '#posisi', '#tentang']) {
+      expect(document.querySelector(wadah), wadah).toBeTruthy()
+      expect(document.querySelector(wadah)!.querySelector('.kertas-milimeter'), wadah).toBeNull()
+    }
+    // garis angin latar hanya ada satu, di halaman pembuka
+    expect(screen.getAllByTestId('latar-angin')).toHaveLength(1)
+    expect(screen.getByTestId('latar-angin').closest('.pembuka')).toBeTruthy()
 
     const r = await klien.readContract({ address: JARINGAN.indeks!, abi: indeksAbi, functionName: 'ringkasan' })
     expect(screen.getByTestId('barometer-skor').textContent).toBe(String(r[0]))
@@ -93,7 +107,8 @@ describe('visual di fork lokal', { timeout: 300_000 }, () => {
     await waitFor(() => expect(screen.getAllByTestId('penanda-siaga').map((p) => p.dataset.ubah)).toContain('nyala'), TUNGGU)
     expect(screen.getByTestId('grafik-riwayat').textContent).toContain('Alert ON')
     // 5 token dijeda: batang tetap ada dengan tulisan PAUSED
-    expect(screen.getByTestId('batang-AAPLc').textContent).toContain('PAUSED')
+    expect(screen.getByTestId('batang-AAPLc')).toBeTruthy()
+    expect(screen.getByTestId('baris-AAPLc').textContent).toContain('PAUSED') // batang ada di dalam baris tabel
     // jarum menunjuk skor dari kontrak
     const r = await klien.readContract({ address: JARINGAN.indeks!, abi: indeksAbi, functionName: 'ringkasan' })
     expect(screen.getByTestId('barometer-skor').textContent).toBe(String(r[0]))

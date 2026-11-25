@@ -5,3 +5,5 @@ cache/
 # tampilan web: paket unduhan dan hasil build (bisa dibuat ulang dengan `npm install` dan `npm run build`)
 web/node_modules/
 web/dist/
+# catatan kerja pemeriksa Hallmark (bisa dibuat ulang)
+web/.hallmark/

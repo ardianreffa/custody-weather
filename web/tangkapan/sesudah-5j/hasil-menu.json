@@ -1,0 +1,34 @@
+[
+  {
+    "nama": "menu-aktif-1440",
+    "percobaan": [
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca"
+    ],
+    "salah": 0
+  },
+  {
+    "nama": "menu-aktif-1920",
+    "percobaan": [
+      "#tentang",
+      "#tentang",
+      "#tentang",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca"
+    ],
+    "salah": 3
+  }
+]

@@ -82,6 +82,22 @@ describe('halaman dokumen di dalam situs', () => {
     bungkus(<App />)
     expect(screen.getByTestId('dokumen-kelemahan')).toBeTruthy()
     expect(screen.getByTestId('kaki')).toBeTruthy()
+    // "Not financial advice…" tetap tepat sekali di halaman dokumen, di atas garis kaki; tanpa daftar alamat
+    expect(screen.getAllByTestId('bukan-nasihat')).toHaveLength(1)
+    expect((document.body.textContent ?? '').split('Not financial advice. This is an experimental project').length - 1).toBe(1)
+    expect(
+      screen.getByTestId('bukan-nasihat').compareDocumentPosition(screen.getByTestId('garis-kaki')) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(screen.queryByTestId('daftar-alamat')).toBeNull()
+    // kertas milimeter penutup ada juga di halaman dokumen: tepat satu, di penutup, sebelum garis kaki, hiasan saja
+    expect(document.querySelectorAll('.kertas-milimeter')).toHaveLength(1)
+    const kertas = screen.getByTestId('kertas-penutup')
+    expect(kertas.getAttribute('aria-hidden')).toBe('true')
+    expect(kertas.closest('[data-testid="penutup"]')).toBeTruthy()
+    expect(kertas.compareDocumentPosition(screen.getByTestId('garis-kaki')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByTestId('dokumen-kelemahan').querySelector('.kertas-milimeter')).toBeNull()
+    // garis kaki selebar layar juga di halaman dokumen: kaki halaman di luar wadah berlebar tetap
+    expect(screen.getByTestId('kaki').closest('.halaman')).toBeNull()
     expect(screen.getByTestId('tombol-tema')).toBeTruthy()
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(screen.queryByTestId('tabel-saham')).toBeNull()

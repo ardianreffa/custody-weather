@@ -23,9 +23,15 @@ export const en = {
 
   wallet: {
     hubungkan: 'Connect wallet',
+    // Short form for the compact header (narrow screens). Screen readers still get the full `hubungkan`.
+    hubungkanPendek: 'Connect',
     judul: 'Choose a wallet',
     tutup: 'Close',
     putuskan: 'Disconnect',
+    // Compact header: the short address is a link to "Your position"; this is its label for screen readers.
+    alamatTersambung: (alamat: string) => `Wallet connected: ${alamat}. Go to Your position.`,
+    // Heading of the wallet block inside "Your position" (narrow screens).
+    tersambung: 'Connected wallet',
     simulasi: 'Simulated smart wallet',
     simulasiCatatan: 'Local fork only. Runs all deposit steps as one package. No real funds.',
     simulasiNonAtomik: 'Simulated wallet WITHOUT atomic batches',
@@ -99,6 +105,41 @@ export const en = {
     basi: 'stale',
     catatanSelisih:
       'Difference is recomputed in the browser from the two prices. The contract’s own “discounted” flag is what counts.',
+  },
+
+  pembuka: {
+    lihatSaham: 'See the 10 stocks',
+    caraKerja: 'How it works',
+  },
+
+  saring: {
+    label: 'Filter the stocks',
+    semua: 'All',
+    bertanda: 'Flagged',
+    lemah: 'Weak pool',
+    tidakDihitung: 'Not counted',
+    kosong: 'No stock matches this filter right now.',
+  },
+
+  peta: {
+    aria: 'Station map of the United States: one station per stock token, at the city of each company’s headquarters. The full data is in the table below.',
+    daftar: 'Stations',
+    pin: 'Pins mark company headquarters, for orientation only. Location is not part of the index.',
+    angin: 'Wind lines redraw the same flags as a picture; they are not market data.',
+    legendaBertanda: 'Triangle: flagged by the contract',
+    legendaBiasa: 'Circle: counted, no flag',
+    legendaTanpa: 'Dashed circle: not counted or weak pool reading',
+    keadaanBertanda: 'Flagged by the contract',
+    keadaanBiasa: 'Counted, no warning sign',
+    keadaanTanpa: 'Not counted or weak pool reading',
+    stasiunAria: (simbol: string, kota: string) => `Station ${simbol}, ${kota}`,
+    ringkasan: 'Summary',
+    sebelumnya: 'Previous station',
+    berikutnya: 'Next station',
+    nomor: (k: number, n: number) => `Station ${k} of ${n}`,
+    kota: 'Headquarters (orientation only)',
+    kotaBelum: 'not confirmed',
+    tanpaTanda: 'no flag',
   },
 
   lanjutan: {
@@ -415,3 +456,11 @@ type Lebarkan<T> = T extends string
 
 /** Bentuk teks untuk semua bahasa: kunci sama persis dengan bahasa Inggris. */
 export type Teks = Lebarkan<typeof en>
+
+/**
+ * Pendaftaran bahasa. SETIAP berkas di folder ini mengekspor `bahasa` seperti di bawah, dan otomatis muncul di menu
+ * bahasa (lihat src/lib/bahasa.tsx): `kode` = kode bahasa (dipakai juga sebagai atribut lang), `nama` = nama bahasa
+ * DALAM BAHASANYA SENDIRI. Bahasa yang kuncinya tidak lengkap tidak ditampilkan. Jangan menambah terjemahan mesin.
+ */
+export type InfoBahasa = { kode: string; nama: string; teks: Teks }
+export const bahasa: InfoBahasa = { kode: 'en', nama: 'English', teks: en }

@@ -57,6 +57,34 @@ describe('mode MAINNET', () => {
     await muatAplikasi()
     expect(screen.getByText(/not deployed on this network yet/)).toBeTruthy()
     tanpaJejakSimulasi()
+    // kepala halaman yang menempel tetap ada di mainnet, TANPA spanduk simulasi di dalamnya
+    const lengket = screen.getByTestId('atas-lengket')
+    expect(lengket.querySelector('[data-testid="kepala"]')).toBeTruthy()
+    expect(lengket.querySelector('[data-testid="spanduk-simulasi"]')).toBeNull()
+    expect(lengket.firstElementChild).toBe(screen.getByTestId('kepala'))
+    expect(screen.getByTestId('logo-teks').textContent).toBe('CustodyWeather')
+    // halaman utama (seluruh aplikasi): "Not financial advice…" tepat sekali, di atas garis kaki halaman;
+    // sejak sesi poles 5F daftar alamat kembali di dalam bagian About (bukan di penutup), tanpa kartu, tanpa jingga
+    expect(screen.getAllByTestId('bukan-nasihat')).toHaveLength(1)
+    expect((document.body.textContent ?? '').split('Not financial advice').length - 1).toBe(1)
+    expect(
+      screen.getByTestId('bukan-nasihat').compareDocumentPosition(screen.getByTestId('garis-kaki')) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    const daftar = screen.getByTestId('daftar-alamat')
+    expect(daftar.closest('.kartu-tentang, .pita')).toBeNull()
+    expect(daftar.closest('#tentang')).toBe(screen.getByTestId('kelompok-tentang'))
+    expect(daftar.closest('[data-testid="penutup"], [data-testid="kaki"]')).toBeNull()
+    expect(daftar.compareDocumentPosition(screen.getByTestId('bukan-nasihat')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    // blok jingga dan kartu About sudah tidak ada di seluruh aplikasi
+    expect(screen.queryByTestId('blok-jingga')).toBeNull()
+    expect(document.querySelector('.pita, .kartu-tentang, [data-testid^="kartu-tentang-"]')).toBeNull()
+    // di mainnet judul daftar alamat TANPA "(local fork)", dan tulisan itu tidak ada di mana pun di halaman
+    expect(screen.getByTestId('judul-alamat').textContent).toBe('Contract addresses')
+    expect(screen.queryByTestId('tanda-fork')).toBeNull()
+    expect(document.body.textContent ?? '').not.toMatch(/\(local fork\)/)
+    // kaki halaman berada di luar wadah berlebar tetap, supaya garis tintanya membentang selebar layar
+    expect(screen.getByTestId('kaki').closest('.halaman')).toBeNull()
+    expect(document.querySelector('.halaman')?.nextElementSibling).toBe(screen.getByTestId('kaki'))
   })
 
   it('walaupun papan cuaca tampil penuh (data dibaca dari fork), panel simulasi TETAP tidak ada', async (ctx) => {

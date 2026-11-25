@@ -1,6 +1,6 @@
 // Bahasa Indonesia, supaya pemilik bisa memeriksa isi tampilan. Kuncinya harus sama persis dengan en.ts
 // (dipaksa oleh tipe `Teks`).
-import type { Teks } from './en'
+import type { InfoBahasa, Teks } from './en'
 
 export const id: Teks = {
   bahasa: 'Bahasa',
@@ -23,9 +23,12 @@ export const id: Teks = {
 
   wallet: {
     hubungkan: 'Sambungkan wallet',
+    hubungkanPendek: 'Sambungkan',
     judul: 'Pilih wallet',
     tutup: 'Tutup',
     putuskan: 'Putuskan',
+    alamatTersambung: (alamat: string) => `Wallet tersambung: ${alamat}. Ke bagian Posisi Anda.`,
+    tersambung: 'Wallet tersambung',
     simulasi: 'Smart wallet simulasi',
     simulasiCatatan: 'Khusus fork lokal. Menjalankan semua langkah setoran sebagai satu paket. Tanpa dana sungguhan.',
     simulasiNonAtomik: 'Wallet simulasi TANPA paket atomik',
@@ -99,6 +102,41 @@ export const id: Teks = {
     basi: 'basi',
     catatanSelisih:
       'Selisih dihitung ulang di peramban dari dua harga. Yang menentukan tetap tanda “murah” dari kontrak.',
+  },
+
+  pembuka: {
+    lihatSaham: 'Lihat 10 saham',
+    caraKerja: 'Cara kerja',
+  },
+
+  saring: {
+    label: 'Saring saham',
+    semua: 'Semua',
+    bertanda: 'Bertanda',
+    lemah: 'Pool lemah',
+    tidakDihitung: 'Tidak dihitung',
+    kosong: 'Saat ini tidak ada saham yang cocok dengan saringan ini.',
+  },
+
+  peta: {
+    aria: 'Peta stasiun Amerika Serikat: satu stasiun untuk tiap token saham, di kota kantor pusat perusahaannya. Data lengkapnya ada di tabel di bawah.',
+    daftar: 'Stasiun',
+    pin: 'Pin menandai kantor pusat perusahaan, hanya untuk orientasi. Lokasi bukan bagian dari indeks.',
+    angin: 'Garis angin menggambar ulang tanda yang sama sebagai gambar; bukan data pasar.',
+    legendaBertanda: 'Segitiga: ditandai oleh kontrak',
+    legendaBiasa: 'Lingkaran: dihitung, tanpa tanda',
+    legendaTanpa: 'Lingkaran putus-putus: tidak dihitung atau data pool lemah',
+    keadaanBertanda: 'Ditandai oleh kontrak',
+    keadaanBiasa: 'Dihitung, tanpa tanda bahaya',
+    keadaanTanpa: 'Tidak dihitung atau data pool lemah',
+    stasiunAria: (simbol: string, kota: string) => `Stasiun ${simbol}, ${kota}`,
+    ringkasan: 'Ringkasan',
+    sebelumnya: 'Stasiun sebelumnya',
+    berikutnya: 'Stasiun berikutnya',
+    nomor: (k: number, n: number) => `Stasiun ${k} dari ${n}`,
+    kota: 'Kantor pusat (hanya orientasi)',
+    kotaBelum: 'belum dipastikan',
+    tanpaTanda: 'tanpa tanda',
   },
 
   lanjutan: {
@@ -404,3 +442,6 @@ export const id: Teks = {
       'Selama sirene menyala, pintu setoran hanya meloloskan wallet yang sudah mencatat "saya paham risikonya" (aktif setelah 60 detik, berlaku 24 jam). Pintu tidak pernah memegang dana. Lolos pintu bukan jaminan aman.',
   },
 }
+
+/** Pendaftaran bahasa (lihat penjelasan di en.ts): nama bahasa ditulis dalam bahasanya sendiri. */
+export const bahasa: InfoBahasa = { kode: 'id', nama: 'Bahasa Indonesia', teks: id }

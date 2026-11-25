@@ -17,11 +17,12 @@ import {
   type EventUpdate,
 } from '../src/lib/visual'
 import { Barometer } from '../src/komponen/Barometer'
-import { BatangSelisih } from '../src/komponen/BatangSelisih'
+import { TabelSaham } from '../src/komponen/TabelSaham'
 import { LampuSirene } from '../src/komponen/LampuSirene'
 import { RiwayatSkor } from '../src/komponen/RiwayatSkor'
 import { CaraKerja } from '../src/komponen/CaraKerja'
 import { Navigasi } from '../src/komponen/Navigasi'
+import { SpandukSimulasi } from '../src/komponen/Kepala'
 import { PapanCuaca } from '../src/komponen/PapanCuaca'
 import { en } from '../src/teks/en'
 import { id } from '../src/teks/id'
@@ -111,6 +112,12 @@ describe('1. barometer skor', () => {
 })
 
 // ===================================================================================================
+// Sejak sesi poles 2, batang selisih berada DI DALAM baris tabel saham (kolom "Difference"), bukan bagian tersendiri.
+// Yang diperiksa tetap sama; tanda tertulis ("discounted ≥3%", "PAUSED") sekarang dicari di baris yang sama.
+function BatangSelisih({ rincian }: { rincian: Rincian[] }) {
+  return <TabelSaham rincian={rincian} waktuBlok={SENIN} />
+}
+
 describe('2. batang selisih per saham', () => {
   const saham = (ubah: Partial<Rincian>): Rincian => ({
     simbol: 'NVDAc',
@@ -179,7 +186,9 @@ describe('2. batang selisih per saham', () => {
     expect(screen.getByTestId('isi-AAPLc').className).not.toContain('murah')
     expect(screen.getByTestId('batang-AAPLc').dataset.murah).toBe('false')
     expect(screen.getByTestId('isi-MSFTc').className).toContain('murah')
-    expect(screen.getByTestId('batang-MSFTc').textContent).toContain('discounted ≥3%') // juga tertulis, bukan hanya warna
+    expect(screen.getByTestId('batang-MSFTc').dataset.murah).toBe('true')
+    expect(screen.getByTestId('baris-MSFTc').textContent).toContain('discounted ≥3%') // juga tertulis di baris itu, bukan hanya warna
+    expect(screen.getByTestId('baris-AAPLc').textContent).not.toContain('discounted ≥3%')
   })
 
   it('panjang batang sesuai selisih; nilai di luar skala dipotong tetapi angkanya lengkap', () => {
@@ -197,7 +206,42 @@ describe('2. batang selisih per saham', () => {
 
   it('saham dijeda tetap diberi tulisan PAUSED', () => {
     render(bungkus(<BatangSelisih rincian={[saham({ simbol: 'METAc', dijeda: true, bermasalah: true })]} />))
-    expect(screen.getByTestId('batang-METAc').textContent).toContain('PAUSED')
+    expect(screen.getByTestId('batang-METAc')).toBeTruthy() // batangnya tetap ada
+    expect(screen.getByTestId('baris-METAc').textContent).toContain('PAUSED')
+  })
+
+  it('saringan (All / Flagged / Weak pool / Not counted) hanya menyembunyikan baris, dan jumlahnya tertulis', () => {
+    render(
+      bungkus(
+        <BatangSelisih
+          rincian={[
+            saham({ simbol: 'AAPLc', dihitung: false }),
+            saham({ simbol: 'TSLAc', poolLemah: true, hargaPasar: 0n }),
+            saham({ simbol: 'METAc', dijeda: true, bermasalah: true }),
+            saham({ simbol: 'NVDAc' }),
+          ]}
+        />,
+      ),
+    )
+    const baris = () => within(screen.getByTestId('tabel-saham')).getAllByRole('rowheader').map((e) => e.textContent)
+    expect(baris()).toEqual(['AAPLc', 'TSLAc', 'METAc', 'NVDAc'])
+    expect(screen.getByTestId('saring-semua').getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByTestId('saring-semua').textContent).toBe('All 4')
+    expect(screen.getByTestId('saring-bertanda').textContent).toBe('Flagged 1')
+    act(() => screen.getByTestId('saring-bertanda').click())
+    expect(baris()).toEqual(['METAc'])
+    act(() => screen.getByTestId('saring-lemah').click())
+    expect(baris()).toEqual(['TSLAc'])
+    act(() => screen.getByTestId('saring-tidakDihitung').click())
+    expect(baris()).toEqual(['AAPLc'])
+    act(() => screen.getByTestId('saring-semua').click())
+    expect(baris()).toHaveLength(4)
+  })
+
+  it('saringan tanpa hasil menulis keterangan, bukan tabel kosong', () => {
+    render(bungkus(<BatangSelisih rincian={[saham({ simbol: 'NVDAc' })]} />))
+    act(() => screen.getByTestId('saring-lemah').click())
+    expect(screen.getByTestId('saring-kosong').textContent).toBe('No stock matches this filter right now.')
   })
 })
 
@@ -369,7 +413,9 @@ describe('5. cara kerja (3 langkah)', () => {
 
 // ===================================================================================================
 describe('6. navigasi tiga bagian', () => {
-  it('tiga tautan pagar biasa (situs tetap statis) dan tanda SIMULATION di fork', () => {
+  // Sejak sesi poles 4, tanda SIMULATION tidak lagi berupa cap di baris menu: spanduk tinta di atas kepala ikut
+  // menempel (diuji di test/kepala.test.tsx dan test/visual-fork.test.tsx).
+  it('tiga tautan pagar biasa (situs tetap statis); tanda SIMULATION ada di spanduk, bukan di baris menu', () => {
     render(bungkus(<Navigasi />))
     const nav = screen.getByTestId('navigasi')
     expect(within(nav).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
@@ -377,7 +423,10 @@ describe('6. navigasi tiga bagian', () => {
       ['Your position', '#posisi'],
       ['About', '#tentang'],
     ])
-    expect(screen.getByTestId('nav-simulasi').textContent).toBe('SIMULATION / LOCAL FORK')
+    expect(screen.queryByTestId('nav-simulasi')).toBeNull()
+    cleanup()
+    render(bungkus(<SpandukSimulasi />))
+    expect(screen.getByTestId('spanduk-simulasi').textContent).toMatch(/^SIMULATION \/ LOCAL FORK\./)
   })
 })
 

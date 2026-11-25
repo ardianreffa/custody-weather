@@ -23,20 +23,21 @@ function Bingkai({ ukuran = 24, judul, children }: P & { children: React.ReactNo
   )
 }
 
-/** Logo proyek (sama dengan public/logo.svg). */
-export function Logo({ ukuran = 36 }: { ukuran?: number }) {
+/** Logo proyek (bentuk sama dengan public/logo.svg): piringan tinta, garis kertas, jarum jingga.
+ *  Warnanya memakai token, sehingga ikut mode terang/gelap. */
+export function Logo({ ukuran = 40 }: { ukuran?: number }) {
   return (
     <svg width={ukuran} height={ukuran} viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="#0b6b66" />
-      <path d="M13 38 A19 19 0 0 1 51 38" fill="none" stroke="#f3f5f2" strokeWidth="4" strokeLinecap="round" />
-      <path d="M18 31 L21.5 33" stroke="#f3f5f2" strokeWidth="3" strokeLinecap="round" />
-      <path d="M32 19.5 L32 23.5" stroke="#f3f5f2" strokeWidth="3" strokeLinecap="round" />
-      <path d="M46 31 L42.5 33" stroke="#f3f5f2" strokeWidth="3" strokeLinecap="round" />
-      <path d="M32 38 L41 25" stroke="#f0c25e" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="32" cy="38" r="3.5" fill="#f3f5f2" />
+      <circle cx="32" cy="32" r="30" fill="var(--teks)" />
+      <path d="M13 38 A19 19 0 0 1 51 38" fill="none" stroke="var(--latar)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M18 31 L21.5 33" stroke="var(--latar)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M32 19.5 L32 23.5" stroke="var(--latar)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M46 31 L42.5 33" stroke="var(--latar)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M32 38 L41 25" stroke="var(--aksen)" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="32" cy="38" r="3.5" fill="var(--latar)" />
       <path
         d="M22 51 h20 a4.5 4.5 0 0 0 0 -9 a6.5 6.5 0 0 0 -12.5 -1.2 a4.6 4.6 0 0 0 -7.5 10.2 z"
-        fill="#f3f5f2"
+        fill="var(--latar)"
       />
     </svg>
   )
@@ -102,6 +103,24 @@ export function IkonWallet({ ukuran = 22 }: P) {
       <rect x="3" y="6" width="18" height="13" rx="2.5" />
       <path d="M3 9.5h13.5M16 13.5h2" />
       <path d="M6 6l9-3 1 3" />
+    </Bingkai>
+  )
+}
+
+/** Bola dunia (menu bahasa): lingkaran, garis khatulistiwa, dan dua garis bujur. Buatan sendiri. */
+export function IkonBolaDunia({ ukuran = 20 }: P) {
+  return (
+    <Bingkai ukuran={ukuran}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+    </Bingkai>
+  )
+}
+
+export function IkonCentang({ ukuran = 16 }: P) {
+  return (
+    <Bingkai ukuran={ukuran}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
     </Bingkai>
   )
 }
