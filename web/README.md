@@ -144,8 +144,8 @@ Sejak sesi 5J skrip itu juga **menilai** (keluar dengan kode 1 kalau gagal), has
 - `kepala`: di 390 px tidak ada yang bertumpang, celah logo ke ikon pertama minimal 8 px, area sentuh 44 px, tidak ada `data-testid` ganda, bagian yang menempel paling tinggi 120 px; di 1440 px tinggi bagian yang menempel sama dengan sesi 5I (84,8 dan 100,9 px, selisih paling banyak 1 px). Lebar lain (360 sampai 1280 px, atau `--lebar=…`) dilaporkan;
 - `menu`: 0 dari 10 kali buka yang salah di 1920 dan 1440 px; menu ikut berpindah saat digulir dan saat diklik di 1440 dan 390 px;
 - `posisi`: urutan judul, kartu, isi lain di 390, 920, dan 960 px; blok wallet ada dan tidak menempel; tombol Putuskan benar-benar memutus; tautan alamat pendek bekerja dari halaman dokumen.
-- `sebab-menu` merekam laporan pengamat peramban (dipakai untuk membuktikan penyebab temuan menu; hasil rekamannya di `tangkapan/sebelum-5j/hasil-sebab-menu.json`).
-`tangkapan/sebelum-5j/` berisi tangkapan kepala halaman SEBELUM perbaikan sesi 5J; berkas `menu-aktif-salah-1920-percobaan-*.png` di `tangkapan/sesudah-5j/` juga diambil SEBELUM perbaikan (bukti gejalanya).
+- `sebab-menu` merekam laporan pengamat peramban (dipakai untuk membuktikan penyebab temuan menu).
+Bukti "sebelum perbaikan" sesi 5J (folder `tangkapan/sebelum-5j/` dengan tangkapan kepala halaman dan rekaman `hasil-sebab-menu.json`, serta tiga berkas `menu-aktif-salah-1920-percobaan-*.png` di `tangkapan/sesudah-5j/`) dihapus di sesi 5K; semuanya masih ada di sejarah git, terakhir di commit `ba7796f` (misalnya `git show ba7796f:web/tangkapan/sebelum-5j/hasil-sebab-menu.json`). Tangkapan gejala menu dari sesi 5I masih ada di `tangkapan/periksa-5i/`. Catatan: kalau `--bagian=menu` dijalankan dan menu ternyata salah, skrip menyimpan tangkapan `menu-aktif-salah-…png` lagi di folder tujuan.
 
 Panel "Simulation controls" sekarang tombol kecil berbingkai tinta putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
 
