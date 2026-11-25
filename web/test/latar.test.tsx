@@ -205,6 +205,50 @@ describe('A. kertas milimeter di "Score history"', () => {
     expect(aturanSaja).not.toMatch(/\.penutup[^{}]*\{[^}]*mask/)
     expect(aturanSaja).not.toMatch(/kertas-penutup/)
   })
+
+  // Sesi poles 5H: di sesi 5G topeng pindah ke selektor dua kelas, sehingga "mask-image: none" satu kelas di blok
+  // layar sempit kalah kuat dan topeng tetap aktif di ponsel (terukur di peramban). Uji ini menjaga supaya tidak terulang.
+  it('layar sempit (≤ 960 px): topeng Score history dimatikan dengan selektor yang SEKUAT aturan topengnya; kedua kertas sama samarnya', () => {
+    // isi blok @media (max-width: 960px), dicari dengan menghitung kurung kurawal
+    const awal = aturanSaja.indexOf('@media (max-width: 960px) {')
+    expect(awal).toBeGreaterThan(-1)
+    expect(aturanSaja.indexOf('@media (max-width: 960px) {', awal + 1)).toBe(-1) // hanya ada satu blok itu
+    let dalam = 0
+    let akhir = -1
+    for (let i = aturanSaja.indexOf('{', awal); i < aturanSaja.length; i++) {
+      if (aturanSaja[i] === '{') dalam++
+      else if (aturanSaja[i] === '}' && --dalam === 0) {
+        akhir = i
+        break
+      }
+    }
+    expect(akhir).toBeGreaterThan(awal)
+    const sempit = aturanSaja.slice(awal, akhir)
+    const diSempit = (selektor: string) =>
+      [...sempit.matchAll(new RegExp(`\\n\\s*${selektor.replace(/[.*+?^$()|[\]\\:#>]/g, '\\$&')} \\{([^}]*)\\}`, 'g'))].map((m) => m[1])
+
+    // selektor aturan topeng desktop (satu-satunya aturan kertas milimeter yang memberi topeng)
+    const bertopeng = [...aturanSaja.matchAll(/(?:^|\n)\s*([^{}\n]*kertas-milimeter[^{}\n]*) \{[^}]*mask-image:\s*linear-gradient[^}]*\}/g)].map((m) => m[1].trim())
+    expect(bertopeng).toEqual(['.riwayat > .kertas-milimeter'])
+    // di blok layar sempit ada aturan dengan selektor yang PERSIS sama, yang mematikan topeng itu
+    const mati = diSempit(bertopeng[0])
+    expect(mati).toHaveLength(1)
+    expect(mati[0]).toMatch(/mask-image:\s*none/)
+    // …dan aturan itu ditulis SESUDAH aturan topengnya (sama kuat, jadi yang belakangan yang menang)
+    expect(awal).toBeGreaterThan(aturanSaja.search(/\.riwayat > \.kertas-milimeter \{[^}]*mask-image:\s*linear-gradient/))
+    // tanpa !important, dan tidak mengubah kesamaran sendiri-sendiri: opacity hanya dari aturan bersama
+    expect(mati[0]).not.toMatch(/important|opacity/)
+    const bersama = diSempit('.kertas-milimeter')
+    expect(bersama).toHaveLength(1)
+    expect(bersama[0]).toMatch(/opacity:\s*0\.6/)
+    expect(bersama[0]).toMatch(/mask-image:\s*none/)
+    expect(bersama[0]).not.toMatch(/important/)
+    // tidak ada aturan lain di gaya yang memberi kertas milimeter kesamaran berbeda
+    expect([...aturanSaja.matchAll(/kertas-milimeter[^{}]*\{[^}]*opacity/g)]).toHaveLength(1)
+    expect(aturanSaja).not.toMatch(/kertas-milimeter[^{}]*\{[^}]*!important/)
+    // desktop tidak berubah: aturan topeng di luar blok layar sempit masih ada
+    expect(aturan('.riwayat > .kertas-milimeter')).toMatch(/mask-image:\s*linear-gradient/)
+  })
 })
 
 // ===================================================================================================

@@ -127,6 +127,10 @@ if (process.argv.includes('--menu-bahasa')) {
 //       halaman; dan di halaman utama polanya SAMA dengan kertas milimeter Score history (gambar, ukuran, dan
 //       titik asal mendatar yang sama);
 //   (9) di bawah garis kaki tidak ada kertas milimeter.
+//   (10) topeng dan kesamaran yang terhitung: di ponsel mask-image kertas Score history = none dan opacity kedua
+//       kertas sama; di desktop kertas Score history bertopeng dan kertas penutup tidak (kertas penutup tidak
+//       pernah bertopeng). Di halaman utama berbahasa Inggris, bagian Score history juga ditangkap
+//       (…-riwayat-utama-…png).
 // DILAPORKAN saja (tidak dinilai): jumlah baris kalimat EN dan ID, isi tiap baris, dan celah antarkata per baris.
 const bawah = process.argv.find((a) => a === '--bawah' || a.startsWith('--bawah='))
 if (bawah) {
@@ -278,6 +282,11 @@ if (bawah) {
                 berpola: gk.backgroundImage !== 'none',
                 ukuranPola: gk.backgroundSize,
                 ariaHidden: kp.getAttribute('aria-hidden'),
+                // (10) topeng dan kesamaran yang TERHITUNG untuk kedua kertas
+                topengPenutup: gk.maskImage ?? gk.webkitMaskImage,
+                opacityPenutup: gk.opacity,
+                topengRiwayat: gr ? (gr.maskImage ?? gr.webkitMaskImage) : null,
+                opacityRiwayat: gr ? gr.opacity : null,
                 // jarak dari titik asal pola ke tepi kiri isi halaman, dalam sisa bagi 40 (0 = garis tegas tepat di tepi isi)
                 garisTegasKeTepiIsi: bulat(sisa(kiriIsi - rk.left)),
                 riwayat: kr
@@ -350,6 +359,15 @@ if (bawah) {
           }
           // (9) di bawah garis kaki tidak ada kertas milimeter
           if (k.berpolaDiBawahGaris > 0 || k.kertasMelewatiGaris > 0) salah.push('ada kertas milimeter di bawah garis kaki')
+          // (10) topeng dan kesamaran: kertas penutup tidak pernah bertopeng; di ponsel topeng Score history mati
+          //      dan kedua kertas sama samarnya; di desktop kertas Score history bertopeng
+          if (k.topengPenutup !== 'none') salah.push(`kertas penutup bertopeng (${k.topengPenutup})`)
+          if (!dokumen && k.riwayat) {
+            if (layar === 'ponsel') {
+              if (k.topengRiwayat !== 'none') salah.push(`di ponsel topeng kertas Score history masih aktif (${k.topengRiwayat.slice(0, 60)}…)`)
+              if (k.opacityRiwayat !== k.opacityPenutup) salah.push(`di ponsel kesamaran kedua kertas berbeda (riwayat ${k.opacityRiwayat}, penutup ${k.opacityPenutup})`)
+            } else if (k.topengRiwayat === 'none') salah.push('di desktop kertas Score history tidak bertopeng')
+          }
         }
         if (!dokumen) {
           // daftar alamat kembali ke dalam About, sebelum kalimat penutup; "(local fork)" sekali di judulnya
@@ -359,6 +377,12 @@ if (bawah) {
         } else if (ukur.alamatDiAbout !== null) salah.push('halaman dokumen memuat daftar alamat')
         if (salah.length) gagal.push(`${nama}: ${salah.join('; ')}`)
         await page.screenshot({ path: join(folder, `${nama}.png`) })
+        if (!dokumen && bahasa === 'en') {
+          // bagian Score history (kertas milimeternya), satu layar
+          await page.evaluate(() => document.getElementById('riwayat').scrollIntoView())
+          await page.waitForTimeout(400)
+          await page.screenshot({ path: join(folder, `${nama.replace('-bawah-', '-riwayat-')}.png`) })
+        }
         if (!dokumen) {
           // seluruh bagian About sampai kaki halaman, sebagai satu gambar tinggi
           const atas = await page.evaluate(() => Math.floor(document.getElementById('tentang').getBoundingClientRect().top + window.scrollY))
@@ -378,6 +402,10 @@ if (bawah) {
         if (ukur.kertas.ada)
           console.log(
             `   kertas penutup: x ${ukur.kertas.kiri}..${ukur.kertas.kanan} (tampak ${ukur.kertas.tampakKiri}..${ukur.kertas.tampakKanan}), y ${ukur.kertas.atas}..${ukur.kertas.bawah}; kalimat mulai y ${ukur.kertas.atasKalimat}; garis kaki y ${ukur.kertas.atasGarisKaki}; pola ${ukur.kertas.ukuranPola}; garis tegas ke tepi isi: sisa ${ukur.kertas.garisTegasKeTepiIsi} px; jumlah kertas ${ukur.kertas.jumlah} (${ukur.kertas.tempat.join(', ')})${ukur.kertas.riwayat ? `; sama dengan Score history: pola ${ukur.kertas.riwayat.polaSama}, asal mendatar ${ukur.kertas.riwayat.asalMendatarSama}` : ''}; di bawah garis: ${ukur.kertas.berpolaDiBawahGaris + ukur.kertas.kertasMelewatiGaris}`,
+          )
+        if (ukur.kertas.ada)
+          console.log(
+            `   topeng dan kesamaran: penutup mask-image ${ukur.kertas.topengPenutup}, opacity ${ukur.kertas.opacityPenutup}${ukur.kertas.riwayat ? `; Score history mask-image ${ukur.kertas.topengRiwayat}, opacity ${ukur.kertas.opacityRiwayat}` : ''}`,
           )
         console.log(`   latar terhitung di About:${ukur.latarAbout.length ? ukur.latarAbout.join(' | ') : '(tidak ada; semuanya tembus pandang)'}; jingga = ${ukur.warnaJingga}`)
         await ctx.close()

@@ -2565,6 +2565,12 @@ summary {
     mask-image: none;
     opacity: 0.6;
   }
+  /* topeng "lebih samar di kolom kiri" milik Score history ditulis dengan dua kelas, jadi di sini dimatikan dengan
+     selektor yang sama kuatnya (sesi poles 5H); tanpa ini topengnya tetap aktif dan kisinya jauh lebih samar
+     daripada kisi penutup */
+  .riwayat > .kertas-milimeter {
+    mask-image: none;
+  }
 
   .pembuka {
     padding-top: 2rem;
