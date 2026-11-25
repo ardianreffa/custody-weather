@@ -10,6 +10,8 @@ import { susunPaketSetor } from '../src/lib/dompet'
 import { kirimPaketSetor } from '../src/lib/setor'
 
 const PENGGUNA: Address = '0x00000000000000000000000000000000000A11cE'
+/** Akhiran ERC-8021 untuk builder code bc_mbd243sv (dihitung terpisah, lihat test/builder-code.test.tsx). */
+const AKHIRAN_BC: Hex = '0x62635f6d626432343373760b0080218021802180218021802180218021'
 
 function walletPerekam() {
   const catatan: { method: string; params: any }[] = []
@@ -74,8 +76,10 @@ describe('kirimPaketSetor', () => {
     expect(p.calls.map((c: { to: Address; data: Hex }) => ({ to: c.to, data: c.data }))).toEqual(harapan)
     // Tidak ada transaksi satu per satu.
     expect(catatan.some((c) => c.method === 'eth_sendTransaction')).toBe(false)
-    // Builder code belum ada (BUILDER_CODE = null): tidak ada kemampuan dataSuffix yang dikirim.
-    expect(p.capabilities?.dataSuffix).toBeUndefined()
+    // Builder code (sesi 6A): dikirim SEKALI untuk seluruh paket, sebagai kemampuan dataSuffix di tingkat atas
+    // permintaan (bukan per panggilan), optional: true, persis seperti contoh docs.base.org.
+    expect(p.capabilities).toEqual({ dataSuffix: { value: AKHIRAN_BC, optional: true } })
+    for (const c of p.calls) expect(String(c.data).endsWith(AKHIRAN_BC.slice(2))).toBe(false) // tidak ditempel per panggilan
   })
 
   it('wallet tanpa paket atomik (atau belum diperiksa): DITOLAK sebelum wallet dihubungi sama sekali', async () => {

@@ -12,11 +12,14 @@ export type NamaJaringan = 'fork-lokal' | 'base-mainnet'
 export const JARINGAN_AKTIF: NamaJaringan = 'fork-lokal'
 
 /**
- * Builder Code dari Base Dashboard (Settings → Project Settings → Builder Code), misalnya "bc_xxxxxxxx".
- * Cara resmi: docs.base.org/specifications/builder-codes/for-app-developers.
- * null = belum ada; web tetap berjalan tanpa builder code.
+ * Builder Code proyek ini dari Base Dashboard (Settings → Project Settings → Builder Code), diisi sesi 6A.
+ * Cara resmi: docs.base.org/apps/builder-codes/app-developers dan docs.base.org/specifications/builder-codes/overview
+ * (ERC-8021). Kode ini diubah menjadi akhiran data transaksi di lib/wagmi.ts (DATA_SUFFIX) dan ditempel di setiap
+ * transaksi yang dikirim situs: setoran (paket atomik, lewat kemampuan dataSuffix wallet_sendCalls), pernyataan
+ * paham risiko, tarik, dan update indeks (lewat dataSuffix biasa). Bukan rahasia: kode ini terbaca di setiap
+ * transaksi. null = tanpa builder code (web tetap berjalan).
  */
-export const BUILDER_CODE: string | null = null
+export const BUILDER_CODE: string | null = 'bc_mbd243sv'
 
 /**
  * SATU gambar utama buatan pemilik, tampil di bawah kalimat pembuka. null = belum ada (tidak tampil apa-apa).

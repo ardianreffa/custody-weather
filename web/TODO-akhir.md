@@ -16,6 +16,22 @@ Yang harus dilakukan: pastikan keduanya dari dokumentasi resmi (docs.base.org / 
 
 Catatan: klaim gas pada paket gagal berasal dari temuan audit R-4 (`audit-independen.md`), yang diuji lewat EntryPoint dengan kunci uji, bukan dengan Base Account sungguhan.
 
+## 1b. Builder code (sesi 6A, 25 November 2026, cabang `persiapan-mainnet`)
+
+Kode proyek `bc_mbd243sv` terisi (`src/konfigurasi.ts`). Akhiran ERC-8021: `0x62635f6d626432343373760b0080218021802180218021802180218021` (kode ASCII, panjang 0x0b, skema 0x00, lalu 16 byte penanda `8021` berulang).
+
+| Transaksi | Cara menandai | Hasil di fork (wallet simulasi = smart wallet) |
+|---|---|---|
+| Setor (paket atomik) | kemampuan `dataSuffix: { value, optional: true }` di tingkat atas `wallet_sendCalls`; wallet yang menempelkan | 16 byte terakhir transaksi di rantai = `8021` berulang; terbaca `bc_mbd243sv` |
+| Pernyataan paham risiko | `dataSuffix` di `writeContract` | data yang dikirim situs ke wallet berakhir dengan akhiran; transaksi di rantai TIDAK |
+| Tarik | `dataSuffix` di `writeContract` | sama seperti di atas |
+| Update indeks (menu Lanjutan) | `dataSuffix` di `writeContract` | sama seperti di atas |
+
+**TEMUAN, menunggu keputusan pemilik:** untuk transaksi biasa, smart wallet membungkus data dari situs di dalam `execute(tujuan, nilai, data)`. Data itu disimpan sebagai `bytes` dan diberi bantalan nol sampai kelipatan 32 byte, sehingga penanda `8021` tidak lagi di paling akhir transaksi (terbukti di fork dengan wallet simulasi, dan dengan pembungkusan yang sama di luar fork; pembaca resmi `Attribution.fromData` tidak menemukan kode di transaksi luar). Wallet biasa (EOA, termasuk EOA dengan EIP-7702 yang mengirim transaksi biasa) mengirim data situs apa adanya, jadi di sana penandanya tetap di paling akhir. Apakah Base Account (smart wallet ERC-4337) menempelkan akhiran dengan benar untuk `eth_sendTransaction` BELUM dipastikan; dokumentasi hanya menjelaskan penempelan oleh wallet lewat kemampuan `dataSuffix`. Pilihan:
+1. Biarkan (sesuai dokumentasi untuk transaksi biasa; tepat untuk EOA).
+2. Kirim juga pernyataan, tarik, dan update lewat `wallet_sendCalls` berisi satu panggilan dengan kemampuan `dataSuffix`, sehingga wallet yang menempelkan akhiran di ujung (untuk smart wallet: di ujung `callData` UserOp). Ini mengubah alur dan ujinya.
+3. Pastikan dulu dengan satu transaksi sungguhan di mainnet (butuh keputusan pemilik soal mainnet).
+
 ## 2. Simulasi paket di RPC Base mainnet
 
 Pastikan apakah RPC Base mainnet (`https://mainnet.base.org`) mendukung `eth_simulateV1`, yang dipakai `simulateCalls` dari viem di `src/lib/setor.ts`. Di fork lokal (anvil 1.10) berjalan. Kalau tidak didukung, layar sekarang menampilkan catatan dan melewati langkah itu. Catat hasilnya di `web/README.md` dan `rancangan-tampilan.md` Bagian 8.
@@ -34,7 +50,7 @@ Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak dipasang, lalu
 
 ## 4. Poles tampilan dengan skill Hallmark
 
-**Status (24 November 2026): dikerjakan di cabang `poles-furrow`, belum digabung ke `main`.** Rincian di `web/README.md` ("Wajah tampilan") dan `rancangan-tampilan.md` Bagian 10. Sisa yang belum:
+**Status (25 November 2026): SELESAI. Cabang `poles-furrow` sudah digabung ke `main` (commit penggabungan `99164b5`, tag `tampilan-v1`).** Rincian di `web/README.md` ("Wajah tampilan") dan `rancangan-tampilan.md` Bagian 10. Sisa yang belum:
 
 - Pemeriksa Hallmark masih mencatat 1 "gagal": tanda pisah di nama status ("Clear — with 2 weak pool readings"). Sengaja dipertahankan karena kalimat itu diperiksa uji; di layar tanda pisahnya tidak digambar.
 - Batang selisih masih bergerak lewat `left`/`width` (Hallmark meminta `transform`). Gerak ini diperiksa uji, jadi belum diubah.

@@ -35,7 +35,7 @@ Semua yang bisa diganti ada di `src/konfigurasi.ts`:
 
 - `JARINGAN_AKTIF`: `'fork-lokal'` atau `'base-mainnet'`
 - alamat IndeksCuaca dan PintuCuaca per jaringan (mainnet masih `null`: belum dipasang)
-- `BUILDER_CODE`: kode dari Base Dashboard (masih `null`)
+- `BUILDER_CODE`: kode dari Base Dashboard, `bc_mbd243sv` (sejak sesi 6A). Ditempel di setiap transaksi situs: setoran lewat kemampuan `dataSuffix` (`optional: true`) di `wallet_sendCalls`; pernyataan, tarik, dan update lewat `dataSuffix` di `writeContract`. Diuji di `test/builder-code.test.tsx`.
 
 ## Wajah tampilan: huruf, warna, susunan
 

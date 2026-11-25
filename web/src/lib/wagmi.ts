@@ -46,9 +46,15 @@ export const wagmiConfig = createConfig({
 })
 
 /**
- * Builder Code (ERC-8021) — cara resmi docs.base.org/specifications/builder-codes/for-app-developers:
+ * Builder Code (ERC-8021) — cara resmi docs.base.org/apps/builder-codes/app-developers:
  * `Attribution.toDataSuffix({ codes: [...] })` dari `ox/erc8021`. Harus dikirim di SETIAP panggilan
- * (wagmi tidak meneruskan dataSuffix dari createConfig ke wallet yang tersambung, issue #5248).
+ * (wagmi tidak meneruskan dataSuffix dari createConfig ke wallet yang tersambung, issue #5248):
+ * - paket atomik (wallet_sendCalls): `capabilities: { dataSuffix: { value: DATA_SUFFIX, optional: true } }`, wallet
+ *   yang menempelkannya (lib/setor.ts kirimPaketSetor);
+ * - transaksi biasa (writeContract): `dataSuffix: DATA_SUFFIX`, ditempel di ujung data panggilan (lib/setor.ts
+ *   kirimPernyataan dan kirimTarik, komponen/Lanjutan.tsx update).
+ * Susunan byte (dibaca dari belakang): 16 byte penanda 0x8021…8021, 1 byte nomor skema (0), 1 byte panjang, lalu
+ * kode dalam ASCII. Untuk bc_mbd243sv: 0x62635f6d626432343373760b0080218021802180218021802180218021.
  */
 export const DATA_SUFFIX: Hex | undefined = BUILDER_CODE
   ? (Attribution.toDataSuffix({ codes: [BUILDER_CODE] }) as Hex)

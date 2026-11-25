@@ -235,6 +235,8 @@ Analogi: cap toko di bagian bawah struk. Isi belanjaannya tidak berubah, tetapi 
 - Biaya tambahannya sangat kecil (16 gas per byte).
 - Selama kode belum ada, web berjalan tanpa builder code. Kode ditaruh di satu file pengaturan.
 
+**Status (sesi 6A, 25 November 2026, cabang `persiapan-mainnet`):** kode proyek `bc_mbd243sv` terisi di `web/src/konfigurasi.ts`. Akhirannya `0x62635f6d626432343373760b0080218021802180218021802180218021`. Cara pemasangannya sudah ada sejak sesi 2 dan sama dengan dokumentasi: setoran lewat kemampuan `dataSuffix` (`optional: true`) di `wallet_sendCalls`; pernyataan, tarik, dan update lewat `dataSuffix` di setiap `writeContract`. Diuji di fork dengan wallet simulasi (`web/test/builder-code.test.tsx`): setoran berakhir dengan penanda `8021…` dan terbaca `bc_mbd243sv`. **Temuan:** untuk transaksi biasa yang dikirim lewat smart wallet, akhiran ikut terbungkus di dalam `execute(…)` dan diberi bantalan nol, sehingga transaksi di rantai tidak berakhir dengan penanda; untuk wallet biasa (EOA) penandanya tetap di paling akhir. Rincian dan pilihan perbaikan di `web/TODO-akhir.md`.
+
 ---
 
 ## 5. Cara menguji di fork lokal
