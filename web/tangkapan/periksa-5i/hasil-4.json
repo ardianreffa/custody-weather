@@ -1,0 +1,912 @@
+[
+  {
+    "nama": "4-posisi-clear-en-390.png",
+    "tinggiMenempelBelumTersambung": 109.6,
+    "tinggiMenempelTersambung": 137.6,
+    "tinggiMenempelTersambungSaatDigulir": 137.6,
+    "kepalaBelumTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 166,
+        "kanan": 210,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 210,
+        "kanan": 254,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 258,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 120,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 24.2,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390
+    },
+    "kepalaTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 137.6,
+        "lebar": 390,
+        "tinggi": 137.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 136.6,
+        "lebar": 390,
+        "tinggi": 112.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 58.1,
+        "kanan": 102.1,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 102.1,
+        "kanan": 146.1,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 154.1,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 223.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 108.6,
+        "bawah": 130.3,
+        "lebar": 366,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": -83.7,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 8,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390
+    },
+    "formulirSetorAda": true,
+    "formulirTarikAda": true,
+    "teksBagianSetor": "Deposit through the gate A deposit is one package of three steps that your wallet runs together: (1) check the gate, (2) allow Aave to take exactly this amount of USDC, (3) supply it to Aave Mag-7 Spoke. If any step fails, the whole package is cancelled and no USDC moves. Passing the gate is not a guarantee of safety. The gate only checks the alert switch. Amount (USDC) Max Deposit Your wallet wil",
+    "teksBagianTarik": "Withdraw from Aave (directly, not through the gate) Withdrawals go straight to the Aave Mag-7 Spoke with Aave’s own withdraw function. The gate is not involved: it cannot block a withdrawal and cannot help one. A withdrawal can fail. For example: most of Aave’s USDC may be lent out (free to withdraw right now: 1,674,843.77 USDC), Aave may pause the market, or the hub may halt this Spoke. This page",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→374",
+      "div.gulir-tabel 358→998",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 9779,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-posisi-clear-id-390.png",
+    "tinggiMenempelBelumTersambung": 109.6,
+    "tinggiMenempelTersambung": 137.6,
+    "tinggiMenempelTersambungSaatDigulir": 137.6,
+    "kepalaBelumTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 137.1,
+        "kanan": 181.1,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 181.1,
+        "kanan": 225.1,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 229.1,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 148.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": -4.7,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390
+    },
+    "kepalaTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 137.6,
+        "lebar": 390,
+        "tinggi": 137.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 136.6,
+        "lebar": 390,
+        "tinggi": 112.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 72.4,
+        "kanan": 116.4,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 116.4,
+        "kanan": 160.4,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 168.4,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 209.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 108.6,
+        "bawah": 130.3,
+        "lebar": 366,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": -69.4,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 8,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390
+    },
+    "formulirSetorAda": true,
+    "formulirTarikAda": true,
+    "teksBagianSetor": "Setor lewat pintu Setoran adalah satu paket tiga langkah yang dijalankan wallet Anda bersamaan: (1) periksa pintu, (2) izinkan Aave mengambil USDC sejumlah pas, (3) setor ke Aave Mag-7 Spoke. Kalau satu langkah gagal, seluruh paket batal dan tidak ada USDC yang berpindah. Lolos pintu bukan jaminan aman. Pintu hanya memeriksa sakelar Siaga. Jumlah (USDC) Maks Setor Wallet Anda akan menampilkan tiga",
+    "teksBagianTarik": "Tarik dari Aave (langsung, tidak lewat pintu) Penarikan langsung ke Aave Mag-7 Spoke dengan fungsi withdraw milik Aave sendiri. Pintu tidak terlibat: pintu tidak bisa menghalangi penarikan dan tidak bisa membantunya. Penarikan bisa gagal. Misalnya: sebagian besar USDC di Aave sedang dipinjamkan (yang bebas ditarik saat ini: 1,674,843.77 USDC), Aave menjeda pasar ini, atau hub menghentikan Spoke in",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→425",
+      "div.gulir-tabel 358→1004",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 5,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 9781,
+    "status": "Cerah",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-posisi-clear-en-1440.png",
+    "tinggiMenempelBelumTersambung": 84.8,
+    "tinggiMenempelTersambung": 100.9,
+    "tinggiMenempelTersambungSaatDigulir": 100.9,
+    "kepalaBelumTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1440,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1240,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1072.7,
+        "kanan": 1116.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1120.7,
+        "kanan": 1164.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1176.7,
+        "kanan": 1320,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 143.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 794,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440
+    },
+    "kepalaTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1440,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1240,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 992.1,
+        "kanan": 1036.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1040.1,
+        "kanan": 1084.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1096.1,
+        "kanan": 1320,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 223.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 120,
+        "kanan": 1320,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1200,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": 713.4,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440
+    },
+    "formulirSetorAda": true,
+    "formulirTarikAda": true,
+    "teksBagianSetor": "Deposit through the gate A deposit is one package of three steps that your wallet runs together: (1) check the gate, (2) allow Aave to take exactly this amount of USDC, (3) supply it to Aave Mag-7 Spoke. If any step fails, the whole package is cancelled and no USDC moves. Passing the gate is not a guarantee of safety. The gate only checks the alert switch. Amount (USDC) Max Deposit Your wallet wil",
+    "teksBagianTarik": "Withdraw from Aave (directly, not through the gate) Withdrawals go straight to the Aave Mag-7 Spoke with Aave’s own withdraw function. The gate is not involved: it cannot block a withdrawal and cannot help one. A withdrawal can fail. For example: most of Aave’s USDC may be lent out (free to withdraw right now: 1,674,843.77 USDC), Aave may pause the market, or the hub may halt this Spoke. This page",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 6771,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-posisi-clear-id-1440.png",
+    "tinggiMenempelBelumTersambung": 84.8,
+    "tinggiMenempelTersambung": 100.9,
+    "tinggiMenempelTersambungSaatDigulir": 100.9,
+    "kepalaBelumTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1440,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1240,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1039.7,
+        "kanan": 1083.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1087.7,
+        "kanan": 1131.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1143.7,
+        "kanan": 1320,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 176.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": 761,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440
+    },
+    "kepalaTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1440,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1240,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1006.4,
+        "kanan": 1050.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1054.4,
+        "kanan": 1098.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1110.4,
+        "kanan": 1320,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 209.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 120,
+        "kanan": 1320,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1200,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": 727.7,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440
+    },
+    "formulirSetorAda": true,
+    "formulirTarikAda": true,
+    "teksBagianSetor": "Setor lewat pintu Setoran adalah satu paket tiga langkah yang dijalankan wallet Anda bersamaan: (1) periksa pintu, (2) izinkan Aave mengambil USDC sejumlah pas, (3) setor ke Aave Mag-7 Spoke. Kalau satu langkah gagal, seluruh paket batal dan tidak ada USDC yang berpindah. Lolos pintu bukan jaminan aman. Pintu hanya memeriksa sakelar Siaga. Jumlah (USDC) Maks Setor Wallet Anda akan menampilkan tiga",
+    "teksBagianTarik": "Tarik dari Aave (langsung, tidak lewat pintu) Penarikan langsung ke Aave Mag-7 Spoke dengan fungsi withdraw milik Aave sendiri. Pintu tidak terlibat: pintu tidak bisa menghalangi penarikan dan tidak bisa membantunya. Penarikan bisa gagal. Misalnya: sebagian besar USDC di Aave sedang dipinjamkan (yang bebas ditarik saat ini: 1,674,843.77 USDC), Aave menjeda pasar ini, atau hub menghentikan Spoke in",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 2,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 6739,
+    "status": "Cerah",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-panel-risiko-alert-en-390.png",
+    "panelRisikoMuncul": true,
+    "panel": {
+      "kiri": 16,
+      "kanan": 374,
+      "lebar": 358,
+      "tinggi": 692,
+      "isiLebihLebar": false,
+      "teks": "The alert switch is ON Alert means: half or more of the counted stocks (at least 5) showed a warning sign for about 2 hours (4 updates in a row). Right now: score 50, 5 of 10 counted stocks with a warning sign, 0 weak pool readings. The siren can be wrong in both directions: it can be switched on by pushing prices in thin pools, and a real crisis can fail to switch it on. Your statement is recorded publicly on the blockchain, linked to your wallet address. It is valid for 24 hours. A new stateme",
+      "tombolNyatakanMati": true
+    },
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→374",
+      "div.gulir-tabel 358→1039",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 10538,
+    "status": "Alert",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-panel-risiko-alert-id-390.png",
+    "panelRisikoMuncul": true,
+    "panel": {
+      "kiri": 16,
+      "kanan": 374,
+      "lebar": 358,
+      "tinggi": 692,
+      "isiLebihLebar": false,
+      "teks": "Sakelar Siaga MENYALA Siaga artinya: separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama ±2 jam (4 update berturut-turut). Saat ini: skor 50, 5 dari 10 saham yang dihitung punya tanda bahaya, 0 data pool lemah. Sirene bisa salah ke dua arah: ia bisa dinyalakan dengan menekan harga di pool yang tipis, dan krisis sungguhan bisa gagal menyalakannya. Pernyataan Anda tercatat terbuka di blockchain, terhubung dengan alamat wallet Anda. Berlaku 24 jam. Pernyataan baru bar",
+      "tombolNyatakanMati": true
+    },
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→425",
+      "div.gulir-tabel 358→1030",
+      "div.gulir-tabel 358→650"
+    ],
+    "barisKalimatPenutup": 5,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 10538,
+    "status": "Siaga",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-panel-risiko-alert-en-1440.png",
+    "panelRisikoMuncul": true,
+    "panel": {
+      "kiri": 120,
+      "kanan": 775,
+      "lebar": 655,
+      "tinggi": 497,
+      "isiLebihLebar": false,
+      "teks": "The alert switch is ON Alert means: half or more of the counted stocks (at least 5) showed a warning sign for about 2 hours (4 updates in a row). Right now: score 50, 5 of 10 counted stocks with a warning sign, 0 weak pool readings. The siren can be wrong in both directions: it can be switched on by pushing prices in thin pools, and a real crisis can fail to switch it on. Your statement is recorded publicly on the blockchain, linked to your wallet address. It is valid for 24 hours. A new stateme",
+      "tombolNyatakanMati": true
+    },
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 7289,
+    "status": "Alert",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-panel-risiko-alert-id-1440.png",
+    "panelRisikoMuncul": true,
+    "panel": {
+      "kiri": 120,
+      "kanan": 775,
+      "lebar": 655,
+      "tinggi": 472,
+      "isiLebihLebar": false,
+      "teks": "Sakelar Siaga MENYALA Siaga artinya: separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama ±2 jam (4 update berturut-turut). Saat ini: skor 50, 5 dari 10 saham yang dihitung punya tanda bahaya, 0 data pool lemah. Sirene bisa salah ke dua arah: ia bisa dinyalakan dengan menekan harga di pool yang tipis, dan krisis sungguhan bisa gagal menyalakannya. Pernyataan Anda tercatat terbuka di blockchain, terhubung dengan alamat wallet Anda. Berlaku 24 jam. Pernyataan baru bar",
+      "tombolNyatakanMati": true
+    },
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 2,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 7329,
+    "status": "Siaga",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "reset-fork",
+    "kembaliKeClear": true,
+    "catatanPanel": "(catatan panel tidak tampil lagi)",
+    "halamanBaru": {
+      "status": "Clear",
+      "panelRisiko": 0,
+      "hitunganSiaga": 1
+    }
+  }
+]
