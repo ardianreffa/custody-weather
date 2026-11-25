@@ -1,10 +1,12 @@
+import { useState } from 'react'
 import { encodeFunctionData } from 'viem'
-import { useAccount, useEstimateGas, useGasPrice, useReadContract, useWriteContract } from 'wagmi'
+import { useAccount, useConfig, useEstimateGas, useGasPrice, useReadContract } from 'wagmi'
 import { indeksAbi } from '../abi/IndeksCuaca'
 import { useBahasa } from '../lib/bahasa'
+import { useAtomik } from '../lib/atomik'
 import { BIAYA_TERUKUR_MAINNET, bolehUpdate, formatDolar, formatGwei, type Ringkasan } from '../lib/indeks'
 import { RUTE_DOKUMEN } from '../lib/rute'
-import { DATA_SUFFIX } from '../lib/wagmi'
+import { kirimUpdate } from '../lib/setor'
 import { JARINGAN } from '../konfigurasi'
 
 /** Feed Chainlink ETH/USD di Base (WETH_ORACLE di aave-address-book AaveV3Base.sol). Hanya untuk perkiraan biaya. */
@@ -53,7 +55,27 @@ export function Lanjutan({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTutu
   })
   const hargaGas = useGasPrice()
   const eth = useReadContract({ address: FEED_ETH_USD, abi: feedAbi, functionName: 'latestRoundData' })
-  const { writeContract, isPending, isSuccess, error } = useWriteContract()
+  // Pengiriman (sesi 6B): lewat paket dengan cap builder code kalau wallet mendukung paket, selain itu transaksi biasa
+  // dengan cap di ujung data (lib/setor.ts kirimUpdate). Tulisan di layar sama seperti sebelumnya.
+  const config = useConfig()
+  const atomik = useAtomik()
+  const [isPending, setPending] = useState(false)
+  const [isSuccess, setSuccess] = useState(false)
+  const [error, setError] = useState<Error | null>(null)
+  async function kirim() {
+    setPending(true)
+    setSuccess(false)
+    setError(null)
+    try {
+      const h = await kirimUpdate(config, { atomik, gas })
+      if (h.berhasil) setSuccess(true)
+      else setError(new Error(t.galat['tidak-diketahui']))
+    } catch (e) {
+      setError(e instanceof Error ? e : new Error(String(e)))
+    } finally {
+      setPending(false)
+    }
+  }
 
   const gas = perkiraan.data ?? GAS_TERUKUR
   let teksBiaya = t.lanjutan.biayaTidakDiketahui
@@ -85,15 +107,7 @@ export function Lanjutan({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTutu
       <button
         data-testid="tombol-update"
         disabled={!syarat.boleh || !isConnected || isPending}
-        onClick={() =>
-          writeContract({
-            address: indeks,
-            abi: indeksAbi,
-            functionName: 'update',
-            gas: (gas * 12n) / 10n,
-            dataSuffix: DATA_SUFFIX,
-          })
-        }
+        onClick={() => void kirim()}
       >
         {t.lanjutan.tombol}
       </button>

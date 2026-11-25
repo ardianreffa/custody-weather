@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { WagmiProvider } from 'wagmi'
 import { createPublicClient, decodeFunctionData, http, parseAbi, type Hex } from 'viem'
 import { indeksAbi } from '../src/abi/IndeksCuaca'
+import { pintuAbi } from '../src/abi/PintuCuaca'
 import { erc20Abi, smartWalletAbi, spokeAbi } from '../src/abi/luar'
 import { FORK_WALLET_UJI, JARINGAN, SAHAM } from '../src/konfigurasi'
 import { wagmiConfig } from '../src/lib/wagmi'
@@ -162,11 +163,15 @@ describe('alur sirene menyala: penjelasan risiko -> pernyataan (transaksi tersen
     expect(sisa).toBeLessThanOrEqual(60)
     expect(hitung.textContent).toMatch(/blockchain time/)
     expect(await posisi()).toBe(posisiAwal) // pernyataan tidak memindahkan dana
-    // Transaksi pernyataan terpisah: tujuan akhirnya PintuCuaca.nyatakanPahamRisiko lewat execute(), bukan executeBatch.
+    // Transaksi pernyataan TERSENDIRI (bukan bagian paket setoran): sejak sesi 6B dikirim sebagai paket berisi SATU
+    // panggilan PintuCuaca.nyatakanPahamRisiko() (supaya cap builder code ada di ujung transaksi), tanpa setoran.
     const blok = await klien.getBlock({ includeTransactions: true })
     const d = decodeFunctionData({ abi: smartWalletAbi, data: blok.transactions[blok.transactions.length - 1].input })
-    expect(d.functionName).toBe('execute')
-    expect(String(d.args![0]).toLowerCase()).toBe(JARINGAN.pintu!.toLowerCase())
+    expect(d.functionName).toBe('executeBatch')
+    const isiPernyataan = d.args![0] as readonly { target: string; data: Hex }[]
+    expect(isiPernyataan).toHaveLength(1)
+    expect(isiPernyataan[0].target.toLowerCase()).toBe(JARINGAN.pintu!.toLowerCase())
+    expect(decodeFunctionData({ abi: pintuAbi, data: isiPernyataan[0].data }).functionName).toBe('nyatakanPahamRisiko')
 
     // Waktu blockchain dimajukan 60 detik (di Base: cukup menunggu). Hitung mundur selesai, pintu terbuka.
     await majukanWaktu(JARINGAN, 60)
@@ -197,12 +202,16 @@ describe('tarik dana langsung dari Aave (tanpa pintu)', LAMA, () => {
     expect(p1).toBeGreaterThanOrEqual(59_999_997n)
     expect(p1).toBeLessThanOrEqual(60_000_001n)
 
-    // Penarikan langsung ke Spoke: transaksi terakhir = execute(Mag7Spoke, withdraw(7, 40 USDC, wallet)). Pintu tidak terlibat.
+    // Penarikan langsung ke Spoke: transaksi terakhir = paket berisi SATU panggilan withdraw(7, 40 USDC, wallet) ke
+    // Mag7Spoke (sejak sesi 6B lewat paket, supaya cap builder code ada di ujung transaksi). Pintu tidak terlibat.
     const blok = await klien.getBlock({ includeTransactions: true })
     const d = decodeFunctionData({ abi: smartWalletAbi, data: blok.transactions[blok.transactions.length - 1].input })
-    expect(d.functionName).toBe('execute')
-    expect(String(d.args![0]).toLowerCase()).toBe(JARINGAN.mag7Spoke.toLowerCase())
-    const dalam = decodeFunctionData({ abi: spokeAbi, data: d.args![2] as Hex })
+    expect(d.functionName).toBe('executeBatch')
+    const isiTarik = d.args![0] as readonly { target: string; data: Hex }[]
+    expect(isiTarik).toHaveLength(1)
+    expect(isiTarik[0].target.toLowerCase()).toBe(JARINGAN.mag7Spoke.toLowerCase())
+    expect(isiTarik.some((c) => c.target.toLowerCase() === JARINGAN.pintu!.toLowerCase())).toBe(false)
+    const dalam = decodeFunctionData({ abi: spokeAbi, data: isiTarik[0].data })
     expect(dalam).toEqual({ functionName: 'withdraw', args: [7n, 40_000_000n, FORK_WALLET_UJI] })
 
     await waitFor(() => expect((screen.getByTestId('tombol-tarik') as HTMLButtonElement).disabled).toBe(true), TUNGGU)

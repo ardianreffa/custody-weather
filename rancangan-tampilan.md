@@ -237,6 +237,8 @@ Analogi: cap toko di bagian bawah struk. Isi belanjaannya tidak berubah, tetapi 
 
 **Status (sesi 6A, 25 November 2026, cabang `persiapan-mainnet`):** kode proyek `bc_mbd243sv` terisi di `web/src/konfigurasi.ts`. Akhirannya `0x62635f6d626432343373760b0080218021802180218021802180218021`. Cara pemasangannya sudah ada sejak sesi 2 dan sama dengan dokumentasi: setoran lewat kemampuan `dataSuffix` (`optional: true`) di `wallet_sendCalls`; pernyataan, tarik, dan update lewat `dataSuffix` di setiap `writeContract`. Diuji di fork dengan wallet simulasi (`web/test/builder-code.test.tsx`): setoran berakhir dengan penanda `8021…` dan terbaca `bc_mbd243sv`. **Temuan:** untuk transaksi biasa yang dikirim lewat smart wallet, akhiran ikut terbungkus di dalam `execute(…)` dan diberi bantalan nol, sehingga transaksi di rantai tidak berakhir dengan penanda; untuk wallet biasa (EOA) penandanya tetap di paling akhir. Rincian dan pilihan perbaikan di `web/TODO-akhir.md`.
 
+**Status (sesi 6B, 25 November 2026):** pemilik memilih "pilihan 2 dengan cadangan". Pernyataan, tarik, dan update sekarang dikirim sebagai paket `wallet_sendCalls` berisi SATU panggilan dengan kemampuan `dataSuffix` (`optional: true`) kalau wallet mendukung paket atomik; kalau tidak, `writeContract` dengan `dataSuffix`. Di fork dengan wallet simulasi, keempat jenis transaksi (setor, tarik, pernyataan, update) berakhir dengan penanda `8021…` DI RANTAI dan terbaca `bc_mbd243sv`; jalur cadangan dengan akun biasa juga. Tulisan di layar tidak berubah, kecuali tombol update yang kini menunggu transaksinya selesai. Bukti akhir dengan transaksi mainnet sungguhan masih menunggu.
+
 ---
 
 ## 5. Cara menguji di fork lokal

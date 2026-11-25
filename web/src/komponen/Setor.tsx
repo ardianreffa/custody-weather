@@ -5,7 +5,7 @@ import { formatUnits } from 'viem'
 import { pintuAbi } from '../abi/PintuCuaca'
 import { spokeAbi } from '../abi/luar'
 import { useBahasa } from '../lib/bahasa'
-import type { HasilAtomik } from '../lib/atomik'
+import { useAtomik, type HasilAtomik } from '../lib/atomik'
 import { kenaliGalat, periksaJumlahSetor, susunPaketSetor, type KodeGalat } from '../lib/dompet'
 import { formatUsdcTepat, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
 import { kirimPaketSetor, kirimPernyataan, simulasikanPaket } from '../lib/setor'
@@ -246,6 +246,8 @@ export function TautanTx({ hash }: { hash: string | null }) {
 function PanelRisiko({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang: () => Promise<unknown> }) {
   const { t } = useBahasa()
   const config = useConfig()
+  // Menentukan jalur pengiriman (paket dengan cap builder code, atau transaksi biasa); lihat lib/setor.ts pilihJalur.
+  const atomik = useAtomik()
   const [dibaca, setDibaca] = useState(false)
   const [mengirim, setMengirim] = useState(false)
   const [galat, setGalat] = useState<{ kode: KodeGalat; rincian: string } | null>(null)
@@ -255,7 +257,7 @@ function PanelRisiko({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang: 
     setGalat(null)
     setMengirim(true)
     try {
-      const h = await kirimPernyataan(config, d.alamat)
+      const h = await kirimPernyataan(config, d.alamat, atomik)
       if (!h.berhasil) setGalat({ kode: 'tidak-diketahui', rincian: t.risiko.gagal })
       await muatUlang()
     } catch (e) {

@@ -3,6 +3,7 @@ import { useConfig } from 'wagmi'
 import { readContract } from '@wagmi/core'
 import { spokeAbi } from '../abi/luar'
 import { useBahasa } from '../lib/bahasa'
+import { useAtomik } from '../lib/atomik'
 import { jumlahTarik, kenaliGalat, periksaJumlahTarik, type KodeGalat } from '../lib/dompet'
 import { formatUsdcTepat } from '../lib/indeks'
 import { kirimTarik } from '../lib/setor'
@@ -30,13 +31,15 @@ export function Tarik({ data }: { data: DataDompet }) {
 }
 
 type Pesan =
-  | { jenis: 'berhasil'; posisi: bigint | null; hash: string }
-  | { jenis: 'gagal'; hash: string }
+  | { jenis: 'berhasil'; posisi: bigint | null; hash: string | null }
+  | { jenis: 'gagal'; hash: string | null }
   | { jenis: 'galat'; kode: KodeGalat; rincian: string }
 
 function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<unknown> }) {
   const { t } = useBahasa()
   const config = useConfig()
+  // Menentukan jalur pengiriman (paket dengan cap builder code, atau transaksi biasa); lihat lib/setor.ts pilihJalur.
+  const atomik = useAtomik()
   const [teks, setTeks] = useState('')
   const [semua, setSemua] = useState(false)
   const [sibuk, setSibuk] = useState(false)
@@ -55,7 +58,7 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
     setPesan(null)
     setSibuk(true)
     try {
-      const h = await kirimTarik(config, { jumlah: jumlahTarik(cek.jumlah, semua), pengguna: d.alamat })
+      const h = await kirimTarik(config, { jumlah: jumlahTarik(cek.jumlah, semua), pengguna: d.alamat, atomik })
       await muatUlang()
       if (h.berhasil) {
         const posisi = await readContract(config, {

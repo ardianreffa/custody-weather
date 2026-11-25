@@ -35,7 +35,7 @@ Semua yang bisa diganti ada di `src/konfigurasi.ts`:
 
 - `JARINGAN_AKTIF`: `'fork-lokal'` atau `'base-mainnet'`
 - alamat IndeksCuaca dan PintuCuaca per jaringan (mainnet masih `null`: belum dipasang)
-- `BUILDER_CODE`: kode dari Base Dashboard, `bc_mbd243sv` (sejak sesi 6A). Ditempel di setiap transaksi situs: setoran lewat kemampuan `dataSuffix` (`optional: true`) di `wallet_sendCalls`; pernyataan, tarik, dan update lewat `dataSuffix` di `writeContract`. Diuji di `test/builder-code.test.tsx`.
+- `BUILDER_CODE`: kode dari Base Dashboard, `bc_mbd243sv` (sejak sesi 6A). Ditempel di setiap transaksi situs (`src/lib/setor.ts`). Setoran selalu paket (`wallet_sendCalls`) dengan kemampuan `dataSuffix` (`optional: true`). Pernyataan, tarik, dan update (sejak sesi 6B): kalau wallet mendukung paket atomik, dikirim sebagai paket berisi SATU panggilan dengan kemampuan yang sama (wallet menempelkan cap di ujung transaksi, juga untuk smart wallet); kalau tidak, `writeContract` dengan `dataSuffix`. Diuji di `test/builder-code.test.tsx`: di fork, 16 byte terakhir transaksi di rantai = `8021` berulang dan terbaca `bc_mbd243sv`. Bukti dengan transaksi mainnet sungguhan belum ada.
 
 ## Wajah tampilan: huruf, warna, susunan
 

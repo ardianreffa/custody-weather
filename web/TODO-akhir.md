@@ -20,6 +20,23 @@ Catatan: klaim gas pada paket gagal berasal dari temuan audit R-4 (`audit-indepe
 
 Kode proyek `bc_mbd243sv` terisi (`src/konfigurasi.ts`). Akhiran ERC-8021: `0x62635f6d626432343373760b0080218021802180218021802180218021` (kode ASCII, panjang 0x0b, skema 0x00, lalu 16 byte penanda `8021` berulang).
 
+**Sesi 6B (25 November 2026): keputusan pemilik "pilihan 2 dengan cadangan" SUDAH DIKERJAKAN.** Temuan di bawah SELESAI untuk wallet yang mendukung paket; bukti akhir dengan transaksi mainnet sungguhan (terutama Base Account) MASIH MENUNGGU.
+
+| Transaksi | Wallet mendukung paket (atomik "supported"/"ready") | Wallet tanpa paket (cadangan) |
+|---|---|---|
+| Setor | paket 3 panggilan, kemampuan `dataSuffix: { value, optional: true }` | ditolak (sejak awal; setoran wajib paket atomik) |
+| Pernyataan paham risiko | paket SATU panggilan, kemampuan `dataSuffix` | `writeContract` dengan `dataSuffix` (lewat layar tidak terjadi: panel risiko hanya tampil untuk wallet yang mendukung paket) |
+| Tarik | paket SATU panggilan, kemampuan `dataSuffix` | `writeContract` dengan `dataSuffix` |
+| Update indeks (menu Lanjutan) | paket SATU panggilan, kemampuan `dataSuffix` | `writeContract` dengan `dataSuffix` |
+
+Hasil di fork (`test/builder-code.test.tsx`): lewat wallet simulasi (smart wallet yang mendukung paket), untuk setor, tarik, pernyataan (saat Siaga), dan update, **16 byte terakhir transaksi DI RANTAI = `8021` berulang dan `Attribution.fromData` membaca `bc_mbd243sv`**. Jalur cadangan dengan wallet tiruan tanpa paket (akun biasa): update lewat layar menjadi transaksi biasa yang juga berakhir dengan penanda di rantai. Jalur cadangan yang dipaksa lewat smart wallet: akhiran ada di ujung data dari situs tetapi terkubur di rantai (alasan jalur paket dipilih).
+- "Mendukung paket" diukur dengan pemeriksaan yang sama dengan setoran (wallet melaporkan paket atomik "supported" atau "ready"), bukan sekadar "menerima wallet_sendCalls": wallet tiruan wagmi menerima wallet_sendCalls tetapi mengirim panggilan satu per satu dan membuang kemampuan `dataSuffix`, sehingga transaksinya malah tanpa cap.
+- Selama pemeriksaan paket masih berjalan ("memeriksa"), jalur cadangan yang dipakai.
+- Satu perbedaan kecil di layar: tombol update sekarang menunggu transaksinya selesai sebelum menulis "Update sent." (dulu sesudah wallet mengirim), dan kalau transaksinya batal di rantai, ditulis pesan galat umum yang sudah ada ("The request failed for a reason this page could not identify."). Teks lain tidak berubah.
+- Yang belum dipastikan: apakah Base Account dan wallet sungguhan lain menempelkan kemampuan `dataSuffix` (dokumentasi wallet tidak menyebut apa yang terjadi kalau wallet tidak mendukungnya; dengan `optional: true` transaksi tetap jalan, mungkin tanpa cap). Hanya bisa dipastikan dengan transaksi mainnet sungguhan.
+
+**Catatan sesi 6A (sebelum keputusan 6B), untuk sejarah:**
+
 | Transaksi | Cara menandai | Hasil di fork (wallet simulasi = smart wallet) |
 |---|---|---|
 | Setor (paket atomik) | kemampuan `dataSuffix: { value, optional: true }` di tingkat atas `wallet_sendCalls`; wallet yang menempelkan | 16 byte terakhir transaksi di rantai = `8021` berulang; terbaca `bc_mbd243sv` |
@@ -27,7 +44,7 @@ Kode proyek `bc_mbd243sv` terisi (`src/konfigurasi.ts`). Akhiran ERC-8021: `0x62
 | Tarik | `dataSuffix` di `writeContract` | sama seperti di atas |
 | Update indeks (menu Lanjutan) | `dataSuffix` di `writeContract` | sama seperti di atas |
 
-**TEMUAN, menunggu keputusan pemilik:** untuk transaksi biasa, smart wallet membungkus data dari situs di dalam `execute(tujuan, nilai, data)`. Data itu disimpan sebagai `bytes` dan diberi bantalan nol sampai kelipatan 32 byte, sehingga penanda `8021` tidak lagi di paling akhir transaksi (terbukti di fork dengan wallet simulasi, dan dengan pembungkusan yang sama di luar fork; pembaca resmi `Attribution.fromData` tidak menemukan kode di transaksi luar). Wallet biasa (EOA, termasuk EOA dengan EIP-7702 yang mengirim transaksi biasa) mengirim data situs apa adanya, jadi di sana penandanya tetap di paling akhir. Apakah Base Account (smart wallet ERC-4337) menempelkan akhiran dengan benar untuk `eth_sendTransaction` BELUM dipastikan; dokumentasi hanya menjelaskan penempelan oleh wallet lewat kemampuan `dataSuffix`. Pilihan:
+**TEMUAN sesi 6A (diputuskan di sesi 6B: pilihan 2):** untuk transaksi biasa, smart wallet membungkus data dari situs di dalam `execute(tujuan, nilai, data)`. Data itu disimpan sebagai `bytes` dan diberi bantalan nol sampai kelipatan 32 byte, sehingga penanda `8021` tidak lagi di paling akhir transaksi (terbukti di fork dengan wallet simulasi, dan dengan pembungkusan yang sama di luar fork; pembaca resmi `Attribution.fromData` tidak menemukan kode di transaksi luar). Wallet biasa (EOA, termasuk EOA dengan EIP-7702 yang mengirim transaksi biasa) mengirim data situs apa adanya, jadi di sana penandanya tetap di paling akhir. Apakah Base Account (smart wallet ERC-4337) menempelkan akhiran dengan benar untuk `eth_sendTransaction` BELUM dipastikan; dokumentasi hanya menjelaskan penempelan oleh wallet lewat kemampuan `dataSuffix`. Pilihan:
 1. Biarkan (sesuai dokumentasi untuk transaksi biasa; tepat untuk EOA).
 2. Kirim juga pernyataan, tarik, dan update lewat `wallet_sendCalls` berisi satu panggilan dengan kemampuan `dataSuffix`, sehingga wallet yang menempelkan akhiran di ujung (untuk smart wallet: di ujung `callData` UserOp). Ini mengubah alur dan ujinya.
 3. Pastikan dulu dengan satu transaksi sungguhan di mainnet (butuh keputusan pemilik soal mainnet).

@@ -10,7 +10,8 @@ import {
   type Config,
 } from '@wagmi/core'
 import { simulateCalls } from 'viem/actions'
-import type { Address, Hex } from 'viem'
+import { encodeFunctionData, type Address, type Hex } from 'viem'
+import { indeksAbi } from '../abi/IndeksCuaca'
 import { pintuAbi } from '../abi/PintuCuaca'
 import { spokeAbi } from '../abi/luar'
 import { JARINGAN, type Jaringan } from '../konfigurasi'
@@ -71,11 +72,48 @@ export async function kirimPaketSetor(
   return { id, berhasil: status.status === 'success', hashTransaksi: hash }
 }
 
+/** Hasil satu transaksi biasa: berhasil di rantai atau tidak, dan nomor transaksinya (null kalau wallet tidak
+ *  melaporkannya untuk jalur paket). */
+export type HasilTransaksi = { berhasil: boolean; hash: Hex | null }
+
+/** Jalur pengiriman transaksi biasa (sesi 6B). 'paket' = wallet_sendCalls berisi SATU panggilan dengan kemampuan
+ *  dataSuffix; 'biasa' = writeContract dengan dataSuffix. */
+export type JalurKirim = 'paket' | 'biasa'
+
+/**
+ * Memilih jalur pengiriman untuk transaksi biasa (pernyataan, tarik, update).
+ * Jalur 'paket' hanya kalau wallet TERBUKTI mendukung paket EIP-5792 dengan benar (melaporkan paket atomik
+ * "supported" atau "ready", pemeriksaan yang sama dengan setoran). Di jalur itu wallet yang menempelkan cap builder
+ * code di UJUNG transaksinya, jadi cap tetap terbaca juga untuk smart wallet (yang membungkus transaksi biasa di
+ * dalam execute(…) sehingga cap dari dataSuffix biasa terkubur di tengah).
+ * Selain itu (wallet tanpa paket, atau masih diperiksa): jalur 'biasa'. Alasannya: wallet yang menerima
+ * wallet_sendCalls tanpa benar-benar mendukungnya (misalnya mengirim panggilan satu per satu, seperti konektor tiruan
+ * wagmi) mengabaikan kemampuan dataSuffix, sehingga transaksinya malah tanpa cap sama sekali.
+ */
+export function pilihJalur(atomik: HasilAtomik | null): JalurKirim {
+  return atomik === 'ya' ? 'paket' : 'biasa'
+}
+
+/** Kirim SATU panggilan sebagai paket wallet_sendCalls dengan kemampuan dataSuffix (optional: true, seperti setoran),
+ *  lalu tunggu statusnya sampai selesai lewat wallet_getCallsStatus. */
+async function kirimSatuLewatPaket(config: Config, panggilan: Panggilan, j: Jaringan): Promise<HasilTransaksi> {
+  const { id } = await sendCalls(config, {
+    calls: [panggilan],
+    chainId: j.chainId as never,
+    ...(DATA_SUFFIX ? { capabilities: { dataSuffix: { value: DATA_SUFFIX, optional: true } } } : {}),
+  })
+  const status = await waitForCallsStatus(config, { id, timeout: 180_000 })
+  const hash = status.receipts?.[status.receipts.length - 1]?.transactionHash ?? null
+  return { berhasil: status.status === 'success', hash }
+}
+
 /** Transaksi TERSENDIRI: Pintu.nyatakanPahamRisiko(). Disimulasikan dulu dari alamat wallet. */
-export async function kirimPernyataan(config: Config, pengguna: Address): Promise<{ berhasil: boolean; hash: Hex }> {
+export async function kirimPernyataan(config: Config, pengguna: Address, atomik: HasilAtomik | null = null): Promise<HasilTransaksi> {
   const pintu = JARINGAN.pintu
   if (!pintu) throw new Error('PintuCuaca belum dipasang.')
   await simulateContract(config, { account: pengguna, address: pintu, abi: pintuAbi, functionName: 'nyatakanPahamRisiko' })
+  if (pilihJalur(atomik) === 'paket')
+    return kirimSatuLewatPaket(config, { to: pintu, data: encodeFunctionData({ abi: pintuAbi, functionName: 'nyatakanPahamRisiko' }) }, JARINGAN)
   const hash = await writeContract(config, {
     address: pintu,
     abi: pintuAbi,
@@ -92,14 +130,40 @@ export async function kirimPernyataan(config: Config, pengguna: Address): Promis
  * fungsi resmi dari aave/aave-v4 (ISpoke.sol). USDC dikirim ke pemanggil (wallet pengguna).
  * Disimulasikan dulu, supaya kegagalan (misalnya likuiditas Aave terpakai) terlihat sebelum membayar gas.
  */
-export async function kirimTarik(config: Config, p: { jumlah: bigint; pengguna: Address }): Promise<{ berhasil: boolean; hash: Hex }> {
+export async function kirimTarik(
+  config: Config,
+  p: { jumlah: bigint; pengguna: Address; atomik?: HasilAtomik | null },
+): Promise<HasilTransaksi> {
   const args = [JARINGAN.reserveUsdc, p.jumlah, p.pengguna] as const
   await simulateContract(config, { account: p.pengguna, address: JARINGAN.mag7Spoke, abi: spokeAbi, functionName: 'withdraw', args })
+  if (pilihJalur(p.atomik ?? null) === 'paket')
+    return kirimSatuLewatPaket(config, { to: JARINGAN.mag7Spoke, data: encodeFunctionData({ abi: spokeAbi, functionName: 'withdraw', args }) }, JARINGAN)
   const hash = await writeContract(config, {
     address: JARINGAN.mag7Spoke,
     abi: spokeAbi,
     functionName: 'withdraw',
     args,
+    chainId: JARINGAN.chainId as never,
+    dataSuffix: DATA_SUFFIX,
+  })
+  const r = await waitForTransactionReceipt(config, { hash })
+  return { berhasil: r.status === 'success', hash }
+}
+
+/**
+ * IndeksCuaca.update() dari menu Lanjutan (siapa saja boleh memanggil). Jalur 'biasa' memakai batas gas dari
+ * perkiraan (+20%), seperti sebelumnya; di jalur 'paket' wallet yang memperkirakan gas.
+ */
+export async function kirimUpdate(config: Config, p: { atomik: HasilAtomik | null; gas: bigint }): Promise<HasilTransaksi> {
+  const indeks = JARINGAN.indeks
+  if (!indeks) throw new Error('IndeksCuaca belum dipasang.')
+  if (pilihJalur(p.atomik) === 'paket')
+    return kirimSatuLewatPaket(config, { to: indeks, data: encodeFunctionData({ abi: indeksAbi, functionName: 'update' }) }, JARINGAN)
+  const hash = await writeContract(config, {
+    address: indeks,
+    abi: indeksAbi,
+    functionName: 'update',
+    gas: (p.gas * 12n) / 10n,
     chainId: JARINGAN.chainId as never,
     dataSuffix: DATA_SUFFIX,
   })
