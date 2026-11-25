@@ -112,10 +112,16 @@ if (process.argv.includes('--menu-bahasa')) {
 //   (1) ukuran huruf kalimat penutup = ukuran huruf judul "About" (token --ukuran-kelompok), dalam px;
 //   (2) tepi kiri kalimat, judul alamat, kolom alamat pertama, versi kontrak, dan teks di bawah garis kaki sama
 //       (selisih paling banyak 1 px);
-//   (3) dua kolom alamat sama lebar (selisih paling banyak 1 px) di desktop; satu kolom di ponsel;
-//   (4) garis kaki halaman membentang dari x = 0 sampai lebar jendela;
-//   (5) tidak ada isi meluber (tidak ada gulir ke samping).
-// Jumlah baris kalimat hanya DILAPORKAN, tidak dinilai.
+//   (3) DESKTOP: tepi kanan setiap baris kalimat KECUALI baris terakhir = tepi kanan isi halaman (selisih paling
+//       banyak 1 px), diukur per baris lewat Range.getClientRects (kata demi kata);
+//   (4) DESKTOP: tepi kanan nama dan alamat di kolom alamat kedua = tepi kanan isi halaman (selisih ≤ 1 px);
+//       dua kolom alamat sama lebar;
+//   (5) DESKTOP: baris terakhir kalimat berisi lebih dari satu kata;
+//   (6) garis kaki halaman membentang dari x = 0 sampai lebar jendela;
+//   (7) tidak ada isi meluber (tidak ada gulir ke samping).
+//   PONSEL: kalimat dan alamat semuanya rata kiri, alamat satu kolom, ditambah (6) dan (7).
+// DILAPORKAN saja (tidak dinilai): jumlah baris, isi tiap baris, dan jarak antarkata terbesar per baris
+// (dibandingkan dengan lebar spasi biasa pada huruf yang sama).
 const bawah = process.argv.find((a) => a === '--bawah' || a.startsWith('--bawah='))
 if (bawah) {
   const dokumen = bawah === '--bawah=dokumen'
@@ -154,6 +160,66 @@ if (bawah) {
           const kiri = (e) => (e ? bulat(e.getBoundingClientRect().left) : null)
           const teksBawah = el('isi-kaki-bawah').querySelector('p')
           const lebarKolom = kolom.map((x) => bulat(butir.find((li) => Math.round(li.getBoundingClientRect().left) === x).getBoundingClientRect().width))
+
+          // ---- kalimat, BARIS DEMI BARIS: tiap kata diukur dengan Range.getClientRects, lalu dikelompokkan per baris ----
+          const simpul = kalimat.firstChild // satu simpul teks
+          const teks = simpul.textContent
+          const kata = []
+          for (const m of teks.matchAll(/\S+/g)) {
+            const r = document.createRange()
+            r.setStart(simpul, m.index)
+            r.setEnd(simpul, m.index + m[0].length)
+            const k = r.getClientRects()[0]
+            kata.push({ teks: m[0], kiri: k.left, kanan: k.right, atas: Math.round(k.top) })
+          }
+          const baris = []
+          for (const k of kata) {
+            const b = baris[baris.length - 1]
+            if (b && Math.abs(b.atas - k.atas) < 4) b.kata.push(k)
+            else baris.push({ atas: k.atas, kata: [k] })
+          }
+          // lebar satu spasi biasa pada huruf yang sama (termasuk jarak antarhuruf), diukur di luar kalimat
+          const ukurSpasi = document.createElement('span')
+          ukurSpasi.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font-family:${gayaKalimat.fontFamily};font-weight:${gayaKalimat.fontWeight};font-size:${gayaKalimat.fontSize};letter-spacing:${gayaKalimat.letterSpacing}`
+          document.body.appendChild(ukurSpasi)
+          ukurSpasi.textContent = 'a b'
+          const denganSpasi = ukurSpasi.getBoundingClientRect().width
+          ukurSpasi.textContent = 'ab'
+          const spasiBiasa = denganSpasi - ukurSpasi.getBoundingClientRect().width
+          ukurSpasi.remove()
+          const barisKalimat = baris.map((b) => {
+            // celah antara satu kata dan kata berikutnya di baris yang sama
+            const celah = b.kata.slice(1).map((k, i) => k.kiri - b.kata[i].kanan)
+            const terbesar = celah.length ? Math.max(...celah) : 0
+            return {
+              isi: b.kata.map((k) => k.teks).join(' '),
+              jumlahKata: b.kata.length,
+              kiri: bulat(b.kata[0].kiri - kiriIsi),
+              kananKeTepiIsi: bulat(kananIsi - b.kata[b.kata.length - 1].kanan),
+              celahTerbesarPx: bulat(terbesar),
+              kaliSpasiBiasa: bulat(terbesar / spasiBiasa),
+            }
+          })
+          // ---- kolom alamat kedua: tepi kanan TULISAN nama dan alamat (bukan kotaknya) ----
+          const kananTulisan = (e) => {
+            const r = document.createRange()
+            r.selectNodeContents(e)
+            const kotakTeks = [...r.getClientRects()]
+            return Math.max(...kotakTeks.map((k) => k.right))
+          }
+          const kiriTulisan = (e) => {
+            const r = document.createRange()
+            r.selectNodeContents(e)
+            return Math.min(...[...r.getClientRects()].map((k) => k.left))
+          }
+          const tulisanAlamat = butir.map((li) => ({
+            nama: li.firstElementChild.textContent,
+            rata: getComputedStyle(li).textAlign,
+            kiriNama: bulat(kiriTulisan(li.children[0]) - kiriIsi),
+            kiriAlamat: bulat(kiriTulisan(li.children[1]) - kiriIsi),
+            kananNamaKeTepiIsi: bulat(kananIsi - kananTulisan(li.children[0])),
+            kananAlamatKeTepiIsi: bulat(kananIsi - kananTulisan(li.children[1])),
+          }))
           return {
             bahasaHalaman: document.documentElement.lang,
             hurufKalimat: gayaKalimat.fontSize,
@@ -162,7 +228,11 @@ if (bawah) {
             samaGayaDenganAbout: gayaAbout
               ? ['fontFamily', 'fontWeight', 'letterSpacing', 'lineHeight'].every((s) => gayaKalimat[s] === gayaAbout[s])
               : null,
-            barisKalimat: Math.round(kalimat.getBoundingClientRect().height / parseFloat(gayaKalimat.lineHeight)),
+            rataKalimat: gayaKalimat.textAlign,
+            jumlahBaris: barisKalimat.length,
+            spasiBiasaPx: bulat(spasiBiasa),
+            barisKalimat,
+            tulisanAlamat,
             lebarKalimatPersen: Math.round((kalimat.getBoundingClientRect().width / (kananIsi - kiriIsi)) * 100),
             tepiKiri: {
               kalimat: kiri(kalimat),
@@ -202,13 +272,35 @@ if (bawah) {
         const tepi = Object.entries(ukur.tepiKiri).filter(([, v]) => v !== null)
         const selisihTepi = Math.max(...tepi.map(([, v]) => v)) - Math.min(...tepi.map(([, v]) => v))
         if (selisihTepi > 1) salah.push(`tepi kiri tidak sama (selisih ${selisihTepi} px): ${JSON.stringify(ukur.tepiKiri)}`)
-        // (4) garis kaki selebar jendela, (5) tidak meluber
+        // kalimat: setiap baris mulai di tepi kiri isi
+        for (const [i, b] of ukur.barisKalimat.entries()) if (Math.abs(b.kiri) > 1) salah.push(`baris ${i + 1} kalimat tidak mulai di tepi kiri (${b.kiri} px)`)
+        if (layar === 'desktop') {
+          // (3) setiap baris kecuali yang terakhir menyentuh tepi kanan isi halaman
+          if (ukur.rataKalimat !== 'justify') salah.push(`kalimat tidak rata kiri-kanan (${ukur.rataKalimat})`)
+          for (const [i, b] of ukur.barisKalimat.slice(0, -1).entries())
+            if (Math.abs(b.kananKeTepiIsi) > 1) salah.push(`baris ${i + 1} kalimat berhenti ${b.kananKeTepiIsi} px sebelum tepi kanan`)
+          // (5) baris terakhir lebih dari satu kata
+          if (ukur.barisKalimat[ukur.barisKalimat.length - 1].jumlahKata < 2) salah.push('baris terakhir kalimat hanya satu kata')
+        } else if (ukur.rataKalimat === 'justify' || ukur.rataKalimat === 'right') salah.push(`kalimat di ponsel tidak rata kiri (${ukur.rataKalimat})`)
+        // (6) garis kaki selebar jendela, (7) tidak meluber
         if (ukur.garisKiri !== 0 || ukur.garisKanan !== ukur.lebarJendela) salah.push(`garis kaki ${ukur.garisKiri}..${ukur.garisKanan} (harus 0..${ukur.lebarJendela})`)
         if (ukur.lebarIsi > ukur.lebarJendela || ukur.elemenMelewatiTepi > 0) salah.push('isi MELUBER')
         if (!dokumen) {
-          // (3) dua kolom sama lebar di desktop, satu kolom di ponsel
+          // (4) dua kolom sama lebar di desktop, satu kolom di ponsel
           if (ukur.kolomAlamat !== (layar === 'desktop' ? 2 : 1)) salah.push(`alamat ${ukur.kolomAlamat} kolom`)
           if (layar === 'desktop' && Math.abs(ukur.lebarKolom[0] - ukur.lebarKolom[1]) > 1) salah.push(`kolom alamat tidak sama lebar: ${ukur.lebarKolom}`)
+          for (const [i, a] of ukur.tulisanAlamat.entries()) {
+            const kolomKedua = layar === 'desktop' && i >= 2
+            if (kolomKedua) {
+              // (4) kolom kedua rata kanan: nama dan alamat berakhir tepat di tepi kanan isi halaman
+              if (Math.abs(a.kananNamaKeTepiIsi) > 1) salah.push(`nama ${a.nama} berhenti ${a.kananNamaKeTepiIsi} px sebelum tepi kanan`)
+              if (Math.abs(a.kananAlamatKeTepiIsi) > 1) salah.push(`alamat ${a.nama} berhenti ${a.kananAlamatKeTepiIsi} px sebelum tepi kanan`)
+            } else {
+              // kolom pertama (dan semua butir di ponsel) rata kiri, di tepi kiri isi halaman
+              if (Math.abs(a.kiriNama) > 1 || Math.abs(a.kiriAlamat) > 1) salah.push(`${a.nama} tidak mulai di tepi kiri (${a.kiriNama}, ${a.kiriAlamat} px)`)
+              if (a.rata === 'right' || a.rata === 'end') salah.push(`${a.nama} rata kanan, seharusnya rata kiri`)
+            }
+          }
           if (!ukur.alamatSesudahKalimat) salah.push('alamat tidak di bawah kalimat')
           // "(local fork)" sekali di judul (halaman ini fork lokal), tidak diulang di baris
           if (ukur.forkDiBaris !== 0) salah.push(`"(local fork)" masih diulang di ${ukur.forkDiBaris} baris`)
@@ -217,6 +309,10 @@ if (bawah) {
         if (salah.length) gagal.push(`${nama}: ${salah.join('; ')}`)
         await page.screenshot({ path: join(folder, `${nama}.png`) })
         console.log(`${nama}.png ${salah.length ? 'GAGAL' : 'LULUS'} ${JSON.stringify(ukur)}`)
+        // ringkasan yang mudah dibaca: tiap baris kalimat dengan celah antarkata terbesarnya
+        console.log(`   huruf ${ukur.hurufKalimat} (About ${ukur.hurufJudulAbout ?? ukur.hurufTokenAbout}), ${ukur.rataKalimat}, spasi biasa ${ukur.spasiBiasaPx} px, ${ukur.jumlahBaris} baris:`)
+        for (const [i, b] of ukur.barisKalimat.entries())
+          console.log(`   ${i + 1}. "${b.isi}"  kanan-ke-tepi ${b.kananKeTepiIsi} px, celah terbesar ${b.celahTerbesarPx} px = ${b.kaliSpasiBiasa}× spasi biasa${b.kaliSpasiBiasa > 2 ? '  <-- LEBIH DARI 2×' : ''}`)
         await ctx.close()
       }
     }

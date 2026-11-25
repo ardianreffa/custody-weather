@@ -2357,9 +2357,11 @@ summary {
 
 /* =====================================================================================
    PENUTUP + KAKI HALAMAN (semua halaman). Di atas kertas, tepat di atas garis tinta kaki halaman:
-   baris atas = kalimat "Not financial advice…" SEBESAR judul "About" (token --ukuran-kelompok), rata kiri;
-   baris bawah = alamat kontrak sebagai teks biasa, dua kolom sama lebar dari tepi kiri yang sama (hanya di
-   halaman utama). Tidak ada blok yang rata kanan. Garis kaki halaman membentang selebar layar penuh.
+   baris atas = kalimat "Not financial advice…" SEBESAR judul "About" (token --ukuran-kelompok); di layar lebar
+   rata kiri-kanan sehingga mentok ke tepi kanan isi halaman, di ponsel rata kiri;
+   baris bawah = alamat kontrak sebagai teks biasa, dua kolom sama lebar (hanya di halaman utama): kolom pertama
+   rata kiri di tepi kiri kalimat, kolom kedua rata kanan di tepi kanan kalimat (ponsel: satu kolom, rata kiri).
+   Garis kaki halaman membentang selebar layar penuh.
    Hanya tinta dan kertas; tidak ada warna baru.
    ===================================================================================== */
 .kaki {
@@ -2394,7 +2396,11 @@ summary {
   letter-spacing: var(--rapat-judul);
   line-height: 0.98;
   color: var(--teks);
-  text-wrap: balance;
+  /* lebar penuh isi halaman, tanpa "baris seimbang"; kata tidak pernah dipenggal dengan tanda hubung.
+     Di layar lebar dibuat rata kiri-kanan (lihat blok min-width: 961px); di ponsel rata kiri biasa. */
+  hyphens: none;
+  /* baris terakhir tidak boleh hanya satu kata (misalnya "party." sendirian): minimal dua kata turun bersama */
+  text-wrap: pretty;
 }
 
 /* alamat kontrak: TANPA kartu dan tanpa tampilan tabel. Judul kecil, lalu nama di atas alamatnya.
@@ -2658,6 +2664,18 @@ summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, auto);
     grid-auto-flow: column;
+  }
+
+  /* kolom KEDUA (butir ke-3 dan ke-4: USDC, Aave V4 Mag-7 Spoke) rata kanan: nama dan alamatnya berakhir tepat di
+     tepi kanan isi halaman, tepi yang sama dengan baris-baris kalimat. Kolom pertama tetap rata kiri. */
+  .daftar-alamat li:nth-child(n + 3) {
+    text-align: right;
+  }
+
+  /* kalimat penutup rata kiri-kanan seperti kolom koran: setiap baris kecuali baris terakhir menyentuh tepi
+     kanan isi halaman; baris terakhir rata kiri */
+  .kalimat-penutup {
+    text-align: justify;
   }
 
   .pita-jingga > .judul-kelompok {

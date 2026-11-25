@@ -115,21 +115,23 @@ Uji: `test/latar.test.tsx`. Tangkapan: `tangkapan/sesudah-5/`.
 - Garis angin tenang di atas jingga hanya hiasan: tanpa pusaran, tidak bergerak, disembunyikan dari pembaca layar.
 - Kontras terukur: judul "About" di atas jingga 6,54 : 1 (terang) dan 7,26 : 1 (terakota, gelap).
 
-### Penutup di atas garis kaki halaman (sesi poles 5B, dirapikan di 5C dan 5D)
+### Penutup di atas garis kaki halaman (sesi poles 5B, dirapikan di 5C, 5D, dan 5E)
 
-Komponen `Kaki` (di `Tentang.tsx`) dirender di SEMUA halaman, di luar wadah berlebar tetap, dan berisi dua bagian. Tangkapan terbaru: `tangkapan/sesudah-5d/` (`node scripts/tangkap-halaman.mjs clear --ke=sesudah-5d --bawah`, dan `--bawah=dokumen`). `tangkapan/sesudah-5b/` dan `sesudah-5c/` memperlihatkan susunan sebelumnya (berdampingan, lalu "tangga" dengan alamat rata kanan).
+Komponen `Kaki` (di `Tentang.tsx`) dirender di SEMUA halaman, di luar wadah berlebar tetap, dan berisi dua bagian. Tangkapan terbaru: `tangkapan/sesudah-5e/` (`node scripts/tangkap-halaman.mjs clear --ke=sesudah-5e --bawah`, dan `--bawah=dokumen`). `tangkapan/sesudah-5b/`, `sesudah-5c/`, dan `sesudah-5d/` memperlihatkan susunan sebelumnya.
 
-**Susunan sekarang (sesi poles 5D): satu tepi kiri.**
+**Susunan sekarang (sesi poles 5E): kalimat mentok kanan; alamat rata kiri dan rata kanan.**
 
-- **Kalimat sebesar judul "About".** Memakai token ukuran yang sama (`--ukuran-kelompok`), jenis huruf, tebal, jarak antarhuruf, dan tinggi baris yang sama; kalau ukuran judul About diubah, kalimat ikut berubah. Tinta di atas kertas, rata kiri, baris seimbang (`text-wrap: balance`), lebar penuh isi halaman. Di 1440 px ukurannya 64 px: **3 baris (EN), 2 baris (ID)**. Di ponsel 40 px: 6 baris (EN), 5 baris (ID). Huruf tidak dikecilkan demi jumlah baris.
-- **Alamat kontrak di bawahnya, dari tepi kiri yang sama:** dua kolom **sama lebar** yang mengisi lebar isi halaman (kolom 1: IndeksCuaca, PintuCuaca; kolom 2: USDC, Aave V4 Mag-7 Spoke); nama di atas, alamat mono di bawah. Tidak ada lagi blok yang rata kanan.
+- **Kalimat sebesar judul "About".** Memakai token ukuran yang sama (`--ukuran-kelompok`), jenis huruf, tebal, jarak antarhuruf, dan tinggi baris yang sama; kalau ukuran judul About diubah, kalimat ikut berubah. Tinta di atas kertas, lebar penuh isi halaman, tanpa pemenggalan kata (`hyphens: none`). Di 1440 px ukurannya 64 px: 3 baris (EN), 2 baris (ID). Huruf tidak dikecilkan demi jumlah baris.
+- **Mentok kanan di layar lebar** (`text-align: justify` hanya di blok `min-width: 961px`): setiap baris kecuali baris terakhir menyentuh tepi kanan isi halaman; baris terakhir rata kiri. "Baris seimbang" dihapus. `text-wrap: pretty` menjaga supaya baris terakhir tidak hanya satu kata (tanpa itu, versi Inggris berakhir dengan "party." sendirian). **Di ponsel tetap rata kiri biasa.**
+- **Akibat yang diketahui (belum diputuskan pemilik):** karena kalimatnya pendek dan hurufnya besar, rata kiri-kanan membuat celah antarkata melebar. Terukur di 1440 px (spasi biasa 11,1 px): EN baris 1 = 19,2 px (1,7×), **EN baris 2 = 37,8 px (3,4×)**, **ID baris 1 = 77,3 px (6,9×)**. Dua yang tebal melebihi dua kali spasi biasa. Lihat `tangkapan/sesudah-5e/clear-en-terang-bawah-utama-desktop.png` dan `clear-id-terang-bawah-utama-desktop.png`.
+- **Alamat kontrak di bawahnya:** dua kolom **sama lebar** yang mengisi lebar isi halaman; nama di atas, alamat mono di bawah. **Kolom 1** (IndeksCuaca, PintuCuaca) rata kiri, di tepi kiri kalimat. **Kolom 2** (USDC, Aave V4 Mag-7 Spoke) rata kanan: nama dan alamatnya berakhir tepat di tepi kanan isi halaman, tepi yang sama dengan baris-baris kalimat. Judul dan "Contracts: v1-locked" tetap rata kiri. Di ponsel satu kolom, semuanya rata kiri.
 - **"(local fork)" sekali di judul** (khusus fork; teks `tentang.alamatFork` di kedua bahasa), misalnya "Contract addresses (local fork)". Tidak diulang di tiap baris. Di mainnet tulisan itu tidak ada (diuji).
 - **Jarak kelipatan 8 px:** kalimat ke judul alamat 56 px, judul ke daftar 16 px, antar baris 16 px, antar kolom 48 px, daftar ke versi kontrak 24 px.
 - **Garis kaki halaman selebar layar penuh**, tebal tetap 2 px; isi di bawahnya rata dengan tepi kiri yang sama.
 - **Ponsel:** alamat satu kolom, urutan kalimat, alamat, garis.
 - **Halaman dokumen:** hanya kalimat besar, lalu garis.
 
-`--bawah` **mengukur dan menilai** (keluar dengan kode 1 kalau salah): (1) ukuran huruf kalimat = ukuran judul About dalam px; (2) tepi kiri kalimat, judul alamat, kolom alamat pertama, versi kontrak, dan teks di bawah garis sama (selisih paling banyak 1 px); (3) dua kolom alamat sama lebar di desktop, satu kolom di ponsel; (4) garis kaki dari x = 0 sampai lebar jendela; (5) tidak ada isi meluber. Jumlah baris kalimat hanya dilaporkan. Hasil 25 November 2026: 8 tangkapan halaman utama dan 4 tangkapan halaman dokumen, semuanya lulus (tepi kiri 120 px di desktop dan 16 px di ponsel; kolom 576 px dan 576 px).
+`--bawah` **mengukur dan menilai** (keluar dengan kode 1 kalau salah). Desktop: (1) ukuran huruf kalimat = ukuran judul About dalam px; (2) tepi kiri kalimat, judul alamat, kolom alamat pertama, versi kontrak, dan teks di bawah garis sama (selisih paling banyak 1 px); (3) tepi kanan setiap baris kalimat kecuali baris terakhir = tepi kanan isi halaman, diukur per baris dengan `Range.getClientRects`; (4) tepi kanan nama dan alamat di kolom kedua = tepi kanan isi halaman, dan dua kolom sama lebar; (5) baris terakhir kalimat lebih dari satu kata; (6) garis kaki dari x = 0 sampai lebar jendela; (7) tidak ada isi meluber. Ponsel: semuanya rata kiri, alamat satu kolom, ditambah (6) dan (7). Yang **dilaporkan saja**: jumlah baris, isi tiap baris, dan celah antarkata terbesar per baris (dengan tanda kalau lebih dari 2× spasi biasa). Hasil 25 November 2026: 8 tangkapan halaman utama dan 4 tangkapan halaman dokumen, semua syarat yang dinilai lulus.
 
 | Bagian | Isi |
 |---|---|

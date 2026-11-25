@@ -28,6 +28,13 @@ const cekKontras = readFileSync(join(sini, '..', 'scripts', 'cek-kontras.mjs'), 
 /** Isi satu aturan CSS (di antara kurung kurawal) untuk sebuah selektor. */
 const aturan = (selektor: string) => new RegExp(`(?:^|\\n)${selektor.replace(/[.:#]/g, '\\$&')} \\{([^}]*)\\}`).exec(gaya)?.[1] ?? ''
 const berapaKali = (teks: string) => gaya.split(teks).length - 1
+/** Isi blok @media untuk layar lebar (desktop). */
+const desktop = /@media \(min-width: 961px\) \{([\s\S]*?)\n\}\n/.exec(gaya)?.[1] ?? ''
+/** Seluruh gaya DI LUAR blok layar lebar itu (aturan dasar + aturan ponsel/layar sempit). */
+const selainDesktop = gaya.replace(desktop, '')
+/** Isi satu aturan di dalam blok desktop itu. */
+const aturanDesktop = (selektor: string) =>
+  new RegExp(`\\n  ${selektor.replace(/[.*+?^$()|[\]\\:#]/g, '\\$&')} \\{([^}]*)\\}`).exec(desktop)?.[1] ?? ''
 
 const SENIN = Date.UTC(2026, 10, 23, 15, 0) / 1000
 const ringkasan: Ringkasan = {
@@ -387,10 +394,7 @@ describe('D. penutup di atas kertas, tepat di atas garis kaki halaman (sesi pole
 
 // ===================================================================================================
 describe('E. penutup "tangga" dan garis kaki selebar layar (sesi poles 5C)', () => {
-  /** Isi blok @media untuk layar lebar (desktop). */
-  const desktop = /@media \(min-width: 961px\) \{([\s\S]*?)\n\}\n/.exec(gaya)?.[1] ?? ''
-  /** Isi satu aturan di dalam blok desktop itu. */
-  const aturanDesktop = (selektor: string) => new RegExp(`\\n  ${selektor.replace(/[.:#]/g, '\\$&')} \\{([^}]*)\\}`).exec(desktop)?.[1] ?? ''
+  // (`desktop` dan `aturanDesktop` ada di awal berkas, karena dipakai juga oleh bagian F dan G)
 
   // Sejak sesi poles 5D kalimat memakai lebar penuh isi halaman dan alamat tidak lagi rata kanan (lihat bagian F).
   it('kalimat besar di baris atas, alamat di baris bawah, satu kelompok penutup', () => {
@@ -414,11 +418,20 @@ describe('E. penutup "tangga" dan garis kaki selebar layar (sesi poles 5C)', () 
     // mengisi kolom dulu, dua baris per kolom: butir 1–2 di kolom pertama, butir 3–4 di kolom kedua
     expect(daftar).toMatch(/grid-template-rows:\s*repeat\(2, auto\)/)
     expect(daftar).toMatch(/grid-auto-flow:\s*column/)
-    // TIDAK ada aturan rata kanan untuk alamat: tidak di blok layar lebar, tidak di aturan dasar
+    // Sejak sesi poles 5E: rata kanan HANYA untuk kolom kedua (butir ke-3 dan ke-4) dan HANYA di blok layar lebar.
+    expect(aturanDesktop('.daftar-alamat li:nth-child(n + 3)')).toMatch(/^\s*text-align:\s*right;\s*$/)
+    // blok alamatnya sendiri, judulnya, dan versi kontrak tetap rata kiri (tidak digeser ke kanan)
     expect(aturanDesktop('.alamat-kontrak')).toBe('')
     for (const s of ['.alamat-kontrak', '.alamat-kontrak h3', '.daftar-alamat', '.daftar-alamat li', '.versi-kontrak'])
       expect(aturan(s), s).not.toMatch(/justify-self|text-align|margin-left|float/)
     expect(gaya).not.toMatch(/\.alamat-kontrak[^{]*\{[^}]*justify-self:\s*end/)
+    // satu-satunya "text-align: right" di seluruh gaya penutup adalah aturan kolom kedua itu
+    expect([...desktop.matchAll(/\n  ([^\n{}]*(?:alamat|penutup|kaki)[^\n{}]*) \{[^}]*text-align:\s*right/g)].map((m) => m[1])).toEqual([
+      '.daftar-alamat li:nth-child(n + 3)',
+    ])
+    // di ponsel (dan di mana pun di luar blok layar lebar) TIDAK ada rata kanan untuk alamat sama sekali
+    expect(selainDesktop).not.toMatch(/(?:alamat|penutup)[^{}]*\{[^}]*text-align:\s*(right|end)/)
+    expect(selainDesktop).not.toMatch(/nth-child\(n \+ 3\)/)
     // urutan butir di halaman tetap IndeksCuaca, PintuCuaca, USDC, Aave V4 Mag-7 Spoke
     render(bungkus(<Kaki alamat />))
     expect([...screen.getByTestId('daftar-alamat').querySelectorAll('li')].map((li) => li.firstElementChild?.textContent)).toEqual([
@@ -496,10 +509,27 @@ describe('F. kalimat penutup sebesar judul "About"; alamat satu tepi kiri (sesi 
     expect(nilai(kalimat, 'font-weight')).toBe('600')
     expect(nilai(kalimat, 'letter-spacing')).toBe('var(--rapat-judul)')
     expect(nilai(kalimat, 'line-height')).toBe(nilai(judul, 'line-height'))
-    // tinta di atas kertas, rata kiri, baris seimbang, lebar penuh isi halaman
+    // tinta di atas kertas, lebar penuh isi halaman
     expect(nilai(kalimat, 'color')).toBe('var(--teks)')
-    expect(nilai(kalimat, 'text-wrap')).toBe('balance')
-    expect(kalimat).not.toMatch(/max-width|text-align/)
+    expect(kalimat).not.toMatch(/max-width/)
+  })
+
+  // Sejak sesi poles 5E "baris seimbang" dihapus: kalimat mentok kanan (rata kiri-kanan) di layar lebar.
+  it('kalimat rata kiri-kanan HANYA di blok layar lebar; ponsel rata kiri; tanpa pemenggalan kata; bukan "balance"', () => {
+    const kalimat = aturan('.kalimat-penutup')
+    // aturan dasar (berlaku di ponsel): tidak ada perataan khusus = rata kiri biasa
+    expect(kalimat).not.toMatch(/text-align/)
+    expect(kalimat).toMatch(/hyphens:\s*none/)
+    expect(kalimat).not.toMatch(/balance/)
+    // baris terakhir tidak boleh satu kata saja
+    expect(kalimat).toMatch(/text-wrap:\s*pretty/)
+    // layar lebar: rata kiri-kanan, dan hanya itu yang diubah di sana (ukuran huruf tidak disentuh)
+    expect(aturanDesktop('.kalimat-penutup')).toMatch(/^\s*text-align:\s*justify;\s*$/)
+    // di luar blok layar lebar tidak ada rata kiri-kanan untuk kalimat ini
+    expect(selainDesktop).not.toMatch(/\.kalimat-penutup \{[^}]*text-align/)
+    expect([...gaya.matchAll(/\.kalimat-penutup \{([^}]*)\}/g)]).toHaveLength(2) // aturan dasar + aturan layar lebar
+    // tidak ada pemenggalan dengan tanda hubung di mana pun untuk kalimat ini
+    expect(gaya).not.toMatch(/\.kalimat-penutup \{[^}]*hyphens:\s*(auto|manual)/)
   })
 
   it('"(local fork)" sekali di judul memakai teks alamatFork di kedua bahasa; elemen judul tetap <h3>', () => {
