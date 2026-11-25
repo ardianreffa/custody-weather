@@ -89,6 +89,13 @@ describe('halaman dokumen di dalam situs', () => {
       screen.getByTestId('bukan-nasihat').compareDocumentPosition(screen.getByTestId('garis-kaki')) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
     expect(screen.queryByTestId('daftar-alamat')).toBeNull()
+    // kertas milimeter penutup ada juga di halaman dokumen: tepat satu, di penutup, sebelum garis kaki, hiasan saja
+    expect(document.querySelectorAll('.kertas-milimeter')).toHaveLength(1)
+    const kertas = screen.getByTestId('kertas-penutup')
+    expect(kertas.getAttribute('aria-hidden')).toBe('true')
+    expect(kertas.closest('[data-testid="penutup"]')).toBeTruthy()
+    expect(kertas.compareDocumentPosition(screen.getByTestId('garis-kaki')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByTestId('dokumen-kelemahan').querySelector('.kertas-milimeter')).toBeNull()
     // garis kaki selebar layar juga di halaman dokumen: kaki halaman di luar wadah berlebar tetap
     expect(screen.getByTestId('kaki').closest('.halaman')).toBeNull()
     expect(screen.getByTestId('tombol-tema')).toBeTruthy()

@@ -99,22 +99,78 @@ describe('A. kertas milimeter di "Score history"', () => {
     }
   })
 
-  it('HANYA di bagian riwayat: halaman pembuka, tabel saham, About, dan kaki halaman tidak punya kisi itu', () => {
+  // Sesi poles 5G: dulu "hanya di bagian riwayat"; sekarang TEPAT DUA tempat: Score history dan penutup.
+  it('TEPAT dua tempat: Score history dan penutup. Tidak ada di halaman pembuka, tabel saham, dan About', () => {
+    render(
+      bungkus(
+        <>
+          <PapanCuaca r={ringkasan} bursaTutup={false} waktuBlok={SENIN} rincian={rincian} />
+          <TabelSaham rincian={rincian} waktuBlok={SENIN} />
+          <RiwayatSkor data={{ keadaan: 'tidak-tersedia' }} />
+          <Tentang />
+          <Kaki />
+        </>,
+      ),
+    )
+    const semua = [...document.querySelectorAll('.kertas-milimeter')] as HTMLElement[]
+    expect(semua).toHaveLength(2)
+    expect(semua.map((e) => e.dataset.testid)).toEqual(['kertas-milimeter', 'kertas-penutup'])
+    expect(semua[0].closest('#riwayat')).toBe(screen.getByTestId('riwayat-skor'))
+    expect(semua[1].closest('[data-testid="penutup"]')).toBe(screen.getByTestId('penutup'))
+    // tidak ada di halaman pembuka, tabel saham, dan About
+    for (const wadah of [document.querySelector('.pembuka'), screen.getByTestId('batang-selisih'), screen.getByTestId('kelompok-tentang')]) {
+      expect(wadah).toBeTruthy()
+      expect(wadah!.querySelector('.kertas-milimeter')).toBeNull()
+    }
+    // tanpa bagian riwayat dan tanpa kaki halaman: tidak ada sama sekali
+    cleanup()
     render(
       bungkus(
         <>
           <PapanCuaca r={ringkasan} bursaTutup={false} waktuBlok={SENIN} rincian={rincian} />
           <TabelSaham rincian={rincian} waktuBlok={SENIN} />
           <Tentang />
-          <Kaki />
         </>,
       ),
     )
-    expect(screen.queryByTestId('kertas-milimeter')).toBeNull()
-    expect(berapaKali('.kertas-milimeter {')).toBeGreaterThan(0)
+    expect(document.querySelector('.kertas-milimeter')).toBeNull()
   })
 
-  it('gaya: garis halus tiap 8 px, garis lebih tegas tiap 40 px (5 kotak), warna keluarga kertas, selebar layar', () => {
+  it('di kode sumber, kertas milimeter hanya dipasang di dua komponen: RiwayatSkor dan kaki halaman (bukan di "Your position" atau lainnya)', () => {
+    // "Your position" (CuacaDompet, Setor, Tarik, RingkasCuaca) butuh wallet untuk dirender, jadi diperiksa di sumbernya;
+    // seluruh aplikasi termasuk bagian itu diperiksa juga di test/visual-fork.test.tsx.
+    const folder = join(sini, '..', 'src', 'komponen')
+    const pemakai = [
+      'App.tsx',
+      'komponen/Barometer.tsx',
+      'komponen/BatangSelisih.tsx',
+      'komponen/CaraKerja.tsx',
+      'komponen/CuacaDompet.tsx',
+      'komponen/HalamanDokumen.tsx',
+      'komponen/JendelaWallet.tsx',
+      'komponen/Kepala.tsx',
+      'komponen/LampuSirene.tsx',
+      'komponen/Lanjutan.tsx',
+      'komponen/MenuBahasa.tsx',
+      'komponen/Navigasi.tsx',
+      'komponen/PanelSimulasi.tsx',
+      'komponen/PapanCuaca.tsx',
+      'komponen/PetaStasiun.tsx',
+      'komponen/RingkasCuaca.tsx',
+      'komponen/RiwayatSkor.tsx',
+      'komponen/Setor.tsx',
+      'komponen/TabelSaham.tsx',
+      'komponen/Tarik.tsx',
+      'komponen/Tentang.tsx',
+    ].filter((berkas) => readFileSync(join(folder, '..', berkas), 'utf8').includes('className="kertas-milimeter"'))
+    expect(pemakai).toEqual(['komponen/RiwayatSkor.tsx', 'komponen/Tentang.tsx'])
+    // di Tentang.tsx pemakainya adalah kaki halaman (penutup), bukan bagian About
+    const tentang = readFileSync(join(folder, 'Tentang.tsx'), 'utf8')
+    expect(tentang.split('className="kertas-milimeter"')).toHaveLength(2)
+    expect(tentang.indexOf('className="kertas-milimeter"')).toBeGreaterThan(tentang.indexOf('export function Kaki'))
+  })
+
+  it('gaya: SATU aturan bersama untuk polanya (8 px halus, 40 px tegas, keluarga kertas, selebar layar)', () => {
     const k = aturan('.kertas-milimeter')
     expect(k).toMatch(/linear-gradient\(var\(--kisi\) 1px, transparent 1px\) 0 0 \/ 8px 8px/)
     expect(k).toMatch(/linear-gradient\(90deg, var\(--kisi\) 1px, transparent 1px\) 0 0 \/ 8px 8px/)
@@ -123,11 +179,110 @@ describe('A. kertas milimeter di "Score history"', () => {
     // tepi ke tepi: jauh melewati wadah di kiri dan kanan (dipotong oleh tepi layar)
     expect(k).toMatch(/left:\s*-3000px/)
     expect(k).toMatch(/right:\s*-3000px/)
+    expect(k).toMatch(/top:\s*0/)
+    expect(k).toMatch(/bottom:\s*0/)
     // di belakang isi, dan tidak memakai jingga atau warna status
     expect(k).toMatch(/z-index:\s*-1/)
-    expect(k).not.toMatch(/aksen|jingga|siaga|waspada|cerah/)
-    // makin samar di belakang tulisan kolom kiri
-    expect(k).toMatch(/mask-image/)
+    expect(k).not.toMatch(/aksen|jingga|siaga|waspada|cerah|oklch/)
+    // BUKAN salinan kedua: pola itu tertulis tepat sekali di seluruh gaya
+    expect(berapaKali('linear-gradient(var(--garis) 1px, transparent 1px) 0 0 / 40px 40px')).toBe(1)
+    expect(berapaKali('linear-gradient(90deg, var(--garis) 1px, transparent 1px) 0 0 / 40px 40px')).toBe(1)
+    expect(berapaKali('linear-gradient(90deg, var(--kisi) 1px, transparent 1px) 0 0 / 8px 8px')).toBeGreaterThanOrEqual(1)
+    expect([...aturanSaja.matchAll(/(?:^|\n)\.kertas-milimeter \{/g)]).toHaveLength(1)
+    // kedua wadah diperlakukan sama (satu aturan untuk keduanya), supaya kertasnya berada di belakang isi
+    expect(/\.penutup,\n\.lembar\.riwayat \{\s*position:\s*relative;\s*isolation:\s*isolate;/.test(gaya)).toBe(true)
+  })
+
+  it('topeng "makin samar di belakang kolom kiri" tetap HANYA milik Score history', () => {
+    // aturan bersama tidak punya topeng; topeng ada di aturan khusus riwayat
+    expect(aturan('.kertas-milimeter')).not.toMatch(/mask/)
+    const riwayat = aturan('.riwayat > .kertas-milimeter')
+    expect(riwayat).toMatch(/mask-image:\s*linear-gradient/)
+    expect(riwayat).toMatch(/border-bottom:\s*1px solid var\(--garis\)/)
+    // topeng desktop itu tertulis tepat sekali; satu-satunya aturan lain tentang topeng adalah "mask-image: none" di
+    // layar sempit (yang mematikannya)
+    expect([...aturanSaja.matchAll(/mask-image:\s*linear-gradient/g)].length).toBe(2) // garis angin pembuka + riwayat
+    expect(aturanSaja).not.toMatch(/\.penutup[^{}]*\{[^}]*mask/)
+    expect(aturanSaja).not.toMatch(/kertas-penutup/)
+  })
+})
+
+// ===================================================================================================
+describe('A2. kertas milimeter di penutup (sesi poles 5G)', () => {
+  it('hanya hiasan: disembunyikan dari pembaca layar, tanpa isi', () => {
+    render(bungkus(<Kaki />))
+    const kertas = screen.getByTestId('kertas-penutup')
+    expect(kertas.getAttribute('aria-hidden')).toBe('true')
+    expect(kertas.textContent).toBe('')
+    expect(kertas.children).toHaveLength(0)
+  })
+
+  it('berada di dalam kaki halaman, di penutup, SEBELUM garis kaki; di bawah garis tidak ada kertas milimeter', () => {
+    render(bungkus(<Kaki />))
+    const kertas = screen.getByTestId('kertas-penutup')
+    expect(kertas.closest('[data-testid="kaki"]')).toBe(screen.getByTestId('kaki'))
+    expect(kertas.parentElement).toBe(screen.getByTestId('penutup'))
+    expect(sebelum(kertas, screen.getByTestId('garis-kaki'))).toBe(true)
+    expect(sebelum(kertas, screen.getByTestId('bukan-nasihat'))).toBe(true) // latar dulu, lalu kalimat di atasnya
+    // garis kaki dan seluruh isinya tidak memuat kertas milimeter
+    expect(screen.getByTestId('garis-kaki').querySelector('.kertas-milimeter')).toBeNull()
+    expect(screen.getByTestId('garis-kaki').classList.contains('kertas-milimeter')).toBe(false)
+    // penutup langsung disusul garis kaki, jadi kertas berhenti tepat di garis itu
+    expect(screen.getByTestId('penutup').parentElement?.nextElementSibling).toBe(screen.getByTestId('garis-kaki'))
+    expect(aturan('.kaki-bawah')).not.toMatch(/margin/)
+    expect(aturan('.kaki-bawah')).not.toMatch(/background/)
+  })
+
+  it('memakai pola bersama yang SAMA dengan Score history: kelas yang sama, tanpa gaya tambahan sendiri', () => {
+    render(
+      bungkus(
+        <>
+          <RiwayatSkor data={{ keadaan: 'tidak-tersedia' }} />
+          <Kaki />
+        </>,
+      ),
+    )
+    const riwayat = screen.getByTestId('kertas-milimeter')
+    const penutup = screen.getByTestId('kertas-penutup')
+    expect(penutup.className).toBe('kertas-milimeter')
+    expect(riwayat.className).toBe('kertas-milimeter')
+    expect(penutup.getAttribute('style')).toBeNull()
+    expect(riwayat.getAttribute('style')).toBeNull()
+    expect(penutup.tagName).toBe(riwayat.tagName)
+  })
+
+  it('posisi pola sama: wadah penutup mulai tepat di tepi kiri isi halaman, seperti bagian riwayat', () => {
+    render(bungkus(<Kaki />))
+    // .isi-kaki (lebar dan tepi isi halaman) membungkus .penutup; .penutup sendiri tidak punya tepi samping,
+    // jadi tepi kirinya = tepi kiri isi halaman, dan kertas direntang 3000 px (kelipatan 40 dan 8) dari sana
+    const penutup = screen.getByTestId('penutup')
+    expect(penutup.className).toBe('penutup')
+    expect(penutup.parentElement?.className).toBe('isi-kaki')
+    for (const blok of [...gaya.matchAll(/(?:^|\n)\s*\.penutup \{([^}]*)\}/g)].map((m) => m[1]))
+      expect(blok).not.toMatch(/padding:\s|padding-left|padding-right|margin|max-width/)
+    expect(3000 % 40).toBe(0)
+    expect(3000 % 8).toBe(0)
+    // bagian riwayat juga tidak punya tepi samping sendiri (tepinya dari .halaman)
+    for (const blok of [...gaya.matchAll(/(?:^|\n)\s*\.lembar\.riwayat \{([^}]*)\}/g)].map((m) => m[1]))
+      expect(blok).not.toMatch(/padding-left|padding-right|margin/)
+    // (ukuran sebenarnya di layar diperiksa scripts/tangkap-halaman.mjs --bawah, syarat 8)
+  })
+
+  it('ada juga di halaman dokumen: kaki halaman dirender di semua halaman, dan selalu membawa kertas penutup', () => {
+    // halaman dokumen hanya memuat kepala, isi dokumen, dan kaki halaman (lihat App.tsx; seluruh aplikasi di rute
+    // #/docs/... diperiksa di test/dokumen.test.tsx)
+    render(bungkus(<Kaki />, 'id'))
+    expect(screen.getAllByTestId('kertas-penutup')).toHaveLength(1)
+    expect(document.querySelectorAll('.kertas-milimeter')).toHaveLength(1)
+  })
+
+  it('warna teks dan latar kertas tidak berubah: kalimat tetap tinta, penutup tanpa warna latar sendiri', () => {
+    expect(aturan('.kalimat-penutup')).toMatch(/color:\s*var\(--teks\)/)
+    for (const blok of [...gaya.matchAll(/(?:^|\n)\s*\.penutup \{([^}]*)\}/g)].map((m) => m[1])) expect(blok).not.toMatch(/background|color/)
+    // kertas milimeter hanya menambah garis keluarga kertas di atas latar yang sama (tidak ada warna latar padat)
+    expect(aturan('.kertas-milimeter')).not.toMatch(/background-color|var\(--latar|var\(--kartu/)
+    // pasangan kontras kalimat (tinta di atas kertas) tetap diukur pengukur kontras
+    expect(cekKontras).toContain("['teks', 'latar']")
   })
 })
 
@@ -338,8 +493,8 @@ describe('D. kalimat penutup: tepat sekali di setiap halaman, di atas garis kaki
     expect(screen.getAllByTestId('bukan-nasihat')).toHaveLength(1)
     expect(sebelum(screen.getByTestId('bukan-nasihat'), screen.getByTestId('garis-kaki'))).toBe(true)
     expect(screen.queryByTestId('daftar-alamat')).toBeNull()
-    // penutup hanya berisi kalimat itu
-    expect([...screen.getByTestId('penutup').children].map((e) => (e as HTMLElement).dataset.testid)).toEqual(['bukan-nasihat'])
+    // penutup hanya berisi latar kertas milimeter (hiasan) dan kalimat itu
+    expect([...screen.getByTestId('penutup').children].map((e) => (e as HTMLElement).dataset.testid)).toEqual(['kertas-penutup', 'bukan-nasihat'])
     // di bawah garis tetap: tidak berafiliasi, tautan kelemahan dan ringkasan audit, versi kontrak
     const garis = screen.getByTestId('garis-kaki')
     expect(garis.textContent).toMatch(/Not affiliated with/)
@@ -422,7 +577,8 @@ describe('E. garis kaki halaman selebar layar', () => {
     expect(garis.className).toBe('kaki-bawah')
     expect(isi.parentElement).toBe(garis)
     expect(isi.className).toContain('isi-kaki')
-    expect(screen.getByTestId('penutup').className).toContain('isi-kaki')
+    // (sejak sesi poles 5G wadah berlebar isi halaman membungkus penutup, supaya kertas milimeternya sejajar)
+    expect(screen.getByTestId('penutup').parentElement?.className).toContain('isi-kaki')
     // garis ada di elemen luar (tanpa batas lebar dan tanpa tepi samping), tebalnya tetap 2 px
     const luar = aturan('.kaki-bawah')
     expect(luar).toMatch(/border-top:\s*2px solid var\(--teks\)/)

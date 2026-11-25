@@ -68,6 +68,15 @@ describe('visual di fork lokal', { timeout: 300_000 }, () => {
     // tanda simulasi yang selalu terlihat: spanduk ikut menempel bersama kepala halaman (dulu cap di baris menu)
     expect(within(screen.getByTestId('atas-lengket')).getByTestId('spanduk-simulasi').textContent).toMatch(/SIMULATION \/ LOCAL FORK/)
     expect(within(screen.getByTestId('atas-lengket')).getByTestId('navigasi')).toBeTruthy()
+    // kertas milimeter di SELURUH aplikasi: tepat dua (Score history dan penutup); tidak di pembuka, tabel saham,
+    // Your position, atau About
+    await waitFor(() => expect(document.querySelectorAll('.kertas-milimeter')).toHaveLength(2), TUNGGU)
+    expect(screen.getByTestId('kertas-milimeter').closest('#riwayat')).toBeTruthy()
+    expect(screen.getByTestId('kertas-penutup').closest('[data-testid="penutup"]')).toBeTruthy()
+    for (const wadah of ['.pembuka', '#saham', '#posisi', '#tentang']) {
+      expect(document.querySelector(wadah), wadah).toBeTruthy()
+      expect(document.querySelector(wadah)!.querySelector('.kertas-milimeter'), wadah).toBeNull()
+    }
     // garis angin latar hanya ada satu, di halaman pembuka
     expect(screen.getAllByTestId('latar-angin')).toHaveLength(1)
     expect(screen.getByTestId('latar-angin').closest('.pembuka')).toBeTruthy()

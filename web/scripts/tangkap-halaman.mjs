@@ -120,6 +120,13 @@ if (process.argv.includes('--menu-bahasa')) {
 //   (6) tidak ada isi meluber (tidak ada gulir ke samping);
 //   (7) tidak ada latar jingga di bagian About: warna latar yang TERHITUNG dari bagian itu, semua isinya, dan
 //       elemen semu ::before/::after-nya tidak ada yang sama dengan jingga (--aksen), dan token --jingga-* tidak ada.
+//   (8) kertas milimeter di penutup: membentang dari tepi kiri (x ≤ 0) sampai tepi kanan jendela (bagian yang
+//       tampak = 0 sampai lebar jendela); tepi atasnya di atas atau sama dengan tepi atas kalimat; tepi bawahnya =
+//       tepi atas garis kaki (selisih paling banyak 1 px); latar terhitungnya memuat pola garis (background-image
+//       bukan "none"); disembunyikan dari pembaca layar; garis tegasnya (tiap 40 px) jatuh di tepi kiri isi
+//       halaman; dan di halaman utama polanya SAMA dengan kertas milimeter Score history (gambar, ukuran, dan
+//       titik asal mendatar yang sama);
+//   (9) di bawah garis kaki tidak ada kertas milimeter.
 // DILAPORKAN saja (tidak dinilai): jumlah baris kalimat EN dan ID, isi tiap baris, dan celah antarkata per baris.
 const bawah = process.argv.find((a) => a === '--bawah' || a.startsWith('--bawah='))
 if (bawah) {
@@ -142,7 +149,11 @@ if (bawah) {
           const kiriIsi = isi.left + parseFloat(gayaIsi.paddingLeft)
           const kananIsi = isi.right - parseFloat(gayaIsi.paddingRight)
           // elemen di kaki halaman yang melewati tepi kanan jendela (seharusnya tidak ada)
-          const lewat = [...document.querySelectorAll('[data-testid="kaki"] *')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5).length
+          // (elemen hiasan kertas milimeter dikecualikan: ia SENGAJA direntang 3000 px ke kiri dan kanan lalu dipotong
+          //  tepi layar. Meluber sungguhan tetap tertangkap lewat lebarIsi = scrollWidth halaman di bawah.)
+          const lewat = [...document.querySelectorAll('[data-testid="kaki"] *')].filter(
+            (e) => !e.classList.contains('kertas-milimeter') && e.getBoundingClientRect().right > window.innerWidth + 0.5,
+          ).length
           // Ukuran token --ukuran-kelompok dalam px pada lebar layar ini (elemen ukur sementara, lalu dibuang).
           const ukurToken = document.createElement('span')
           ukurToken.style.cssText = 'position:absolute;visibility:hidden;font-size:var(--ukuran-kelompok)'
@@ -241,6 +252,46 @@ if (bawah) {
             latarJinggaDiAbout: latarAbout.filter((w) => w === jingga).length,
             tokenJingga: ['--jingga-merek', '--jingga-teks', '--jingga-garis'].filter((n) => akar.getPropertyValue(n).trim() !== ''),
             sisaBlokJingga: document.querySelectorAll('.pita, .pita-jingga, .kartu-tentang, [data-testid="blok-jingga"]').length,
+            // (8) dan (9) kertas milimeter di penutup
+            kertas: (() => {
+              const semua = [...document.querySelectorAll('.kertas-milimeter')]
+              const kp = el('kertas-penutup')
+              if (!kp) return { ada: false, jumlah: semua.length }
+              const rk = kp.getBoundingClientRect()
+              const gk = getComputedStyle(kp)
+              const kr = el('kertas-milimeter') // milik Score history (hanya ada di halaman utama)
+              const gr = kr ? getComputedStyle(kr) : null
+              const sisa = (n) => ((n % 40) + 40) % 40
+              const bawahGaris = el('garis-kaki')
+              return {
+                ada: true,
+                jumlah: semua.length,
+                tempat: semua.map((e) => (e.closest('#riwayat') ? 'riwayat' : e.closest('[data-testid="penutup"]') ? 'penutup' : 'LAIN')),
+                kiri: bulat(rk.left),
+                kanan: bulat(rk.right),
+                tampakKiri: bulat(Math.max(0, rk.left)),
+                tampakKanan: bulat(Math.min(window.innerWidth, rk.right)),
+                atas: bulat(rk.top),
+                bawah: bulat(rk.bottom),
+                atasKalimat: bulat(kalimat.getBoundingClientRect().top),
+                atasGarisKaki: bulat(garis.top),
+                berpola: gk.backgroundImage !== 'none',
+                ukuranPola: gk.backgroundSize,
+                ariaHidden: kp.getAttribute('aria-hidden'),
+                // jarak dari titik asal pola ke tepi kiri isi halaman, dalam sisa bagi 40 (0 = garis tegas tepat di tepi isi)
+                garisTegasKeTepiIsi: bulat(sisa(kiriIsi - rk.left)),
+                riwayat: kr
+                  ? {
+                      asalMendatarSama: Math.abs(kr.getBoundingClientRect().left - rk.left) < 0.5,
+                      polaSama: gr.backgroundImage === gk.backgroundImage && gr.backgroundSize === gk.backgroundSize && gr.backgroundPosition === gk.backgroundPosition,
+                      garisTegasKeTepiIsi: bulat(sisa(kiriIsi - kr.getBoundingClientRect().left)),
+                    }
+                  : null,
+                // (9) apa pun berpola di dalam bagian bawah garis kaki (elemen itu sendiri dan semua isinya)
+                berpolaDiBawahGaris: [bawahGaris, ...bawahGaris.querySelectorAll('*')].filter((e) => e.classList.contains('kertas-milimeter') || getComputedStyle(e).backgroundImage !== 'none').length,
+                kertasMelewatiGaris: semua.filter((e) => e.closest('[data-testid="kaki"]') && e.getBoundingClientRect().bottom > garis.top + 1).length,
+              }
+            })(),
             garisKiri: bulat(garis.left),
             garisKanan: bulat(garis.right),
             tebalGaris: getComputedStyle(el('garis-kaki')).borderTopWidth,
@@ -277,6 +328,29 @@ if (bawah) {
         if (ukur.latarJinggaDiAbout > 0) salah.push(`ada ${ukur.latarJinggaDiAbout} latar jingga di bagian About`)
         if (ukur.tokenJingga.length) salah.push(`token jingga masih ada: ${ukur.tokenJingga.join(', ')}`)
         if (ukur.sisaBlokJingga > 0) salah.push(`masih ada ${ukur.sisaBlokJingga} elemen blok jingga atau kartu About`)
+        // (8) kertas milimeter di penutup
+        const k = ukur.kertas
+        if (!k.ada) salah.push('kertas milimeter penutup tidak ada')
+        else {
+          if (k.kiri > 0 || k.kanan < ukur.lebarJendela || k.tampakKiri !== 0 || k.tampakKanan !== ukur.lebarJendela)
+            salah.push(`kertas penutup ${k.kiri}..${k.kanan} tidak menutup 0..${ukur.lebarJendela}`)
+          if (k.atas > k.atasKalimat) salah.push(`kertas penutup mulai di bawah tepi atas kalimat (${k.atas} > ${k.atasKalimat})`)
+          if (Math.abs(k.bawah - k.atasGarisKaki) > 1) salah.push(`kertas penutup berakhir di ${k.bawah}, garis kaki di ${k.atasGarisKaki}`)
+          if (!k.berpola) salah.push('kertas penutup tidak berpola (background-image none)')
+          if (k.ariaHidden !== 'true') salah.push('kertas penutup tidak disembunyikan dari pembaca layar')
+          if (Math.min(k.garisTegasKeTepiIsi, 40 - k.garisTegasKeTepiIsi) > 0.5) salah.push(`garis tegas kertas penutup tidak di tepi kiri isi (sisa ${k.garisTegasKeTepiIsi} px)`)
+          if (k.tempat.includes('LAIN')) salah.push('ada kertas milimeter di luar Score history dan penutup')
+          if (k.jumlah !== (dokumen ? 1 : 2)) salah.push(`jumlah kertas milimeter ${k.jumlah} (harus ${dokumen ? 1 : 2})`)
+          if (!dokumen) {
+            if (!k.riwayat) salah.push('kertas milimeter Score history tidak ditemukan')
+            else {
+              if (!k.riwayat.polaSama) salah.push('pola kertas penutup berbeda dari Score history')
+              if (!k.riwayat.asalMendatarSama) salah.push('titik asal mendatar kertas penutup berbeda dari Score history')
+            }
+          }
+          // (9) di bawah garis kaki tidak ada kertas milimeter
+          if (k.berpolaDiBawahGaris > 0 || k.kertasMelewatiGaris > 0) salah.push('ada kertas milimeter di bawah garis kaki')
+        }
         if (!dokumen) {
           // daftar alamat kembali ke dalam About, sebelum kalimat penutup; "(local fork)" sekali di judulnya
           if (!ukur.alamatDiAbout || ukur.alamatDiKaki) salah.push('daftar alamat tidak di dalam bagian About')
@@ -301,7 +375,11 @@ if (bawah) {
         console.log(`   huruf ${ukur.hurufKalimat} (About ${ukur.hurufJudulAbout ?? ukur.hurufTokenAbout}), ${ukur.rataKalimat}, spasi biasa ${ukur.spasiBiasaPx} px, ${ukur.jumlahBaris} baris:`)
         for (const [i, b] of ukur.barisKalimat.entries())
           console.log(`   ${i + 1}. "${b.isi}"  celah terbesar ${b.celahTerbesarPx} px = ${b.kaliSpasiBiasa}× spasi biasa${b.kaliSpasiBiasa > 1.1 ? '  <-- LEBIH DARI 1,1×' : ''}`)
-        console.log(`   latar terhitung di About: ${ukur.latarAbout.length ? ukur.latarAbout.join(' | ') : '(tidak ada; semuanya tembus pandang)'}; jingga = ${ukur.warnaJingga}`)
+        if (ukur.kertas.ada)
+          console.log(
+            `   kertas penutup: x ${ukur.kertas.kiri}..${ukur.kertas.kanan} (tampak ${ukur.kertas.tampakKiri}..${ukur.kertas.tampakKanan}), y ${ukur.kertas.atas}..${ukur.kertas.bawah}; kalimat mulai y ${ukur.kertas.atasKalimat}; garis kaki y ${ukur.kertas.atasGarisKaki}; pola ${ukur.kertas.ukuranPola}; garis tegas ke tepi isi: sisa ${ukur.kertas.garisTegasKeTepiIsi} px; jumlah kertas ${ukur.kertas.jumlah} (${ukur.kertas.tempat.join(', ')})${ukur.kertas.riwayat ? `; sama dengan Score history: pola ${ukur.kertas.riwayat.polaSama}, asal mendatar ${ukur.kertas.riwayat.asalMendatarSama}` : ''}; di bawah garis: ${ukur.kertas.berpolaDiBawahGaris + ukur.kertas.kertasMelewatiGaris}`,
+          )
+        console.log(`   latar terhitung di About:${ukur.latarAbout.length ? ukur.latarAbout.join(' | ') : '(tidak ada; semuanya tembus pandang)'}; jingga = ${ukur.warnaJingga}`)
         await ctx.close()
       }
     }

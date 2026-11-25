@@ -79,8 +79,9 @@ export function Tentang() {
 
 /**
  * PENUTUP + KAKI HALAMAN, di setiap halaman (halaman utama dan halaman dokumen).
- * - PENUTUP (di atas kertas, tepat DI ATAS garis tinta kaki halaman): kalimat "Not financial advice…" sebesar judul
- *   "About", rata kiri. Tidak memuat daftar alamat (daftar itu ada di bagian About).
+ * - PENUTUP (tepat DI ATAS garis tinta kaki halaman): kalimat "Not financial advice…" sebesar judul "About", rata
+ *   kiri, di atas kertas milimeter yang sama dengan Score history (selebar layar, berhenti di garis kaki).
+ *   Tidak memuat daftar alamat (daftar itu ada di bagian About).
  * - DI BAWAH GARIS (garisnya selebar layar penuh): keterangan tidak berafiliasi, tautan kelemahan dan ringkasan
  *   audit, dan versi kontrak.
  * Karena kalimat itu ada di komponen yang dirender di semua halaman, ia muncul TEPAT SEKALI di setiap halaman.
@@ -89,10 +90,16 @@ export function Kaki() {
   const { t } = useBahasa()
   return (
     <footer className="kaki" data-testid="kaki">
-      <div className="isi-kaki penutup" data-testid="penutup">
-        <p className="kalimat-penutup" data-testid="bukan-nasihat">
-          {t.kaki.bukanNasihat}
-        </p>
+      {/* .isi-kaki memberi lebar dan tepi isi halaman; .penutup di dalamnya mulai tepat di tepi kiri isi halaman,
+          sehingga kertas milimeternya sejajar dengan kertas milimeter Score history (lihat gaya.css). */}
+      <div className="isi-kaki">
+        <div className="penutup" data-testid="penutup">
+          {/* Latar kertas milimeter selebar layar, dari tepi atas penutup sampai garis kaki: hiasan saja. */}
+          <div className="kertas-milimeter" aria-hidden="true" data-testid="kertas-penutup" />
+          <p className="kalimat-penutup" data-testid="bukan-nasihat">
+            {t.kaki.bukanNasihat}
+          </p>
+        </div>
       </div>
       {/* Garis tinta kaki halaman SELEBAR LAYAR PENUH (seperti garis di bawah kepala halaman); isi di bawahnya
           tetap rata dengan isi halaman. */}

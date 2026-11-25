@@ -6,10 +6,9 @@
 /* Hallmark · dropped judul-batang · the separate bar section was merged into the stock table; its heading text is kept as the legend's label */
 /* Hallmark · dropped onClick={() => ganti('en')}, onClick={() => ganti('id')} · the two EN/ID keys became the language menu (MenuBahasa.tsx), which lists every complete translation */
 /* Hallmark · dropped nav-simulasi · the owner asked for the stamp in the menu row to go; the ink banner now sticks with the header instead */
-/* Hallmark · dropped cara-kerja, judul-tentang, kelemahan · NOT removed from the page: these ids and the cara-kerja test hook are now passed as props to KartuTentang.tsx, so the static scan cannot see them; test/latar.test.tsx checks that they exist */
-/* Hallmark · dropped pita-belah · the owner asked for the orange block to end below the Full documents card; the address list left its card and now closes the page on paper, above the footer rule */
+/* Hallmark · dropped pita-belah · the split band behind the address card went in session 5B, and the whole orange block went in session 5F; the address list is now a ruled list inside About */
 /* Hallmark · dropped {testid ?? `kartu-tentang-${nama}`} · that test hook lived in KartuTentang.tsx, the About card component, which was deleted with the cards (owner's decision, session 5F) */
-/* Hallmark · dropped blok-jingga, angin-jingga, kartu-tentang-tentang, kartu-tentang-kelemahan, kartu-tentang-dokumen, alamat-kontrak ·the owner asked for the orange block and the About cards to go; About is back on plain paper with plain h3 heads, and the address list is back inside About */
+/* Hallmark · dropped blok-jingga, angin-jingga, kartu-tentang-tentang, kartu-tentang-kelemahan, kartu-tentang-dokumen, alamat-kontrak · the owner asked for the orange block and the About cards to go; About is back on plain paper with plain h3 heads, and the address list is back inside About */
 /* waive 63: the ‹ › keys at the foot of the notebook card were asked for by the owner; each has a full text label for screen readers */
 /* waive 64: axis and scale labels are figures (0, 25, 50, -3%), set in the theme's mono for figures */
 /* =====================================================================================
@@ -1692,11 +1691,19 @@ button[aria-pressed='true'] {
 }
 
 /* ---------- HALAMAN 3: riwayat skor sebagai garis waktu. Kiri = judul dan keterangan; kanan = grafik ---------- */
-/* KERTAS MILIMETER: latar bagian riwayat, selebar layar penuh. Garis halus tiap 8 px, garis lebih tegas tiap
-   5 kotak (40 px), warna keluarga kertas. Samar, dan makin samar di belakang tulisan kolom kiri (topeng). */
+/* KERTAS MILIMETER: SATU aturan bersama untuk polanya, dipakai di dua tempat: latar bagian riwayat (Score history)
+   dan latar penutup (kalimat "Not financial advice…" di kaki halaman). Garis halus tiap 8 px, garis lebih tegas
+   tiap 5 kotak (40 px), warna keluarga kertas. Hanya hiasan (aria-hidden).
+   Cara kerjanya sama di kedua tempat: elemen ini diletakkan di dalam wadah yang tepi kirinya = tepi kiri isi
+   halaman, lalu direntang 3000 px ke kiri dan ke kanan (dipotong tepi layar). Karena 3000 kelipatan 40 dan 8,
+   garis tegas selalu jatuh tepat di tepi kiri isi halaman, sehingga kedua tempat terlihat seperti kertas yang sama. */
+.penutup,
 .lembar.riwayat {
   position: relative;
   isolation: isolate;
+}
+
+.lembar.riwayat {
   border-top: none;
 }
 
@@ -1708,12 +1715,17 @@ button[aria-pressed='true'] {
   right: -3000px;
   z-index: -1;
   border-top: 1px solid var(--garis);
-  border-bottom: 1px solid var(--garis);
   background:
     linear-gradient(var(--garis) 1px, transparent 1px) 0 0 / 40px 40px,
     linear-gradient(90deg, var(--garis) 1px, transparent 1px) 0 0 / 40px 40px,
     linear-gradient(var(--kisi) 1px, transparent 1px) 0 0 / 8px 8px,
     linear-gradient(90deg, var(--kisi) 1px, transparent 1px) 0 0 / 8px 8px;
+}
+
+/* Khusus Score history: garis halus penutup di bawah, dan kisi makin samar di belakang tulisan kolom kiri (topeng).
+   Di penutup tidak ada topeng, dan batas bawahnya adalah garis tinta kaki halaman. */
+.riwayat > .kertas-milimeter {
+  border-bottom: 1px solid var(--garis);
   mask-image: linear-gradient(
     to right,
     var(--topeng-kuat) 0,
