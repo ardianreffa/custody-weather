@@ -47,7 +47,6 @@ const PASANGAN = [
   ['teks', 'siaga-latar'], ['teks-2', 'siaga-latar'], ['siaga', 'siaga-latar'], ['siaga', 'latar'], ['siaga', 'kartu'], ['kartu', 'siaga'], ['kartu', 'cerah'],
   ['teks', 'abu-latar'], ['teks-2', 'abu-latar'],
   ['siaga', 'latar-3'], ['cerah', 'latar-3'], ['abu', 'latar-3'], // tulisan dan bentuk stasiun di atas peta
-  ['jingga-teks', 'jingga-merek'], // judul "About" di atas blok jingga (terakota di mode gelap)
   ['siaga', 'latar'], ['waspada', 'latar'], ['redup', 'latar'], // tulisan grafik riwayat di atas kertas milimeter
 ]
 

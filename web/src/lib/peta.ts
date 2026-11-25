@@ -143,16 +143,6 @@ export function garisLatar(jarak = 30, langkah = 20): [number, number][][] {
   return hasil
 }
 
-/**
- * Garis angin tenang untuk permukaan hiasan lain (blok jingga di About): arus yang sama, TANPA pusaran (fungsi ini
- * juga tidak menerima pusaran), dari tepi kiri ke tepi kanan sebuah bidang lebar × tinggi.
- */
-export function garisTenang(lebar: number, tinggi: number, jarak = 40, langkah = 20): [number, number][][] {
-  const hasil: [number, number][][] = []
-  for (let y0 = -jarak; y0 < tinggi + jarak; y0 += jarak) hasil.push(telusur(y0, 1, lebar, langkah))
-  return hasil
-}
-
-export const jalurTitik =(t: readonly [number, number][]) => 'M' + t.map(([x, y]) => `${x.toFixed(0)} ${y.toFixed(1)}`).join('L')
+export const jalurTitik = (t: readonly [number, number][]) => 'M' + t.map(([x, y]) => `${x.toFixed(0)} ${y.toFixed(1)}`).join('L')
 
 export const jalurGaris = (g: GarisAngin) => 'M' + g.titik.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')

@@ -34,8 +34,8 @@ export function App() {
         <main>{dokumen ? <HalamanDokumen nama={dokumen} /> : <Utama />}</main>
       </div>
       {/* Kaki halaman berada DI LUAR wadah berlebar tetap, supaya garis tintanya membentang selebar layar penuh.
-          Di halaman utama, penutupnya memuat juga daftar alamat kontrak (penutup bagian About). */}
-      <Kaki alamat={!dokumen} />
+          Sama di semua halaman: kalimat penutup, garis, lalu keterangan kecil. */}
+      <Kaki />
     </>
   )
 }

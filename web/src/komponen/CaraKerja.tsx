@@ -1,5 +1,4 @@
 import { useBahasa } from '../lib/bahasa'
-import { KartuTentang } from './KartuTentang'
 
 /**
  * "HOW IT WORKS" dalam 3 langkah bergambar: stasiun cuaca (10 alat ukur) → sirene (4 update berturut-turut) →
@@ -15,7 +14,8 @@ export function CaraKerja() {
     { judul: t.caraKerja.langkah3Judul, teks: t.caraKerja.langkah3Teks, gambar: <GambarPenjaga /> },
   ]
   return (
-    <KartuTentang nama="cara-kerja" judul={t.caraKerja.judul} idJudul="cara-kerja" kelas="cara-kerja" testid="cara-kerja">
+    <div className="cara-kerja" data-testid="cara-kerja">
+      <h3 id="cara-kerja">{t.caraKerja.judul}</h3>
       <ol className="langkah-langkah">
         {langkah.map((l, i) => (
           <li key={i} className="langkah" data-testid={`langkah-${i + 1}`}>
@@ -32,7 +32,7 @@ export function CaraKerja() {
           </li>
         ))}
       </ol>
-    </KartuTentang>
+    </div>
   )
 }
 

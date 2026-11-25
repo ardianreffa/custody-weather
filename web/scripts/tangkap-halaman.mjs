@@ -104,24 +104,23 @@ if (process.argv.includes('--menu-bahasa')) {
   process.exit(0)
 }
 
-// --bawah → tangkapan BAGIAN PALING BAWAH halaman utama (terang dan gelap, desktop dan ponsel): akhir blok jingga,
-// penutup, dan kaki halaman. Sekaligus MENGUKUR susunannya (dalam px layar).
-// --bawah=dokumen → sama, untuk halaman dokumen #/docs/known-weaknesses (terang, desktop dan ponsel).
+// --bawah → tangkapan halaman utama (terang dan gelap, desktop dan ponsel), dua gambar per keadaan:
+//   …-bawah-utama-…png   = satu layar paling bawah (akhir About, kalimat penutup, kaki halaman);
+//   …-tentang-utama-…png = seluruh bagian About sampai kaki halaman (gambar tinggi).
+// Sekaligus MENGUKUR susunannya (dalam px layar).
+// --bawah=dokumen → satu layar paling bawah halaman dokumen #/docs/known-weaknesses (terang, desktop dan ponsel).
 // Bahasa: EN dan ID (pilihan bahasa ditulis ke penyimpanan peramban profil kosong itu sebelum halaman dimuat).
 // Yang DINILAI (kalau salah, skrip berakhir dengan kode 1):
 //   (1) ukuran huruf kalimat penutup = ukuran huruf judul "About" (token --ukuran-kelompok), dalam px;
-//   (2) tepi kiri kalimat, judul alamat, kolom alamat pertama, versi kontrak, dan teks di bawah garis kaki sama
-//       (selisih paling banyak 1 px);
-//   (3) DESKTOP: tepi kanan setiap baris kalimat KECUALI baris terakhir = tepi kanan isi halaman (selisih paling
-//       banyak 1 px), diukur per baris lewat Range.getClientRects (kata demi kata);
-//   (4) DESKTOP: tepi kanan nama dan alamat di kolom alamat kedua = tepi kanan isi halaman (selisih ≤ 1 px);
-//       dua kolom alamat sama lebar;
-//   (5) DESKTOP: baris terakhir kalimat berisi lebih dari satu kata;
-//   (6) garis kaki halaman membentang dari x = 0 sampai lebar jendela;
-//   (7) tidak ada isi meluber (tidak ada gulir ke samping).
-//   PONSEL: kalimat dan alamat semuanya rata kiri, alamat satu kolom, ditambah (6) dan (7).
-// DILAPORKAN saja (tidak dinilai): jumlah baris, isi tiap baris, dan jarak antarkata terbesar per baris
-// (dibandingkan dengan lebar spasi biasa pada huruf yang sama).
+//   (2) tepi kiri kalimat = tepi kiri teks di bawah garis kaki (selisih paling banyak 1 px);
+//   (3) kalimat rata kiri, dan celah antarkata terbesar di tiap baris paling banyak 1,1× spasi biasa
+//       (diukur kata demi kata lewat Range.getClientRects);
+//   (4) baris terakhir kalimat berisi lebih dari satu kata;
+//   (5) garis kaki halaman membentang dari x = 0 sampai lebar jendela;
+//   (6) tidak ada isi meluber (tidak ada gulir ke samping);
+//   (7) tidak ada latar jingga di bagian About: warna latar yang TERHITUNG dari bagian itu, semua isinya, dan
+//       elemen semu ::before/::after-nya tidak ada yang sama dengan jingga (--aksen), dan token --jingga-* tidak ada.
+// DILAPORKAN saja (tidak dinilai): jumlah baris kalimat EN dan ID, isi tiap baris, dan celah antarkata per baris.
 const bawah = process.argv.find((a) => a === '--bawah' || a.startsWith('--bawah='))
 if (bawah) {
   const dokumen = bawah === '--bawah=dokumen'
@@ -142,10 +141,6 @@ if (bawah) {
           const gayaIsi = getComputedStyle(el('penutup'))
           const kiriIsi = isi.left + parseFloat(gayaIsi.paddingLeft)
           const kananIsi = isi.right - parseFloat(gayaIsi.paddingRight)
-          const butir = [...document.querySelectorAll('[data-testid="daftar-alamat"] li')]
-          const kolom = [...new Set(butir.map((li) => Math.round(li.getBoundingClientRect().left)))].sort((a, b) => a - b)
-          const perKolom = kolom.map((x) => butir.filter((li) => Math.round(li.getBoundingClientRect().left) === x).map((li) => li.firstElementChild.textContent))
-          const kartu = [...document.querySelectorAll('[data-testid="blok-jingga"] .kartu-tentang')].pop()
           // elemen di kaki halaman yang melewati tepi kanan jendela (seharusnya tidak ada)
           const lewat = [...document.querySelectorAll('[data-testid="kaki"] *')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5).length
           // Ukuran token --ukuran-kelompok dalam px pada lebar layar ini (elemen ukur sementara, lalu dibuang).
@@ -159,7 +154,6 @@ if (bawah) {
           const gayaAbout = judulAbout ? getComputedStyle(judulAbout) : null
           const kiri = (e) => (e ? bulat(e.getBoundingClientRect().left) : null)
           const teksBawah = el('isi-kaki-bawah').querySelector('p')
-          const lebarKolom = kolom.map((x) => bulat(butir.find((li) => Math.round(li.getBoundingClientRect().left) === x).getBoundingClientRect().width))
 
           // ---- kalimat, BARIS DEMI BARIS: tiap kata diukur dengan Range.getClientRects, lalu dikelompokkan per baris ----
           const simpul = kalimat.firstChild // satu simpul teks
@@ -200,26 +194,27 @@ if (bawah) {
               kaliSpasiBiasa: bulat(terbesar / spasiBiasa),
             }
           })
-          // ---- kolom alamat kedua: tepi kanan TULISAN nama dan alamat (bukan kotaknya) ----
-          const kananTulisan = (e) => {
-            const r = document.createRange()
-            r.selectNodeContents(e)
-            const kotakTeks = [...r.getClientRects()]
-            return Math.max(...kotakTeks.map((k) => k.right))
+          // ---- (7) LATAR bagian About: warna latar yang terhitung, untuk bagian itu, semua isinya, dan ::before/::after ----
+          const ukurWarna = document.createElement('span')
+          ukurWarna.style.cssText = 'position:absolute;visibility:hidden;background-color:var(--aksen)'
+          document.body.appendChild(ukurWarna)
+          const jingga = getComputedStyle(ukurWarna).backgroundColor
+          ukurWarna.remove()
+          const tentang = document.getElementById('tentang')
+          const tembus = (w) => w === 'rgba(0, 0, 0, 0)' || w === 'transparent' || /\/ 0\)$/.test(w)
+          const latarAbout = []
+          if (tentang) {
+            for (const e of [tentang, ...tentang.querySelectorAll('*')]) {
+              for (const semu of [null, '::before', '::after']) {
+                const g = getComputedStyle(e, semu)
+                if (semu && g.content === 'none') continue
+                if (!tembus(g.backgroundColor)) latarAbout.push(g.backgroundColor)
+                if (g.backgroundImage !== 'none') latarAbout.push(`gambar: ${g.backgroundImage.slice(0, 60)}`)
+              }
+            }
           }
-          const kiriTulisan = (e) => {
-            const r = document.createRange()
-            r.selectNodeContents(e)
-            return Math.min(...[...r.getClientRects()].map((k) => k.left))
-          }
-          const tulisanAlamat = butir.map((li) => ({
-            nama: li.firstElementChild.textContent,
-            rata: getComputedStyle(li).textAlign,
-            kiriNama: bulat(kiriTulisan(li.children[0]) - kiriIsi),
-            kiriAlamat: bulat(kiriTulisan(li.children[1]) - kiriIsi),
-            kananNamaKeTepiIsi: bulat(kananIsi - kananTulisan(li.children[0])),
-            kananAlamatKeTepiIsi: bulat(kananIsi - kananTulisan(li.children[1])),
-          }))
+          const akar = getComputedStyle(document.documentElement)
+          const daftarAlamat = el('daftar-alamat')
           return {
             bahasaHalaman: document.documentElement.lang,
             hurufKalimat: gayaKalimat.fontSize,
@@ -232,24 +227,20 @@ if (bawah) {
             jumlahBaris: barisKalimat.length,
             spasiBiasaPx: bulat(spasiBiasa),
             barisKalimat,
-            tulisanAlamat,
             lebarKalimatPersen: Math.round((kalimat.getBoundingClientRect().width / (kananIsi - kiriIsi)) * 100),
-            tepiKiri: {
-              kalimat: kiri(kalimat),
-              judulAlamat: kiri(el('judul-alamat')),
-              kolomAlamatPertama: kiri(butir[0]),
-              versiKontrak: kiri(el('versi-kontrak')),
-              teksDiBawahGaris: kiri(teksBawah),
-            },
-            judulAlamat: el('judul-alamat') ? el('judul-alamat').textContent : null,
-            forkDiBaris: butir.filter((li) => /\(local fork\)|\(fork lokal\)/.test(li.textContent)).length,
-            lebarKolom,
+            tepiKiri: { kalimat: kiri(kalimat), teksDiBawahGaris: kiri(teksBawah) },
             jumlahKalimat: document.querySelectorAll('[data-testid="bukan-nasihat"]').length,
-            kolomAlamat: kolom.length,
-            isiKolom: perKolom,
-            kananAlamatKeTepiIsi: kotak('alamat-kontrak') ? bulat(kananIsi - kotak('alamat-kontrak').right) : null,
-            jarakKalimatKeAlamat: kotak('alamat-kontrak') ? Math.round(kotak('alamat-kontrak').top - kalimat.getBoundingClientRect().bottom) : null,
-            alamatSesudahKalimat: kotak('alamat-kontrak') ? kotak('alamat-kontrak').top >= kalimat.getBoundingClientRect().bottom : null,
+            // daftar alamat: sekarang di dalam bagian About, sebelum kalimat penutup, dan tidak di kaki halaman
+            alamatDiAbout: daftarAlamat ? !!daftarAlamat.closest('#tentang') : null,
+            alamatDiKaki: daftarAlamat ? !!daftarAlamat.closest('[data-testid="kaki"]') : null,
+            alamatSebelumKalimat: daftarAlamat ? daftarAlamat.getBoundingClientRect().bottom <= kalimat.getBoundingClientRect().top : null,
+            judulAlamat: el('judul-alamat') ? el('judul-alamat').textContent : null,
+            // (7) latar About
+            warnaJingga: jingga,
+            latarAbout: [...new Set(latarAbout)],
+            latarJinggaDiAbout: latarAbout.filter((w) => w === jingga).length,
+            tokenJingga: ['--jingga-merek', '--jingga-teks', '--jingga-garis'].filter((n) => akar.getPropertyValue(n).trim() !== ''),
+            sisaBlokJingga: document.querySelectorAll('.pita, .pita-jingga, .kartu-tentang, [data-testid="blok-jingga"]').length,
             garisKiri: bulat(garis.left),
             garisKanan: bulat(garis.right),
             tebalGaris: getComputedStyle(el('garis-kaki')).borderTopWidth,
@@ -257,7 +248,6 @@ if (bawah) {
             lebarJendela: window.innerWidth,
             lebarIsi: document.documentElement.scrollWidth,
             elemenMelewatiTepi: lewat,
-            sisaJinggaDiBawahKartu: kartu ? Math.round(kotak('blok-jingga').bottom - kartu.getBoundingClientRect().bottom) : null,
           }
         })
         const nama = `${keadaan}-${bahasa}-${tema}-bawah-${dokumen ? 'dokumen' : 'utama'}-${layar}`
@@ -268,51 +258,50 @@ if (bawah) {
         if (ukur.hurufKalimat !== ukur.hurufTokenAbout) salah.push(`huruf kalimat ${ukur.hurufKalimat}, token About ${ukur.hurufTokenAbout}`)
         if (ukur.hurufJudulAbout && ukur.hurufKalimat !== ukur.hurufJudulAbout) salah.push(`huruf kalimat ${ukur.hurufKalimat}, judul About ${ukur.hurufJudulAbout}`)
         if (ukur.samaGayaDenganAbout === false) salah.push('jenis huruf, tebal, jarak antarhuruf, atau tinggi baris berbeda dari judul About')
-        // (2) satu tepi kiri (yang tidak ada di halaman ini, misalnya alamat di halaman dokumen, dilewati)
-        const tepi = Object.entries(ukur.tepiKiri).filter(([, v]) => v !== null)
-        const selisihTepi = Math.max(...tepi.map(([, v]) => v)) - Math.min(...tepi.map(([, v]) => v))
+        // (2) tepi kiri kalimat = tepi kiri teks di bawah garis kaki
+        const selisihTepi = Math.abs(ukur.tepiKiri.kalimat - ukur.tepiKiri.teksDiBawahGaris)
         if (selisihTepi > 1) salah.push(`tepi kiri tidak sama (selisih ${selisihTepi} px): ${JSON.stringify(ukur.tepiKiri)}`)
-        // kalimat: setiap baris mulai di tepi kiri isi
-        for (const [i, b] of ukur.barisKalimat.entries()) if (Math.abs(b.kiri) > 1) salah.push(`baris ${i + 1} kalimat tidak mulai di tepi kiri (${b.kiri} px)`)
-        if (layar === 'desktop') {
-          // (3) setiap baris kecuali yang terakhir menyentuh tepi kanan isi halaman
-          if (ukur.rataKalimat !== 'justify') salah.push(`kalimat tidak rata kiri-kanan (${ukur.rataKalimat})`)
-          for (const [i, b] of ukur.barisKalimat.slice(0, -1).entries())
-            if (Math.abs(b.kananKeTepiIsi) > 1) salah.push(`baris ${i + 1} kalimat berhenti ${b.kananKeTepiIsi} px sebelum tepi kanan`)
-          // (5) baris terakhir lebih dari satu kata
-          if (ukur.barisKalimat[ukur.barisKalimat.length - 1].jumlahKata < 2) salah.push('baris terakhir kalimat hanya satu kata')
-        } else if (ukur.rataKalimat === 'justify' || ukur.rataKalimat === 'right') salah.push(`kalimat di ponsel tidak rata kiri (${ukur.rataKalimat})`)
-        // (6) garis kaki selebar jendela, (7) tidak meluber
+        // (3) rata kiri di semua layar: setiap baris mulai di tepi kiri isi, tidak rata kiri-kanan, dan spasinya
+        //     tidak diregangkan (celah antarkata terbesar paling banyak 1,1× spasi biasa)
+        if (!['start', 'left'].includes(ukur.rataKalimat)) salah.push(`kalimat tidak rata kiri (${ukur.rataKalimat})`)
+        for (const [i, b] of ukur.barisKalimat.entries()) {
+          if (Math.abs(b.kiri) > 1) salah.push(`baris ${i + 1} kalimat tidak mulai di tepi kiri (${b.kiri} px)`)
+          if (b.kaliSpasiBiasa > 1.1) salah.push(`baris ${i + 1} kalimat: celah antarkata ${b.celahTerbesarPx} px = ${b.kaliSpasiBiasa}× spasi biasa`)
+        }
+        // (4) baris terakhir lebih dari satu kata
+        if (ukur.barisKalimat[ukur.barisKalimat.length - 1].jumlahKata < 2) salah.push('baris terakhir kalimat hanya satu kata')
+        // (5) garis kaki selebar jendela, (6) tidak meluber
         if (ukur.garisKiri !== 0 || ukur.garisKanan !== ukur.lebarJendela) salah.push(`garis kaki ${ukur.garisKiri}..${ukur.garisKanan} (harus 0..${ukur.lebarJendela})`)
         if (ukur.lebarIsi > ukur.lebarJendela || ukur.elemenMelewatiTepi > 0) salah.push('isi MELUBER')
+        // (7) tidak ada latar jingga (di halaman dokumen tidak ada bagian About; token dan sisa blok tetap diperiksa)
+        if (ukur.latarJinggaDiAbout > 0) salah.push(`ada ${ukur.latarJinggaDiAbout} latar jingga di bagian About`)
+        if (ukur.tokenJingga.length) salah.push(`token jingga masih ada: ${ukur.tokenJingga.join(', ')}`)
+        if (ukur.sisaBlokJingga > 0) salah.push(`masih ada ${ukur.sisaBlokJingga} elemen blok jingga atau kartu About`)
         if (!dokumen) {
-          // (4) dua kolom sama lebar di desktop, satu kolom di ponsel
-          if (ukur.kolomAlamat !== (layar === 'desktop' ? 2 : 1)) salah.push(`alamat ${ukur.kolomAlamat} kolom`)
-          if (layar === 'desktop' && Math.abs(ukur.lebarKolom[0] - ukur.lebarKolom[1]) > 1) salah.push(`kolom alamat tidak sama lebar: ${ukur.lebarKolom}`)
-          for (const [i, a] of ukur.tulisanAlamat.entries()) {
-            const kolomKedua = layar === 'desktop' && i >= 2
-            if (kolomKedua) {
-              // (4) kolom kedua rata kanan: nama dan alamat berakhir tepat di tepi kanan isi halaman
-              if (Math.abs(a.kananNamaKeTepiIsi) > 1) salah.push(`nama ${a.nama} berhenti ${a.kananNamaKeTepiIsi} px sebelum tepi kanan`)
-              if (Math.abs(a.kananAlamatKeTepiIsi) > 1) salah.push(`alamat ${a.nama} berhenti ${a.kananAlamatKeTepiIsi} px sebelum tepi kanan`)
-            } else {
-              // kolom pertama (dan semua butir di ponsel) rata kiri, di tepi kiri isi halaman
-              if (Math.abs(a.kiriNama) > 1 || Math.abs(a.kiriAlamat) > 1) salah.push(`${a.nama} tidak mulai di tepi kiri (${a.kiriNama}, ${a.kiriAlamat} px)`)
-              if (a.rata === 'right' || a.rata === 'end') salah.push(`${a.nama} rata kanan, seharusnya rata kiri`)
-            }
-          }
-          if (!ukur.alamatSesudahKalimat) salah.push('alamat tidak di bawah kalimat')
-          // "(local fork)" sekali di judul (halaman ini fork lokal), tidak diulang di baris
-          if (ukur.forkDiBaris !== 0) salah.push(`"(local fork)" masih diulang di ${ukur.forkDiBaris} baris`)
+          // daftar alamat kembali ke dalam About, sebelum kalimat penutup; "(local fork)" sekali di judulnya
+          if (!ukur.alamatDiAbout || ukur.alamatDiKaki) salah.push('daftar alamat tidak di dalam bagian About')
+          if (!ukur.alamatSebelumKalimat) salah.push('daftar alamat tidak sebelum kalimat penutup')
           if (!/\((local fork|fork lokal)\)$/.test(ukur.judulAlamat)) salah.push(`judul alamat tanpa tanda fork: ${ukur.judulAlamat}`)
-        } else if (ukur.kolomAlamat !== 0) salah.push('halaman dokumen memuat daftar alamat')
+        } else if (ukur.alamatDiAbout !== null) salah.push('halaman dokumen memuat daftar alamat')
         if (salah.length) gagal.push(`${nama}: ${salah.join('; ')}`)
         await page.screenshot({ path: join(folder, `${nama}.png`) })
+        if (!dokumen) {
+          // seluruh bagian About sampai kaki halaman, sebagai satu gambar tinggi
+          const atas = await page.evaluate(() => Math.floor(document.getElementById('tentang').getBoundingClientRect().top + window.scrollY))
+          const tinggi = await page.evaluate(() => document.documentElement.scrollHeight)
+          const lebar = LAYAR[layar].viewport.width
+          // Gulir ke sedikit di atas About, supaya kepala halaman yang menempel berada di luar potongan gambar
+          // (kalau tidak, ia tercetak di tengah gambar tinggi ini).
+          await page.evaluate((y) => window.scrollTo(0, Math.max(0, y - 200)), atas)
+          await page.waitForTimeout(300)
+          await page.screenshot({ path: join(folder, `${nama.replace('-bawah-', '-tentang-')}.png`), fullPage: true, clip: { x: 0, y: atas, width: lebar, height: tinggi - atas } })
+        }
         console.log(`${nama}.png ${salah.length ? 'GAGAL' : 'LULUS'} ${JSON.stringify(ukur)}`)
         // ringkasan yang mudah dibaca: tiap baris kalimat dengan celah antarkata terbesarnya
         console.log(`   huruf ${ukur.hurufKalimat} (About ${ukur.hurufJudulAbout ?? ukur.hurufTokenAbout}), ${ukur.rataKalimat}, spasi biasa ${ukur.spasiBiasaPx} px, ${ukur.jumlahBaris} baris:`)
         for (const [i, b] of ukur.barisKalimat.entries())
-          console.log(`   ${i + 1}. "${b.isi}"  kanan-ke-tepi ${b.kananKeTepiIsi} px, celah terbesar ${b.celahTerbesarPx} px = ${b.kaliSpasiBiasa}× spasi biasa${b.kaliSpasiBiasa > 2 ? '  <-- LEBIH DARI 2×' : ''}`)
+          console.log(`   ${i + 1}. "${b.isi}"  celah terbesar ${b.celahTerbesarPx} px = ${b.kaliSpasiBiasa}× spasi biasa${b.kaliSpasiBiasa > 1.1 ? '  <-- LEBIH DARI 1,1×' : ''}`)
+        console.log(`   latar terhitung di About: ${ukur.latarAbout.length ? ukur.latarAbout.join(' | ') : '(tidak ada; semuanya tembus pandang)'}; jingga = ${ukur.warnaJingga}`)
         await ctx.close()
       }
     }
