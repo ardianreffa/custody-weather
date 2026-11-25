@@ -1,0 +1,381 @@
+[
+  {
+    "nama": "menu-aktif-1440",
+    "percobaan": [
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca"
+    ],
+    "salah": 0
+  },
+  {
+    "nama": "menu-aktif-1920",
+    "percobaan": [
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca",
+      "#cuaca"
+    ],
+    "salah": 0
+  },
+  {
+    "nama": "menu-gulir-1440",
+    "langkah": [
+      "baru dibuka: #cuaca",
+      "gulir ke #saham: #cuaca",
+      "gulir ke #riwayat: #cuaca",
+      "gulir ke #posisi: #posisi",
+      "gulir ke #tarik: #posisi",
+      "gulir ke #tentang: #tentang",
+      "gulir ke #kelemahan: #tentang",
+      "gulir ke paling bawah: #tentang",
+      "kembali ke paling atas: #cuaca",
+      "klik nav-posisi: #posisi",
+      "klik nav-tentang: #tentang",
+      "klik nav-cuaca: #cuaca"
+    ]
+  },
+  {
+    "nama": "menu-gulir-390",
+    "langkah": [
+      "baru dibuka: #cuaca",
+      "gulir ke #saham: #cuaca",
+      "gulir ke #riwayat: #cuaca",
+      "gulir ke #posisi: #posisi",
+      "gulir ke #tarik: #posisi",
+      "gulir ke #tentang: #tentang",
+      "gulir ke #kelemahan: #tentang",
+      "gulir ke paling bawah: #tentang",
+      "kembali ke paling atas: #cuaca",
+      "klik nav-posisi: #posisi",
+      "klik nav-tentang: #tentang",
+      "klik nav-cuaca: #cuaca"
+    ]
+  },
+  {
+    "nama": "posisi-belum-en-390.png",
+    "urutan": {
+      "bagian": {
+        "atas": 3811.4,
+        "bawah": 5052.2,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "judul": {
+        "atas": 3868.4,
+        "bawah": 3907.6,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "kartu": {
+        "atas": 3931.6,
+        "bawah": 4217.7,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "wallet": null,
+      "dompet": {
+        "atas": 4249.7,
+        "bawah": 4333.7,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "setor": {
+        "atas": 4333.7,
+        "bawah": 4708,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "tarik": {
+        "atas": 4708,
+        "bawah": 4996.2,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "posisiWallet": null
+    },
+    "salah": [],
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "posisi-tersambung-id-390.png",
+    "urutan": {
+      "bagian": {
+        "atas": 3786.2,
+        "bawah": 6257,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "judul": {
+        "atas": 3843.2,
+        "bawah": 3882.4,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "kartu": {
+        "atas": 3906.4,
+        "bawah": 4213.6,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "wallet": {
+        "atas": 4245.6,
+        "bawah": 4370.3,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "dompet": {
+        "atas": 4394.3,
+        "bawah": 4866.3,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "setor": {
+        "atas": 4866.3,
+        "bawah": 5501.2,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "tarik": {
+        "atas": 5501.2,
+        "bawah": 6201,
+        "kiri": 16,
+        "kanan": 374
+      },
+      "posisiWallet": "static"
+    },
+    "salah": [],
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "tautan-dan-putuskan-id-390",
+    "diDokumen": {
+      "tautan": "#posisi",
+      "blok": false
+    },
+    "sesudahKlik": {
+      "hash": "#posisi",
+      "atasBagian": 110,
+      "bawahMenempel": 110,
+      "blok": true,
+      "menu": "#posisi"
+    },
+    "sesudahPutus": {
+      "tombol": "Sambungkan",
+      "blok": false,
+      "tautan": false,
+      "status": false
+    },
+    "salah": []
+  },
+  {
+    "nama": "posisi-belum-en-960.png",
+    "urutan": {
+      "bagian": {
+        "atas": 3745.5,
+        "bawah": 4807.9,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "judul": {
+        "atas": 3802.5,
+        "bawah": 3855.8,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "kartu": {
+        "atas": 3879.8,
+        "bawah": 4165.9,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "wallet": null,
+      "dompet": {
+        "atas": 4197.9,
+        "bawah": 4253.9,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "setor": {
+        "atas": 4253.9,
+        "bawah": 4533.7,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "tarik": {
+        "atas": 4533.7,
+        "bawah": 4751.9,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "posisiWallet": null
+    },
+    "salah": [],
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "posisi-tersambung-en-960.png",
+    "urutan": {
+      "bagian": {
+        "atas": 3764.2,
+        "bawah": 5556.3,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "judul": {
+        "atas": 3821.2,
+        "bawah": 3874.5,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "kartu": {
+        "atas": 3898.5,
+        "bawah": 4184.6,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "wallet": null,
+      "dompet": {
+        "atas": 4216.6,
+        "bawah": 4536.6,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "setor": {
+        "atas": 4536.6,
+        "bawah": 4968.5,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "tarik": {
+        "atas": 4968.5,
+        "bawah": 5500.3,
+        "kiri": 20,
+        "kanan": 940
+      },
+      "posisiWallet": null
+    },
+    "salah": [],
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "posisi-tersambung-en-920.png",
+    "urutan": {
+      "bagian": {
+        "atas": 3718.9,
+        "bawah": 5636.1,
+        "kiri": 20,
+        "kanan": 900
+      },
+      "judul": {
+        "atas": 3775.9,
+        "bawah": 3828,
+        "kiri": 20,
+        "kanan": 900
+      },
+      "kartu": {
+        "atas": 3852,
+        "bawah": 4138.1,
+        "kiri": 20,
+        "kanan": 900
+      },
+      "wallet": {
+        "atas": 4170.1,
+        "bawah": 4273.2,
+        "kiri": 20,
+        "kanan": 900
+      },
+      "dompet": {
+        "atas": 4297.2,
+        "bawah": 4617.1,
+        "kiri": 20,
+        "kanan": 900
+      },
+      "setor": {
+        "atas": 4617.1,
+        "bawah": 5048.7,
+        "kiri": 20,
+        "kanan": 900
+      },
+      "tarik": {
+        "atas": 5048.7,
+        "bawah": 5580.1,
+        "kiri": 20,
+        "kanan": 900
+      },
+      "posisiWallet": "static"
+    },
+    "salah": [],
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "posisi-tersambung-en-1440.png",
+    "urutan": {
+      "bagian": {
+        "atas": 2745.1,
+        "bawah": 4299,
+        "kiri": 120,
+        "kanan": 1320
+      },
+      "judul": {
+        "atas": 2826.1,
+        "bawah": 2888.8,
+        "kiri": 120,
+        "kanan": 832.7
+      },
+      "kartu": {
+        "atas": 2826.1,
+        "bawah": 3112.2,
+        "kiri": 912.7,
+        "kanan": 1320
+      },
+      "wallet": null,
+      "dompet": {
+        "atas": 2912.8,
+        "bawah": 3220.8,
+        "kiri": 120,
+        "kanan": 832.7
+      },
+      "setor": {
+        "atas": 3284.8,
+        "bawah": 3685.7,
+        "kiri": 120,
+        "kanan": 832.7
+      },
+      "tarik": {
+        "atas": 3749.7,
+        "bawah": 4211,
+        "kiri": 120,
+        "kanan": 832.7
+      },
+      "posisiWallet": null
+    },
+    "salah": [],
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  }
+]

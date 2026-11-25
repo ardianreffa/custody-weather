@@ -1,0 +1,5707 @@
+[
+  {
+    "nama": "1-utama-en-terang-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→374",
+      "div.gulir-tabel 358→998",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 8686,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-en-terang-768.png",
+    "lebarJendela": 768,
+    "lebarIsi": 768,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div.gulir-tabel 728→998"
+    ],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "48.64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 1024,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 7112,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-en-terang-960.png",
+    "lebarJendela": 960,
+    "lebarIsi": 960,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div.gulir-tabel 920→998"
+    ],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "54.4px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 7151,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-en-terang-1280.png",
+    "lebarJendela": 1280,
+    "lebarIsi": 1280,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 6026,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-en-terang-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 6026,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-en-terang-1920.png",
+    "lebarJendela": 1920,
+    "lebarIsi": 1920,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 1080,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 6470,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-id-terang-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→425",
+      "div.gulir-tabel 358→1004",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 5,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 8717,
+    "status": "Cerah",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-id-terang-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 2,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 5988,
+    "status": "Cerah",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-en-gelap-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→374",
+      "div.gulir-tabel 358→998",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 8686,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "1-utama-en-gelap-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 6026,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-360.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 360,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 360,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 360,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 176.7,
+        "kanan": 220.7,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 220.7,
+        "kanan": 264.7,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 268.7,
+        "kanan": 348,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 79.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 348,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 336,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 54.4,
+        "kanan": 305.6,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 251.3,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Connect wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect",
+      "celahLogoKeBahasa": 34.9,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 360,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 360,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 360,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 360,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 139.2,
+        "kanan": 183.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 183.2,
+        "kanan": 227.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 231.2,
+        "kanan": 348,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 16,
+        "kanan": 344,
+        "atas": 4392.5,
+        "bawah": 4414.2,
+        "lebar": 328,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 348,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 336,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 54.4,
+        "kanan": 305.6,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 251.3,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [
+        "logo × bola dunia (2.6 px)"
+      ],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet connected: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Go to Your position.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": -2.6,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 360,
+      "masalah": [
+        "bertumpang: logo × bola dunia (2.6 px)",
+        "celah logo ke ikon -2.6 px (< 8)"
+      ]
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-360.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 360,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 360,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 360,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 147.8,
+        "kanan": 191.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 191.8,
+        "kanan": 235.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 239.8,
+        "kanan": 348,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 108.2,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 348,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 336,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 61.2,
+        "kanan": 298.8,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 237.6,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Sambungkan wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan",
+      "celahLogoKeBahasa": 6,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 360,
+      "masalah": [
+        "celah logo ke ikon 6 px (< 8)"
+      ]
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 360,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 360,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 360,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 360,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 139.2,
+        "kanan": 183.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 183.2,
+        "kanan": 227.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 231.2,
+        "kanan": 348,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 16,
+        "kanan": 344,
+        "atas": 4440.6,
+        "bawah": 4462.3,
+        "lebar": 328,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 348,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 336,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 61.2,
+        "kanan": 298.8,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 237.6,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [
+        "logo × bola dunia (2.6 px)"
+      ],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet tersambung: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Ke bagian Posisi Anda.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": -2.6,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 360,
+      "masalah": [
+        "bertumpang: logo × bola dunia (2.6 px)",
+        "celah logo ke ikon -2.6 px (< 8)"
+      ]
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-390.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 206.7,
+        "kanan": 250.7,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 250.7,
+        "kanan": 294.7,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 298.7,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 79.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 69.4,
+        "kanan": 320.6,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 251.3,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Connect wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect",
+      "celahLogoKeBahasa": 64.9,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 169.2,
+        "kanan": 213.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 213.2,
+        "kanan": 257.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 261.2,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 16,
+        "kanan": 374,
+        "atas": 4339.8,
+        "bawah": 4361.5,
+        "lebar": 358,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 69.4,
+        "kanan": 320.6,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 251.3,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet connected: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Go to Your position.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": 27.4,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-390.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 177.8,
+        "kanan": 221.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 221.8,
+        "kanan": 265.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 269.8,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 108.2,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 76.2,
+        "kanan": 313.8,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 237.6,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Sambungkan wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan",
+      "celahLogoKeBahasa": 36,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 169.2,
+        "kanan": 213.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 213.2,
+        "kanan": 257.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 261.2,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 16,
+        "kanan": 374,
+        "atas": 4335.6,
+        "bawah": 4357.3,
+        "lebar": 358,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 76.2,
+        "kanan": 313.8,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 237.6,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet tersambung: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Ke bagian Posisi Anda.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": 27.4,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-640.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 640,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 640,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 640,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 456.7,
+        "kanan": 500.7,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 500.7,
+        "kanan": 544.7,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 548.7,
+        "kanan": 628,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 79.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 628,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 616,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 194.4,
+        "kanan": 445.6,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 251.3,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Connect wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect",
+      "celahLogoKeBahasa": 314.9,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 640,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 640,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 640,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 640,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 419.2,
+        "kanan": 463.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 463.2,
+        "kanan": 507.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 511.2,
+        "kanan": 628,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 16,
+        "kanan": 624,
+        "atas": 4225.1,
+        "bawah": 4246.8,
+        "lebar": 608,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 628,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 616,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 194.4,
+        "kanan": 445.6,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 251.3,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet connected: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Go to Your position.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": 277.4,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 640,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-640.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 640,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 640,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 640,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 427.8,
+        "kanan": 471.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 471.8,
+        "kanan": 515.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 519.8,
+        "kanan": 628,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 108.2,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 628,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 616,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 201.2,
+        "kanan": 438.8,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 237.6,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Sambungkan wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan",
+      "celahLogoKeBahasa": 286,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 640,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 640,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 640,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 640,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 640,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 419.2,
+        "kanan": 463.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 463.2,
+        "kanan": 507.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 511.2,
+        "kanan": 628,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 16,
+        "kanan": 624,
+        "atas": 4225.1,
+        "bawah": 4246.8,
+        "lebar": 608,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 628,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 616,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 201.2,
+        "kanan": 438.8,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 237.6,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet tersambung: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Ke bagian Posisi Anda.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": 277.4,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 640,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-768.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 0,
+        "bawah": 103,
+        "lebar": 768,
+        "tinggi": 103,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 0,
+        "bawah": 46,
+        "lebar": 768,
+        "tinggi": 46,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 768,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 568.7,
+        "kanan": 612.7,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 616.7,
+        "kanan": 660.7,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 668.7,
+        "kanan": 748,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 79.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 258.4,
+        "kanan": 509.6,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 251.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 258.4,
+        "kanan": 509.6,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 251.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Connect wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect",
+      "celahLogoKeBahasa": 390,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 8,
+      "sisaKananWallet": 20,
+      "lebarJendela": 768,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 0,
+        "bawah": 103,
+        "lebar": 768,
+        "tinggi": 103,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 0,
+        "bawah": 46,
+        "lebar": 768,
+        "tinggi": 46,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 768,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 531.2,
+        "kanan": 575.2,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 579.2,
+        "kanan": 623.2,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 631.2,
+        "kanan": 748,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 748,
+        "atas": 4192.9,
+        "bawah": 4214.6,
+        "lebar": 728,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 258.4,
+        "kanan": 509.6,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 251.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 258.4,
+        "kanan": 509.6,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 251.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet connected: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Go to Your position.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": 352.5,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 8,
+      "sisaKananWallet": 20,
+      "lebarJendela": 768,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-768.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 0,
+        "bawah": 103,
+        "lebar": 768,
+        "tinggi": 103,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 0,
+        "bawah": 46,
+        "lebar": 768,
+        "tinggi": 46,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 768,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 539.8,
+        "kanan": 583.8,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 587.8,
+        "kanan": 631.8,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 639.8,
+        "kanan": 748,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 108.2,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 265.2,
+        "kanan": 502.8,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 237.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 265.2,
+        "kanan": 502.8,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 237.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Sambungkan wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan",
+      "celahLogoKeBahasa": 361.1,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 8,
+      "sisaKananWallet": 20,
+      "lebarJendela": 768,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 0,
+        "bawah": 103,
+        "lebar": 768,
+        "tinggi": 103,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 0,
+        "bawah": 46,
+        "lebar": 768,
+        "tinggi": 46,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 768,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 768,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 531.2,
+        "kanan": 575.2,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 579.2,
+        "kanan": 623.2,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 631.2,
+        "kanan": 748,
+        "atas": 52,
+        "bawah": 96,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 748,
+        "atas": 4192.9,
+        "bawah": 4214.6,
+        "lebar": 728,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 265.2,
+        "kanan": 502.8,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 237.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 265.2,
+        "kanan": 502.8,
+        "atas": 46,
+        "bawah": 102,
+        "lebar": 237.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet tersambung: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Ke bagian Posisi Anda.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": 352.5,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 8,
+      "sisaKananWallet": 20,
+      "lebarJendela": 768,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-960.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 960,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 960,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 960,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 692.7,
+        "kanan": 736.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 740.7,
+        "kanan": 784.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 796.7,
+        "kanan": 940,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 143.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 346.4,
+        "kanan": 613.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 346.4,
+        "kanan": 613.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 514,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 960,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 0,
+        "bawah": 103.5,
+        "lebar": 960,
+        "tinggi": 103.5,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 960,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 27.8,
+        "bawah": 102.5,
+        "lebar": 960,
+        "tinggi": 74.7,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 29.1,
+        "bawah": 73.1,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 637.6,
+        "kanan": 681.6,
+        "atas": 29.1,
+        "bawah": 73.1,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 685.6,
+        "kanan": 725.4,
+        "atas": 29.1,
+        "bawah": 73.1,
+        "lebar": 39.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 737.4,
+        "kanan": 940,
+        "atas": 27.8,
+        "bawah": 74.4,
+        "lebar": 202.6,
+        "tinggi": 46.6,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 940,
+        "atas": 74.4,
+        "bawah": 96.1,
+        "lebar": 920,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 346.4,
+        "kanan": 613.6,
+        "atas": 27.8,
+        "bawah": 74.4,
+        "lebar": 267.3,
+        "tinggi": 46.6,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 346.4,
+        "kanan": 613.6,
+        "atas": 27.8,
+        "bawah": 74.4,
+        "lebar": 267.3,
+        "tinggi": 46.6,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": 458.9,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 960,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-960.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 960,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 960,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 960,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 659.7,
+        "kanan": 703.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 707.7,
+        "kanan": 751.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 763.7,
+        "kanan": 940,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 176.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 353.2,
+        "kanan": 606.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 353.2,
+        "kanan": 606.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": 481,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 960,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 0,
+        "bawah": 103.5,
+        "lebar": 960,
+        "tinggi": 103.5,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 960,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 960,
+        "atas": 27.8,
+        "bawah": 102.5,
+        "lebar": 960,
+        "tinggi": 74.7,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 29.1,
+        "bawah": 73.1,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 630.8,
+        "kanan": 674.8,
+        "atas": 29.1,
+        "bawah": 73.1,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 678.8,
+        "kanan": 722,
+        "atas": 29.1,
+        "bawah": 73.1,
+        "lebar": 43.2,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 734,
+        "kanan": 940,
+        "atas": 27.8,
+        "bawah": 74.4,
+        "lebar": 206,
+        "tinggi": 46.6,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 940,
+        "atas": 74.4,
+        "bawah": 96.1,
+        "lebar": 920,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 353.2,
+        "kanan": 606.8,
+        "atas": 27.8,
+        "bawah": 74.4,
+        "lebar": 253.6,
+        "tinggi": 46.6,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 353.2,
+        "kanan": 606.8,
+        "atas": 27.8,
+        "bawah": 74.4,
+        "lebar": 253.6,
+        "tinggi": 46.6,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": 452.1,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 960,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-1024.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1024,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1024,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1024,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 756.7,
+        "kanan": 800.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 804.7,
+        "kanan": 848.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 860.7,
+        "kanan": 1004,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 143.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 378.4,
+        "kanan": 645.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 378.4,
+        "kanan": 645.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 578,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1024,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1024,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1024,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1024,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 676.1,
+        "kanan": 720.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 724.1,
+        "kanan": 768.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 780.1,
+        "kanan": 1004,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 223.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 1004,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 984,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 378.4,
+        "kanan": 645.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 378.4,
+        "kanan": 645.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": 497.4,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1024,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-1024.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1024,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1024,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1024,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 723.7,
+        "kanan": 767.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 771.7,
+        "kanan": 815.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 827.7,
+        "kanan": 1004,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 176.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 385.2,
+        "kanan": 638.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 385.2,
+        "kanan": 638.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": 545,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1024,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1024,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1024,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1024,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1024,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 690.4,
+        "kanan": 734.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 738.4,
+        "kanan": 782.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 794.4,
+        "kanan": 1004,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 209.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 1004,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 984,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 385.2,
+        "kanan": 638.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 385.2,
+        "kanan": 638.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": 511.7,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1024,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-1100.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1100,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1100,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1100,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 832.7,
+        "kanan": 876.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 880.7,
+        "kanan": 924.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 936.7,
+        "kanan": 1080,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 143.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 416.4,
+        "kanan": 683.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 416.4,
+        "kanan": 683.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 654,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1100,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1100,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1100,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1100,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 752.1,
+        "kanan": 796.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 800.1,
+        "kanan": 844.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 856.1,
+        "kanan": 1080,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 223.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 1080,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1060,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 416.4,
+        "kanan": 683.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 416.4,
+        "kanan": 683.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": 573.4,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1100,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-1100.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1100,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1100,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1100,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 799.7,
+        "kanan": 843.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 847.7,
+        "kanan": 891.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 903.7,
+        "kanan": 1080,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 176.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 423.2,
+        "kanan": 676.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 423.2,
+        "kanan": 676.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": 621,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1100,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1100,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1100,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1100,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1100,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 766.4,
+        "kanan": 810.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 814.4,
+        "kanan": 858.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 870.4,
+        "kanan": 1080,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 209.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 1080,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1060,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 423.2,
+        "kanan": 676.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 423.2,
+        "kanan": 676.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": 587.7,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1100,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-1200.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1200,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1200,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1200,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 932.7,
+        "kanan": 976.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 980.7,
+        "kanan": 1024.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1036.7,
+        "kanan": 1180,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 143.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 466.4,
+        "kanan": 733.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 466.4,
+        "kanan": 733.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 754,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1200,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1200,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1200,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1200,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 852.1,
+        "kanan": 896.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 900.1,
+        "kanan": 944.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 956.1,
+        "kanan": 1180,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 223.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 1180,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1160,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 466.4,
+        "kanan": 733.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 466.4,
+        "kanan": 733.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": 673.4,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1200,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-1200.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1200,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1200,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1200,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 899.7,
+        "kanan": 943.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 947.7,
+        "kanan": 991.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1003.7,
+        "kanan": 1180,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 176.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 473.2,
+        "kanan": 726.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 473.2,
+        "kanan": 726.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": 721,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1200,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1200,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1200,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 1200,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1200,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 20,
+        "kanan": 178.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 866.4,
+        "kanan": 910.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 914.4,
+        "kanan": 958.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 970.4,
+        "kanan": 1180,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 209.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 20,
+        "kanan": 1180,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1160,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 473.2,
+        "kanan": 726.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 473.2,
+        "kanan": 726.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": 687.7,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 20,
+      "lebarJendela": 1200,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-1280.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1280,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1280,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1280,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1280,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 20,
+        "kanan": 1260,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1240,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 40,
+        "kanan": 198.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 992.7,
+        "kanan": 1036.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1040.7,
+        "kanan": 1084.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1096.7,
+        "kanan": 1240,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 143.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 506.4,
+        "kanan": 773.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 506.4,
+        "kanan": 773.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 794,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 40,
+      "lebarJendela": 1280,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1280,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1280,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1280,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1280,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 20,
+        "kanan": 1260,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1240,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 40,
+        "kanan": 198.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 912.1,
+        "kanan": 956.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 960.1,
+        "kanan": 1004.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1016.1,
+        "kanan": 1240,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 223.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 40,
+        "kanan": 1240,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1200,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 506.4,
+        "kanan": 773.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 506.4,
+        "kanan": 773.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": 713.4,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 40,
+      "lebarJendela": 1280,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-1280.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1280,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1280,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1280,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1280,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 20,
+        "kanan": 1260,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1240,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 40,
+        "kanan": 198.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 959.7,
+        "kanan": 1003.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1007.7,
+        "kanan": 1051.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1063.7,
+        "kanan": 1240,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 176.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 513.2,
+        "kanan": 766.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 513.2,
+        "kanan": 766.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": 761,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 40,
+      "lebarJendela": 1280,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1280,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1280,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1280,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1280,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 20,
+        "kanan": 1260,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1240,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 40,
+        "kanan": 198.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 926.4,
+        "kanan": 970.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 974.4,
+        "kanan": 1018.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1030.4,
+        "kanan": 1240,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 209.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 40,
+        "kanan": 1240,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1200,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 513.2,
+        "kanan": 766.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 513.2,
+        "kanan": 766.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": 727.7,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 40,
+      "lebarJendela": 1280,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-en-1440.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1440,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1240,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1072.7,
+        "kanan": 1116.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1120.7,
+        "kanan": 1164.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1176.7,
+        "kanan": 1320,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 143.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 794,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1440,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1240,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 992.1,
+        "kanan": 1036.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1040.1,
+        "kanan": 1084.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1096.1,
+        "kanan": 1320,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 223.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 120,
+        "kanan": 1320,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1200,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": 713.4,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "kepala-tersambung-id-1440.png",
+    "belum": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1440,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1240,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1039.7,
+        "kanan": 1083.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1087.7,
+        "kanan": 1131.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1143.7,
+        "kanan": 1320,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 176.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": 761,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440,
+      "masalah": []
+    },
+    "sudah": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1440,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1240,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1006.4,
+        "kanan": 1050.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1054.4,
+        "kanan": 1098.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1110.4,
+        "kanan": 1320,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 209.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 120,
+        "kanan": 1320,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1200,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": 727.7,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440,
+      "masalah": []
+    },
+    "meluber": false,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "2-dokumen-kelemahan-en-terang-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": null,
+    "gulirY": 0,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 8615,
+    "status": null,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "2-dokumen-kelemahan-en-gelap-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": null,
+    "gulirY": 0,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 8615,
+    "status": null,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "2-dokumen-kelemahan-en-terang-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": null,
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 5543,
+    "status": null,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "2-dokumen-kelemahan-en-gelap-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": null,
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 5543,
+    "status": null,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "2-dokumen-audit-en-terang-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "table 358→390",
+      "table 358→450",
+      "table 358→463"
+    ],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": null,
+    "gulirY": 0,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 19711,
+    "status": null,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "2-dokumen-audit-en-gelap-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "table 358→390",
+      "table 358→450",
+      "table 358→463"
+    ],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": null,
+    "gulirY": 0,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 19711,
+    "status": null,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "2-dokumen-audit-en-terang-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": null,
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 10021,
+    "status": null,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "2-dokumen-audit-en-gelap-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": null,
+    "gulirY": 0,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 10021,
+    "status": null,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "5-about-menempel-1440-tengah.png",
+    "diSeperempat": {
+      "gulirY": 4050,
+      "atasJudul": 117,
+      "bawahJudul": 179.7,
+      "atasIsiKelemahan": 429.4,
+      "bawahBagianMenempel": 84.8,
+      "posisiJudul": "sticky",
+      "judulTerlihat": true
+    },
+    "diTengah": {
+      "gulirY": 4547,
+      "atasJudul": 117,
+      "bawahJudul": 179.7,
+      "atasIsiKelemahan": -67.6,
+      "bawahBagianMenempel": 84.8,
+      "posisiJudul": "sticky",
+      "judulTerlihat": true
+    },
+    "judulDiam": true,
+    "isiBergulir": true,
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-posisi-clear-en-390.png",
+    "tinggiMenempelBelumTersambung": 109.6,
+    "tinggiMenempelTersambung": 109.6,
+    "tinggiMenempelTersambungSaatDigulir": 109.6,
+    "kepalaBelumTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 206.7,
+        "kanan": 250.7,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 250.7,
+        "kanan": 294.7,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 298.7,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 79.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 69.4,
+        "kanan": 320.6,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 251.3,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Connect wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect",
+      "celahLogoKeBahasa": 64.9,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390
+    },
+    "kepalaTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 169.2,
+        "kanan": 213.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 213.2,
+        "kanan": 257.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 261.2,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 16,
+        "kanan": 374,
+        "atas": 4339.8,
+        "bawah": 4361.5,
+        "lebar": 358,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 69.4,
+        "kanan": 320.6,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 251.3,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet connected: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Go to Your position.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": 27.4,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390
+    },
+    "formulirSetorAda": true,
+    "formulirTarikAda": true,
+    "teksBagianSetor": "Deposit through the gate A deposit is one package of three steps that your wallet runs together: (1) check the gate, (2) allow Aave to take exactly this amount of USDC, (3) supply it to Aave Mag-7 Spoke. If any step fails, the whole package is cancelled and no USDC moves. Passing the gate is not a guarantee of safety. The gate only checks the alert switch. Amount (USDC) Max Deposit Your wallet wil",
+    "teksBagianTarik": "Withdraw from Aave (directly, not through the gate) Withdrawals go straight to the Aave Mag-7 Spoke with Aave’s own withdraw function. The gate is not involved: it cannot block a withdrawal and cannot help one. A withdrawal can fail. For example: most of Aave’s USDC may be lent out (free to withdraw right now: 1,674,843.77 USDC), Aave may pause the market, or the hub may halt this Spoke. This page",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→374",
+      "div.gulir-tabel 358→998",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 885,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 9923,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-posisi-clear-id-390.png",
+    "tinggiMenempelBelumTersambung": 109.6,
+    "tinggiMenempelTersambung": 109.6,
+    "tinggiMenempelTersambungSaatDigulir": 109.6,
+    "kepalaBelumTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 177.8,
+        "kanan": 221.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 221.8,
+        "kanan": 265.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 269.8,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 108.2,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 76.2,
+        "kanan": 313.8,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 237.6,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Sambungkan wallet",
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan",
+      "celahLogoKeBahasa": 36,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390
+    },
+    "kepalaTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 109.6,
+        "lebar": 390,
+        "tinggi": 109.6,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 0,
+        "bawah": 24.6,
+        "lebar": 390,
+        "tinggi": 24.6,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 0,
+        "kanan": 390,
+        "atas": 24.6,
+        "bawah": 108.6,
+        "lebar": 390,
+        "tinggi": 84,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 12,
+        "kanan": 141.8,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 129.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 169.2,
+        "kanan": 213.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 213.2,
+        "kanan": 257.2,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 261.2,
+        "kanan": 378,
+        "atas": 24.6,
+        "bawah": 68.6,
+        "lebar": 116.8,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 16,
+        "kanan": 374,
+        "atas": 4335.6,
+        "bawah": 4357.3,
+        "lebar": 358,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 12,
+        "kanan": 378,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 366,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 76.2,
+        "kanan": 313.8,
+        "atas": 68.6,
+        "bawah": 108.6,
+        "lebar": 237.6,
+        "tinggi": 40,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": "Wallet tersambung: 0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF. Ke bagian Posisi Anda.",
+      "jenisWallet": "a[alamat-pendek] → #posisi",
+      "walletDiPosisi": true,
+      "statusAtomikDi": "posisi",
+      "teksWallet": "0x3Fb5…55BF",
+      "celahLogoKeBahasa": 27.4,
+      "celahBahasaKeTema": 0,
+      "celahTemaKeWallet": 4,
+      "sisaKananWallet": 12,
+      "lebarJendela": 390
+    },
+    "formulirSetorAda": true,
+    "formulirTarikAda": true,
+    "teksBagianSetor": "Setor lewat pintu Setoran adalah satu paket tiga langkah yang dijalankan wallet Anda bersamaan: (1) periksa pintu, (2) izinkan Aave mengambil USDC sejumlah pas, (3) setor ke Aave Mag-7 Spoke. Kalau satu langkah gagal, seluruh paket batal dan tidak ada USDC yang berpindah. Lolos pintu bukan jaminan aman. Pintu hanya memeriksa sakelar Siaga. Jumlah (USDC) Maks Setor Wallet Anda akan menampilkan tiga",
+    "teksBagianTarik": "Tarik dari Aave (langsung, tidak lewat pintu) Penarikan langsung ke Aave Mag-7 Spoke dengan fungsi withdraw milik Aave sendiri. Pintu tidak terlibat: pintu tidak bisa menghalangi penarikan dan tidak bisa membantunya. Penarikan bisa gagal. Misalnya: sebagian besar USDC di Aave sedang dipinjamkan (yang bebas ditarik saat ini: 1,674,843.77 USDC), Aave menjeda pasar ini, atau hub menghentikan Spoke in",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→425",
+      "div.gulir-tabel 358→1004",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 5,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 917,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 9926,
+    "status": "Cerah",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-posisi-clear-en-1440.png",
+    "tinggiMenempelBelumTersambung": 84.8,
+    "tinggiMenempelTersambung": 100.9,
+    "tinggiMenempelTersambungSaatDigulir": 100.9,
+    "kepalaBelumTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1440,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1240,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1072.7,
+        "kanan": 1116.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1120.7,
+        "kanan": 1164.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1176.7,
+        "kanan": 1320,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 143.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 267.3,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Connect wallet",
+      "celahLogoKeBahasa": 794,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440
+    },
+    "kepalaTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1440,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1240,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 992.1,
+        "kanan": 1036.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1040.1,
+        "kanan": 1084.1,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1096.1,
+        "kanan": 1320,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 223.9,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 120,
+        "kanan": 1320,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1200,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 586.4,
+        "kanan": 853.6,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 267.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFDisconnect",
+      "celahLogoKeBahasa": 713.4,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440
+    },
+    "formulirSetorAda": true,
+    "formulirTarikAda": true,
+    "teksBagianSetor": "Deposit through the gate A deposit is one package of three steps that your wallet runs together: (1) check the gate, (2) allow Aave to take exactly this amount of USDC, (3) supply it to Aave Mag-7 Spoke. If any step fails, the whole package is cancelled and no USDC moves. Passing the gate is not a guarantee of safety. The gate only checks the alert switch. Amount (USDC) Max Deposit Your wallet wil",
+    "teksBagianTarik": "Withdraw from Aave (directly, not through the gate) Withdrawals go straight to the Aave Mag-7 Spoke with Aave’s own withdraw function. The gate is not involved: it cannot block a withdrawal and cannot help one. A withdrawal can fail. For example: most of Aave’s USDC may be lent out (free to withdraw right now: 1,674,843.77 USDC), Aave may pause the market, or the hub may halt this Spoke. This page",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 2445,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 6771,
+    "status": "Clear",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-posisi-clear-id-1440.png",
+    "tinggiMenempelBelumTersambung": 84.8,
+    "tinggiMenempelTersambung": 100.9,
+    "tinggiMenempelTersambungSaatDigulir": 100.9,
+    "kepalaBelumTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 84.8,
+        "lebar": 1440,
+        "tinggi": 84.8,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 1240,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1039.7,
+        "kanan": 1083.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1087.7,
+        "kanan": 1131.7,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1143.7,
+        "kanan": 1320,
+        "atas": 33.8,
+        "bawah": 77.8,
+        "lebar": 176.3,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": false,
+      "statusAtomik": null,
+      "navigasi": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 83.8,
+        "lebar": 253.6,
+        "tinggi": 56,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "button[tombol-hubungkan]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": null,
+      "teksWallet": "Sambungkan wallet",
+      "celahLogoKeBahasa": 761,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440
+    },
+    "kepalaTersambung": {
+      "menempel": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 100.9,
+        "lebar": 1440,
+        "tinggi": 100.9,
+        "isiTerpotong": false
+      },
+      "spanduk": {
+        "kiri": 0,
+        "kanan": 1440,
+        "atas": 0,
+        "bawah": 27.8,
+        "lebar": 1440,
+        "tinggi": 27.8,
+        "isiTerpotong": false
+      },
+      "kepala": {
+        "kiri": 100,
+        "kanan": 1340,
+        "atas": 27.8,
+        "bawah": 99.9,
+        "lebar": 1240,
+        "tinggi": 72.1,
+        "isiTerpotong": false
+      },
+      "logo": {
+        "kiri": 120,
+        "kanan": 278.7,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 158.7,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bahasa": {
+        "kiri": 1006.4,
+        "kanan": 1050.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "tema": {
+        "kiri": 1054.4,
+        "kanan": 1098.4,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 44,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "wallet": {
+        "kiri": 1110.4,
+        "kanan": 1320,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 209.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "walletTersambung": true,
+      "statusAtomik": {
+        "kiri": 120,
+        "kanan": 1320,
+        "atas": 71.8,
+        "bawah": 93.5,
+        "lebar": 1200,
+        "tinggi": 21.7,
+        "isiTerpotong": false
+      },
+      "navigasi": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "menu": {
+        "kiri": 593.2,
+        "kanan": 846.8,
+        "atas": 27.8,
+        "bawah": 71.8,
+        "lebar": 253.6,
+        "tinggi": 44,
+        "isiTerpotong": false
+      },
+      "bertumpang": [],
+      "testidGanda": [],
+      "keluarLayar": [],
+      "labelWallet": null,
+      "jenisWallet": "div[wallet-tersambung]",
+      "walletDiPosisi": false,
+      "statusAtomikDi": "kepala",
+      "teksWallet": "0x3Fb5…55BFPutuskan",
+      "celahLogoKeBahasa": 727.7,
+      "celahBahasaKeTema": 4,
+      "celahTemaKeWallet": 12,
+      "sisaKananWallet": 120,
+      "lebarJendela": 1440
+    },
+    "formulirSetorAda": true,
+    "formulirTarikAda": true,
+    "teksBagianSetor": "Setor lewat pintu Setoran adalah satu paket tiga langkah yang dijalankan wallet Anda bersamaan: (1) periksa pintu, (2) izinkan Aave mengambil USDC sejumlah pas, (3) setor ke Aave Mag-7 Spoke. Kalau satu langkah gagal, seluruh paket batal dan tidak ada USDC yang berpindah. Lolos pintu bukan jaminan aman. Pintu hanya memeriksa sakelar Siaga. Jumlah (USDC) Maks Setor Wallet Anda akan menampilkan tiga",
+    "teksBagianTarik": "Tarik dari Aave (langsung, tidak lewat pintu) Penarikan langsung ke Aave Mag-7 Spoke dengan fungsi withdraw milik Aave sendiri. Pintu tidak terlibat: pintu tidak bisa menghalangi penarikan dan tidak bisa membantunya. Penarikan bisa gagal. Misalnya: sebagian besar USDC di Aave sedang dipinjamkan (yang bebas ditarik saat ini: 1,674,843.77 USDC), Aave menjeda pasar ini, atau hub menghentikan Spoke in",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 2,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 2445,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 6739,
+    "status": "Cerah",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-panel-risiko-alert-en-390.png",
+    "panelRisikoMuncul": true,
+    "panel": {
+      "kiri": 16,
+      "kanan": 374,
+      "lebar": 358,
+      "tinggi": 692,
+      "isiLebihLebar": false,
+      "teks": "The alert switch is ON Alert means: half or more of the counted stocks (at least 5) showed a warning sign for about 2 hours (4 updates in a row). Right now: score 50, 5 of 10 counted stocks with a warning sign, 0 weak pool readings. The siren can be wrong in both directions: it can be switched on by pushing prices in thin pools, and a real crisis can fail to switch it on. Your statement is recorded publicly on the blockchain, linked to your wallet address. It is valid for 24 hours. A new stateme",
+      "tombolNyatakanMati": true
+    },
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→374",
+      "div.gulir-tabel 358→1039",
+      "div.gulir-tabel 358→614"
+    ],
+    "barisKalimatPenutup": 6,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 835,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 10682,
+    "status": "Alert",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-panel-risiko-alert-id-390.png",
+    "panelRisikoMuncul": true,
+    "panel": {
+      "kiri": 16,
+      "kanan": 374,
+      "lebar": 358,
+      "tinggi": 692,
+      "isiLebihLebar": false,
+      "teks": "Sakelar Siaga MENYALA Siaga artinya: separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama ±2 jam (4 update berturut-turut). Saat ini: skor 50, 5 dari 10 saham yang dihitung punya tanda bahaya, 0 data pool lemah. Sirene bisa salah ke dua arah: ia bisa dinyalakan dengan menekan harga di pool yang tipis, dan krisis sungguhan bisa gagal menyalakannya. Pernyataan Anda tercatat terbuka di blockchain, terhubung dengan alamat wallet Anda. Berlaku 24 jam. Pernyataan baru bar",
+      "tombolNyatakanMati": true
+    },
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [
+      "div[saringan] 358→425",
+      "div.gulir-tabel 358→1030",
+      "div.gulir-tabel 358→650"
+    ],
+    "barisKalimatPenutup": 5,
+    "hurufKalimat": "40px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 882,
+    "tinggiJendela": 844,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 10682,
+    "status": "Siaga",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-panel-risiko-alert-en-1440.png",
+    "panelRisikoMuncul": true,
+    "panel": {
+      "kiri": 120,
+      "kanan": 775,
+      "lebar": 655,
+      "tinggi": 497,
+      "isiLebihLebar": false,
+      "teks": "The alert switch is ON Alert means: half or more of the counted stocks (at least 5) showed a warning sign for about 2 hours (4 updates in a row). Right now: score 50, 5 of 10 counted stocks with a warning sign, 0 weak pool readings. The siren can be wrong in both directions: it can be switched on by pushing prices in thin pools, and a real crisis can fail to switch it on. Your statement is recorded publicly on the blockchain, linked to your wallet address. It is valid for 24 hours. A new stateme",
+      "tombolNyatakanMati": true
+    },
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 3,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 2389,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "en",
+    "tinggiHalaman": 7289,
+    "status": "Alert",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "4-panel-risiko-alert-id-1440.png",
+    "panelRisikoMuncul": true,
+    "panel": {
+      "kiri": 120,
+      "kanan": 775,
+      "lebar": 655,
+      "tinggi": 472,
+      "isiLebihLebar": false,
+      "teks": "Sakelar Siaga MENYALA Siaga artinya: separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama ±2 jam (4 update berturut-turut). Saat ini: skor 50, 5 dari 10 saham yang dihitung punya tanda bahaya, 0 data pool lemah. Sirene bisa salah ke dua arah: ia bisa dinyalakan dengan menekan harga di pool yang tipis, dan krisis sungguhan bisa gagal menyalakannya. Pernyataan Anda tercatat terbuka di blockchain, terhubung dengan alamat wallet Anda. Berlaku 24 jam. Pernyataan baru bar",
+      "tombolNyatakanMati": true
+    },
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "elemenLewatTepi": [],
+    "wadahBisaDigulirKeSamping": [],
+    "barisKalimatPenutup": 2,
+    "hurufKalimat": "64px",
+    "jumlahKalimat": 1,
+    "menuAktif": "#cuaca",
+    "gulirY": 2389,
+    "tinggiJendela": 900,
+    "bahasaHalaman": "id",
+    "tinggiHalaman": 7329,
+    "status": "Siaga",
+    "galatKonsol": [],
+    "ditolakBukanLocalhost": []
+  },
+  {
+    "nama": "reset-fork",
+    "kembaliKeClear": true,
+    "catatanPanel": "(catatan panel tidak tampil lagi)",
+    "halamanBaru": {
+      "status": "Clear",
+      "panelRisiko": 0,
+      "hitunganSiaga": 1
+    }
+  }
+]

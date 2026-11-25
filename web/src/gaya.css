@@ -504,6 +504,63 @@ button[aria-pressed='true'] {
   gap: 0.5rem;
 }
 
+/* Susunan ringkas (layar sempit): alamat pendek wallet yang tersambung, berupa tautan ke #posisi. Berpenampilan
+   seperti tombol biasa (bukan jingga); area sentuh 44 px; cincin fokus dari aturan a:focus-visible. */
+.alamat-pendek {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut-tombol);
+  background: var(--kartu);
+  color: var(--teks);
+  box-shadow: inset 0 1px 0 var(--tepi-terang), 0 1px 1px var(--tepi-gelap);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.alamat-pendek:hover {
+  border-color: var(--redup);
+}
+
+/* Layar sempit: wallet yang tersambung ditulis lengkap di bagian "Your position" (alamat, tombol putuskan, status
+   paket atomik). Bagian dari isi halaman, tidak ikut menempel. */
+.wallet-posisi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--teks);
+  border-bottom: 1px solid var(--garis);
+}
+
+.label-wallet-posisi {
+  grid-column: 1;
+  margin: 0;
+  font-size: var(--ukuran-kecil);
+  color: var(--redup);
+}
+
+.wallet-posisi .alamat-lengkap {
+  grid-column: 1;
+  margin: 0;
+  font-size: var(--ukuran-kecil);
+  overflow-wrap: anywhere;
+}
+
+.wallet-posisi > button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.wallet-posisi .status-atomik {
+  margin: 0.25rem 0 0;
+  text-align: left;
+}
+
 .status-atomik {
   grid-column: 1 / -1;
   margin: 0 0 0.4rem;
@@ -2576,9 +2633,25 @@ summary {
     padding-top: 2rem;
   }
 
+  /* "Your position" di layar sempit (sesi 5J): judul DULU, lalu kartu ringkasan cuaca, lalu isi lainnya.
+     (Sampai sesi 5I kartu ditaruh di baris pertama, di atas judul, sehingga tampak milik bagian sebelumnya.)
+     Kolom kiri "dibuka" supaya isinya dan kartu bisa diurutkan dalam satu susunan. */
+  .dua-kolom {
+    row-gap: 0;
+  }
+  .kolom-utama {
+    display: contents;
+  }
+  .kolom-utama > * {
+    order: 2;
+  }
+  .kolom-utama > .judul-kelompok {
+    order: 0;
+  }
   .ringkas-cuaca {
     position: static;
-    grid-row: 1;
+    order: 1;
+    margin-bottom: 2rem;
   }
 
   /* Ponsel: kartu dulu, lalu peta; tanpa kaca pembesar. Tombol stasiun menjadi daftar dua kolom di bawah peta:
@@ -2667,11 +2740,28 @@ summary {
   }
 }
 
-@media (max-width: 640px) {
-  .halaman {
-    padding: 0 16px;
+/* ---------- SUSUNAN RINGKAS KEPALA HALAMAN (sesi 5J) ----------
+   ≤ 920 px: kepala halaman dengan wallet tersambung tidak muat, jadi di kanan hanya dua ikon dan SATU tombol wallet
+   pendek ("Connect" atau alamat pendek). Komponen memakai angka yang sama (lib/layar.ts). Di sini hanya jaraknya
+   yang dirapatkan supaya logo, menu, dan tombol muat sebaris. */
+@media (max-width: 920px) {
+  .kepala {
+    gap: 0 1rem;
   }
-  /* Ponsel: baris 1 = logo kiri, ikon dan wallet kanan; baris 2 = menu rata tengah. Spanduk satu baris. */
+  .navigasi ul {
+    gap: 0 1.5rem;
+  }
+  .kepala-kanan > button:last-child,
+  .kepala-kanan > .alamat-pendek {
+    margin-left: 0.25rem;
+    padding: 0 0.7rem;
+    font-size: var(--ukuran-kecil);
+  }
+}
+
+/* ≤ 760 px: sebaris pun tidak muat (terukur: menu menimpa ikon), jadi dua baris: baris 1 = logo kiri, ikon dan
+   wallet kanan; baris 2 = menu rata tengah. Spanduk satu baris. (Sampai sesi 5I aturan ini baru mulai di 640 px.) */
+@media (max-width: 760px) {
   .kepala {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -2679,7 +2769,6 @@ summary {
       'menu menu';
     gap: 0 0.5rem;
     min-height: 0;
-    padding: 0 12px;
   }
   .logo-teks {
     grid-area: logo;
@@ -2688,11 +2777,6 @@ summary {
   .kepala-kanan {
     grid-area: kanan;
     gap: 0;
-  }
-  .kepala-kanan > button:last-child {
-    margin-left: 0.25rem;
-    padding: 0 0.7rem;
-    font-size: var(--ukuran-kecil);
   }
   .navigasi {
     grid-area: menu;
@@ -2703,7 +2787,6 @@ summary {
     min-height: 40px;
   }
   .spanduk-simulasi {
-    padding: 0.2rem 12px;
     white-space: nowrap;
   }
   /* kalimat panjang spanduk tetap ada untuk pembaca layar, tetapi tidak digambar di layar sempit */
@@ -2715,11 +2798,21 @@ summary {
     overflow: hidden;
     clip-path: inset(50%);
   }
+}
+
+@media (max-width: 640px) {
+  .halaman {
+    padding: 0 16px;
+  }
+  /* Ponsel: tepi kepala halaman dan spanduk lebih rapat. */
+  .kepala {
+    padding: 0 12px;
+  }
+  .spanduk-simulasi {
+    padding: 0.2rem 12px;
+  }
   .status-atomik {
     text-align: left;
-  }
-  .navigasi ul {
-    gap: 0 1.5rem;
   }
   .barometer {
     grid-template-columns: minmax(0, 1fr);

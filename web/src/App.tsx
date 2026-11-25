@@ -14,6 +14,7 @@ import { RiwayatSkor } from './komponen/RiwayatSkor'
 import { Setor } from './komponen/Setor'
 import { Tarik } from './komponen/Tarik'
 import { Lanjutan } from './komponen/Lanjutan'
+import { WalletPosisi } from './komponen/WalletPosisi'
 import { PanelSimulasi } from './komponen/PanelSimulasi'
 import { HalamanDokumen } from './komponen/HalamanDokumen'
 import { Kaki, Tentang } from './komponen/Tentang'
@@ -104,6 +105,9 @@ function Utama() {
             <h2 id="judul-kelompok-posisi" className="judul-kelompok">
               {t.navigasi.posisi}
             </h2>
+            {/* Layar sempit + wallet tersambung: alamat lengkap, tombol putuskan, status paket atomik (di layar
+                lebar semuanya ada di kepala halaman dan baris ini tidak merender apa pun). */}
+            <WalletPosisi />
             {/* Pesan keadaan data hanya ditulis sekali (di "Weather"); di sini cukup tanda memuat. */}
             {data.keadaan === 'memuat' && <p className="catatan">{t.memuat}</p>}
             {data.keadaan === 'siap' && (

@@ -139,6 +139,14 @@ Komponen `Kaki` (di `Tentang.tsx`) dirender di SEMUA halaman, di luar wadah berl
 
 **Pemeriksaan menyeluruh** (`node scripts/periksa-menyeluruh.mjs`, sesi 5I; hasil di `tangkapan/periksa-5i/`): skrip ini hanya memotret, mengukur, dan melaporkan (tidak menilai lulus/gagal). Ia memotret seluruh halaman utama pada 390, 768, 960, 1280, 1440, dan 1920 px, kedua halaman dokumen, kepala halaman dan bagian Your position dengan wallet simulasi tersambung, panel risiko dalam keadaan Alert (lalu mengembalikan fork ke Clear lewat tombol Reset), dan judul About yang menempel. Angka ukurnya ditulis ke `tangkapan/periksa-5i/hasil-*.json`. `--bagian=1,2,4,5,menu` memilih bagian. Temuan sesi 5I dicatat di `TODO-akhir.md`.
 
+Sejak sesi 5J skrip itu juga **menilai** (keluar dengan kode 1 kalau gagal), hasil di `tangkapan/sesudah-5j/` (`node scripts/periksa-menyeluruh.mjs --ke=sesudah-5j --bagian=1,2,4,5,kepala,menu,posisi`):
+- di setiap tangkapan: tidak ada isi meluber, galat konsol, atau permintaan ke luar localhost;
+- `kepala`: di 390 px tidak ada yang bertumpang, celah logo ke ikon pertama minimal 8 px, area sentuh 44 px, tidak ada `data-testid` ganda, bagian yang menempel paling tinggi 120 px; di 1440 px tinggi bagian yang menempel sama dengan sesi 5I (84,8 dan 100,9 px, selisih paling banyak 1 px). Lebar lain (360 sampai 1280 px, atau `--lebar=…`) dilaporkan;
+- `menu`: 0 dari 10 kali buka yang salah di 1920 dan 1440 px; menu ikut berpindah saat digulir dan saat diklik di 1440 dan 390 px;
+- `posisi`: urutan judul, kartu, isi lain di 390, 920, dan 960 px; blok wallet ada dan tidak menempel; tombol Putuskan benar-benar memutus; tautan alamat pendek bekerja dari halaman dokumen.
+- `sebab-menu` merekam laporan pengamat peramban (dipakai untuk membuktikan penyebab temuan menu; hasil rekamannya di `tangkapan/sebelum-5j/hasil-sebab-menu.json`).
+`tangkapan/sebelum-5j/` berisi tangkapan kepala halaman SEBELUM perbaikan sesi 5J; berkas `menu-aktif-salah-1920-percobaan-*.png` di `tangkapan/sesudah-5j/` juga diambil SEBELUM perbaikan (bukti gejalanya).
+
 Panel "Simulation controls" sekarang tombol kecil berbingkai tinta putus-putus yang mengapung di pojok kanan bawah (khusus fork). Di ponsel, kiri dan kanan ditumpuk (judul dulu, lalu visual); tabel digulir ke samping di dalam lembarnya.
 
 ### Kepala halaman dan latar halaman pembuka (sesi poles 4)
@@ -154,7 +162,22 @@ Panel "Simulation controls" sekarang tombol kecil berbingkai tinta putus-putus y
 - **Spanduk simulasi** (khusus fork) berada di dalam bagian yang menempel, di atas kepala, jadi selalu terlihat saat digulir. Cap "SIMULATION / LOCAL FORK" di baris menu dihapus. Di mainnet tidak ada spanduk (diuji).
 - **"Contracts: v1-locked"** pindah dari kepala ke kaki halaman, dan disebut di akhir About.
 - **Tinggi bagian yang menempel** diukur dan disimpan di variabel CSS `--tinggi-atas`, supaya tautan `#saham`, `#posisi`, dan lainnya berhenti tepat di bawahnya. Terukur: 85 px di desktop, 110 px di ponsel (dengan spanduk).
-- **Ponsel:** baris 1 = logo dan ikon + Connect wallet; baris 2 = menu rata tengah. Spanduk dipendekkan menjadi satu baris (kalimat panjangnya tetap ada untuk pembaca layar).
+- **Ponsel dan layar sempit (susunan ringkas, sesi 5J).** Kepala halaman dengan wallet tersambung tidak muat di layar sempit (terukur sebelum diperbaiki: di 390 px ikon menimpa logo sampai 83,7 px dan bagian yang menempel 137,6 px; di 768 px bagian yang menempel 214,9 px). Maka ada tiga jenjang lebar:
+
+  | Lebar | Susunan | Tombol wallet di kepala |
+  |---|---|---|
+  | ≥ 921 px | Lengkap, satu baris (tidak berubah) | "Connect wallet"; kalau tersambung: alamat pendek + Disconnect, dan baris status paket atomik di bawahnya |
+  | 761–920 px | Ringkas, satu baris | SATU tombol pendek (lihat di bawah) |
+  | ≤ 760 px | Ringkas, dua baris: baris 1 = logo kiri, ikon bola dunia, ikon tema, tombol wallet; baris 2 = menu rata tengah. Spanduk satu baris (kalimat panjangnya tetap ada untuk pembaca layar) | SATU tombol pendek |
+
+  - **Tombol pendek, belum tersambung:** tulisannya "Connect" (EN) atau "Sambungkan" (ID); label untuk pembaca layar tetap lengkap ("Connect wallet" / "Sambungkan wallet"). Membuka jendela wallet yang sama.
+  - **Tombol pendek, tersambung:** alamat pendek (misalnya `0x3Fb5…55BF`) berupa **tautan ke `#posisi`**; labelnya menyebut alamat lengkap dan bahwa wallet tersambung. Bekerja juga dari halaman dokumen.
+  - **Alamat lengkap, tombol Disconnect/Putuskan, dan status paket atomik pindah ke bagian Your position** (`WalletPosisi.tsx`, tepat di bawah judul dan kartu ringkasan, sebelum formulir setor). Blok itu bagian dari isi halaman, jadi tidak ikut menempel.
+  - **Hanya satu susunan yang dirender** (dipilih komponen lewat `lib/layar.ts`, angka 920 px yang sama dengan `gaya.css`; diuji), jadi tidak ada elemen ganda untuk pembaca layar dan tidak ada `data-testid` ganda.
+  - Terukur sesudahnya: di 390 px (EN dan ID, tersambung dan belum) tidak ada yang bertumpang, celah logo ke ikon pertama 27,4 sampai 64,9 px, bagian yang menempel 109,6 px. Desktop 1440 px tetap 84,8 px (tanpa wallet) dan 100,9 px (tersambung).
+  - **Sisa di 360 px (ponsel kecil), belum diperbaiki:** dengan wallet tersambung, kotak logo dan kotak ikon bola dunia bertumpang 2,6 px (gambar ikonnya sendiri tidak menyentuh logo); versi Indonesia tanpa wallet celahnya 6 px (di bawah patokan 8 px).
+- **Menu aktif** (garis jingga di bawah nama bagian) dihitung dari posisi semua bagian saat itu, dan dihitung ulang setiap kali halaman digulir, ukuran layar berubah, atau isi halaman memanjang (`Navigasi.tsx`, fungsi `kelompokDariPosisi`). Sampai sesi 5I menu hanya membaca laporan "bagian yang baru masuk" dari peramban dan tidak pernah menghitung ulang; di layar setinggi 1080 px itu membuat menu kadang tersangkut di "About" saat halaman baru dibuka (terekam: 3 sampai 5 dari 10 kali buka). Sesudah diperbaiki: 0 dari 10 di 1920×1080 dan 1440×900.
+- **Your position di layar sempit (≤ 960 px):** urutannya judul, kartu ringkasan cuaca, lalu isi lainnya (sesi 5J; dulu kartu muncul di atas judul). Desktop tidak berubah.
 
 **Menu bahasa.** Klik bola dunia → daftar bahasa, tiap bahasa ditulis dalam bahasanya sendiri, dengan centang pada yang aktif. Keyboard: Enter/Spasi membuka, panah/Home/End berpindah, Esc menutup dan mengembalikan fokus; klik di luar menutup. **Cara menambah bahasa:** tambahkan SATU berkas di `src/teks/` (salin `id.ts`, terjemahkan, dan di akhir berkas ekspor `bahasa = { kode, nama, teks }` dengan `nama` dalam bahasa itu sendiri). Berkas itu otomatis muncul di menu; tidak ada daftar lain yang perlu diubah. Bahasa yang kuncinya belum lengkap tidak ditampilkan. Jangan menambah terjemahan mesin.
 

@@ -61,6 +61,18 @@ Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak dipasang, lalu
   7. **Tombol "Simulation controls" yang mengapung menutupi isi** (khusus fork; tidak ada di mainnet). Tangkapan: `1-utama-en-terang-960-layar-pertama.png`, `5-about-menempel-1440-tengah.png`.
   8. **1920 px: di bawah isi halaman pembuka ada ruang kosong besar, dan bagian Score history sangat lapang.** Tangkapan: `1-utama-en-terang-1920.png`.
   Batas pemeriksaan: hanya Chromium Playwright (bukan Safari atau Firefox, bukan ponsel sungguhan); mode gelap hanya pada 390 dan 1440 px; mode mainnet tidak dipotret; wallet hanya wallet simulasi (alur setor/tarik sampai selesai tidak dijalankan di sesi ini).
+- **Sesi 5J (25 November 2026): tiga perbaikan dari pemeriksaan 5I, dan keputusan pemilik untuk sisanya.**
+  - Temuan 1 (ikon menimpa logo di ponsel saat wallet tersambung): **SELESAI.** 390 px: tumpang 83,7 px (EN) dan 69,4 px (ID) → tidak ada yang bertumpang; celah logo ke ikon 27,4 px.
+  - Temuan 2 (menu kadang menandai "About" saat dibuka di 1920×1080): **SELESAI.** Penyebabnya TERBUKTI lewat rekaman (menu hanya membaca laporan "bagian baru masuk" dan tidak menghitung ulang). Sebelum: 5 dari 10 (sesi 5I) dan 3 dari 10 (diukur ulang); sesudah: 0 dari 10 di 1920 dan 1440.
+  - Temuan 3 (bagian menempel 137,6 px di ponsel saat wallet tersambung): **SELESAI.** Sekarang 109,6 px (patokan 120 px).
+  - Temuan 4 (ponsel ID tanpa wallet: logo dan bola dunia bertumpang 4,7 px): **SELESAI di 390 px** (celah 36 px).
+  - Temuan 5 (kartu ringkasan di atas judul "Your position" pada layar sempit): **SELESAI.** Urutan sekarang judul, kartu, isi lain (dinilai di 390, 920, 960 px).
+  - Temuan 6 (tabel saham dan saringan perlu digeser ke samping di tablet dan ponsel): **KEPUTUSAN PEMILIK: dibiarkan.**
+  - Temuan 7 (tombol "Simulation controls" menutupi sedikit isi, hanya di fork): **KEPUTUSAN PEMILIK: dibiarkan.**
+  - Temuan 8 (ruang kosong di monitor 1920 px): **KEPUTUSAN PEMILIK: dibiarkan.**
+  - Batas lebar susunan ringkas kepala halaman: ringkas di ≤ 920 px (dua baris di ≤ 760 px), lengkap mulai 921 px.
+  - **SISA, menunggu keputusan pemilik:** (a) di 360 px (ponsel kecil) dengan wallet tersambung, kotak logo dan kotak ikon bola dunia masih bertumpang 2,6 px (gambar ikonnya tidak menyentuh logo), dan versi Indonesia tanpa wallet celahnya 6 px, di bawah patokan 8 px; (b) di layar sempit, dari halaman dokumen wallet hanya bisa diputus dengan pindah dulu ke Your position (tautan alamat pendek membawa ke sana); (c) di 921 sampai sekitar 1000 px bagian yang menempel dengan wallet tersambung 103,5 px (di ≥ 1024 px 100,9 px), sudah begitu sebelum sesi ini; (d) urutan baca pembaca layar di Your position pada layar sempit tetap judul, isi, lalu kartu (urutan di layar diatur gaya); (e) pembagian jarak tegak di Your position pada layar sempit sedikit berubah karena susunannya sekarang satu kolom berurutan.
+  - Belum diperiksa: peramban selain Chromium, ponsel sungguhan, mode mainnet di layar, mode gelap untuk susunan ringkas, lebar di antara titik ukur.
 - Belum ada gambar utama (tempatnya sudah ada: `GAMBAR_UTAMA`).
 - Belum dicoba dengan wallet tersambung di peramban sungguhan oleh pemilik (formulir setor/tarik, panel risiko).
 - Tangkapan lama di `web/tangkapan/*.png` (dari sesi visual) masih ada; boleh dihapus kalau pemilik setuju.

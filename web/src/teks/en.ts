@@ -23,9 +23,15 @@ export const en = {
 
   wallet: {
     hubungkan: 'Connect wallet',
+    // Short form for the compact header (narrow screens). Screen readers still get the full `hubungkan`.
+    hubungkanPendek: 'Connect',
     judul: 'Choose a wallet',
     tutup: 'Close',
     putuskan: 'Disconnect',
+    // Compact header: the short address is a link to "Your position"; this is its label for screen readers.
+    alamatTersambung: (alamat: string) => `Wallet connected: ${alamat}. Go to Your position.`,
+    // Heading of the wallet block inside "Your position" (narrow screens).
+    tersambung: 'Connected wallet',
     simulasi: 'Simulated smart wallet',
     simulasiCatatan: 'Local fork only. Runs all deposit steps as one package. No real funds.',
     simulasiNonAtomik: 'Simulated wallet WITHOUT atomic batches',

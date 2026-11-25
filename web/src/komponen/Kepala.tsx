@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useAccount, useDisconnect } from 'wagmi'
 import { useBahasa } from '../lib/bahasa'
 import { useTema } from '../lib/tema'
-import { useAtomik } from '../lib/atomik'
+import { useKepalaRingkas } from '../lib/layar'
 import { JARINGAN, NAMA_MEREK } from '../konfigurasi'
 import { IkonBulan, IkonMatahari } from './Ikon'
 import { JendelaWallet } from './JendelaWallet'
 import { MenuBahasa } from './MenuBahasa'
 import { Navigasi } from './Navigasi'
+import { StatusAtomik } from './WalletPosisi'
 
 /** Spanduk tinta di paling atas, HANYA di fork lokal. Di mainnet tidak merender apa pun (diuji). */
 export function SpandukSimulasi() {
@@ -49,13 +50,18 @@ export function AtasLengket() {
  * KEPALA HALAMAN satu baris: kiri = logo berupa tulisan "CustodyWeather" (nama merek, tidak diterjemahkan);
  * tengah = menu Weather / Your position / About; kanan = ikon bahasa, ikon gelap/terang (keduanya tanpa kotak),
  * dan Connect wallet.
+ *
+ * SUSUNAN RINGKAS (layar sempit, lihat lib/layar.ts; sesi 5J): di kanan hanya ada dua ikon dan SATU tombol wallet
+ * pendek. Belum tersambung: "Connect" (label lengkapnya tetap untuk pembaca layar). Tersambung: alamat pendek
+ * sebagai tautan ke #posisi; alamat lengkap, tombol putuskan, dan status paket atomik ada di bagian "Your position"
+ * (WalletPosisi.tsx) dan tidak ikut menempel. Hanya satu susunan yang dirender, jadi tidak ada elemen ganda.
  */
 export function Kepala() {
   const { t } = useBahasa()
   const { tema, ganti: gantiTema } = useTema()
   const { address, isConnected } = useAccount()
   const { disconnect } = useDisconnect()
-  const atomik = useAtomik()
+  const ringkas = useKepalaRingkas()
   const [jendela, setJendela] = useState(false)
   const labelTema = tema === 'gelap' ? t.tema.keTerang : t.tema.keGelap
 
@@ -72,29 +78,30 @@ export function Kepala() {
           {tema === 'gelap' ? <IkonMatahari /> : <IkonBulan />}
         </button>
         {isConnected && address ? (
-          <div className="wallet-tersambung" data-testid="wallet-tersambung">
-            <span className="mono">
+          ringkas ? (
+            // Susunan ringkas: alamat pendek, tautan ke bagian "Your position" (di sana alamat lengkap dan tombol
+            // putuskan). Tautan pagar biasa, jadi bekerja juga dari halaman dokumen (lihat App.tsx).
+            <a className="alamat-pendek mono" href="#posisi" aria-label={t.wallet.alamatTersambung(address)} data-testid="alamat-pendek">
               {address.slice(0, 6)}…{address.slice(-4)}
-            </span>
-            <button onClick={() => disconnect()}>{t.wallet.putuskan}</button>
-          </div>
+            </a>
+          ) : (
+            <div className="wallet-tersambung" data-testid="wallet-tersambung">
+              <span className="mono">
+                {address.slice(0, 6)}…{address.slice(-4)}
+              </span>
+              <button onClick={() => disconnect()}>{t.wallet.putuskan}</button>
+            </div>
+          )
         ) : (
           // Tombol biasa (bukan jingga): jingga disimpan untuk satu ajakan utama per layar.
-          <button onClick={() => setJendela(true)} data-testid="tombol-hubungkan">
-            {t.wallet.hubungkan}
+          // Susunan ringkas: teks pendek di layar, label lengkap untuk pembaca layar.
+          <button onClick={() => setJendela(true)} aria-label={ringkas ? t.wallet.hubungkan : undefined} data-testid="tombol-hubungkan">
+            {ringkas ? t.wallet.hubungkanPendek : t.wallet.hubungkan}
           </button>
         )}
       </div>
-      {isConnected && atomik && (
-        <p
-          className={`status-atomik ${atomik === 'tidak' ? 'merah' : ''}`}
-          role={atomik === 'tidak' ? 'alert' : undefined}
-          data-testid="status-atomik"
-          data-hasil={atomik}
-        >
-          {atomik === 'memeriksa' ? t.wallet.memeriksaAtomik : atomik === 'ya' ? t.wallet.atomikYa : t.wallet.atomikTidak}
-        </p>
-      )}
+      {/* Layar lebar: status paket atomik di kepala halaman. Layar sempit: di bagian "Your position". */}
+      {!ringkas && <StatusAtomik />}
       {jendela && <JendelaWallet simulasi={JARINGAN.simulasi} tutup={() => setJendela(false)} />}
     </header>
   )

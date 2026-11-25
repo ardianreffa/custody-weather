@@ -28,9 +28,11 @@ const bagian = (process.argv.find((a) => a.startsWith('--bagian='))?.slice(9) ??
 const TINGGI = { 390: 844, 768: 1024, 960: 900, 1280: 900, 1440: 900, 1920: 1080 }
 const browser = await chromium.launch({ headless: true })
 const hasil = []
+/** Yang DINILAI (sejak sesi 5J): kalau daftar ini tidak kosong di akhir, skrip keluar dengan kode 1. */
+const gagalNilai = []
 
 /** Halaman baru dengan profil kosong. Galat konsol dan permintaan yang ditolak dicatat PER halaman. */
-async function buka(lebar, tema, bahasa, rute = '') {
+async function buka(lebar, tema, bahasa, rute = '', skripAwal = null) {
   const ponsel = lebar <= 480
   const ctx = await browser.newContext({
     viewport: { width: lebar, height: TINGGI[lebar] ?? 900 },
@@ -41,6 +43,7 @@ async function buka(lebar, tema, bahasa, rute = '') {
     reducedMotion: 'reduce',
   })
   await ctx.addInitScript((b) => localStorage.setItem('cuaca-bahasa', b), bahasa)
+  if (skripAwal) await ctx.addInitScript(skripAwal)
   const catat = { galat: [], ditolak: new Set() }
   await ctx.route('**/*', (route) => {
     const url = route.request().url()
@@ -121,6 +124,15 @@ const ukurKepala = (page) =>
       const r = e.getBoundingClientRect()
       return { kiri: bulat(r.left), kanan: bulat(r.right), atas: bulat(r.top), bawah: bulat(r.bottom), lebar: bulat(r.width), tinggi: bulat(r.height), isiTerpotong: e.scrollWidth > e.clientWidth + 1 }
     }
+    const elWallet =
+      document.querySelector('[data-testid="kepala"] [data-testid="wallet-tersambung"]') ??
+      document.querySelector('[data-testid="kepala"] [data-testid="alamat-pendek"]') ??
+      document.querySelector('[data-testid="kepala"] [data-testid="tombol-hubungkan"]')
+    const kotakEl = (e) => {
+      if (!e) return null
+      const r = e.getBoundingClientRect()
+      return { kiri: bulat(r.left), kanan: bulat(r.right), atas: bulat(r.top), bawah: bulat(r.bottom), lebar: bulat(r.width), tinggi: bulat(r.height), isiTerpotong: e.scrollWidth > e.clientWidth + 1 }
+    }
     const b = {
       menempel: k('atas-lengket'),
       spanduk: k('spanduk-simulasi'),
@@ -128,15 +140,46 @@ const ukurKepala = (page) =>
       logo: k('logo-teks'),
       bahasa: k('tombol-bahasa'),
       tema: k('tombol-tema'),
-      wallet: k('wallet-tersambung') ?? k('tombol-hubungkan'),
-      walletTersambung: !!document.querySelector('[data-testid="wallet-tersambung"]'),
+      wallet: kotakEl(elWallet),
+      walletTersambung: !!document.querySelector('[data-testid="kepala"] [data-testid="wallet-tersambung"], [data-testid="kepala"] [data-testid="alamat-pendek"]'),
       statusAtomik: k('status-atomik'),
       navigasi: k('navigasi'),
+      menu: kotakEl(document.querySelector('[data-testid="navigasi"] ul')),
     }
     const celah = (a, c) => (!a || !c ? null : a.bawah <= c.atas || c.bawah <= a.atas ? 'beda baris' : bulat(c.kiri - a.kanan))
+    // pasangan yang kotaknya BERTUMPANG (lebih dari setengah piksel di kedua arah)
+    const benda = [
+      ['logo', b.logo],
+      ['menu', b.menu],
+      ['bola dunia', b.bahasa],
+      ['tema', b.tema],
+      ['wallet', b.wallet],
+    ].filter(([, v]) => v)
+    const bertumpang = []
+    for (let i = 0; i < benda.length; i++)
+      for (let j = i + 1; j < benda.length; j++) {
+        const [na, a] = benda[i]
+        const [nc, c] = benda[j]
+        const x = Math.min(a.kanan, c.kanan) - Math.max(a.kiri, c.kiri)
+        const y = Math.min(a.bawah, c.bawah) - Math.max(a.atas, c.atas)
+        if (x > 0.5 && y > 0.5) bertumpang.push(`${na} × ${nc} (${bulat(x)} px)`)
+      }
+    // data-testid yang muncul lebih dari sekali di halaman (kecuali yang memang berulang per baris atau per titik)
+    const hitung = {}
+    for (const e of document.querySelectorAll('[data-testid]')) hitung[e.dataset.testid] = (hitung[e.dataset.testid] ?? 0) + 1
+    const ganda = Object.entries(hitung)
+      .filter(([id, n]) => n > 1 && /^(kepala|logo-teks|navigasi|nav-|tombol-bahasa|tombol-tema|tombol-hubungkan|wallet-|alamat-|status-atomik|tombol-putuskan|atas-lengket|spanduk)/.test(id))
+      .map(([id, n]) => `${id}×${n}`)
     return {
       ...b,
-      teksWallet: (document.querySelector('[data-testid="wallet-tersambung"]') ?? document.querySelector('[data-testid="tombol-hubungkan"]'))?.textContent ?? null,
+      bertumpang,
+      testidGanda: ganda,
+      keluarLayar: benda.filter(([, v]) => v.kiri < -0.5 || v.kanan > window.innerWidth + 0.5).map(([n]) => n),
+      labelWallet: elWallet?.getAttribute('aria-label') ?? null,
+      jenisWallet: elWallet ? `${elWallet.tagName.toLowerCase()}[${elWallet.dataset.testid}]${elWallet.getAttribute('href') ? ` → ${elWallet.getAttribute('href')}` : ''}` : null,
+      walletDiPosisi: !!document.querySelector('[data-testid="wallet-posisi"]'),
+      statusAtomikDi: document.querySelector('[data-testid="status-atomik"]') ? (document.querySelector('[data-testid="status-atomik"]').closest('[data-testid="kepala"]') ? 'kepala' : document.querySelector('[data-testid="status-atomik"]').closest('#posisi') ? 'posisi' : 'lain') : null,
+      teksWallet: elWallet?.textContent ?? null,
       celahLogoKeBahasa: celah(b.logo, b.bahasa),
       celahBahasaKeTema: celah(b.bahasa, b.tema),
       celahTemaKeWallet: celah(b.tema, b.wallet),
@@ -148,7 +191,8 @@ const ukurKepala = (page) =>
 async function sambungWalletSimulasi(page) {
   await page.getByTestId('tombol-hubungkan').click()
   await page.getByTestId('pilih-simulasi-smart-wallet').click()
-  await page.getByTestId('wallet-tersambung').waitFor({ timeout: 60_000 })
+  // desktop: alamat + Disconnect di kepala halaman; susunan ringkas: alamat pendek (tautan ke #posisi)
+  await page.locator('[data-testid="wallet-tersambung"], [data-testid="alamat-pendek"]').first().waitFor({ timeout: 60_000 })
   await page.getByTestId('jendela-wallet').waitFor({ state: 'detached', timeout: 10_000 }).catch(() => {})
   await page.waitForTimeout(1500)
 }
@@ -178,6 +222,12 @@ async function potretPenuh(page, nama, umum) {
 function lapor(nama, data, catat) {
   const baris = { nama, ...data, galatKonsol: [...new Set(catat.galat)], ditolakBukanLocalhost: [...catat.ditolak] }
   hasil.push(baris)
+  // DINILAI di setiap tangkapan (sejak sesi 5J): tidak meluber, tanpa galat konsol, tanpa permintaan ke luar localhost
+  const buruk = []
+  if (data.meluber === true || (data.elemenLewatTepi?.length ?? 0) > 0) buruk.push('isi meluber ke samping')
+  if (baris.galatKonsol.length) buruk.push(`galat konsol: ${baris.galatKonsol.join(' | ').slice(0, 200)}`)
+  if (baris.ditolakBukanLocalhost.length) buruk.push(`permintaan ke luar localhost: ${baris.ditolakBukanLocalhost.join(', ')}`)
+  if (buruk.length) gagalNilai.push(`${nama}: ${buruk.join('; ')}`)
   console.log(`${nama}\n   ${JSON.stringify(baris)}`)
 }
 
@@ -201,6 +251,46 @@ if (bagian.includes('1')) {
   }
 }
 
+// sebab-menu. MENCARI PENYEBAB menu aktif yang salah (sesi 5J): merekam setiap laporan IntersectionObserver yang
+// diterima halaman (bagian mana "masuk"/"keluar" jalur pengamatan, posisinya, dan tinggi dokumen saat itu), lalu
+// mencetak rekaman satu kali buka yang BENAR dan satu yang SALAH. Tidak mengubah apa pun di situs.
+if (bagian.includes('sebab-menu')) {
+  const rekam = () => {
+    const Asli = window.IntersectionObserver
+    window.__laporan = []
+    window.IntersectionObserver = class extends Asli {
+      constructor(panggil, opsi) {
+        super((isi, p) => {
+          window.__laporan.push({
+            ms: Math.round(performance.now()),
+            tinggiDokumen: document.documentElement.scrollHeight,
+            isi: isi.map((e) => `${e.target.id || e.target.tagName}:${e.isIntersecting ? 'MASUK' : 'keluar'}(${Math.round(e.boundingClientRect.top)}..${Math.round(e.boundingClientRect.bottom)})`),
+          })
+          panggil(isi, p)
+        }, opsi)
+      }
+    }
+  }
+  const contoh = {}
+  for (let i = 1; i <= 12 && !(contoh.benar && contoh.salah); i++) {
+    const { ctx, page } = await buka(1920, 'terang', 'en', '', rekam)
+    const menu = await page.evaluate(() => document.querySelector('[data-testid="navigasi"] a[aria-current]')?.getAttribute('href') ?? null)
+    const laporan = await page.evaluate(() => window.__laporan.filter((l) => l.isi.some((s) => /^(cuaca|posisi|tentang):/.test(s))))
+    const jenis = menu === '#cuaca' ? 'benar' : 'salah'
+    if (!contoh[jenis]) contoh[jenis] = { percobaan: i, menu, laporan }
+    await ctx.close()
+  }
+  for (const jenis of ['benar', 'salah']) {
+    if (!contoh[jenis]) {
+      console.log(`(tidak ada contoh yang ${jenis} dalam 12 kali buka)`)
+      continue
+    }
+    console.log(`\nContoh ${jenis.toUpperCase()} (percobaan ${contoh[jenis].percobaan}, menu aktif akhirnya ${contoh[jenis].menu}):`)
+    for (const l of contoh[jenis].laporan) console.log(`   ${String(l.ms).padStart(6)} ms | tinggi dokumen ${String(l.tinggiDokumen).padStart(5)} | ${l.isi.join('  ')}`)
+  }
+  hasil.push({ nama: 'sebab-menu', contoh })
+}
+
 // menu. Menu aktif saat halaman baru dibuka (belum digulir): seharusnya bagian paling atas (#cuaca).
 // Dibuka berulang kali karena gejalanya kadang-kadang; tangkapan disimpan hanya untuk yang SALAH.
 if (bagian.includes('menu')) {
@@ -216,7 +306,214 @@ if (bagian.includes('menu')) {
     const salah = catatanMenu.filter((m) => m !== '#cuaca').length
     hasil.push({ nama: `menu-aktif-${lebar}`, percobaan: catatanMenu, salah })
     console.log(`menu aktif di ${lebar} px, 10 kali buka: ${catatanMenu.join(' ')} → salah ${salah} dari 10`)
+    // DINILAI (sesi 5J): harus 0 dari 10
+    if (salah > 0) gagalNilai.push(`menu aktif salah ${salah} dari 10 kali buka di ${lebar} px`)
   }
+  // satu tangkapan 1920×1080 saat halaman baru dibuka
+  {
+    const { ctx, page } = await buka(1920, 'terang', 'en')
+    await page.screenshot({ path: join(folder, 'menu-1920-baru-dibuka.png') })
+    await ctx.close()
+  }
+  // DINILAI: menu ikut berpindah saat digulir dan saat menu diklik (1440 dan 390 px)
+  const aktif = (page) => page.evaluate(() => document.querySelector('[data-testid="navigasi"] a[aria-current]')?.getAttribute('href') ?? null)
+  const jumlahAktif = (page) => page.evaluate(() => document.querySelectorAll('[data-testid="navigasi"] a[aria-current]').length)
+  for (const lebar of [1440, 390]) {
+    const { ctx, page } = await buka(lebar, 'terang', 'en')
+    const langkah = []
+    const periksa = async (nama, harap) => {
+      await page.waitForTimeout(500)
+      const dapat = await aktif(page)
+      const n = await jumlahAktif(page)
+      langkah.push(`${nama}: ${dapat}${dapat === harap && n === 1 ? '' : ` <-- SALAH (harus ${harap}, jumlah tanda ${n})`}`)
+      if (dapat !== harap || n !== 1) gagalNilai.push(`menu aktif di ${lebar} px, ${nama}: ${dapat} (harus ${harap})`)
+    }
+    await periksa('baru dibuka', '#cuaca')
+    // digulir (tanpa klik) ke tiap bagian: bagian itu berhenti di bawah kepala yang menempel
+    for (const [id, harap] of [
+      ['saham', '#cuaca'],
+      ['riwayat', '#cuaca'],
+      ['posisi', '#posisi'],
+      ['tarik', '#posisi'],
+      ['tentang', '#tentang'],
+      ['kelemahan', '#tentang'],
+    ]) {
+      await page.evaluate((i) => document.getElementById(i).scrollIntoView(), id)
+      await periksa(`gulir ke #${id}`, harap)
+      if (id === 'posisi') await page.screenshot({ path: join(folder, `menu-gulir-posisi-${lebar}.png`) })
+    }
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    await periksa('gulir ke paling bawah', '#tentang')
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await periksa('kembali ke paling atas', '#cuaca')
+    // klik menu
+    for (const [nav, harap] of [
+      ['nav-posisi', '#posisi'],
+      ['nav-tentang', '#tentang'],
+      ['nav-cuaca', '#cuaca'],
+    ]) {
+      await page.getByTestId(nav).click()
+      await periksa(`klik ${nav}`, harap)
+    }
+    console.log(`menu aktif saat digulir dan diklik, ${lebar} px:\n   ${langkah.join('\n   ')}`)
+    hasil.push({ nama: `menu-gulir-${lebar}`, langkah })
+    await ctx.close()
+  }
+}
+
+// posisi. "Your position" (sesi 5J), DINILAI: di layar sempit urutannya judul → kartu ringkasan cuaca → isi lain
+// (termasuk blok wallet); di ponsel dengan wallet simulasi tersambung: blok wallet ada di bagian itu (tidak
+// menempel), tombol Putuskan benar-benar memutus, dan tautan alamat pendek bekerja dari halaman dokumen.
+if (bagian.includes('posisi')) {
+  const urutan = (page) =>
+    page.evaluate(() => {
+      const bulat = (n) => Math.round(n * 10) / 10
+      const k = (s) => {
+        const e = document.querySelector(s)
+        if (!e) return null
+        const r = e.getBoundingClientRect()
+        return { atas: bulat(r.top + window.scrollY), bawah: bulat(r.bottom + window.scrollY), kiri: bulat(r.left), kanan: bulat(r.right) }
+      }
+      return {
+        bagian: k('#posisi'),
+        judul: k('#judul-kelompok-posisi'),
+        kartu: k('#posisi .ringkas-cuaca'),
+        wallet: k('[data-testid="wallet-posisi"]'),
+        dompet: k('[data-testid="cuaca-dompet"]'),
+        setor: k('[data-testid="bagian-setor"]'),
+        tarik: k('[data-testid="bagian-tarik"]'),
+        posisiWallet: document.querySelector('[data-testid="wallet-posisi"]') ? getComputedStyle(document.querySelector('[data-testid="wallet-posisi"]')).position : null,
+      }
+    })
+  for (const [lebar, bahasa, sambung] of [
+    [390, 'en', false],
+    [390, 'id', true],
+    [960, 'en', false],
+    [960, 'en', true],
+    [920, 'en', true],
+    [1440, 'en', true],
+  ]) {
+    const { ctx, page, catat } = await buka(lebar, 'terang', bahasa)
+    if (sambung) {
+      await sambungWalletSimulasi(page)
+      await page.getByTestId('masukan-setor').waitFor({ timeout: 60_000 }).catch(() => {})
+    }
+    const u = await urutan(page)
+    const nama = `posisi-${sambung ? 'tersambung' : 'belum'}-${bahasa}-${lebar}.png`
+    await potretElemen(page, '#posisi', nama)
+    const salah = []
+    if (lebar <= 960) {
+      // sempit: judul di atas kartu, kartu di atas isi lain
+      const rantai = [['judul', u.judul], ['kartu', u.kartu], ...(u.wallet ? [['blok wallet', u.wallet]] : []), ['posisi dompet', u.dompet], ['setor', u.setor], ['tarik', u.tarik]]
+      for (let i = 1; i < rantai.length; i++)
+        if (!rantai[i][1] || !rantai[i - 1][1] || rantai[i][1].atas < rantai[i - 1][1].bawah - 0.5) salah.push(`${rantai[i - 1][0]} tidak di atas ${rantai[i][0]}`)
+      if (u.judul.atas - u.bagian.atas > 80) salah.push(`judul bukan yang pertama di bagian (${u.judul.atas - u.bagian.atas} px dari atas)`)
+    } else {
+      // desktop: judul di kolom kiri, kartu di kolom kanan, sejajar atas
+      if (!(u.kartu.kiri > u.judul.kiri + 400)) salah.push('kartu tidak di kolom kanan')
+      if (Math.abs(u.kartu.atas - u.judul.atas) > 40) salah.push(`kartu tidak sejajar atas dengan judul (${u.kartu.atas} vs ${u.judul.atas})`)
+      if (u.wallet) salah.push('blok wallet muncul di Your position pada layar lebar')
+    }
+    if (sambung && lebar <= 920) {
+      if (!u.wallet) salah.push('blok wallet tidak ada di Your position')
+      else if (u.posisiWallet !== 'static') salah.push(`blok wallet ${u.posisiWallet} (harus tidak menempel)`)
+    }
+    if (sambung && lebar > 920 && u.wallet) salah.push('blok wallet muncul padahal kepala halaman memakai susunan lengkap')
+    const umum = await ukurUmum(page)
+    if (umum.meluber || umum.elemenLewatTepi.length) salah.push('isi meluber')
+    if (salah.length) gagalNilai.push(`${nama}: ${salah.join('; ')}`)
+    console.log(`${nama} ${salah.length ? 'GAGAL: ' + salah.join('; ') : 'LULUS'} | judul y ${u.judul.atas}, kartu y ${u.kartu.atas}${u.wallet ? `, blok wallet y ${u.wallet.atas}` : ''}, posisi dompet y ${u.dompet?.atas}, setor y ${u.setor?.atas}`)
+    lapor(nama, { urutan: u, salah, meluber: umum.meluber }, catat)
+
+    // ponsel ID tersambung: tautan alamat dari halaman dokumen, lalu tombol Putuskan
+    if (lebar === 390 && sambung) {
+      const s = []
+      await page.evaluate(() => (window.location.hash = '#/docs/known-weaknesses'))
+      await page.locator('.isi-dokumen').waitFor({ timeout: 30_000 })
+      await page.waitForTimeout(400)
+      const diDokumen = await page.evaluate(() => ({ tautan: document.querySelector('[data-testid="alamat-pendek"]')?.getAttribute('href') ?? null, blok: !!document.querySelector('[data-testid="wallet-posisi"]') }))
+      if (diDokumen.tautan !== '#posisi') s.push(`di halaman dokumen tautan alamat = ${diDokumen.tautan}`)
+      await page.screenshot({ path: join(folder, 'dokumen-tersambung-id-390.png'), clip: { x: 0, y: 0, width: 390, height: 200 } })
+      await page.getByTestId('alamat-pendek').click()
+      await page.getByTestId('wallet-posisi').waitFor({ timeout: 30_000 }).catch(() => {})
+      await page.waitForTimeout(1500)
+      const sesudahKlik = await page.evaluate(() => ({
+        hash: window.location.hash,
+        atasBagian: Math.round(document.getElementById('posisi')?.getBoundingClientRect().top ?? -9999),
+        bawahMenempel: Math.round(document.querySelector('[data-testid="atas-lengket"]').getBoundingClientRect().bottom),
+        blok: !!document.querySelector('[data-testid="wallet-posisi"]'),
+        menu: document.querySelector('[data-testid="navigasi"] a[aria-current]')?.getAttribute('href') ?? null,
+      }))
+      if (sesudahKlik.hash !== '#posisi' || !sesudahKlik.blok) s.push(`klik tautan dari halaman dokumen: ${JSON.stringify(sesudahKlik)}`)
+      if (Math.abs(sesudahKlik.atasBagian - sesudahKlik.bawahMenempel) > 40) s.push(`sesudah klik, bagian Your position di y ${sesudahKlik.atasBagian} (bagian menempel berakhir di ${sesudahKlik.bawahMenempel})`)
+      await page.screenshot({ path: join(folder, 'dari-dokumen-ke-posisi-id-390.png') })
+      // tombol Putuskan
+      await page.getByTestId('tombol-putuskan').click()
+      const putus = await page
+        .getByTestId('tombol-hubungkan')
+        .waitFor({ timeout: 30_000 })
+        .then(() => true)
+        .catch(() => false)
+      const sesudahPutus = await page.evaluate(() => ({
+        tombol: document.querySelector('[data-testid="tombol-hubungkan"]')?.textContent ?? null,
+        blok: !!document.querySelector('[data-testid="wallet-posisi"]'),
+        tautan: !!document.querySelector('[data-testid="alamat-pendek"]'),
+        status: !!document.querySelector('[data-testid="status-atomik"]'),
+      }))
+      if (!putus || sesudahPutus.blok || sesudahPutus.tautan || sesudahPutus.status) s.push(`tombol Putuskan tidak memutus: ${JSON.stringify(sesudahPutus)}`)
+      console.log(`   tautan dari halaman dokumen: ${JSON.stringify(sesudahKlik)}; sesudah Putuskan: ${JSON.stringify(sesudahPutus)} ${s.length ? 'GAGAL: ' + s.join('; ') : 'LULUS'}`)
+      if (s.length) gagalNilai.push(`ponsel ID tersambung: ${s.join('; ')}`)
+      hasil.push({ nama: 'tautan-dan-putuskan-id-390', diDokumen, sesudahKlik, sesudahPutus, salah: s })
+    }
+    await ctx.close()
+  }
+}
+
+// kepala. Kepala halaman di banyak lebar, wallet belum dan sudah tersambung (sesi 5J). DINILAI di 390 dan 1440 px;
+// di lebar lain dilaporkan (untuk menentukan dan memeriksa batas lebar susunan ringkas).
+if (bagian.includes('kepala')) {
+  const ringkasan = []
+  // --lebar=800,840 → hanya lebar itu (untuk mencari batas lebar susunan ringkas)
+  const daftarLebar = process.argv.find((a) => a.startsWith('--lebar='))?.slice(8).split(',').map(Number) ?? [360, 390, 640, 768, 960, 1024, 1100, 1200, 1280, 1440]
+  for (const lebar of daftarLebar)
+    for (const bahasa of ['en', 'id']) {
+      const { ctx, page, catat } = await buka(lebar, 'terang', bahasa)
+      const belum = await ukurKepala(page)
+      const potong = { x: 0, y: 0, width: lebar, height: 200 }
+      await page.screenshot({ path: join(folder, `kepala-belum-${bahasa}-${lebar}.png`), clip: potong })
+      await sambungWalletSimulasi(page)
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await page.waitForTimeout(300)
+      const sudah = await ukurKepala(page)
+      await page.screenshot({ path: join(folder, `kepala-tersambung-${bahasa}-${lebar}.png`), clip: potong })
+      const umum = await ukurUmum(page)
+      const salah = []
+      for (const [nm, u] of [
+        ['belum tersambung', belum],
+        ['tersambung', sudah],
+      ]) {
+        const sentuh = [u.bahasa, u.tema, u.wallet].filter(Boolean).map((v) => v.tinggi)
+        const masalah = []
+        if (u.bertumpang.length) masalah.push(`bertumpang: ${u.bertumpang.join(', ')}`)
+        if (u.keluarLayar.length) masalah.push(`keluar layar: ${u.keluarLayar.join(', ')}`)
+        if (u.testidGanda.length) masalah.push(`data-testid ganda: ${u.testidGanda.join(', ')}`)
+        if (Math.min(...sentuh) < 43.5) masalah.push(`area sentuh ${Math.min(...sentuh)} px`)
+        if (typeof u.celahLogoKeBahasa === 'number' && u.celahLogoKeBahasa < 8) masalah.push(`celah logo ke ikon ${u.celahLogoKeBahasa} px (< 8)`)
+        if (lebar === 390 && u.menempel.tinggi > 120) masalah.push(`bagian menempel ${u.menempel.tinggi} px (> 120)`)
+        if (lebar === 1440 && Math.abs(u.menempel.tinggi - (nm === 'tersambung' ? 100.9 : 84.8)) > 1)
+          masalah.push(`bagian menempel ${u.menempel.tinggi} px, sesi 5I ${nm === 'tersambung' ? 100.9 : 84.8} px`)
+        u.masalah = masalah
+        // yang DINILAI: 390 dan 1440 px. Lebar lain: dilaporkan.
+        if (masalah.length && (lebar === 390 || lebar === 1440)) salah.push(`${nm}: ${masalah.join('; ')}`)
+      }
+      if (umum.meluber) salah.push('isi meluber')
+      if (salah.length) gagalNilai.push(`kepala ${bahasa} ${lebar}: ${salah.join(' | ')}`)
+      const baris = (u) => `menempel ${u.menempel.tinggi} px; wallet "${u.teksWallet}" ${u.jenisWallet}; celah logo→ikon ${u.celahLogoKeBahasa}; ${u.masalah.length ? 'MASALAH: ' + u.masalah.join('; ') : 'rapi'}`
+      console.log(`kepala ${bahasa} ${lebar} px\n   belum:      ${baris(belum)}\n   tersambung: ${baris(sudah)}; status atomik di ${sudah.statusAtomikDi}; blok wallet di Your position: ${sudah.walletDiPosisi}`)
+      ringkasan.push({ lebar, bahasa, belum, sudah })
+      lapor(`kepala-tersambung-${bahasa}-${lebar}.png`, { belum, sudah, meluber: umum.meluber }, catat)
+      await ctx.close()
+    }
 }
 
 // 2. Halaman dokumen
@@ -385,3 +682,5 @@ if (bagian.includes('4')) {
 await browser.close()
 writeFileSync(join(folder, `hasil-${bagian.join('')}.json`), JSON.stringify(hasil, null, 2))
 console.log(`\nSelesai: ${hasil.length} catatan, ditulis ke ${join(folder, `hasil-${bagian.join('')}.json`)}`)
+console.log(gagalNilai.length ? `PENILAIAN GAGAL:\n  ${gagalNilai.join('\n  ')}` : 'Semua yang dinilai LULUS.')
+process.exit(gagalNilai.length ? 1 : 0)

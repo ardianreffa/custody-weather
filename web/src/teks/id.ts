@@ -23,9 +23,12 @@ export const id: Teks = {
 
   wallet: {
     hubungkan: 'Sambungkan wallet',
+    hubungkanPendek: 'Sambungkan',
     judul: 'Pilih wallet',
     tutup: 'Tutup',
     putuskan: 'Putuskan',
+    alamatTersambung: (alamat: string) => `Wallet tersambung: ${alamat}. Ke bagian Posisi Anda.`,
+    tersambung: 'Wallet tersambung',
     simulasi: 'Smart wallet simulasi',
     simulasiCatatan: 'Khusus fork lokal. Menjalankan semua langkah setoran sebagai satu paket. Tanpa dana sungguhan.',
     simulasiNonAtomik: 'Wallet simulasi TANPA paket atomik',

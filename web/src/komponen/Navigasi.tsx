@@ -27,30 +27,65 @@ export function Navigasi() {
   )
 }
 
-/** Kelompok mana yang sedang terlihat (untuk menebalkan tautannya). Tanpa IntersectionObserver: tidak ada sorotan. */
+/** Jalur pengamatan di layar: dari 130 px di bawah tepi atas (di bawah kepala halaman yang menempel) sampai 45%
+ *  tinggi layar. Bagian yang menyentuh jalur ini dianggap "sedang dibaca". */
+export const JALUR_ATAS = 130
+export const JALUR_BAWAH = 0.45
+
+/**
+ * Bagian mana yang sedang terlihat, dihitung dari POSISI SEMUA BAGIAN SAAT INI: bagian paling atas (urutan halaman)
+ * yang menyentuh jalur pengamatan. Tidak ada yang menyentuh: null (tidak ada sorotan).
+ *
+ * Fungsi murni, supaya bisa diuji tanpa tata letak. Sesi 5J: dulu menu hanya membaca laporan "bagian yang BARU
+ * masuk jalur" dan tidak pernah menghitung ulang. Saat halaman baru dibuka dan masih pendek, bagian About bisa
+ * masuk jalur sendirian (terukur di layar setinggi 1080 px), menu berpindah ke About, lalu saat halaman memanjang
+ * tidak ada laporan baru untuk Weather sehingga menu tersangkut. Sekarang setiap kali ada perubahan, SEMUA bagian
+ * dibaca ulang.
+ */
+export function kelompokDariPosisi(kotak: readonly { id: Kelompok; atas: number; bawah: number }[], tinggiLayar: number): Kelompok | null {
+  const atasJalur = JALUR_ATAS
+  const bawahJalur = tinggiLayar * JALUR_BAWAH
+  for (const k of KELOMPOK) {
+    const b = kotak.find((x) => x.id === k)
+    if (b && b.bawah > b.atas && b.atas < bawahJalur && b.bawah > atasJalur) return k
+  }
+  return null
+}
+
+/** Kelompok mana yang sedang terlihat (untuk menandai tautannya). Dihitung ulang setiap kali halaman digulir,
+ *  ukuran layar berubah, atau isi halaman memanjang/memendek (misalnya sesudah data selesai dimuat). */
 function useKelompokAktif(): Kelompok | null {
   const [aktif, setAktif] = useState<Kelompok | null>(null)
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return
-    const pengamat = new IntersectionObserver(
-      (isi) => {
-        const terlihat = isi.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (terlihat[0]) setAktif(terlihat[0].target.id as Kelompok)
-      },
-      { rootMargin: '-130px 0px -55% 0px' },
-    )
-    const pasang = () => {
-      for (const k of KELOMPOK) {
-        const el = document.getElementById(k)
-        if (el) pengamat.observe(el)
-      }
+    let bingkai = 0
+    const hitung = () => {
+      bingkai = 0
+      const kotak = KELOMPOK.flatMap((id) => {
+        const el = document.getElementById(id)
+        if (!el) return []
+        const r = el.getBoundingClientRect()
+        return [{ id, atas: r.top, bawah: r.bottom }]
+      })
+      setAktif(kelompokDariPosisi(kotak, window.innerHeight))
     }
-    pasang()
-    // Bagian bisa muncul belakangan (setelah data terbaca): pasang ulang sebentar kemudian.
-    const id = setTimeout(pasang, 1500)
+    // paling banyak satu hitungan per bingkai layar
+    const jadwalkan = () => {
+      if (bingkai) return
+      bingkai = typeof requestAnimationFrame === 'undefined' ? (setTimeout(hitung, 16) as unknown as number) : requestAnimationFrame(hitung)
+    }
+    hitung()
+    window.addEventListener('scroll', jadwalkan, { passive: true })
+    window.addEventListener('resize', jadwalkan)
+    window.addEventListener('hashchange', jadwalkan)
+    // isi halaman memanjang atau memendek (data selesai dimuat, wallet tersambung, pindah dari halaman dokumen)
+    const ukuran = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(jadwalkan)
+    ukuran?.observe(document.body)
     return () => {
-      clearTimeout(id)
-      pengamat.disconnect()
+      window.removeEventListener('scroll', jadwalkan)
+      window.removeEventListener('resize', jadwalkan)
+      window.removeEventListener('hashchange', jadwalkan)
+      ukuran?.disconnect()
+      if (bingkai) (typeof cancelAnimationFrame === 'undefined' ? clearTimeout : cancelAnimationFrame)(bingkai)
     }
   }, [])
   return aktif
