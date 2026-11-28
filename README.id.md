@@ -1,3 +1,5 @@
+Catatan lama (24 Nov 2026), sebelum pemasangan ke mainnet. Keadaan terbaru ada di README.md (bahasa Inggris).
+
 # Indeks Cuaca dan Pintu Cuaca — risiko kustodian saham tokenisasi Coinbase di Base
 
 Status: **kedua kontrak DIKUNCI pada 24 November 2026 (tanda git `v1-dikunci`).** Belum dipasang ke mainnet. Belum diaudit pihak luar.

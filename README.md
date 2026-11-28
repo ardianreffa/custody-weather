@@ -18,7 +18,7 @@ A tokenized stock (for example `NVDAc`) is a receipt onchain for a real share he
 1. **The token trades below the real stock price** in onchain pools — holders accept a loss just to get out.
 2. **The token is paused** by its issuer (transfer, mint, or burn stopped).
 
-Today nobody onchain watches these signs across all stocks at once, and lending markets accept deposits the same way on a calm day and on a bad day. Custody Weather is a public "weather station" for these two signs, and a "door guard" that apps can put in front of a deposit.
+We did not find a public onchain signal that watches these signs across all stocks at once. And for a user, depositing into a lending market looks the same on a calm day and on a bad day: nothing at the deposit step shows these signs. Custody Weather is a public "weather station" for these two signs, and a "door guard" that apps can put in front of a deposit.
 
 ## 2. How it works
 
@@ -79,6 +79,8 @@ The gate reads only one thing: the siren switch `siagaAktif()`.
 - `bolehSetor(address)` tells a front end whether `cek()` would pass right now.
 
 The site deposits as **one atomic batch** from the user's own smart wallet: `[PintuCuaca.cek(), USDC.approve(exact amount), Spoke.supply(...)]` via `wallet_sendCalls` with `atomicRequired: true`. If `cek()` fails, the whole batch fails. Wallets without atomic batches are refused for deposits. **Withdrawals go directly to Aave and never pass through the gate.**
+
+The site does not offer buying or selling of tokenized stocks. It only reads data about those tokens and passes the user's USDC deposit on to Aave.
 
 Requirement for apps: `cek()` and `nyatakanPahamRisiko()` must be called **directly by the user's wallet**, not through a shared multicall/router — the gate identifies people by `msg.sender`. Details: [`rancangan-pintu.md`](rancangan-pintu.md) (Indonesian).
 
@@ -158,7 +160,7 @@ Builder code: **`bc_mbd243sv`** (`web/src/konfigurasi.ts`).
 
 - Every transaction the site asks a wallet to send carries the ERC-8021 suffix: deposit, withdraw, risk statement, and manual `update()`.
 - The site sends them with **`wallet_sendCalls`** and the **`dataSuffix`** capability (`optional: true`). The deposit is a 3-call atomic batch; withdraw, risk statement, and update are a batch with one call, so a smart wallet appends the suffix at the end of the UserOp `callData`. Wallets without batch support fall back to `writeContract` with `dataSuffix`. Code: `web/src/lib/setor.ts`; tests: `web/test/builder-code.test.tsx`.
-- Suffix (last 30 bytes): `62635f6d626432343373760b0080218021802180218021802180218021` = ASCII `bc_mbd243sv`, length `0x0b`, schema `0x00`, marker `8021`×8.
+- Suffix (last 29 bytes): `62635f6d626432343373760b0080218021802180218021802180218021` = ASCII `bc_mbd243sv`, length `0x0b`, schema `0x00`, marker `8021`×8.
 - **Proven on mainnet** for the owner's deposit and withdrawal above: the UserOp `callData` ends with this suffix and `Attribution.fromData` (`ox/erc8021`) reads `{ codes: ['bc_mbd243sv'], id: 0 }`. The outer `handleOps` transaction from the bundler does not carry it — expected for ERC-4337. You can check with the Builder Code Validation tool linked from the Base docs (https://builder-code-checker.vercel.app/, third-party tool; docs: https://docs.base.org/apps/builder-codes/app-developers).
 - **The keeper bot's `update()` transactions do NOT carry the builder code** (`penjaga/penjaga.mjs`), because they are the project's own activity, not user activity.
 
@@ -174,6 +176,7 @@ From `git log` (37 commits). The repository's first commit is **24 Nov 2026**; e
 | 28 Nov | Deployment scripts and dry runs; **mainnet deployment and verification**; mainnet mode of the site; keeper bot; owner's mainnet deposit/withdraw test; deposit-desk UI; SDK analytics turned off; Proof section |
 
 Honest notes on timing:
+- **According to the project owner**, the idea and the code of this project were started after the contest opened on 5 Nov 2026; the work between 5 and 24 Nov (research, design, early versions) is not recorded in git. This is the owner's statement, not something git proves.
 - Work before 24 Nov (research, design drafts, early contract versions) is **not recorded in git**, so this repository cannot prove when it started.
 - The parameters were chosen from **historical onchain data from 3 Aug – 24 Nov 2026** (24,119 Chainlink feed updates; `rancangan-indeks.md` section 3). That is data from before the contest, analyzed for this project — not earlier code.
 - `lib/uniswap-v4-math/` contains `TickMath` and `FullMath` (with their small helpers) copied from Uniswap v4-core (MIT; commit in `lib/uniswap-v4-math/COMMIT`). `lib/forge-std/` is the standard Foundry library.
@@ -246,4 +249,4 @@ Last run for this README (28 Nov 2026): `forge test` 131 passed, 0 failed (3 for
 
 ## License
 
-There is no LICENSE file in this repository. The contract source files carry `SPDX-License-Identifier: MIT` headers. Map data notes: [`web/LISENSI-PETA.md`](web/LISENSI-PETA.md).
+The project's own code is released under the MIT License: see [`LICENSE`](LICENSE). Third-party code in `lib/` keeps its original license (for example [`lib/uniswap-v4-math/`](lib/uniswap-v4-math/) from Uniswap v4-core, MIT; [`lib/forge-std/`](lib/forge-std/), see its own license files). Map data follows [`web/LISENSI-PETA.md`](web/LISENSI-PETA.md).

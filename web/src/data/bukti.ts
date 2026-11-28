@@ -71,7 +71,7 @@ export const BUKTI_MAINNET = {
   },
 
   builderCode: 'bc_mbd243sv',
-  /** 30 byte terakhir callData UserOp: "bc_mbd243sv" (ASCII), panjang 0x0b, skema 0x00, penanda 8021 ×8. */
+  /** 29 byte terakhir callData UserOp: "bc_mbd243sv" (ASCII), panjang 0x0b, skema 0x00, penanda 8021 ×8. */
   akhiran: '62635f6d626432343373760b0080218021802180218021802180218021',
   /** Alat "Builder Code Validation" yang ditautkan dokumentasi resmi Base (bagian "Verify Attribution" di
    *  docs.base.org/apps/builder-codes/app-developers, dibaca 28 Nov 2026). Alat buatan pihak lain, bukan proyek ini. */
