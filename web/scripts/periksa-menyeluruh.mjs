@@ -4,7 +4,7 @@
 // Wallet yang disambungkan HANYA wallet simulasi bawaan fork (tombol "pilih-simulasi-smart-wallet").
 //
 // Pemakaian (fork lokal dalam keadaan Clear dan `npm run dev` harus berjalan):
-//   node scripts/periksa-menyeluruh.mjs                 → semua bagian, hasil di tangkapan/periksa-5i/
+//   node scripts/periksa-menyeluruh.mjs                 → semua bagian, hasil di tangkapan/arsip/periksa-5i/ (dipindah di sesi 8C)
 //   node scripts/periksa-menyeluruh.mjs --bagian=1,2    → hanya bagian itu (1 utama, 2 dokumen, 4 wallet, 5 About)
 //   node scripts/periksa-menyeluruh.mjs --ke=nama-folder
 // Bagian 4 membuat keadaan Alert lewat panel simulasi, lalu SELALU mengembalikan fork ke Clear (tombol Reset),
@@ -19,8 +19,8 @@ const ALAMAT = process.env.ALAMAT_WEB ?? 'http://localhost:5173/'
 const BOLEH = /^(http|ws):\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?(\/|$)/
 if (!BOLEH.test(ALAMAT)) throw new Error(`Menolak alamat yang bukan komputer ini: ${ALAMAT}`)
 
-const ke = process.argv.find((a) => a.startsWith('--ke='))?.slice(5) ?? 'periksa-5i'
-if (!/^[a-z0-9-]+$/.test(ke)) throw new Error(`Nama folder tidak dikenali: ${ke}`)
+const ke = process.argv.find((a) => a.startsWith('--ke='))?.slice(5) ?? 'arsip/periksa-5i'
+if (!/^(arsip\/)?[a-z0-9-]+$/.test(ke)) throw new Error(`Nama folder tidak dikenali: ${ke}`)
 const folder = join(dirname(fileURLToPath(import.meta.url)), '..', 'tangkapan', ke)
 mkdirSync(folder, { recursive: true })
 const bagian = (process.argv.find((a) => a.startsWith('--bagian='))?.slice(9) ?? '1,2,4,5').split(',')

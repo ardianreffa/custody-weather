@@ -6,7 +6,7 @@
 //              → selalu diakhiri tombol Reset di panel simulasi (fork kembali ke "foto" awal).
 //   --mainnet  situs mode mainnet di ALAMAT_MAINNET, TANPA wallet (hanya membaca). Selain localhost, hanya RPC baca
 //              mainnet.base.org dan base-rpc.publicnode.com yang diizinkan.
-// Hasil: tangkapan/sesi-8a/ dan tangkapan/sesi-8a/hasil-<mode>.json. Keluar dengan kode 1 kalau ada isi meluber ke
+// Hasil: tangkapan/arsip/sesi-8a/ dan tangkapan/arsip/sesi-8a/hasil-<mode>.json (dipindah ke arsip di sesi 8C). Keluar dengan kode 1 kalau ada isi meluber ke
 // samping, galat konsol, atau permintaan ke luar daftar izin.
 import { chromium } from 'playwright'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -20,7 +20,7 @@ const RPC_BACA = /^https:\/\/(mainnet\.base\.org|base-rpc\.publicnode\.com)(\/|$
 if (!LOKAL.test(ALAMAT)) throw new Error(`Menolak alamat yang bukan komputer ini: ${ALAMAT}`)
 const boleh = (url) => LOKAL.test(url) || url.startsWith('data:') || url.startsWith('blob:') || (mode === 'mainnet' && RPC_BACA.test(url))
 
-const folder = join(dirname(fileURLToPath(import.meta.url)), '..', 'tangkapan', 'sesi-8a')
+const folder = join(dirname(fileURLToPath(import.meta.url)), '..', 'tangkapan', 'arsip', 'sesi-8a')
 mkdirSync(folder, { recursive: true })
 const browser = await chromium.launch({ headless: true })
 const hasil = []

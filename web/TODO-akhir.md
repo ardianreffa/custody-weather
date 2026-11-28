@@ -131,9 +131,9 @@ Catatan lama: Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak 
 - **Sesi poles 5G (25 November 2026): kertas milimeter di belakang kalimat penutup.** Pola yang sama dengan Score history (satu aturan gaya bersama `.kertas-milimeter`, bukan salinan), selebar layar, dari tepi atas penutup sampai tepat di garis kaki; di bawah garis tetap kertas polos; ada juga di halaman dokumen. Kertas milimeter sekarang di TEPAT dua tempat (riwayat dan penutup). Komentar Hallmark yang usang di kepala `gaya.css` dirapikan. Sisa dan kelemahan: (1) kesejajaran pola diukur hanya pada 1440 px dan 390 px; (2) pada layar yang lebih lebar dari 6000 px kertas tidak lagi sampai ke tepi (batas teknik rentang 3000 px, sama seperti Score history sejak sesi 5); (3) kedua kertas tidak bersambung secara tegak: garis mendatar masing-masing mulai dari tepi atas bagiannya sendiri (hanya garis tegak yang sejajar); (4) pada satu kali jalan `npm test`, dua uji fork macet lalu gagal karena fork lokal lambat menjawab; diulang langsung lulus (222/222). Kalau terulang, hidupkan ulang fork.
 - **Sesi poles 5H (25 November 2026): perbaikan kertas milimeter Score history di layar sempit.** Kesalahan dari sesi 5G: topeng "lebih samar di kolom kiri" pindah ke selektor dua kelas, sehingga aturan layar sempit yang satu kelas kalah kuat dan topeng tetap aktif di ponsel (terukur: `mask-image` masih gradien; kisi Score history kira-kira 0,27, kisi penutup 0,6). Diperbaiki dengan aturan sekuat aturan topengnya di blok ≤ 960 px, tanpa `!important`; sekarang di ponsel `mask-image: none` dan kedua kertas `opacity` 0,6. Desktop tidak berubah. Dijaga oleh satu uji gaya baru dan syarat ukur (10) di `scripts/tangkap-halaman.mjs --bawah`. Sisa: diukur hanya pada 390 px dan 1440 px (tidak pada lebar di antara, misalnya tepat 960 px); uji gaya membaca teks `gaya.css`, jadi yang benar-benar membuktikan hasil di layar adalah skrip ukurnya.
 - **KEPUTUSAN PEMILIK (25 November 2026, sesi 5I): kalimat penutup di ponsel TETAP sebesar judul About** (40 px; 6 baris EN, 5 baris ID). Hal ini bukan lagi "sisa" yang perlu dikerjakan; catatan "Sisa: di ponsel kalimat 6 baris…" di butir sesi 5D dan 5F di atas sudah diputuskan dan tidak perlu ditindaklanjuti.
-- **Sesi 5I (25 November 2026): pemeriksaan menyeluruh dan bersih-bersih; TAMPILAN TIDAK DIUBAH.** Folder `tangkapan/sesudah-5/` sampai `sesudah-5f/` dihapus (76 berkas; masih ada di sejarah git, terakhir di commit `cd70ae5`). Skrip baru `scripts/periksa-menyeluruh.mjs`; hasil di `tangkapan/periksa-5i/`. Yang terukur bersih di semua tangkapan (10 halaman utama, 8 halaman dokumen, 8 dengan wallet simulasi): tidak ada isi meluber ke samping, tidak ada galat konsol, tidak ada permintaan ke luar localhost; judul About menempel (di 1440 px judul tetap di y 117 sementara isi bergeser 497 px). Jumlah baris kalimat penutup (EN): 6 di 390; 3 di 768, 960, 1280, 1440, 1920; (ID): 5 di 390, 2 di 1440. **TEMUAN, menunggu keputusan pemilik (belum diperbaiki):**
+- **Sesi 5I (25 November 2026): pemeriksaan menyeluruh dan bersih-bersih; TAMPILAN TIDAK DIUBAH.** Folder `tangkapan/sesudah-5/` sampai `sesudah-5f/` dihapus (76 berkas; masih ada di sejarah git, terakhir di commit `cd70ae5`). Skrip baru `scripts/periksa-menyeluruh.mjs`; hasil di `tangkapan/arsip/periksa-5i/` (dipindah di sesi 8C). Yang terukur bersih di semua tangkapan (10 halaman utama, 8 halaman dokumen, 8 dengan wallet simulasi): tidak ada isi meluber ke samping, tidak ada galat konsol, tidak ada permintaan ke luar localhost; judul About menempel (di 1440 px judul tetap di y 117 sementara isi bergeser 497 px). Jumlah baris kalimat penutup (EN): 6 di 390; 3 di 768, 960, 1280, 1440, 1920; (ID): 5 di 390, 2 di 1440. **TEMUAN, menunggu keputusan pemilik (belum diperbaiki):**
   1. **Ponsel, wallet tersambung: ikon bola dunia dan ikon tema menimpa tulisan logo** (EN tumpang 83,7 px; ID 69,4 px). Tangkapan: `4-kepala-tersambung-id-390.png`, `4-kepala-tersambung-en-390.png`.
-  2. **Layar tinggi (1920×1080): menu kadang menandai "About" sebagai aktif saat halaman baru dibuka** (5 dari 10 kali buka; di 1440×900 0 dari 10). Tangkapan: `tangkapan/periksa-5i/menu-aktif-salah-1920-percobaan-2.png` dan empat lainnya di folder yang sama (masih ada).
+  2. **Layar tinggi (1920×1080): menu kadang menandai "About" sebagai aktif saat halaman baru dibuka** (5 dari 10 kali buka; di 1440×900 0 dari 10). Tangkapan: `tangkapan/arsip/periksa-5i/menu-aktif-salah-1920-percobaan-2.png` dan empat lainnya di folder yang sama (masih ada).
   3. **Ponsel, wallet tersambung: bagian yang menempel di atas setinggi 137,6 px** (patokan pemilik sekitar 120 px); tanpa wallet 109,6 px. Desktop: 84,8 px tanpa wallet, 100,9 px tersambung. Tangkapan: `4-posisi-layar-clear-id-390.png`.
   4. **Ponsel ID, wallet belum tersambung: kotak logo dan ikon bola dunia bertumpang 4,7 px** (tampak hampir bersentuhan; tidak ada yang terpotong). Tangkapan: `4-kepala-belum-tersambung-id-390.png`.
   5. **Layar sempit (≤ 960 px): di bagian Your position, kartu "Market weather" muncul DI ATAS judul "Your position"**, sehingga tampak seperti milik bagian sebelumnya. Tangkapan: `4-posisi-clear-id-390.png`, `1-utama-en-terang-960.png`.
@@ -160,7 +160,7 @@ Catatan lama: Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak 
   - **Tentang tombol Reset** (panel simulasi, fungsi `kembalikanAwal` di `src/simulasi/kendali.ts`): ia mengembalikan SELURUH fork ke "foto" awal (saldo, posisi Aave, nomor blok, sirene, jeda token), bukan hanya sirene. Tetapi apa pun yang dilakukan SESUDAH Reset (setor, tarik, maju waktu) tetap tertinggal sampai Reset ditekan lagi.
   - **Sebelum menjalankan uji, periksa empat hal** (hanya membaca, dari folder `web/`): saldo USDC wallet uji `0x3Fb567EcF2dc0cBf475a0CB92685Bc0cD0D155BF` = 10000000000 (10.000 USDC); posisi Aave wallet itu (`getUserSuppliedAssets(7, wallet)` di Mag-7 Spoke) = 0; nomor blok = 61620004 (keadaan awal fork yang sedang berjalan; berubah kalau fork dihidupkan ulang); sirene padam (`siagaAktif` = false). Kalau salah satu berbeda: tekan Reset di panel simulasi (atau hidupkan ulang fork), lalu periksa lagi.
   - Pemeriksaan "Clear" saja tidak cukup: sirene tidak melihat saldo maupun nomor blok.
-- Tangkapan lama di `web/tangkapan/*.png` (dari sesi visual) masih ada; boleh dihapus kalau pemilik setuju.
+- Tangkapan lama dari sesi visual (dulu `web/tangkapan/*.png`) dipindah ke `web/tangkapan/arsip/` di sesi 8C (keputusan pemilik: diarsip, tidak dihapus).
 
 Catatan lama:
 
@@ -185,13 +185,22 @@ Sumber: `github.com/Nutlope/hallmark`. Isi dan cara pakainya belum dibaca, jadi 
 
 ## 5. DAFTAR POLES dari uji mainnet sungguhan (sesi 7F, 28 November 2026) — DIKERJAKAN di sesi 8A
 
-**Sesi 8A (28 November 2026), cabang `persiapan-mainnet`:** keenam butir di bawah dikerjakan; kontrak tidak disentuh (`git diff v1-dikunci -- src/` kosong). Uji: `test/poles-8a.test.tsx` (20 uji). Tangkapan: `tangkapan/sesi-8a/` (skrip `scripts/tangkap-8a.mjs --fork` dan `--mainnet`).
+**Sesi 8A (28 November 2026), cabang `persiapan-mainnet`:** keenam butir di bawah dikerjakan; kontrak tidak disentuh (`git diff v1-dikunci -- src/` kosong). Uji: `test/poles-8a.test.tsx` (20 uji). Tangkapan: `tangkapan/arsip/sesi-8a/` (dipindah di sesi 8C; skrip `scripts/tangkap-8a.mjs --fork` dan `--mainnet`).
 1. Tombol Deposit: jingga penuh saat jumlah valid (seperti sebelumnya); saat mati sekarang bergaris tinta 2 px, tulisan tebal, lebih lebar (dulu di mode gelap hanya garis tipis). Kalau wallet tersambung, tombol jingga di halaman pembuka menjadi "Your position" (`#posisi`) dan "See the 10 stocks" menjadi tombol biasa; tetap satu tombol jingga.
 2. Catatan "If your wallet says “Unlimited USDC”" tepat di bawah formulir setor (teks `setor.izinWallet*`); kalimat alamat diubah dari "Your wallet will show three calls" menjadi "This site sends three calls … Some wallets add a call of their own" karena Base Account terbukti menambah panggilan keempat.
 3. Nama: sumber resmi yang terbaca (docs.base.org, "Migrated and Deprecated Products") menulis Base App "Renamed to Coinbase Wallet" dan "Base Account SDK and Smart Wallet" pindah ke "Coinbase Wallet SDK"; paket tetap `@base-org/account`. Tidak tertulis bahwa wallet "Base Account" sendiri berganti nama, dan halaman CDP serta help.coinbase.com gagal dibuka. Jadi tulisan lama TIDAK diubah; hanya catatan baru menulis "Coinbase Wallet / Base Account". Menunggu keputusan pemilik.
 4. Tarik: posisi dan saldo ditulis teliti (sampai 6 desimal, `formatUsdcTeliti`); saran "Tarik semuanya" kalau jumlah = posisi atau di atasnya ≤ 0,01 USDC (`saranTarikSemua`), dengan tombol yang mencentangnya; saat dicentang kotak angka bertuliskan "Everything + interest" dan di bawahnya penjelasan posisi + bunga.
 5. Sebelum update pertama (`waktuUpdateTerakhir = 0`) alasan per saham "Not measured yet: there has been no update since the contract was deployed."; alasan lama tetap untuk keadaan lain.
 6. Score history tanpa grafik (kosong, tidak tersedia, gagal) tidak lagi setinggi satu layar di desktop (1440 px: dari ±815 px menjadi 316 px). Selama memuat tingginya tetap, supaya halaman tidak melompat.
+
+**Daftar asli sesi 7F** (sebelum dikerjakan). Dicatat dari uji setor/tarik pemilik dengan Base Account (bagian 1c). Urut dari yang paling penting untuk pengguna. Tidak ada yang menyentuh kontrak (`src/` tetap dikunci).
+
+1. **Tombol Deposit kurang menonjol.** Di mode gelap hanya berupa garis tipis, dan dari atas halaman jalan ke bagian setor kurang jelas.
+2. **Wallet menulis "Unlimited USDC / This app can withdraw all your USDC".** Penyebabnya izin biaya jaringan milik wallet sendiri (`approve` ke paymaster Coinbase `0x2FAE…FD4c` yang ditambahkan wallet ke dalam paket setor), bukan dari situs. Di rantai izinnya 5 USDC, bukan tak terbatas (bagian 1c). Situs perlu penjelasan jujur di dekat tombol setor, atau saran memilih ETH sebagai pembayar biaya.
+3. **"Base Account" sekarang disebut "Coinbase Wallet" oleh wallet** ("Base Account is now Coinbase Wallet"). Periksa tulisan di situs (misalnya `wallet.baseAccountCatatan`, `setor.ditolakAtomik`, `setor.catatanR4` di `src/teks/en.ts` dan `id.ts`), dan pastikan nama resminya dulu dari sumber resmi.
+4. **Tarik: angka "1" ditolak** karena posisi sebenarnya 0,999999 tetapi tampil "1.00". Saat "Withdraw everything" dicentang, kotak angka kosong tanpa penjelasan.
+5. **Tabel per saham sebelum update pertama** menulis alasan "reference price too old, or pause status unreadable" (`tidakDihitung`), padahal sebabnya belum pernah ada update.
+6. **Ruang kosong besar di atas "Score history"** saat riwayat masih kosong.
 
 **Temuan sesi 8A (belum diputuskan):** di mode mainnet, SDK Base Account (`@base-org/account`) mencoba mengirim data analitik ke `cca-lite.coinbase.com` saat halaman dibuka, juga TANPA wallet tersambung. Di tangkapan permintaan itu diblokir. Bukan akibat perubahan sesi ini. **→ Diselesaikan di sesi 8B** (bagian 6): dimatikan dengan opsi resmi `preference.telemetry: false`.
 
@@ -205,11 +214,13 @@ Kontrak tidak disentuh (`git diff v1-dikunci -- src/` kosong). Rincian ada di `R
 - **Meja kasir:** satu panel, angka besar, cuaca + gerbang, tab Deposit | Withdraw, satu tombol jingga per tab (pudar + alasan / penuh), langkah 1→2→3, kartu hasil, peringatan inti selalu terlihat, rincian teknis dilipat.
 - **Tabel per saham:** pesan kosong sebelum update pertama; penanda status sama dengan peta.
 
-**Perlu keputusan pemilik (sesi 8B):**
-1. Tombol "Record that I understand the risk" (panel risiko saat Siaga) sekarang bergaris tinta tebal, bukan jingga, supaya tab Setor tetap punya satu tombol jingga. Padahal saat Siaga, langkah berikutnya bagi pengguna justru pernyataan itu. Pilihan lain: saat pernyataan dibutuhkan, tombol pernyataan yang jingga dan tombol Deposit tinta.
-2. Gambar lama di `tangkapan/` (lihat daftar di bawah): dipindah ke `tangkapan/arsip/` atau dibiarkan.
+**Keputusan pemilik (diputuskan di sesi 8C, 28 November 2026):**
+1. **Tombol "Record that I understand the risk" saat Siaga TETAP bergaris tinta tebal, bukan jingga.** Alasannya: saat sirene menyala, situs tidak boleh mendorong orang melewati peringatannya sendiri; gesekan kecil ini disengaja. Dicatat juga di `README.md` (aturan warna, "Perubahan sesi 8B"). Kode tidak diubah (sudah begitu sejak 8B).
+2. **Gambar lama DIPINDAH ke `tangkapan/arsip/`** dengan `git mv` (tidak ada yang dihapus), sesuai kolom "Usulan" di tabel bawah. Tetap di tempat: `sesudah-5g/`, `sesudah-5h/`, `sesi-8b/`.
 
-**Gambar lama di `web/tangkapan/` (belum dipindah, menunggu keputusan):**
+Jalur yang diperbarui di sesi 8C: `README.md` (bagian tangkapan, pemeriksaan menyeluruh, poles 8A), bagian 4 dan 5 berkas ini, skrip `tangkap-layar.mjs` (tanpa `--ke` → `arsip/`), `tangkap-halaman.mjs` (bawaan `arsip/sesudah-2`), `periksa-menyeluruh.mjs` (bawaan `arsip/periksa-5i`), `tangkap-8a.mjs` (`arsip/sesi-8a`), dan komentar di `test/kepala.test.tsx`. `--ke=` di skrip sekarang menerima awalan `arsip/`. Sesi 8C juga mengembalikan daftar asli sesi 7F (enam butir) yang tersasar ke bawah bagian ini ke bagian 5.
+
+**Gambar lama di `web/tangkapan/` (keadaan sebelum sesi 8C; yang bertanda "arsip" sekarang ada di `tangkapan/arsip/`):**
 
 | Berkas/folder | Isi | Usulan |
 |---|---|---|
@@ -227,12 +238,3 @@ Kontrak tidak disentuh (`git diff v1-dikunci -- src/` kosong). Rincian ada di `R
 | `sesi-8b/` | Sesi ini | tetap |
 
 Catatan: memindah folder = mengubah jalur yang disebut di `README.md` (beberapa tempat) dan di skrip `periksa-menyeluruh.mjs`/`tangkap-*.mjs` (folder tujuan bawaan). Semua gambar tetap ada di sejarah git.
-
-Dicatat dari uji setor/tarik pemilik dengan Base Account (bagian 1c). Urut dari yang paling penting untuk pengguna. Tidak ada yang menyentuh kontrak (`src/` tetap dikunci).
-
-1. **Tombol Deposit kurang menonjol.** Di mode gelap hanya berupa garis tipis, dan dari atas halaman jalan ke bagian setor kurang jelas.
-2. **Wallet menulis "Unlimited USDC / This app can withdraw all your USDC".** Penyebabnya izin biaya jaringan milik wallet sendiri (`approve` ke paymaster Coinbase `0x2FAE…FD4c` yang ditambahkan wallet ke dalam paket setor), bukan dari situs. Di rantai izinnya 5 USDC, bukan tak terbatas (bagian 1c). Situs perlu penjelasan jujur di dekat tombol setor, atau saran memilih ETH sebagai pembayar biaya.
-3. **"Base Account" sekarang disebut "Coinbase Wallet" oleh wallet** ("Base Account is now Coinbase Wallet"). Periksa tulisan di situs (misalnya `wallet.baseAccountCatatan`, `setor.ditolakAtomik`, `setor.catatanR4` di `src/teks/en.ts` dan `id.ts`), dan pastikan nama resminya dulu dari sumber resmi.
-4. **Tarik: angka "1" ditolak** karena posisi sebenarnya 0,999999 tetapi tampil "1.00". Saat "Withdraw everything" dicentang, kotak angka kosong tanpa penjelasan.
-5. **Tabel per saham sebelum update pertama** menulis alasan "reference price too old, or pause status unreadable" (`tidakDihitung`), padahal sebabnya belum pernah ada update.
-6. **Ruang kosong besar di atas "Score history"** saat riwayat masih kosong.

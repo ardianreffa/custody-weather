@@ -225,7 +225,7 @@ describe('3. menempel di atas, bersama spanduk simulasi', () => {
 
   it('gaya: bagian itu menempel (position: sticky; top: 0) dan punya garis bawah selebar layar', () => {
     // jsdom tidak menggambar tata letak, jadi yang diperiksa adalah aturannya. Bukti di layar: tangkapan
-    // "sesudah-4/…-gulir-halaman-2.png" dan angka posisi yang dicetak scripts/tangkap-halaman.mjs.
+    // "arsip/sesudah-4/…-gulir-halaman-2.png" dan angka posisi yang dicetak scripts/tangkap-halaman.mjs.
     const aturan = /\.atas-lengket \{([^}]*)\}/.exec(gaya)?.[1] ?? ''
     expect(aturan).toMatch(/position:\s*sticky/)
     expect(aturan).toMatch(/top:\s*0/)

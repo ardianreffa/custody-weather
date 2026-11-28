@@ -3,8 +3,9 @@
 // profil KOSONG baru setiap kali, dan setiap permintaan yang bukan ke 127.0.0.1 / localhost dibatalkan.
 //
 // Pemakaian (fork lokal dan `npm run dev` harus berjalan):
-//   node scripts/tangkap-halaman.mjs clear --ke=sesudah-2
-//   node scripts/tangkap-halaman.mjs alert --buat-siaga --ke=sesudah-2
+//   node scripts/tangkap-halaman.mjs clear --ke=arsip/sesudah-2
+//   node scripts/tangkap-halaman.mjs alert --buat-siaga --ke=arsip/sesudah-2
+// (folder bawaan = arsip/sesudah-2; dipindah ke arsip di sesi 8C. Untuk tangkapan baru pakai --ke=nama-baru)
 // Hasil: web/tangkapan/<folder>/<keadaan>-<terang|gelap>-<nomor>-<halaman>.png   (desktop, satu layar per halaman)
 //        web/tangkapan/<folder>/<keadaan>-<terang|gelap>-ponsel.png               (ponsel, seluruh halaman)
 import { chromium } from 'playwright'
@@ -18,8 +19,8 @@ if (!BOLEH.test(ALAMAT)) throw new Error(`Menolak alamat yang bukan komputer ini
 
 const keadaan = process.argv[2] ?? 'clear'
 const buatSiaga = process.argv.includes('--buat-siaga')
-const ke = process.argv.find((a) => a.startsWith('--ke='))?.slice(5) ?? 'sesudah-2'
-if (!/^[a-z0-9-]+$/.test(ke)) throw new Error(`Nama folder tidak dikenali: ${ke}`)
+const ke = process.argv.find((a) => a.startsWith('--ke='))?.slice(5) ?? 'arsip/sesudah-2'
+if (!/^(arsip\/)?[a-z0-9-]+$/.test(ke)) throw new Error(`Nama folder tidak dikenali: ${ke}`)
 const folder = join(dirname(fileURLToPath(import.meta.url)), '..', 'tangkapan', ke)
 mkdirSync(folder, { recursive: true })
 

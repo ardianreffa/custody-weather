@@ -7,8 +7,9 @@
 // Pemakaian (fork lokal dan `npm run dev` harus berjalan):
 //   node scripts/tangkap-layar.mjs clear            → tangkapan keadaan sekarang, diberi nama "clear"
 //   node scripts/tangkap-layar.mjs alert --buat-siaga → klik "Create Alert state" dulu, lalu tangkap
-//   tambahkan --ke=sebelum atau --ke=sesudah untuk menyimpan di subfolder
-// Hasil: web/tangkapan/[subfolder/]<keadaan>-<terang|gelap>-<desktop|ponsel>.png
+//   tambahkan --ke=nama-folder untuk menyimpan di subfolder (tangkapan lama ada di --ke=arsip/sebelum, arsip/sesudah)
+// Hasil: web/tangkapan/<subfolder>/<keadaan>-<terang|gelap>-<desktop|ponsel>.png
+// Tanpa --ke hasilnya masuk web/tangkapan/arsip/ (tempat 8 gambar pertama dipindah di sesi 8C).
 import { chromium } from 'playwright'
 import { mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -18,9 +19,9 @@ const ALAMAT = process.env.ALAMAT_WEB ?? 'http://localhost:5173/'
 const BOLEH = /^(http|ws):\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?(\/|$)/
 const keadaan = process.argv[2] ?? 'clear'
 const buatSiaga = process.argv.includes('--buat-siaga')
-// --ke=sebelum / --ke=sesudah → simpan di web/tangkapan/<nama>/ (hanya huruf kecil dan tanda hubung)
-const ke = process.argv.find((a) => a.startsWith('--ke='))?.slice(5) ?? ''
-if (ke && !/^[a-z0-9-]+$/.test(ke)) throw new Error(`Nama folder tidak dikenali: ${ke}`)
+// --ke=nama → simpan di web/tangkapan/<nama>/ (huruf kecil, angka, tanda hubung; boleh diawali "arsip/")
+const ke = process.argv.find((a) => a.startsWith('--ke='))?.slice(5) ?? 'arsip'
+if (!/^(arsip\/)?[a-z0-9-]+$/.test(ke)) throw new Error(`Nama folder tidak dikenali: ${ke}`)
 const folder = join(dirname(fileURLToPath(import.meta.url)), '..', 'tangkapan', ke)
 mkdirSync(folder, { recursive: true })
 
