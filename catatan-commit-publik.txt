@@ -1,0 +1,47 @@
+Pasangan kode commit: proyek asli (cabang persiapan-mainnet) -> salinan publik (cabang main)
+Dibuat sesi 9B, 28 November 2026. Isi (tree), pesan, dan tanggal setiap pasangan sama persis;
+hanya nama/email penulis dan committer yang diganti dengan alamat noreply GitHub.
+Tag v1-dikunci: commit asli eebfadb1 -> commit publik 967f7c3e (tree 3e6bbca1 sama di keduanya).
+Commit asli terakhir yang sudah disalin ditandai dengan tag lokal publik-terakhir.
+
+kode asli                                -> kode publik                               pesan (dipotong)
+eebfadb1dda1187de62bac4f04eaf51b325babef -> 967f7c3e264b84c6c6ee70b5a2849d5ef3a57a6e  Versi 1 yang dikunci: IndeksCuaca dan PintuCuaca setelah putaran perba
+fdfcc67b595202add5ca916b24b185733960a87e -> 9697642efdb605d1f113d7faf6eced505114eb02  Tampilan web: dasar tampilan, keamanan wallet, mode gelap/terang, doku
+1007abf6f3bd5f8399d2d561745a01eafb0549b1 -> 6d69556de87f23b8790493fe587dced4e4f9df92  Tampilan web sesi 2: cuaca dompet, setor lewat pintu, tarik dari Aave,
+c6201813724ee53ad2132ee41d54d367dc429094 -> 4579353c0b4b2a5313a4e982e8a1d7240ec617a4  Daftar pekerjaan tahap akhir (web/TODO-akhir.md), belum dikerjakan
+fc4c591538cdf4888c4c036395fab5f7ad72c8a9 -> bf5e85ac16dc4618267856eaa16af68c792f265b  Sesi visual: barometer, lampu sirene, batang selisih, riwayat skor dar
+2da78e5132f9c1c3797d52c2bac942a6b5393bdd -> 1c42d2050b23f0cf46cf9f2830e104a878925d2a  Poles tampilan tema Furrow (Hallmark): buku catatan stasiun cuaca, hur
+2c770b5eb4d37d9533f40dd8525a55943ae92aea -> 77411a5295f93afbbd898f79edbf898f8d08515e  Poles 2: aturan warna lima tingkat dan susunan per halaman (pembuka, b
+da3d4b2471a30fa87caf95d9e7a870657408b7fd -> 88ec0ba33888ecaa5806c5aabba5fc55b43f7af8  Poles 3: halaman pembuka dengan peta cuaca stasiun; penanda simulasi j
+8a40f01d3ed73683d4633c9545030e327357b1a9 -> 5f1ea47b2325114e48b4c98ba9cb136a2561474a  Poles 4: kepala halaman satu baris yang menempel, menu bahasa, latar g
+d8430df12871b4294fb32b404d94d6bd0176e829 -> 8331d3ecb53d733d65a5f42d42acb72889d1d6b0  Poles 5: kertas milimeter di Score history; blok jingga dan kartu cata
+6f99f4d6ee7cb9dc574942d565a6bfb374a4dc54 -> 8ff045073061802fa2250fb3181dac1cdd447d21  Poles 5B: penutup About di atas kertas, tepat di atas garis kaki halam
+73769f2e0cd5aed64cd09fe31dbea10a346b5526 -> 589d610eaba150675ba0cbce9dc900e9be82c475  Perbaiki uji pita belah: hitung aturan gayanya, bukan kata di catatan
+3b2d60b628c12e86291c56d1b6ac9e6ce9433f4a -> b0e4169c2351394e6ff4421cbd18f25a2cf640ab  Poles 5C: penutup bersusun tangga dan garis kaki halaman selebar layar
+50acf1cf48cc106506ac3f030cfa7e0f6cb895c7 -> 17bf182a08f034130cad615152a9bd172082a8e7  Poles 5D: kalimat penutup sebesar judul About; alamat kontrak satu tep
+321afd61b74fd1389b9452166c03e64ccd319c02 -> 1c7aecb7209aefa81e14eac1d583a271dfbdbb8a  Poles 5E: kalimat penutup mentok kanan; alamat rata kiri dan rata kana
+4345c5c08e189043d7970a620b7513ef15229794 -> ab4471b2a86349624b888511ccea2a1b1aaf84cb  Poles 5F: hapus blok jingga; About dan daftar alamat kembali seperti s
+372cfe5ac625fbf7e46d7496f3425ffafda29824 -> b9068e8d14d5cd5a82227a00eb9ffba71b04e54a  Poles 5G: kertas milimeter bersama di belakang kalimat penutup; koment
+cd70ae5c5c060b085e30869ebcc73b69b2789db1 -> e626d5139a20ea7a18ce1377c8e5839adb0b1b42  Poles 5H: topeng kertas milimeter Score history mati di layar sempit;
+b72e487dd5934ed151a8b75b4f16e44339bcb7e3 -> 244f62a72565d7be8db1bdd5fdbdd8bb7de00a43  Sesi 5I: pemeriksaan menyeluruh (tangkapan/periksa-5i), tangkapan sesu
+ba7796f26cae395ad14fcc1eae7a8e757ae6d300 -> 57ddc1a0c20b61ac72af54dd3e3b2b7930822be0  Sesi 5J: kepala halaman ringkas di layar sempit, menu aktif dihitung u
+6df292a1c2398b064f0f1e2bbe931fcba7cc76da -> d8daa89f573b052df257bc97db2a596abed95a86  Sesi 5K: catat uji coba pemilik dan keputusan 360 px; hapus tangkapan
+b3e47cb82f32680d60b1546aaa9db2d185983b13 -> b2737cffab5478cf1c2d0b7d343790d7c06da478  Sesi 5K: catat pelajaran keadaan fork sebelum uji
+99164b58b1be93ad9f171dab7f252ef0693766aa -> 9990f97ee2010b86e994a12b5316e4414628dc08  Gabung poles-furrow ke main: sesi poles tampilan 1 sampai 5K selesai
+7d130e3a45cdaa90751a5d1f46708b6f1ec691b4 -> 58071665eb899c6dea3bfcf6c7a9707a1ed7c5ec  Sesi 6A: isi builder code bc_mbd243sv; uji akhiran ERC-8021 di semua t
+253d58e789da3ecca50e5b26c91f67ae892e7130 -> 04f8ce415e823eca80e395a6d08efe5150e35d44  Sesi 6B: pernyataan, tarik, dan update lewat paket satu panggilan deng
+47183ecacaaa1f9754a96365aa979f3626898df1 -> d2bd0e6353dd5bc9f18bca009d77119f8bd03512  Sesi 7A: skrip gladi pasang (script/pasang-cuaca.sh), hasil gladi di f
+3e1db149a0517aeebb8c51111e4ad340ad6827fd -> c64c3a40e3310a162ec9f30f806f60489693bc2e  Sesi 7B: mode mainnet (--browser) dan latihan-mainnet di skrip pasang,
+67ed686203f5080a87db1acda42ed7d203ca93c0 -> 97808b1d523cbc9d107ce1bc9f9f666d25755397  Sesi 7C-1: saldo wallet dibaca, latihan terakhir dengan alamat deploy
+bf3cfc02e07c2ed40aa828919702bd5e7cdc53d1 -> 1308bb84a762b6d401426d2c2fc63e6a6ab66a89  Sesi 7C-2: halaman tanda tangan Foundry harus dibuka di http://127.0.0
+f91424695d2fc953884c1f5d9976ad12b3f42053 -> c3673e77a1179fd9c178f25eb1b3ecc7063b2dc6  Sesi 7D: kontrak terpasang di mainnet; situs mode mainnet (npm run dev
+517ec60cb7bf1f9a8cb0c0e3b34e2fc462d2710d -> 094bc84c27710cda7010819c68a8e07db3190691  Sesi 7E: bot penjaga siap VPS: mode uji kering PERIKSA_SAJA=1, RPC Pub
+e456b78453bbd0530a566dedc0b802db2f7ec826 -> 94310d8c2c45aa10aadc5cdde2fa1857ac1a23b5  Sesi 7F: bukti uji mainnet setor/tarik Base Account (builder code bc_m
+eadf180f6d2c24dc1ba8f704c918c28a10ffe93e -> 74174423971694380c5271e765b2ed6d8265c4cc  Sesi 8A: poles situs dari uji mainnet: tombol Deposit tetap jelas saat
+9ea593d3f50ac280b67c5edadd3de7b83de298dc -> 148ff38746a34a1df1ee302eb0373309b09eb4cd  Sesi 8B: meja kasir Your position (satu panel, angka besar, cuaca + ge
+d2fbc8ea28323a847ea9558ebf8fd0640d62b510 -> 67f5d5965277844f597309eee2762722c6b770c9  Sesi 8C: keputusan pemilik atas 8B (tombol pernyataan risiko tetap tin
+5510b82abb89cbe850b58bd808543ad732af7a2f -> 2d40313a6fec909a60e6246c6725acbe1fc2a4ae  Sesi 8D: tautan "View all transactions of this wallet on Basescan" / "
+57aeb369bee8604cb72426100d357359b7d68142 -> 88b5039b3a62e21d623fc9b43197c41755fa5ed6  Sesi 8E: bagian "Proof on Base mainnet" / "Bukti di Base mainnet" di A
+1a468b130b4ad28de768a3667f4caadfce5015fc -> 1cc748905c09c140b29e4bd0087bde84fee6aa64  Sesi 8F: README.md bahasa Inggris untuk juri (apa itu Custody Weather,
+fc33c31d8275154d1ace72d46c50d5e659359e16 -> 7aa0d879e0d2ded12b98390494b9ff40b4c71cfb  Sesi 8G: perbaikan kecil README + LICENSE MIT
+96068122793aa7dc8da0b12e17ae4b960796b884 -> 2860cc3d205a3a7a2ce673578c345e822fb0a613  Sesi 9B: broadcast/ masuk .gitignore; catatan README bagian 8 tentang
