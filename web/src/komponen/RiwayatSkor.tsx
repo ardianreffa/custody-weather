@@ -36,8 +36,19 @@ const y = (skor: number) => BAWAH - (Math.min(100, Math.max(0, skor)) / 100) * (
  */
 export function RiwayatSkor({ data }: { data: DataRiwayat }) {
   const { t } = useBahasa()
+  // Sesi 8A: tanpa grafik (riwayat kosong, tidak tersedia, atau gagal) bagian ini TIDAK setinggi satu layar; dulu
+  // satu kalimat ditaruh di tengah layar sehingga ada ruang kosong besar di atas judul. Selama memuat tinggi tetap,
+  // supaya halaman tidak melompat saat grafik muncul.
+  const ringkas = data.keadaan === 'tidak-tersedia' || data.keadaan === 'gagal' || (data.keadaan === 'siap' && data.butir.length === 0)
   return (
-    <section id="riwayat" className="lembar riwayat" aria-labelledby="judul-riwayat" data-testid="riwayat-skor" data-keadaan={data.keadaan}>
+    <section
+      id="riwayat"
+      className={`lembar riwayat${ringkas ? ' riwayat-ringkas' : ''}`}
+      aria-labelledby="judul-riwayat"
+      data-testid="riwayat-skor"
+      data-keadaan={data.keadaan}
+      data-ringkas={ringkas ? 'ya' : 'tidak'}
+    >
       {/* Latar kertas milimeter selebar layar (hanya di bagian riwayat): hiasan, tidak memuat data. */}
       <div className="kertas-milimeter" aria-hidden="true" data-testid="kertas-milimeter" />
       <h2 id="judul-riwayat" className="judul-lembar">

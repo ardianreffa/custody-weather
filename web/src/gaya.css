@@ -319,6 +319,21 @@ button[aria-pressed='true'] {
   border-color: var(--aksen-teks);
 }
 
+/* Sesi 8A: tombol Deposit adalah aksi utama bagian Your position. Saat jumlah valid ia jingga penuh (aturan
+   .tombol-utama). Saat belum bisa dipakai ia TIDAK jingga (paling banyak satu tombol jingga per layar, dan jingga
+   berarti "bisa diklik sekarang"), tetapi tetap jelas sebagai tombol utama: garis tinta 2 px, tulisan tebal, lebih
+   lebar. Dulu di mode gelap hanya garis tipis yang nyaris hilang di latar. */
+.tombol-setor {
+  min-width: 9.5rem;
+  font-weight: 600;
+}
+
+.tombol-utama.tombol-setor:disabled {
+  background: var(--kartu);
+  color: var(--teks-2);
+  border: 2px solid var(--redup);
+}
+
 .tombol-ikon {
   display: inline-flex;
   align-items: center;
@@ -2153,6 +2168,43 @@ summary {
   color: var(--teks-2);
 }
 
+/* Sesi 8A: catatan izin USDC milik wallet (dekat tombol setor) dan saran "Tarik semuanya". Kertas dan tinta saja. */
+.kotak-catatan,
+.kotak-saran {
+  max-width: 62ch;
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--sudut-tombol);
+  font-size: 0.875rem;
+  color: var(--teks);
+}
+
+.kotak-catatan {
+  border: 1px solid var(--garis);
+  border-left: 3px solid var(--teks);
+  background: var(--kartu);
+}
+
+.kotak-saran {
+  border: 1px solid var(--teks);
+  background: var(--latar-3);
+}
+
+.kotak-catatan p,
+.kotak-saran p {
+  margin: 0 0 0.4rem;
+}
+
+.kotak-catatan p:last-child {
+  margin-bottom: 0;
+}
+
+.kotak-saran .tombol-teks {
+  min-height: 44px;
+  padding: 0;
+  font-weight: 600;
+}
+
 /* Panel risiko hanya muncul saat sirene MENYALA: ini elemen status Siaga. */
 .panel-risiko {
   max-width: 62ch;
@@ -2547,6 +2599,12 @@ summary {
   .lembar.buku,
   .lembar.riwayat {
     min-height: calc(100svh - var(--tinggi-atas));
+  }
+
+  /* Sesi 8A: riwayat TANPA grafik (kosong, tidak tersedia, gagal) cukup setinggi isinya, supaya satu kalimat tidak
+     ditaruh di tengah layar dengan ruang kosong besar di atas judul. */
+  .lembar.riwayat.riwayat-ringkas {
+    min-height: 0;
   }
 
   .lembar.buku {

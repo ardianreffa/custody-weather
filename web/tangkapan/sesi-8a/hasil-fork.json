@@ -1,0 +1,334 @@
+[
+  {
+    "nama": "fork 1-2 en-terang-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "ajakan": {
+      "hrefJingga": [
+        "#posisi"
+      ],
+      "jumlahJinggaDiAjakan": 1
+    },
+    "gayaMati": {
+      "latar": "oklch(0.995 0.005 85)",
+      "garis": "2px solid oklch(0.44 0.012 60)",
+      "tulisan": "oklch(0.28 0.008 60)"
+    },
+    "gayaSiap": {
+      "latar": "oklch(0.7 0.19 40)",
+      "siap": "ya"
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 1-2 en-terang-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "ajakan": {
+      "hrefJingga": [
+        "#posisi"
+      ],
+      "jumlahJinggaDiAjakan": 1
+    },
+    "gayaMati": {
+      "latar": "oklch(0.995 0.005 85)",
+      "garis": "2px solid oklch(0.44 0.012 60)",
+      "tulisan": "oklch(0.28 0.008 60)"
+    },
+    "gayaSiap": {
+      "latar": "oklch(0.7 0.19 40)",
+      "siap": "ya"
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 1-2 en-gelap-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "ajakan": {
+      "hrefJingga": [
+        "#posisi"
+      ],
+      "jumlahJinggaDiAjakan": 1
+    },
+    "gayaMati": {
+      "latar": "oklch(0.23 0.009 70)",
+      "garis": "2px solid oklch(0.75 0.014 80)",
+      "tulisan": "oklch(0.87 0.012 85)"
+    },
+    "gayaSiap": {
+      "latar": "oklch(0.72 0.17 45)",
+      "siap": "ya"
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 1-2 en-gelap-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "ajakan": {
+      "hrefJingga": [
+        "#posisi"
+      ],
+      "jumlahJinggaDiAjakan": 1
+    },
+    "gayaMati": {
+      "latar": "oklch(0.23 0.009 70)",
+      "garis": "2px solid oklch(0.75 0.014 80)",
+      "tulisan": "oklch(0.87 0.012 85)"
+    },
+    "gayaSiap": {
+      "latar": "oklch(0.72 0.17 45)",
+      "siap": "ya"
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 1-2 id-terang-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "ajakan": {
+      "hrefJingga": [
+        "#posisi"
+      ],
+      "jumlahJinggaDiAjakan": 1
+    },
+    "gayaMati": {
+      "latar": "oklch(0.995 0.005 85)",
+      "garis": "2px solid oklch(0.44 0.012 60)",
+      "tulisan": "oklch(0.28 0.008 60)"
+    },
+    "gayaSiap": {
+      "latar": "oklch(0.7 0.19 40)",
+      "siap": "ya"
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 1-2 id-terang-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "ajakan": {
+      "hrefJingga": [
+        "#posisi"
+      ],
+      "jumlahJinggaDiAjakan": 1
+    },
+    "gayaMati": {
+      "latar": "oklch(0.995 0.005 85)",
+      "garis": "2px solid oklch(0.44 0.012 60)",
+      "tulisan": "oklch(0.28 0.008 60)"
+    },
+    "gayaSiap": {
+      "latar": "oklch(0.7 0.19 40)",
+      "siap": "ya"
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 1-2 id-gelap-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "ajakan": {
+      "hrefJingga": [
+        "#posisi"
+      ],
+      "jumlahJinggaDiAjakan": 1
+    },
+    "gayaMati": {
+      "latar": "oklch(0.23 0.009 70)",
+      "garis": "2px solid oklch(0.75 0.014 80)",
+      "tulisan": "oklch(0.87 0.012 85)"
+    },
+    "gayaSiap": {
+      "latar": "oklch(0.72 0.17 45)",
+      "siap": "ya"
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 1-2 id-gelap-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "ajakan": {
+      "hrefJingga": [
+        "#posisi"
+      ],
+      "jumlahJinggaDiAjakan": 1
+    },
+    "gayaMati": {
+      "latar": "oklch(0.23 0.009 70)",
+      "garis": "2px solid oklch(0.75 0.014 80)",
+      "tulisan": "oklch(0.87 0.012 85)"
+    },
+    "gayaSiap": {
+      "latar": "oklch(0.72 0.17 45)",
+      "siap": "ya"
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork setor 1 USDC",
+    "posisi": "0.999999 USDC",
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 4 en-terang-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "tarik": {
+      "posisi": "0.999999 USDC",
+      "placeholder": "Everything + interest",
+      "penjelasan": "You are withdrawing your whole position: 0.999999 USDC now, plus the interest added until the transaction runs. Aave sets the exact amount when the transaction runs."
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 4 en-terang-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "tarik": {
+      "posisi": "0.999999 USDC",
+      "placeholder": "Everything + interest",
+      "penjelasan": "You are withdrawing your whole position: 0.999999 USDC now, plus the interest added until the transaction runs. Aave sets the exact amount when the transaction runs."
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 4 en-gelap-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "tarik": {
+      "posisi": "0.999999 USDC",
+      "placeholder": "Everything + interest",
+      "penjelasan": "You are withdrawing your whole position: 0.999999 USDC now, plus the interest added until the transaction runs. Aave sets the exact amount when the transaction runs."
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 4 en-gelap-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "tarik": {
+      "posisi": "0.999999 USDC",
+      "placeholder": "Everything + interest",
+      "penjelasan": "You are withdrawing your whole position: 0.999999 USDC now, plus the interest added until the transaction runs. Aave sets the exact amount when the transaction runs."
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 4 id-terang-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "tarik": {
+      "posisi": "0.999999 USDC",
+      "placeholder": "Semuanya + bunga",
+      "penjelasan": "Anda menarik seluruh posisi: 0.999999 USDC saat ini, ditambah bunga sampai transaksi dijalankan. Jumlah pastinya ditentukan Aave saat transaksi dijalankan."
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 4 id-terang-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "tarik": {
+      "posisi": "0.999999 USDC",
+      "placeholder": "Semuanya + bunga",
+      "penjelasan": "Anda menarik seluruh posisi: 0.999999 USDC saat ini, ditambah bunga sampai transaksi dijalankan. Jumlah pastinya ditentukan Aave saat transaksi dijalankan."
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 4 id-gelap-1440.png",
+    "lebarJendela": 1440,
+    "lebarIsi": 1440,
+    "meluber": false,
+    "tarik": {
+      "posisi": "0.999999 USDC",
+      "placeholder": "Semuanya + bunga",
+      "penjelasan": "Anda menarik seluruh posisi: 0.999999 USDC saat ini, ditambah bunga sampai transaksi dijalankan. Jumlah pastinya ditentukan Aave saat transaksi dijalankan."
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "fork 4 id-gelap-390.png",
+    "lebarJendela": 390,
+    "lebarIsi": 390,
+    "meluber": false,
+    "tarik": {
+      "posisi": "0.999999 USDC",
+      "placeholder": "Semuanya + bunga",
+      "penjelasan": "Anda menarik seluruh posisi: 0.999999 USDC saat ini, ditambah bunga sampai transaksi dijalankan. Jumlah pastinya ditentukan Aave saat transaksi dijalankan."
+    },
+    "galatKonsol": [],
+    "ditolak": [],
+    "analitikSdkDiblokir": false,
+    "galatKonsolAnalitik": 0
+  },
+  {
+    "nama": "reset-fork",
+    "kembali": true
+  }
+]

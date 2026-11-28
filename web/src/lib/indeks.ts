@@ -155,6 +155,20 @@ export function formatUsdcTepat(x: bigint): string {
   return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USDC'
 }
 
+/**
+ * USDC TELITI untuk posisi dan saldo (sesi 8A): paling sedikit 2, paling banyak 6 angka desimal, dihitung dari
+ * bilangan bulat (tanpa pembulatan). 1000000 → "1.00 USDC", 999999 → "0.999999 USDC", 1500000 → "1.50 USDC".
+ * Alasannya: di uji mainnet posisi 0,999999 tampil "1.00", lalu angka "1" ditolak karena melebihi posisi.
+ */
+export function formatUsdcTeliti(x: bigint): string {
+  const negatif = x < 0n
+  const n = negatif ? -x : x
+  const utuh = (n / 1_000_000n).toLocaleString('en-US')
+  let pecahan = (n % 1_000_000n).toString().padStart(6, '0').replace(/0+$/, '')
+  if (pecahan.length < 2) pecahan = pecahan.padEnd(2, '0')
+  return `${negatif ? '-' : ''}${utuh}.${pecahan} USDC`
+}
+
 /** Dolar selalu dengan 2 angka di belakang titik: $0.10, $4.60, $16.00. */
 export function formatDolar(n: number): string {
   return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })

@@ -15,7 +15,7 @@ const cocok = (s: Rincian, f: Saringan) =>
  * Batang selisih (dulu bagian tersendiri) sekarang berada di dalam baris, di kolom "Difference".
  * Saringan di kanan atas hanya menyembunyikan baris di layar; tidak mengubah data, dan jumlah tiap saringan tertulis.
  */
-export function TabelSaham({ rincian, waktuBlok }: { rincian: Rincian[]; waktuBlok: number }) {
+export function TabelSaham({ rincian, waktuBlok, belumUpdate = false }: { rincian: Rincian[]; waktuBlok: number; belumUpdate?: boolean }) {
   const { t } = useBahasa()
   const kurangi = useKurangiGerak()
   const [saring, setSaring] = useState<Saringan>('semua')
@@ -69,7 +69,7 @@ export function TabelSaham({ rincian, waktuBlok }: { rincian: Rincian[]; waktuBl
                   </th>
                   <td className="mono">{formatHarga(s.hargaResmi)}</td>
                   <td className="mono">{s.poolLemah ? '—' : formatHarga(s.hargaPasar)}</td>
-                  <SelBatang s={s} kurangi={kurangi} />
+                  <SelBatang s={s} kurangi={kurangi} belumUpdate={belumUpdate} />
                   <td>
                     <span className="mono">{formatUmur(umur)}</span>
                     {umur > BATAS_UMUR_FEED && (

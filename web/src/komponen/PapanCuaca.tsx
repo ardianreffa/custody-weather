@@ -34,12 +34,14 @@ export function PapanCuaca({
   waktuBlok,
   waktuNilaiTerakhir = r.waktuUpdateTerakhir,
   rincian = [],
+  walletTersambung = false,
 }: {
   r: Ringkasan
   bursaTutup: boolean
   waktuBlok: number
   waktuNilaiTerakhir?: number
   rincian?: readonly Rincian[]
+  walletTersambung?: boolean
 }) {
   const { t } = useBahasa()
   const kurangi = useKurangiGerak()
@@ -108,9 +110,16 @@ export function PapanCuaca({
           <p className="status-berubah" aria-live="polite" data-testid="status-berubah">
             {berubah ? t.barometer.statusBerubah(t.status[berubah.dari], t.status[berubah.ke]) : ''}
           </p>
-          {/* Ajakan: melihat data, bukan menyetor. Hanya tombol pertama yang berwarna jingga. */}
+          {/* Ajakan: melihat data, bukan menyetor. Hanya tombol pertama yang berwarna jingga.
+              Sesi 8A: kalau wallet TERSAMBUNG, tombol jingga pertama menuju "Your position" (posisi, setor, tarik);
+              namanya sama dengan menu, tanpa kata yang menyuruh menyetor. "See the 10 stocks" menjadi tombol biasa. */}
           <p className="ajakan">
-            <a className="tombol tombol-utama" href="#saham" data-testid="ajakan-saham">
+            {walletTersambung && (
+              <a className="tombol tombol-utama" href="#posisi" data-testid="ajakan-posisi">
+                {t.navigasi.posisi}
+              </a>
+            )}
+            <a className={walletTersambung ? 'tombol' : 'tombol tombol-utama'} href="#saham" data-testid="ajakan-saham">
               {t.pembuka.lihatSaham}
             </a>
             <a className="tombol" href="#cara-kerja" data-testid="ajakan-cara-kerja">

@@ -193,7 +193,7 @@ describe('B. jalur paket: di fork, lewat layar, dengan wallet simulasi (smart wa
     tampilkan()
     await sambungLewatLayar()
     await setorLewatLayar('2')
-    await waitFor(() => expect(screen.getByTestId('bagian-tarik').textContent).toMatch(/2\.00 USDC|1\.99 USDC/), TUNGGU)
+    await waitFor(() => expect(screen.getByTestId('bagian-tarik').textContent).toMatch(/2\.00 USDC|1\.99\d{0,4} USDC/), TUNGGU)
     fireEvent.change(screen.getByTestId('masukan-tarik'), { target: { value: '1' } })
     await waitFor(() => expect((screen.getByTestId('tombol-tarik') as HTMLButtonElement).disabled).toBe(false), TUNGGU)
     fireEvent.click(screen.getByTestId('tombol-tarik'))

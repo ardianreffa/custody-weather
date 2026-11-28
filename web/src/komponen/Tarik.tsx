@@ -4,8 +4,8 @@ import { readContract } from '@wagmi/core'
 import { spokeAbi } from '../abi/luar'
 import { useBahasa } from '../lib/bahasa'
 import { useAtomik } from '../lib/atomik'
-import { jumlahTarik, kenaliGalat, periksaJumlahTarik, type KodeGalat } from '../lib/dompet'
-import { formatUsdcTepat } from '../lib/indeks'
+import { jumlahTarik, kenaliGalat, periksaJumlahTarik, saranTarikSemua, type KodeGalat } from '../lib/dompet'
+import { formatUsdcTeliti, formatUsdcTepat } from '../lib/indeks'
 import { kirimTarik } from '../lib/setor'
 import type { DataDompet, Dompet } from '../lib/useDompet'
 import { JARINGAN } from '../konfigurasi'
@@ -46,6 +46,8 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
   const [pesan, setPesan] = useState<Pesan | null>(null)
 
   const cek = periksaJumlahTarik(teks, d.posisi, semua)
+  // Sesi 8A: jumlah yang diketik = posisi atau sedikit di atasnya → sarankan "Tarik semuanya".
+  const saran = !semua && saranTarikSemua(teks, d.posisi)
   const alasan: string[] = []
   if (d.posisi === 0n) alasan.push(t.tarik.tidakAdaPosisi)
   else if (!cek.ok) alasan.push(t.setor.alasan[cek.alasan])
@@ -84,7 +86,11 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
         {t.tarik.jujur(formatUsdcTepat(d.likuiditas))}
       </p>
       <p>
-        {t.tarik.posisi}: <strong className="mono">{formatUsdcTepat(d.posisi)}</strong>
+        {/* Angka teliti (sampai 6 desimal), supaya 0.999999 tidak tampil sebagai "1.00". */}
+        {t.tarik.posisi}:{' '}
+        <strong className="mono" data-testid="posisi-tarik">
+          {formatUsdcTeliti(d.posisi)}
+        </strong>
       </p>
       <form
         className="formulir"
@@ -100,9 +106,10 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
             className="mono"
             inputMode="decimal"
             autoComplete="off"
-            placeholder="0.00"
+            placeholder={semua ? t.tarik.semuaKotak : '0.00'}
             value={semua ? '' : teks}
             disabled={semua}
+            aria-describedby={semua ? 'penjelasan-tarik-semua' : saran ? 'saran-tarik-semua' : undefined}
             onChange={(e) => setTeks(e.target.value)}
             data-testid="masukan-tarik"
           />
@@ -113,6 +120,19 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
         <label className="centang">
           <input type="checkbox" checked={semua} onChange={(e) => setSemua(e.target.checked)} data-testid="tarik-semua" /> {t.tarik.semua}
         </label>
+        {semua && d.posisi > 0n && (
+          <p className="catatan" id="penjelasan-tarik-semua" data-testid="tarik-semua-penjelasan">
+            {t.tarik.semuaPenjelasan(formatUsdcTeliti(d.posisi))}
+          </p>
+        )}
+        {saran && (
+          <div className="kotak-saran" id="saran-tarik-semua" data-testid="saran-tarik-semua">
+            <p>{t.tarik.saranSemua}</p>
+            <button type="button" className="tombol-teks" onClick={() => setSemua(true)} data-testid="pakai-tarik-semua">
+              {t.tarik.pakaiSemua}
+            </button>
+          </div>
+        )}
         {alasan.length > 0 && (teks !== '' || semua || d.posisi === 0n) && (
           <ul className="catatan" data-testid="alasan-tarik">
             {alasan.map((a) => (
@@ -125,7 +145,7 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
         {sibuk && <p className="kotak-proses">{t.tarik.mengirim}</p>}
         {pesan?.jenis === 'berhasil' && (
           <p className="kotak-hasil hijau">
-            {t.tarik.berhasil(pesan.posisi === null ? '—' : formatUsdcTepat(pesan.posisi))} <TautanTx hash={pesan.hash} />
+            {t.tarik.berhasil(pesan.posisi === null ? '—' : formatUsdcTeliti(pesan.posisi))} <TautanTx hash={pesan.hash} />
           </p>
         )}
         {pesan?.jenis === 'gagal' && (

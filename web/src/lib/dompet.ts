@@ -73,6 +73,21 @@ export function periksaJumlahTarik(teks: string, posisi: bigint, semua: boolean)
   return h
 }
 
+/** Batas "sedikit di atas posisi": 0,01 USDC (selisih yang bisa tersembunyi oleh pembulatan 2 angka desimal). */
+export const TOLERANSI_TARIK_SEMUA = 10_000n
+
+/**
+ * Sesi 8A: kapan layar menyarankan mencentang "Tarik semuanya". Benar kalau jumlah yang diketik SAMA DENGAN posisi,
+ * atau di atas posisi paling banyak 0,01 USDC (misalnya mengetik "1" padahal posisi 0,999999). Alasannya: bunga
+ * terus bertambah, jadi menarik angka pas meninggalkan sisa kecil, sedangkan "Tarik semuanya" menarik seluruh posisi
+ * beserta bunga sampai transaksi dijalankan.
+ */
+export function saranTarikSemua(teks: string, posisi: bigint): boolean {
+  if (posisi <= 0n) return false
+  const h = bacaJumlah(teks)
+  return h.ok && h.jumlah >= posisi && h.jumlah <= posisi + TOLERANSI_TARIK_SEMUA
+}
+
 /**
  * Angka yang dikirim ke Spoke.withdraw. Dokumentasi resmi ISpoke.withdraw (aave/aave-v4, commit 4885a7a):
  * "Providing an amount greater than the maximum withdrawable value signals a full withdrawal."

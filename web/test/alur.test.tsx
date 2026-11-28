@@ -113,7 +113,8 @@ describe('cuaca dompet dan setor lewat pintu (sirene padam)', LAMA, () => {
     expect(d.functionName).toBe('executeBatch')
     const panggilan = (d.args![0] as readonly { target: string; data: Hex }[]).map((c) => ({ to: c.target, data: c.data }))
     expect(panggilan).toEqual(susunPaketSetor(JARINGAN, 100_000_000n, FORK_WALLET_UJI))
-    await waitFor(() => expect(within(dompet).getByTestId('posisi-aave').textContent).toMatch(/^(99\.99|100\.00) USDC$/), TUNGGU)
+    // Sejak sesi 8A posisi ditulis teliti (sampai 6 desimal): 99.999999 atau 100.00.
+    await waitFor(() => expect(within(dompet).getByTestId('posisi-aave').textContent).toMatch(/^(99\.99\d{0,4}|100\.00) USDC$/), TUNGGU)
     await putuskan()
   })
 
@@ -193,7 +194,7 @@ describe('tarik dana langsung dari Aave (tanpa pintu)', LAMA, () => {
     expect(jujur.textContent).toMatch(/A withdrawal can fail/)
     expect(jujur.textContent).toMatch(/lent out \(free to withdraw right now: [\d,]+\.\d{2} USDC\)/)
 
-    await waitFor(() => expect(screen.getByTestId('bagian-tarik').textContent).toMatch(/(99\.99|100\.00) USDC/), TUNGGU)
+    await waitFor(() => expect(screen.getByTestId('bagian-tarik').textContent).toMatch(/(99\.99\d{0,4}|100\.00) USDC/), TUNGGU)
     fireEvent.change(screen.getByTestId('masukan-tarik'), { target: { value: '40' } })
     await waitFor(() => expect((screen.getByTestId('tombol-tarik') as HTMLButtonElement).disabled).toBe(false), TUNGGU)
     fireEvent.click(screen.getByTestId('tombol-tarik'))

@@ -216,7 +216,13 @@ export const en = {
       sibuk: 'A request is in progress.',
     },
     periksaAlamat: (pintu: string, usdc: string, spoke: string) =>
-      `Your wallet will show three calls. Check their destinations: gate (PintuCuaca) ${pintu}, USDC ${usdc}, Aave Mag-7 Spoke ${spoke}. The same addresses are listed under “Contract addresses”.`,
+      `This site sends three calls. Check their destinations in your wallet: gate (PintuCuaca) ${pintu}, USDC ${usdc}, Aave Mag-7 Spoke ${spoke}. The same addresses are listed under “Contract addresses”. Some wallets add a call of their own for the network fee (see the note above).`,
+    // Sesi 8A: dari uji mainnet sungguhan (web/TODO-akhir.md bagian 1c).
+    izinWalletJudul: 'If your wallet says “Unlimited USDC”',
+    izinWallet:
+      'Some wallets (for example Coinbase Wallet / Base Account) can add a USDC permission of their own, so the network fee can be paid in USDC. The wallet screen may then say “Unlimited USDC” or “This app can withdraw all your USDC”. That permission is for the wallet’s fee payment. It does not come from this site: this site only asks permission for exactly the amount you deposit.',
+    izinWalletEth:
+      'If your wallet lets you choose how to pay the network fee, you can choose ETH. In our own test (28 November 2026), the wallet added a 5 USDC permission for its fee service when the fee was paid in USDC (5 USDC onchain, not unlimited); a later transaction paid in ETH had no extra permission.',
     tahap: {
       'cek-gerbang': 'Reading the gate again (bolehSetor)…',
       simulasi: 'Simulating the whole package from your wallet address (nothing is sent)…',
@@ -266,6 +272,13 @@ export const en = {
     posisi: 'Your position',
     jumlah: 'Amount (USDC)',
     semua: 'Withdraw everything (including interest earned until the transaction runs)',
+    // Sesi 8A: angka "1" ditolak karena posisi sebenarnya 0.999999.
+    saranSemua:
+      'This is your whole position, or slightly more. Interest keeps adding up, so a fixed amount can leave a small rest or be refused. To withdraw everything, use “Withdraw everything”.',
+    pakaiSemua: 'Tick “Withdraw everything”',
+    semuaKotak: 'Everything + interest',
+    semuaPenjelasan: (posisi: string) =>
+      `You are withdrawing your whole position: ${posisi} now, plus the interest added until the transaction runs. Aave sets the exact amount when the transaction runs.`,
     tombol: 'Withdraw',
     likuiditasKurang: (likuiditas: string) => `Aave has only ${likuiditas} free right now. A withdrawal of this size would fail.`,
     tidakAdaPosisi: 'You have no USDC position in this Spoke.',
@@ -398,6 +411,8 @@ export const en = {
     tidakMurah: 'not discounted',
     tanpaBatang: 'no bar: not counted, or weak pool reading',
     tidakDihitung: 'Not counted by the contract (reference price too old, or pause status unreadable).',
+    // Sesi 8A: sebelum update pertama semua rincian di kontrak masih kosong (belum pernah diukur).
+    belumUpdate: 'Not measured yet: there has been no update since the contract was deployed.',
     poolLemah: 'Weak pool reading (pool price invalid or pool too thin). Counted as “not discounted”.',
     tanpaHarga: 'No difference: one of the two prices is missing.',
     terpotong: 'beyond scale',

@@ -1,5 +1,6 @@
 import { useBahasa } from '../lib/bahasa'
-import { formatUsdcTepat, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
+// Posisi dan saldo memakai angka TELITI (sampai 6 desimal; sesi 8A), sisa ruang tetap 2 desimal.
+import { formatUsdcTeliti, formatUsdcTepat, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
 import type { DataDompet } from '../lib/useDompet'
 import { IkonWallet } from './Ikon'
 
@@ -31,19 +32,19 @@ export function CuacaDompet({ data, r }: { data: DataDompet; r: Ringkasan }) {
         <div className="kartu-dompet">
           <p className="penghubung" data-testid="kalimat-penghubung">
             {t.dompet.penghubungA} <strong>{t.status[r.status]}</strong>. {t.dompet.penghubungB}{' '}
-            <strong className="mono">{formatUsdcTepat(data.d.posisi)}</strong> {t.dompet.penghubungC}
+            <strong className="mono">{formatUsdcTeliti(data.d.posisi)}</strong> {t.dompet.penghubungC}
           </p>
           <dl className="daftar-dompet">
             <div>
               <dt>{t.dompet.posisi}</dt>
               <dd className="mono" data-testid="posisi-aave">
-                {formatUsdcTepat(data.d.posisi)}
+                {formatUsdcTeliti(data.d.posisi)}
               </dd>
             </div>
             <div>
               <dt>{t.dompet.saldo}</dt>
               <dd className="mono" data-testid="saldo-usdc">
-                {formatUsdcTepat(data.d.saldo)}
+                {formatUsdcTeliti(data.d.saldo)}
               </dd>
             </div>
             <div>

@@ -7,7 +7,7 @@ import { spokeAbi } from '../abi/luar'
 import { useBahasa } from '../lib/bahasa'
 import { useAtomik, type HasilAtomik } from '../lib/atomik'
 import { kenaliGalat, periksaJumlahSetor, susunPaketSetor, type KodeGalat } from '../lib/dompet'
-import { formatUsdcTepat, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
+import { formatUsdcTeliti, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
 import { kirimPaketSetor, kirimPernyataan, simulasikanPaket } from '../lib/setor'
 import type { DataDompet, Dompet } from '../lib/useDompet'
 import { JARINGAN } from '../konfigurasi'
@@ -148,10 +148,11 @@ function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang
           </button>
           <button
             type="button"
-            className="tombol-utama"
+            className="tombol-utama tombol-setor"
             disabled={!bisa}
             onClick={() => bisa && void setor()}
             data-testid="tombol-setor"
+            data-siap={bisa ? 'ya' : 'tidak'}
           >
             {t.setor.tombol}
           </button>
@@ -172,6 +173,14 @@ function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang
           </p>
         )}
       </form>
+      {/* Sesi 8A: penjelasan jujur tentang izin USDC yang bisa ditambahkan wallet sendiri (bukti: TODO-akhir.md 1c). */}
+      <div className="kotak-catatan" data-testid="catatan-izin-wallet">
+        <p>
+          <strong>{t.setor.izinWalletJudul}</strong>
+        </p>
+        <p>{t.setor.izinWallet}</p>
+        <p>{t.setor.izinWalletEth}</p>
+      </div>
       <p className="catatan">{t.setor.periksaAlamat(JARINGAN.pintu!, JARINGAN.usdc, JARINGAN.mag7Spoke)}</p>
       <div aria-live="polite" data-testid="hasil-setor" data-tahap={tahap} data-pesan={pesan?.jenis ?? ''}>
         {tahap !== 'isi' && <p className="kotak-proses">{t.setor.tahap[tahap]}</p>}
@@ -188,7 +197,7 @@ function TampilPesan({ p }: { p: Pesan }) {
     case 'berhasil':
       return (
         <p className="kotak-hasil hijau">
-          {t.setor.berhasil(p.posisi === null ? '—' : formatUsdcTepat(p.posisi))} <TautanTx hash={p.hash} />
+          {t.setor.berhasil(p.posisi === null ? '—' : formatUsdcTeliti(p.posisi))} <TautanTx hash={p.hash} />
         </p>
       )
     case 'gagal-simulasi':

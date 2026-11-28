@@ -183,7 +183,17 @@ Sumber: `github.com/Nutlope/hallmark`. Isi dan cara pakainya belum dibaca, jadi 
   - status selalu ditulis dengan teks dan ikon, bukan hanya warna;
   - tidak memakai logo pihak lain dan tidak memakai kata terlarang.
 
-## 5. DAFTAR POLES dari uji mainnet sungguhan (sesi 7F, 28 November 2026) — BELUM dikerjakan
+## 5. DAFTAR POLES dari uji mainnet sungguhan (sesi 7F, 28 November 2026) — DIKERJAKAN di sesi 8A
+
+**Sesi 8A (28 November 2026), cabang `persiapan-mainnet`:** keenam butir di bawah dikerjakan; kontrak tidak disentuh (`git diff v1-dikunci -- src/` kosong). Uji: `test/poles-8a.test.tsx` (20 uji). Tangkapan: `tangkapan/sesi-8a/` (skrip `scripts/tangkap-8a.mjs --fork` dan `--mainnet`).
+1. Tombol Deposit: jingga penuh saat jumlah valid (seperti sebelumnya); saat mati sekarang bergaris tinta 2 px, tulisan tebal, lebih lebar (dulu di mode gelap hanya garis tipis). Kalau wallet tersambung, tombol jingga di halaman pembuka menjadi "Your position" (`#posisi`) dan "See the 10 stocks" menjadi tombol biasa; tetap satu tombol jingga.
+2. Catatan "If your wallet says “Unlimited USDC”" tepat di bawah formulir setor (teks `setor.izinWallet*`); kalimat alamat diubah dari "Your wallet will show three calls" menjadi "This site sends three calls … Some wallets add a call of their own" karena Base Account terbukti menambah panggilan keempat.
+3. Nama: sumber resmi yang terbaca (docs.base.org, "Migrated and Deprecated Products") menulis Base App "Renamed to Coinbase Wallet" dan "Base Account SDK and Smart Wallet" pindah ke "Coinbase Wallet SDK"; paket tetap `@base-org/account`. Tidak tertulis bahwa wallet "Base Account" sendiri berganti nama, dan halaman CDP serta help.coinbase.com gagal dibuka. Jadi tulisan lama TIDAK diubah; hanya catatan baru menulis "Coinbase Wallet / Base Account". Menunggu keputusan pemilik.
+4. Tarik: posisi dan saldo ditulis teliti (sampai 6 desimal, `formatUsdcTeliti`); saran "Tarik semuanya" kalau jumlah = posisi atau di atasnya ≤ 0,01 USDC (`saranTarikSemua`), dengan tombol yang mencentangnya; saat dicentang kotak angka bertuliskan "Everything + interest" dan di bawahnya penjelasan posisi + bunga.
+5. Sebelum update pertama (`waktuUpdateTerakhir = 0`) alasan per saham "Not measured yet: there has been no update since the contract was deployed."; alasan lama tetap untuk keadaan lain.
+6. Score history tanpa grafik (kosong, tidak tersedia, gagal) tidak lagi setinggi satu layar di desktop (1440 px: dari ±815 px menjadi 316 px). Selama memuat tingginya tetap, supaya halaman tidak melompat.
+
+**Temuan sesi 8A (belum diputuskan):** di mode mainnet, SDK Base Account (`@base-org/account`) mencoba mengirim data analitik ke `cca-lite.coinbase.com` saat halaman dibuka, juga TANPA wallet tersambung. Di tangkapan permintaan itu diblokir. Bukan akibat perubahan sesi ini.
 
 Dicatat dari uji setor/tarik pemilik dengan Base Account (bagian 1c). Urut dari yang paling penting untuk pengguna. Tidak ada yang menyentuh kontrak (`src/` tetap dikunci).
 

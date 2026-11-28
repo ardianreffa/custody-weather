@@ -89,9 +89,11 @@ function Utama() {
               waktuBlok={data.waktuBlok}
               waktuNilaiTerakhir={data.waktuNilaiTerakhir}
               rincian={data.rincian}
+              walletTersambung={dompet.keadaan !== 'tidak-tersambung'}
             />
-            {/* Halaman 2: "buku" 10 saham (batang selisih ada di dalam baris). Halaman 3: riwayat skor. */}
-            <TabelSaham rincian={data.rincian} waktuBlok={data.waktuBlok} />
+            {/* Halaman 2: "buku" 10 saham (batang selisih ada di dalam baris). Halaman 3: riwayat skor.
+                Sebelum update pertama, rincian kontrak masih kosong: tabel menulis alasan yang benar (sesi 8A). */}
+            <TabelSaham rincian={data.rincian} waktuBlok={data.waktuBlok} belumUpdate={data.ringkasan.waktuUpdateTerakhir === 0} />
             <RiwayatSkor data={riwayat} />
             <Lanjutan r={data.ringkasan} bursaTutup={data.bursaTutup} waktuBlok={data.waktuBlok} />
           </>

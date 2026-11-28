@@ -212,7 +212,12 @@ export const id: Teks = {
       sibuk: 'Ada permintaan yang sedang berjalan.',
     },
     periksaAlamat: (pintu: string, usdc: string, spoke: string) =>
-      `Wallet Anda akan menampilkan tiga panggilan. Periksa tujuannya: pintu (PintuCuaca) ${pintu}, USDC ${usdc}, Aave Mag-7 Spoke ${spoke}. Alamat yang sama tercantum di “Alamat kontrak”.`,
+      `Situs ini mengirim tiga panggilan. Periksa tujuannya di wallet Anda: pintu (PintuCuaca) ${pintu}, USDC ${usdc}, Aave Mag-7 Spoke ${spoke}. Alamat yang sama tercantum di “Alamat kontrak”. Sebagian wallet menambahkan satu panggilan sendiri untuk biaya jaringan (lihat catatan di atas).`,
+    izinWalletJudul: 'Kalau wallet Anda menulis “Unlimited USDC”',
+    izinWallet:
+      'Sebagian wallet (misalnya Coinbase Wallet / Base Account) bisa menambahkan izin USDC miliknya sendiri, supaya biaya jaringan bisa dibayar dengan USDC. Layar wallet lalu bisa menulis “Unlimited USDC” atau “This app can withdraw all your USDC”. Izin itu untuk pembayaran biaya oleh wallet. Izin itu tidak berasal dari situs ini: situs ini hanya meminta izin sebesar jumlah yang Anda setor.',
+    izinWalletEth:
+      'Kalau wallet Anda membolehkan memilih cara membayar biaya jaringan, Anda bisa memilih ETH. Di uji kami sendiri (28 November 2026), wallet menambahkan izin 5 USDC untuk layanan biayanya saat biaya dibayar dengan USDC (di blockchain 5 USDC, bukan tak terbatas); transaksi berikutnya yang dibayar dengan ETH tidak membawa izin tambahan.',
     tahap: {
       'cek-gerbang': 'Membaca ulang pintu (bolehSetor)…',
       simulasi: 'Menyimulasikan seluruh paket dari alamat wallet Anda (tidak ada yang dikirim)…',
@@ -262,6 +267,12 @@ export const id: Teks = {
     posisi: 'Posisi Anda',
     jumlah: 'Jumlah (USDC)',
     semua: 'Tarik semuanya (termasuk bunga sampai transaksi dijalankan)',
+    saranSemua:
+      'Ini seluruh posisi Anda, atau sedikit lebih. Bunga terus bertambah, jadi jumlah pas bisa menyisakan sedikit atau ditolak. Untuk menarik semuanya, pakai “Tarik semuanya”.',
+    pakaiSemua: 'Centang “Tarik semuanya”',
+    semuaKotak: 'Semuanya + bunga',
+    semuaPenjelasan: (posisi: string) =>
+      `Anda menarik seluruh posisi: ${posisi} saat ini, ditambah bunga sampai transaksi dijalankan. Jumlah pastinya ditentukan Aave saat transaksi dijalankan.`,
     tombol: 'Tarik',
     likuiditasKurang: (likuiditas: string) => `Aave hanya punya ${likuiditas} yang bebas saat ini. Penarikan sebesar ini akan gagal.`,
     tidakAdaPosisi: 'Anda tidak punya posisi USDC di Spoke ini.',
@@ -395,6 +406,7 @@ export const id: Teks = {
     tidakMurah: 'tidak murah',
     tanpaBatang: 'tanpa batang: tidak dihitung, atau data pool lemah',
     tidakDihitung: 'Tidak dihitung kontrak (harga resmi terlalu lama, atau status jeda tidak terbaca).',
+    belumUpdate: 'Belum diukur: belum ada update sejak kontrak dipasang.',
     poolLemah: 'Data pool lemah (harga pool tidak sah atau pool terlalu dangkal). Dihitung sebagai "tidak murah".',
     tanpaHarga: 'Tidak ada selisih: salah satu dari dua harga tidak ada.',
     terpotong: 'di luar skala',
