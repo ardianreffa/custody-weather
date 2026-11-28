@@ -421,7 +421,7 @@ describe('C. urutan di "Your position" pada layar sempit: judul, kartu ringkasan
     expect(kolom.firstElementChild?.id).toBe('judul-kelompok-posisi')
     expect(kolom.firstElementChild?.className).toBe('judul-kelompok')
     expect(kolom.firstElementChild?.textContent).toBe('Your position')
-    // isi lain (posisi, setor, tarik) adalah anak langsung kolom itu, sesudah judul
-    expect([...kolom.children].slice(1).map((e) => (e as HTMLElement).dataset.testid)).toEqual(['cuaca-dompet', 'bagian-setor', 'bagian-tarik'])
+    // isi lain adalah anak langsung kolom itu, sesudah judul. Sejak sesi 8B: SATU meja kasir (angka, setor, tarik).
+    expect([...kolom.children].slice(1).map((e) => (e as HTMLElement).dataset.testid)).toEqual(['meja-kasir'])
   })
 })

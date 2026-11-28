@@ -72,7 +72,8 @@ export function Bentuk({ jenis, r }: { jenis: JenisStasiun; r: number }) {
   return <circle className={`bentuk bentuk-${jenis}`} r={jenis === 'tanpa' ? r * 0.9 : r} />
 }
 
-function IkonBentuk({ jenis }: { jenis: JenisStasiun }) {
+/** Ikon kecil bentuk stasiun. Dipakai juga di kolom saham tabel per saham (sesi 8B), supaya tabel dan peta sama. */
+export function IkonBentuk({ jenis }: { jenis: JenisStasiun }) {
   return (
     <svg className="ikon-bentuk" viewBox="-8 -8 16 16" width="16" height="16" aria-hidden="true">
       <Bentuk jenis={jenis} r={5.5} />

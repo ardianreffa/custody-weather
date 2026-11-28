@@ -9,29 +9,35 @@ import { formatUsdcTeliti, formatUsdcTepat } from '../lib/indeks'
 import { kirimTarik } from '../lib/setor'
 import type { DataDompet, Dompet } from '../lib/useDompet'
 import { JARINGAN } from '../konfigurasi'
-import { TautanTx } from './Setor'
+import { JEJAK_AWAL, KartuHasil, LangkahTransaksi, TautanTx, type Jejak } from './Transaksi'
 
 /**
- * Tarik dana LANGSUNG dari Aave Mag-7 Spoke, TIDAK lewat pintu: Spoke.withdraw(7, jumlah, pengguna) dari
- * repo resmi aave/aave-v4. Pintu tidak terlibat sama sekali. Ditampilkan dengan jujur bahwa penarikan bisa gagal.
+ * TAB TARIK di meja kasir. Tarik dana LANGSUNG dari Aave Mag-7 Spoke, TIDAK lewat pintu: Spoke.withdraw(7, jumlah,
+ * pengguna) dari repo resmi aave/aave-v4. Pintu tidak terlibat sama sekali.
+ * Selalu terlihat (tidak dilipat): "Penarikan bisa gagal" (dengan angka likuiditas kalau wallet tersambung).
  * Tidak butuh paket atomik (hanya satu panggilan), jadi tidak bergantung pada pemeriksaan atomik.
  */
-export function Tarik({ data }: { data: DataDompet }) {
+export function Tarik({ data, hidden = false }: { data: DataDompet; hidden?: boolean }) {
   const { t } = useBahasa()
   return (
-    <section id="tarik" className="bagian-aksi" aria-labelledby="judul-tarik" data-testid="bagian-tarik">
-      <h2 id="judul-tarik" className="judul-bagian">
-        {t.tarik.judul}
-      </h2>
-      <p className="teks-baca">{t.tarik.intro}</p>
+    <section id="tarik" className="tab-isi" role="tabpanel" aria-labelledby="tab-tarik" hidden={hidden} tabIndex={0} data-testid="bagian-tarik">
+      <h4 className="judul-tab-isi">{t.tarik.judul}</h4>
+      <p className="kotak-peringatan" data-testid="tarik-bisa-gagal">
+        {data.keadaan === 'siap' ? t.tarik.jujur(formatUsdcTepat(data.d.likuiditas)) : t.tarik.jujurUmum}
+      </p>
       {data.keadaan === 'tidak-tersambung' && <p className="catatan">{t.tarik.perluWallet}</p>}
       {data.keadaan === 'siap' && <FormulirTarik d={data.d} muatUlang={data.muatUlang} />}
+      <details className="rincian-meja" data-testid="rincian-tarik">
+        <summary>{t.meja.rincian}</summary>
+        <p className="teks-baca">{t.tarik.intro}</p>
+        <p className="catatan">Aave Mag-7 Spoke: <span className="mono">{JARINGAN.mag7Spoke}</span></p>
+      </details>
     </section>
   )
 }
 
 type Pesan =
-  | { jenis: 'berhasil'; posisi: bigint | null; hash: string | null }
+  | { jenis: 'berhasil'; jumlah: bigint | 'semua'; posisi: bigint | null; hash: string | null }
   | { jenis: 'gagal'; hash: string | null }
   | { jenis: 'galat'; kode: KodeGalat; rincian: string }
 
@@ -44,6 +50,7 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
   const [semua, setSemua] = useState(false)
   const [sibuk, setSibuk] = useState(false)
   const [pesan, setPesan] = useState<Pesan | null>(null)
+  const [jejak, setJejak] = useState<Jejak>(JEJAK_AWAL)
 
   const cek = periksaJumlahTarik(teks, d.posisi, semua)
   // Sesi 8A: jumlah yang diketik = posisi atau sedikit di atasnya → sarankan "Tarik semuanya".
@@ -59,8 +66,11 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
     if (!cek.ok) return
     setPesan(null)
     setSibuk(true)
+    setJejak({ langkah: 1, akhir: null })
+    // simulasi selesai → langkah 2 (wallet); wallet mengirim → langkah 3 (blockchain)
+    const tahap = (k: 'wallet' | 'rantai') => setJejak({ langkah: k === 'wallet' ? 2 : 3, akhir: null })
     try {
-      const h = await kirimTarik(config, { jumlah: jumlahTarik(cek.jumlah, semua), pengguna: d.alamat, atomik })
+      const h = await kirimTarik(config, { jumlah: jumlahTarik(cek.jumlah, semua), pengguna: d.alamat, tahap, atomik })
       await muatUlang()
       if (h.berhasil) {
         const posisi = await readContract(config, {
@@ -69,12 +79,17 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
           functionName: 'getUserSuppliedAssets',
           args: [JARINGAN.reserveUsdc, d.alamat],
         }).catch(() => null)
-        setPesan({ jenis: 'berhasil', posisi, hash: h.hash })
+        setPesan({ jenis: 'berhasil', jumlah: semua ? 'semua' : cek.jumlah, posisi, hash: h.hash })
+        setJejak({ langkah: 3, akhir: 'selesai' })
         setTeks('')
         setSemua(false)
-      } else setPesan({ jenis: 'gagal', hash: h.hash })
+      } else {
+        setPesan({ jenis: 'gagal', hash: h.hash })
+        setJejak((j) => ({ ...j, akhir: 'gagal' }))
+      }
     } catch (e) {
       setPesan({ jenis: 'galat', ...kenaliGalat(e) })
+      setJejak((j) => ({ ...j, akhir: 'gagal' }))
     } finally {
       setSibuk(false)
     }
@@ -82,9 +97,6 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
 
   return (
     <>
-      <p className="kotak-peringatan" data-testid="tarik-bisa-gagal">
-        {t.tarik.jujur(formatUsdcTepat(d.likuiditas))}
-      </p>
       <p>
         {/* Angka teliti (sampai 6 desimal), supaya 0.999999 tidak tampil sebagai "1.00". */}
         {t.tarik.posisi}:{' '}
@@ -113,9 +125,6 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
             onChange={(e) => setTeks(e.target.value)}
             data-testid="masukan-tarik"
           />
-          <button type="button" disabled={!bisa} onClick={() => bisa && void tarik()} data-testid="tombol-tarik">
-            {t.tarik.tombol}
-          </button>
         </div>
         <label className="centang">
           <input type="checkbox" checked={semua} onChange={(e) => setSemua(e.target.checked)} data-testid="tarik-semua" /> {t.tarik.semua}
@@ -133,25 +142,46 @@ function FormulirTarik({ d, muatUlang }: { d: Dompet; muatUlang: () => Promise<u
             </button>
           </div>
         )}
-        {alasan.length > 0 && (teks !== '' || semua || d.posisi === 0n) && (
-          <ul className="catatan" data-testid="alasan-tarik">
-            {alasan.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
+        {/* SATU tombol aksi jingga di tab ini: jingga pudar + alasan tertulis saat belum bisa, jingga penuh saat bisa. */}
+        <button
+          type="button"
+          className="tombol-utama tombol-aksi"
+          disabled={!bisa}
+          aria-describedby={bisa ? undefined : 'alasan-tarik'}
+          onClick={() => bisa && void tarik()}
+          data-testid="tombol-tarik"
+          data-siap={bisa ? 'ya' : 'tidak'}
+        >
+          {t.tarik.tombol}
+        </button>
+        {alasan.length > 0 && (
+          <div className="alasan-aksi" id="alasan-tarik">
+            {t.setor.alasanJudulTarik}
+            <ul data-testid="alasan-tarik">
+              {alasan.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </div>
         )}
       </form>
+      <LangkahTransaksi jejak={jejak} testid="langkah-tarik" />
       <div aria-live="polite" data-testid="hasil-tarik" data-pesan={pesan?.jenis ?? ''}>
         {sibuk && <p className="kotak-proses">{t.tarik.mengirim}</p>}
         {pesan?.jenis === 'berhasil' && (
-          <p className="kotak-hasil hijau">
-            {t.tarik.berhasil(pesan.posisi === null ? '—' : formatUsdcTeliti(pesan.posisi))} <TautanTx hash={pesan.hash} />
-          </p>
+          <KartuHasil
+            judul={t.meja.hasilTarik}
+            jumlah={pesan.jumlah === 'semua' ? t.meja.hasilSemua : formatUsdcTeliti(pesan.jumlah)}
+            posisi={pesan.posisi === null ? '—' : formatUsdcTeliti(pesan.posisi)}
+            hash={pesan.hash}
+            testid="kartu-hasil-tarik"
+          />
         )}
         {pesan?.jenis === 'gagal' && (
-          <p className="kotak-hasil merah">
-            {t.tarik.gagal} <TautanTx hash={pesan.hash} />
-          </p>
+          <div className="kotak-hasil merah">
+            <p>{t.tarik.gagal}</p>
+            <TautanTx hash={pesan.hash} />
+          </div>
         )}
         {pesan?.jenis === 'galat' &&
           (pesan.kode === 'ditolak-pengguna' ? (

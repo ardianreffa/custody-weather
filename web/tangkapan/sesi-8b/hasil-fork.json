@@ -1,0 +1,1058 @@
+[
+  {
+    "nama": "fork meja en-terang-1440.png",
+    "belum": {
+      "lebarJendela": 1440,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Deposit",
+          "lebar": 332,
+          "tinggi": 52
+        },
+        {
+          "teks": "Withdraw",
+          "lebar": 332,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "kosong": {
+      "lebarJendela": 1440,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Deposit",
+          "lebar": 332,
+          "tinggi": 52
+        },
+        {
+          "teks": "Withdraw",
+          "lebar": 332,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "siap": {
+      "latar": "oklch(0.7 0.19 40)",
+      "siap": "ya"
+    },
+    "langkahSaatProses": [
+      "berjalan",
+      "menunggu",
+      "menunggu"
+    ],
+    "kartu": "✓ Deposit recorded\n\nAmount\n1.00 USDC\nYour USDC in Aave now\n0.999999 USDC\n\nTransaction: 0x8cac13d6…87e56c",
+    "posisiTarik": "0.999999",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork meja en-terang-390.png",
+    "belum": {
+      "lebarJendela": 390,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Deposit",
+          "lebar": 155,
+          "tinggi": 52
+        },
+        {
+          "teks": "Withdraw",
+          "lebar": 155,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "kosong": {
+      "lebarJendela": 390,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Deposit",
+          "lebar": 155,
+          "tinggi": 52
+        },
+        {
+          "teks": "Withdraw",
+          "lebar": 155,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "siap": {
+      "latar": "oklch(0.7 0.19 40)",
+      "siap": "ya"
+    },
+    "langkahSaatProses": [
+      "berjalan",
+      "menunggu",
+      "menunggu"
+    ],
+    "kartu": "✓ Deposit recorded\n\nAmount\n1.00 USDC\nYour USDC in Aave now\n1.999999 USDC\n\nTransaction: 0x9fb81652…c5fb00",
+    "posisiTarik": "1.999999",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork meja en-gelap-1440.png",
+    "belum": {
+      "lebarJendela": 1440,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Deposit",
+          "lebar": 332,
+          "tinggi": 52
+        },
+        {
+          "teks": "Withdraw",
+          "lebar": 332,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "kosong": {
+      "lebarJendela": 1440,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Deposit",
+          "lebar": 332,
+          "tinggi": 52
+        },
+        {
+          "teks": "Withdraw",
+          "lebar": 332,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "siap": {
+      "latar": "oklch(0.72 0.17 45)",
+      "siap": "ya"
+    },
+    "langkahSaatProses": [
+      "berjalan",
+      "menunggu",
+      "menunggu"
+    ],
+    "kartu": "✓ Deposit recorded\n\nAmount\n1.00 USDC\nYour USDC in Aave now\n2.999999 USDC\n\nTransaction: 0x0cc1cffb…937114",
+    "posisiTarik": "2.999999",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork meja en-gelap-390.png",
+    "belum": {
+      "lebarJendela": 390,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Deposit",
+          "lebar": 155,
+          "tinggi": 52
+        },
+        {
+          "teks": "Withdraw",
+          "lebar": 155,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "kosong": {
+      "lebarJendela": 390,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Deposit",
+          "lebar": 155,
+          "tinggi": 52
+        },
+        {
+          "teks": "Withdraw",
+          "lebar": 155,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "siap": {
+      "latar": "oklch(0.72 0.17 45)",
+      "siap": "ya"
+    },
+    "langkahSaatProses": [
+      "berjalan",
+      "menunggu",
+      "menunggu"
+    ],
+    "kartu": "✓ Deposit recorded\n\nAmount\n1.00 USDC\nYour USDC in Aave now\n3.999999 USDC\n\nTransaction: 0xf5fc3d39…56ad39",
+    "posisiTarik": "3.999999",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork meja id-terang-1440.png",
+    "belum": {
+      "lebarJendela": 1440,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Setor",
+          "lebar": 332,
+          "tinggi": 52
+        },
+        {
+          "teks": "Tarik",
+          "lebar": 332,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "kosong": {
+      "lebarJendela": 1440,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Setor",
+          "lebar": 332,
+          "tinggi": 52
+        },
+        {
+          "teks": "Tarik",
+          "lebar": 332,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "siap": {
+      "latar": "oklch(0.7 0.19 40)",
+      "siap": "ya"
+    },
+    "langkahSaatProses": [
+      "berjalan",
+      "menunggu",
+      "menunggu"
+    ],
+    "kartu": "✓ Setoran tercatat\n\nJumlah\n1.00 USDC\nUSDC Anda di Aave sekarang\n4.999999 USDC\n\nTransaksi: 0x3766169f…f4ab43",
+    "posisiTarik": "4.999999",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork meja id-terang-390.png",
+    "belum": {
+      "lebarJendela": 390,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Setor",
+          "lebar": 155,
+          "tinggi": 52
+        },
+        {
+          "teks": "Tarik",
+          "lebar": 155,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "kosong": {
+      "lebarJendela": 390,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Setor",
+          "lebar": 155,
+          "tinggi": 52
+        },
+        {
+          "teks": "Tarik",
+          "lebar": 155,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "siap": {
+      "latar": "oklch(0.7 0.19 40)",
+      "siap": "ya"
+    },
+    "langkahSaatProses": [
+      "berjalan",
+      "menunggu",
+      "menunggu"
+    ],
+    "kartu": "✓ Setoran tercatat\n\nJumlah\n1.00 USDC\nUSDC Anda di Aave sekarang\n5.999999 USDC\n\nTransaksi: 0xdf568310…48d006",
+    "posisiTarik": "5.999999",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork meja id-gelap-1440.png",
+    "belum": {
+      "lebarJendela": 1440,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Setor",
+          "lebar": 332,
+          "tinggi": 52
+        },
+        {
+          "teks": "Tarik",
+          "lebar": 332,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "kosong": {
+      "lebarJendela": 1440,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Setor",
+          "lebar": 332,
+          "tinggi": 52
+        },
+        {
+          "teks": "Tarik",
+          "lebar": 332,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "siap": {
+      "latar": "oklch(0.72 0.17 45)",
+      "siap": "ya"
+    },
+    "langkahSaatProses": [
+      "berjalan",
+      "menunggu",
+      "menunggu"
+    ],
+    "kartu": "✓ Setoran tercatat\n\nJumlah\n1.00 USDC\nUSDC Anda di Aave sekarang\n6.999999 USDC\n\nTransaksi: 0xcbbead3c…782713",
+    "posisiTarik": "6.999999",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork meja id-gelap-390.png",
+    "belum": {
+      "lebarJendela": 390,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Setor",
+          "lebar": 155,
+          "tinggi": 52
+        },
+        {
+          "teks": "Tarik",
+          "lebar": 155,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "kosong": {
+      "lebarJendela": 390,
+      "meluber": false,
+      "tabTerpotong": false,
+      "tab": [
+        {
+          "teks": "Setor",
+          "lebar": 155,
+          "tinggi": 52
+        },
+        {
+          "teks": "Tarik",
+          "lebar": 155,
+          "tinggi": 52
+        }
+      ],
+      "jinggaTerlihat": 1
+    },
+    "siap": {
+      "latar": "oklch(0.72 0.17 45)",
+      "siap": "ya"
+    },
+    "langkahSaatProses": [
+      "berjalan",
+      "menunggu",
+      "menunggu"
+    ],
+    "kartu": "✓ Setoran tercatat\n\nJumlah\n1.00 USDC\nUSDC Anda di Aave sekarang\n7.999999 USDC\n\nTransaksi: 0x3c711af6…de93a9",
+    "posisiTarik": "7.999999",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork tabel en-terang-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "penanda": [
+        "AAPLc:tanpa",
+        "AMZNc:biasa",
+        "GOOGLc:biasa",
+        "METAc:biasa",
+        "MSFTc:biasa",
+        "MSTRc:biasa",
+        "NVDAc:biasa",
+        "SNDKc:biasa",
+        "SPCXc:biasa",
+        "TSLAc:biasa"
+      ],
+      "lebarIsi": 1440
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork tabel en-terang-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "penanda": [
+        "AAPLc:tanpa",
+        "AMZNc:biasa",
+        "GOOGLc:biasa",
+        "METAc:biasa",
+        "MSFTc:biasa",
+        "MSTRc:biasa",
+        "NVDAc:biasa",
+        "SNDKc:biasa",
+        "SPCXc:biasa",
+        "TSLAc:biasa"
+      ],
+      "lebarIsi": 390
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork tabel en-gelap-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "penanda": [
+        "AAPLc:tanpa",
+        "AMZNc:biasa",
+        "GOOGLc:biasa",
+        "METAc:biasa",
+        "MSFTc:biasa",
+        "MSTRc:biasa",
+        "NVDAc:biasa",
+        "SNDKc:biasa",
+        "SPCXc:biasa",
+        "TSLAc:biasa"
+      ],
+      "lebarIsi": 1440
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork tabel en-gelap-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "penanda": [
+        "AAPLc:tanpa",
+        "AMZNc:biasa",
+        "GOOGLc:biasa",
+        "METAc:biasa",
+        "MSFTc:biasa",
+        "MSTRc:biasa",
+        "NVDAc:biasa",
+        "SNDKc:biasa",
+        "SPCXc:biasa",
+        "TSLAc:biasa"
+      ],
+      "lebarIsi": 390
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork tabel id-terang-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "penanda": [
+        "AAPLc:tanpa",
+        "AMZNc:biasa",
+        "GOOGLc:biasa",
+        "METAc:biasa",
+        "MSFTc:biasa",
+        "MSTRc:biasa",
+        "NVDAc:biasa",
+        "SNDKc:biasa",
+        "SPCXc:biasa",
+        "TSLAc:biasa"
+      ],
+      "lebarIsi": 1440
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork tabel id-terang-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "penanda": [
+        "AAPLc:tanpa",
+        "AMZNc:biasa",
+        "GOOGLc:biasa",
+        "METAc:biasa",
+        "MSFTc:biasa",
+        "MSTRc:biasa",
+        "NVDAc:biasa",
+        "SNDKc:biasa",
+        "SPCXc:biasa",
+        "TSLAc:biasa"
+      ],
+      "lebarIsi": 390
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork tabel id-gelap-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "penanda": [
+        "AAPLc:tanpa",
+        "AMZNc:biasa",
+        "GOOGLc:biasa",
+        "METAc:biasa",
+        "MSFTc:biasa",
+        "MSTRc:biasa",
+        "NVDAc:biasa",
+        "SNDKc:biasa",
+        "SPCXc:biasa",
+        "TSLAc:biasa"
+      ],
+      "lebarIsi": 1440
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork tabel id-gelap-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "penanda": [
+        "AAPLc:tanpa",
+        "AMZNc:biasa",
+        "GOOGLc:biasa",
+        "METAc:biasa",
+        "MSFTc:biasa",
+        "MSTRc:biasa",
+        "NVDAc:biasa",
+        "SNDKc:biasa",
+        "SPCXc:biasa",
+        "TSLAc:biasa"
+      ],
+      "lebarIsi": 390
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "buat-siaga",
+    "log": "Done: the alert switch is ON."
+  },
+  {
+    "nama": "fork siaga en-terang-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "siaga": {
+      "gerbang": "tertutup",
+      "barisCuaca": "Weather now: Alert · , gate closed (the alert switch is ON; a valid risk statement is needed)",
+      "tombolPernyataanKelas": "tombol-tebal",
+      "setorSiap": "tidak"
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork siaga en-terang-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "siaga": {
+      "gerbang": "tertutup",
+      "barisCuaca": "Weather now: Alert · , gate closed (the alert switch is ON; a valid risk statement is needed)",
+      "tombolPernyataanKelas": "tombol-tebal",
+      "setorSiap": "tidak"
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork siaga en-gelap-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "siaga": {
+      "gerbang": "tertutup",
+      "barisCuaca": "Weather now: Alert · , gate closed (the alert switch is ON; a valid risk statement is needed)",
+      "tombolPernyataanKelas": "tombol-tebal",
+      "setorSiap": "tidak"
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork siaga en-gelap-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "siaga": {
+      "gerbang": "tertutup",
+      "barisCuaca": "Weather now: Alert · , gate closed (the alert switch is ON; a valid risk statement is needed)",
+      "tombolPernyataanKelas": "tombol-tebal",
+      "setorSiap": "tidak"
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork siaga id-terang-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "siaga": {
+      "gerbang": "tertutup",
+      "barisCuaca": "Cuaca saat ini: Siaga · , gerbang tertutup (sakelar Siaga MENYALA; perlu pernyataan risiko yang berlaku)",
+      "tombolPernyataanKelas": "tombol-tebal",
+      "setorSiap": "tidak"
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork siaga id-terang-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "siaga": {
+      "gerbang": "tertutup",
+      "barisCuaca": "Cuaca saat ini: Siaga · , gerbang tertutup (sakelar Siaga MENYALA; perlu pernyataan risiko yang berlaku)",
+      "tombolPernyataanKelas": "tombol-tebal",
+      "setorSiap": "tidak"
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork siaga id-gelap-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "siaga": {
+      "gerbang": "tertutup",
+      "barisCuaca": "Cuaca saat ini: Siaga · , gerbang tertutup (sakelar Siaga MENYALA; perlu pernyataan risiko yang berlaku)",
+      "tombolPernyataanKelas": "tombol-tebal",
+      "setorSiap": "tidak"
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "fork siaga id-gelap-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "siaga": {
+      "gerbang": "tertutup",
+      "barisCuaca": "Cuaca saat ini: Siaga · , gerbang tertutup (sakelar Siaga MENYALA; perlu pernyataan risiko yang berlaku)",
+      "tombolPernyataanKelas": "tombol-tebal",
+      "setorSiap": "tidak"
+    },
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "reset-fork",
+    "kembali": true
+  }
+]

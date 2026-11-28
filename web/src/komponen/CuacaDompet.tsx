@@ -1,90 +1,78 @@
 import { useBahasa } from '../lib/bahasa'
-// Posisi dan saldo memakai angka TELITI (sampai 6 desimal; sesi 8A), sisa ruang tetap 2 desimal.
-import { formatUsdcTeliti, formatUsdcTepat, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
+// Angka TELITI (sampai 6 desimal; sesi 8A), supaya 0.999999 tidak tampil sebagai "1.00".
+import { formatUsdcTeliti, varianStatus, type Ringkasan } from '../lib/indeks'
 import type { DataDompet } from '../lib/useDompet'
-import { IkonWallet } from './Ikon'
+import { IkonCuaca, IkonWallet } from './Ikon'
 
 /**
- * Cuaca dompet: posisi USDC pengguna di Aave Mag-7 Spoke, ditampilkan berdampingan dengan status indeks
- * (kiri "cuaca pasar", kanan "posisi Anda"). Hanya membaca. Tidak ada kalimat yang menyuruh menyetor atau menarik.
+ * PAPAN ANGKA di atas meja kasir (sesi 8B): dua angka besar (USDC di wallet, USDC di Aave) dan cuaca saat ini dalam
+ * satu baris (status + gerbang terbuka/tertutup). Hanya membaca. Tidak ada kalimat yang menyuruh menyetor atau menarik.
+ * Belum tersambung: pesan + SATU tombol jingga untuk menyambungkan wallet (di tempat angka).
+ * Rincian lain (sisa ruang setoran, pernyataan risiko, jawaban gerbang, alamat) ada di "See details" tab Setor.
  */
-export function CuacaDompet({ data, r }: { data: DataDompet; r: Ringkasan }) {
+export function CuacaDompet({ data, r, sambung }: { data: DataDompet; r: Ringkasan; sambung?: () => void }) {
   const { t } = useBahasa()
+  const varian = varianStatus(r)
+  // Gerbang: dengan wallet = jawaban bolehSetor(wallet); tanpa wallet = hanya dari sakelar Siaga.
+  const siap = data.keadaan === 'siap'
+  const terbuka = siap ? data.d.boleh : !r.siagaAktif
+  const alasan = siap
+    ? data.d.boleh
+      ? data.d.siaga
+        ? t.meja.gerbangPernyataan
+        : t.meja.gerbangPadam
+      : t.meja.gerbangPerluPernyataan
+    : r.siagaAktif
+      ? t.meja.gerbangTanpaWallet
+      : t.meja.gerbangPadam
   return (
-    <section className="dompet" aria-labelledby="judul-dompet" data-testid="cuaca-dompet">
-      <h2 id="judul-dompet" className="tersembunyi">
-        {t.dompet.judul}
-      </h2>
+    <div className="kepala-meja" data-testid="cuaca-dompet">
       {data.keadaan === 'tidak-tersambung' && (
-        <div className="kartu-dompet kosong">
-          <IkonWallet />
-          <p>{t.dompet.sambungkan}</p>
+        <div className="meja-kosong" data-testid="meja-belum-tersambung">
+          <IkonWallet ukuran={28} />
+          <p>{t.meja.belumTersambung}</p>
+          {sambung && (
+            <button type="button" className="tombol-utama tombol-aksi" onClick={sambung} data-testid="meja-sambung">
+              {t.meja.tombolSambung}
+            </button>
+          )}
         </div>
       )}
-      {data.keadaan === 'memuat' && <div className="kartu-dompet">{t.dompet.memuat}</div>}
-      {data.keadaan === 'belum-dipasang' && <div className="kartu-dompet">{t.belumDipasang}</div>}
+      {data.keadaan === 'memuat' && <p className="catatan">{t.dompet.memuat}</p>}
+      {data.keadaan === 'belum-dipasang' && <p className="catatan">{t.belumDipasang}</p>}
       {data.keadaan === 'gagal' && (
-        <div className="kartu-dompet merah">
+        <p className="kotak-hasil merah">
           {t.dompet.gagal} <small>{data.pesan.split('\n')[0]}</small>
-        </div>
+        </p>
       )}
       {data.keadaan === 'siap' && (
-        <div className="kartu-dompet">
-          <p className="penghubung" data-testid="kalimat-penghubung">
-            {t.dompet.penghubungA} <strong>{t.status[r.status]}</strong>. {t.dompet.penghubungB}{' '}
-            <strong className="mono">{formatUsdcTeliti(data.d.posisi)}</strong> {t.dompet.penghubungC}
-          </p>
-          <dl className="daftar-dompet">
-            <div>
-              <dt>{t.dompet.posisi}</dt>
-              <dd className="mono" data-testid="posisi-aave">
-                {formatUsdcTeliti(data.d.posisi)}
-              </dd>
-            </div>
-            <div>
-              <dt>{t.dompet.saldo}</dt>
-              <dd className="mono" data-testid="saldo-usdc">
-                {formatUsdcTeliti(data.d.saldo)}
-              </dd>
-            </div>
-            <div>
-              <dt>{t.dompet.ruang}</dt>
-              <dd className="mono" data-testid="ruang-setor">
-                {data.d.ruang === null ? t.dompet.tanpaBatas : formatUsdcTepat(data.d.ruang)}
-              </dd>
-            </div>
-            <div>
-              <dt>{t.dompet.pernyataan}</dt>
-              <dd data-testid="keadaan-pernyataan" data-jenis={data.d.pernyataan.jenis}>
-                {teksPernyataan(t, data)}
-              </dd>
-            </div>
-            <div>
-              <dt>{t.dompet.boleh}</dt>
-              <dd data-testid="boleh-setor" data-boleh={String(data.d.boleh)} className={data.d.boleh ? '' : 'merah'}>
-                {!data.d.boleh ? t.dompet.bolehTidak : data.d.siaga ? t.dompet.bolehYaPernyataan : t.dompet.bolehYaPadam}
-              </dd>
-            </div>
-          </dl>
-          <p className="catatan">
-            {t.dompet.catatanAlamat} <span className="mono">{data.d.alamat}</span>
-          </p>
-        </div>
+        <dl className="angka-meja">
+          <div>
+            <dt>{t.meja.diWallet}</dt>
+            <dd className="mono" data-testid="saldo-usdc">
+              {formatUsdcTeliti(data.d.saldo)}
+            </dd>
+          </div>
+          <div>
+            <dt>{t.meja.diAave}</dt>
+            <dd className="mono" data-testid="posisi-aave">
+              {formatUsdcTeliti(data.d.posisi)}
+            </dd>
+          </div>
+        </dl>
       )}
-    </section>
+      <p className={`baris-cuaca-meja varian-${varian}`} data-testid="baris-cuaca-meja" data-gerbang={terbuka ? 'terbuka' : 'tertutup'}>
+        <span className="ikon-status" aria-hidden="true">
+          <IkonCuaca varian={varian} ukuran={24} />
+        </span>
+        <span>
+          {t.meja.cuacaKini} <strong>{t.status[r.status]}</strong>
+          <span aria-hidden="true"> · </span>
+          <span className="tersembunyi">, </span>
+          {/* "Gerbang tertutup" = keadaan gerbang saat Siaga → warna status Siaga (seperti "Deposits allowed: no" dulu). */}
+          <strong className={terbuka ? '' : 'merah'}>{terbuka ? t.meja.gerbangTerbuka : t.meja.gerbangTertutup}</strong> ({alasan})
+        </span>
+      </p>
+    </div>
   )
-}
-
-function teksPernyataan(t: ReturnType<typeof useBahasa>['t'], data: Extract<DataDompet, { keadaan: 'siap' }>): string {
-  const p = data.d.pernyataan
-  switch (p.jenis) {
-    case 'belum':
-      return t.dompet.pernyataanBelum
-    case 'menunggu':
-      return t.dompet.pernyataanMenunggu(p.sisaDetik)
-    case 'berlaku':
-      return t.dompet.pernyataanBerlaku(formatWaktuUtc(p.berlakuSampai))
-    case 'kedaluwarsa':
-      return t.dompet.pernyataanKedaluwarsa(formatWaktuUtc(p.berlakuSampai))
-  }
 }

@@ -32,8 +32,19 @@ export const ID_KONEKTOR = {
 export function buatKonektor(simulasi: boolean) {
   return simulasi
     ? [walletSimulasi(), mock({ accounts: [FORK_WALLET_NON_ATOMIK] })]
-    : [baseAccount({ appName: NAMA_APLIKASI }), injected()]
+    : [baseAccount({ appName: NAMA_APLIKASI, preference: PREFERENSI_BASE_ACCOUNT }), injected()]
 }
+
+/**
+ * ANALITIK SDK DIMATIKAN (sesi 8B). Tanpa pengaturan ini, paket resmi @base-org/account 2.6.0 memuat skrip analitik
+ * Coinbase dan mengirim data penggunaan ke https://cca-lite.coinbase.com saat halaman dibuka, juga tanpa wallet
+ * tersambung (temuan sesi 8A). Opsi resminya `preference.telemetry` ("Whether to enable functional telemetry.
+ * @default true"), di node_modules/@base-org/account/dist/core/provider/interface.d.ts (tipe Preference); dibaca di
+ * dist/interface/builder/core/createBaseAccountSDK.js: `if (options.preference.telemetry !== false)
+ * initializeTelemetryOnce()`. Konektor wagmi meneruskan `preference` apa adanya. Diuji di test/konektor.test.ts dan
+ * dibuktikan dengan Playwright (scripts/tangkap-8b.mjs --mainnet: tidak ada permintaan ke cca-lite.coinbase.com).
+ */
+export const PREFERENSI_BASE_ACCOUNT = { telemetry: false } as const
 
 export const wagmiConfig = createConfig({
   chains: [rantai],

@@ -20,8 +20,10 @@
    ATURAN WARNA (lihat juga web/README.md, "Aturan warna"):
    1. PRIMER  = kertas manila dan variannya (--latar, --kartu, --latar-3, --kisi, --garis, --kontur). Paling dominan.
    2. TINTA   = --teks, --teks-2, --redup. Hanya teks, garis, dan struktur tabel/data.
-   3. SEKUNDER = jingga (--aksen, --fokus). HANYA ajakan dan merek: tombol utama, penanda menu aktif, cincin fokus,
-      jarum logo. Paling banyak satu tombol jingga per layar. Tidak pernah untuk teks, status, angka, atau data.
+   3. SEKUNDER = jingga (--aksen, --aksen-pudar, --fokus). HANYA ajakan dan merek: tombol utama, penanda menu aktif,
+      cincin fokus, jarum logo. Paling banyak satu tombol jingga per layar. Tidak pernah untuk teks, status, angka, atau
+      data. Sejak sesi 8B: tombol aksi meja kasir (Setor, Tarik, Sambungkan wallet) yang BELUM bisa dipakai berwarna
+      jingga PUDAR (--aksen-pudar, garis putus-putus, alasan tertulis di bawahnya); jingga penuh = bisa diklik sekarang.
    4. TERSIER = warna status (--cerah, --waspada, --siaga, --abu dan latar lembutnya). HANYA pada elemen status:
       cap status, lampu, zona barometer, pita riwayat, batang/baris/tanda yang ditandai kontrak, panel risiko Siaga.
       Warna tidak pernah jadi satu-satunya tanda (selalu ada tulisan, ikon, arsir, atau bentuk).
@@ -45,6 +47,7 @@
   --kisi: oklch(93% 0.012 85);
   --aksen: oklch(70% 0.19 40);
   --aksen-teks: oklch(18% 0.006 60);
+  --aksen-pudar: oklch(91% 0.05 45);
   --fokus: oklch(56% 0.19 40);
   --cerah: oklch(40% 0.09 150);
   --cerah-latar: oklch(93.5% 0.026 140);
@@ -75,6 +78,7 @@
   --kisi: oklch(26.5% 0.01 75);
   --aksen: oklch(72% 0.17 45);
   --aksen-teks: oklch(18% 0.006 60);
+  --aksen-pudar: oklch(34% 0.07 45);
   --fokus: oklch(78% 0.15 55);
   --cerah: oklch(82% 0.1 150);
   --cerah-latar: oklch(26% 0.028 150);
@@ -105,6 +109,7 @@
     --garis: oklch(33% 0.01 75);
     --kisi: oklch(26.5% 0.01 75);
     --aksen: oklch(72% 0.17 45);
+    --aksen-pudar: oklch(34% 0.07 45);
     --fokus: oklch(78% 0.15 55);
     --cerah: oklch(82% 0.1 150);
     --cerah-latar: oklch(26% 0.028 150);
@@ -319,19 +324,44 @@ button[aria-pressed='true'] {
   border-color: var(--aksen-teks);
 }
 
-/* Sesi 8A: tombol Deposit adalah aksi utama bagian Your position. Saat jumlah valid ia jingga penuh (aturan
-   .tombol-utama). Saat belum bisa dipakai ia TIDAK jingga (paling banyak satu tombol jingga per layar, dan jingga
-   berarti "bisa diklik sekarang"), tetapi tetap jelas sebagai tombol utama: garis tinta 2 px, tulisan tebal, lebih
-   lebar. Dulu di mode gelap hanya garis tipis yang nyaris hilang di latar. */
+/* Sesi 8A: tombol Deposit adalah aksi utama bagian Your position: tulisan tebal, lebih lebar. */
 .tombol-setor {
   min-width: 9.5rem;
   font-weight: 600;
 }
 
-.tombol-utama.tombol-setor:disabled {
-  background: var(--kartu);
+/* Sesi 8B: tombol aksi meja kasir (SATU per tab). Jingga penuh = bisa diklik sekarang (aturan .tombol-utama).
+   Belum bisa = jingga PUDAR dengan garis putus-putus, dan alasannya selalu tertulis tepat di bawahnya
+   (.alasan-aksi). Bedanya bukan hanya warna: garis putus-putus, kursor "tidak boleh", dan tulisan alasan.
+   (Sesi 8A sampai 8B tombol yang mati bergaris tinta tanpa jingga; pemilik memutuskan jingga pudar di sesi 8B,
+   supaya orang langsung tahu tombol mana yang akan dipakai.) */
+.tombol-aksi {
+  min-width: 11rem;
+  min-height: 52px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  border-width: 2px;
+}
+
+.tombol-utama.tombol-aksi:disabled {
+  background: var(--aksen-pudar);
   color: var(--teks-2);
-  border: 2px solid var(--redup);
+  border: 2px dashed var(--aksen);
+  box-shadow: none;
+}
+
+/* Tombol penting yang BUKAN aksi jingga (misalnya "Record that I understand the risk" di panel risiko): garis
+   tinta 2 px, supaya tiap tab tetap hanya punya satu tombol jingga. */
+.tombol-tebal {
+  font-weight: 600;
+  border: 2px solid var(--teks);
+  background: var(--kartu);
+  color: var(--teks);
+}
+
+.tombol-tebal:disabled {
+  border-style: dashed;
+  border-color: var(--redup);
 }
 
 .tombol-ikon {
@@ -1712,6 +1742,40 @@ button[aria-pressed='true'] {
   margin-right: 0.4rem;
 }
 
+/* Sesi 8B: penanda status sebelum nama saham, bentuk dan warna sama dengan stasiun peta (.bentuk-*). */
+.penanda-saham {
+  display: inline-flex;
+  vertical-align: -0.15em;
+  margin-right: 0.45rem;
+}
+
+/* Baris "tidak dihitung atau pool lemah": angkanya tinta redup, supaya baris yang dihitung dan yang ditandai
+   lebih mudah dibaca sekilas. Hanya tinta, bukan warna status; tandanya tetap tertulis di kolom Flags. */
+.baris-tanpa td {
+  color: var(--redup);
+}
+
+/* Sebelum update pertama: satu pesan kosong menggantikan tabel (sesi 8B). Lembar putih, tinta saja. */
+.tabel-kosong {
+  padding: 2rem 1.5rem;
+  border: 1px dashed var(--redup);
+  border-radius: var(--sudut-lembar);
+  background: var(--kartu);
+}
+
+.tabel-kosong h3 {
+  margin: 0 0 0.5rem;
+  font-size: var(--ukuran-judul);
+}
+
+.tabel-kosong p {
+  max-width: 68ch;
+}
+
+.tabel-kosong p:last-child {
+  margin-bottom: 0;
+}
+
 .jarak-kiri {
   margin-left: 0.5rem;
 }
@@ -2015,37 +2079,282 @@ summary {
   align-items: start;
 }
 
-.kartu-dompet {
-  max-width: 62ch;
+/* ---------- MEJA KASIR (sesi 8B): satu panel untuk angka, setor, dan tarik ----------
+   Satu-satunya tempat uang pengguna bergerak, jadi panel ini sengaja berbeda dari semua bagian bacaan: lembar
+   terangkat dengan garis tinta 2 px dan bayangan (bagian bacaan lain berupa daftar bergaris di atas kertas).
+   Hanya kertas dan tinta; jingga hanya pada SATU tombol aksi per tab; warna status hanya pada ikon cuaca dan
+   tulisan "gate closed". */
+.meja-kasir {
+  max-width: 46rem;
+  border-radius: var(--sudut-catatan);
+  background: var(--kartu);
+  box-shadow: 0 0 0 2px var(--teks), var(--bayangan-angkat);
+  overflow: hidden;
 }
 
-.kartu-dompet.kosong {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  font-size: 1.25rem;
-  line-height: 1.4;
-  color: var(--teks-2);
-}
-
-.kartu-dompet.kosong svg {
-  flex: none;
-  margin-top: 0.25rem;
-}
-
-.kartu-dompet.kosong p {
+.judul-meja {
   margin: 0;
+  padding: 0.9rem 1.5rem;
+  font-size: 1.25rem;
+  background: var(--teks);
+  color: var(--latar);
 }
 
-.penghubung {
-  margin: 0 0 1.25rem;
-  font-size: 1.25rem;
-  line-height: 1.4;
+.kepala-meja {
+  padding: 1.25rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--teks);
+}
+
+.angka-meja {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 0 0 1rem;
+}
+
+.angka-meja dt {
+  color: var(--redup);
+  font-weight: 500;
+  font-size: var(--ukuran-kecil);
+}
+
+.angka-meja dd {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.meja-kosong {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem 0.75rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.meja-kosong p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
   color: var(--teks-2);
 }
 
-.penghubung strong {
+.meja-kosong .tombol-aksi {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.baris-cuaca-meja {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.baris-cuaca-meja .ikon-status {
+  flex: none;
+  margin-top: -0.05rem;
+}
+
+/* "gate closed" adalah keadaan gerbang saat Siaga → warna status Siaga (tulisannya tetap menyebut "closed") */
+.baris-cuaca-meja .merah {
+  color: var(--siaga);
+}
+
+/* Tab "Deposit | Withdraw": seperti dua tab map kertas. Tab terpilih menyatu dengan lembar di bawahnya (garis tinta
+   di atas dan samping, tanpa garis bawah); tab lain kertas tua dengan tulisan redup. Tinta saja, bukan jingga. */
+.tab-meja {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 1rem 1.5rem 0;
+  background: var(--latar-3);
+  border-bottom: 2px solid var(--teks);
+}
+
+.tab-meja [role='tab'] {
+  min-height: 52px;
+  margin-bottom: -2px;
+  border: 2px solid transparent;
+  border-bottom: none;
+  border-radius: var(--sudut-tombol) var(--sudut-tombol) 0 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--redup);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.tab-meja [role='tab']:hover {
   color: var(--teks);
+}
+
+.tab-meja [role='tab'][aria-selected='true'] {
+  background: var(--kartu);
+  border-color: var(--teks);
+  color: var(--teks);
+  font-weight: 700;
+}
+
+.tab-isi {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.tab-isi:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: -3px;
+}
+
+.judul-tab-isi {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.tab-isi .formulir {
+  margin-top: 1rem;
+}
+
+/* Alasan tombol aksi yang mati: selalu tertulis, tepat di bawah tombol. */
+.alasan-aksi {
+  font-size: var(--ukuran-kecil);
+  color: var(--teks-2);
+}
+
+.alasan-aksi ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+}
+
+/* Langkah transaksi: 1 → 2 → 3, tinta saja. Lingkaran berisi nomor; berjalan = garis putus-putus tebal;
+   selesai = lingkaran tinta penuh dengan centang; berhenti = garis tebal dengan tanda silang. */
+.langkah-transaksi {
+  margin: 1rem 0;
+}
+
+.label-langkah {
+  margin: 0 0 0.4rem;
+  font-size: var(--ukuran-kecil);
+  color: var(--redup);
+}
+
+.langkah-transaksi ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.langkah-transaksi li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  color: var(--teks-2);
+}
+
+.langkah-transaksi li:not(:last-child)::after {
+  content: '→' / '';
+  margin-left: 0.2rem;
+  color: var(--redup);
+}
+
+.nomor-langkah {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--redup);
+  font-family: var(--huruf-mono);
+  font-size: var(--ukuran-label);
+  font-weight: 600;
+}
+
+.langkah-transaksi li[data-keadaan='berjalan'] {
+  color: var(--teks);
+  font-weight: 600;
+}
+
+.langkah-transaksi li[data-keadaan='berjalan'] .nomor-langkah {
+  border: 2px dashed var(--teks);
+}
+
+.langkah-transaksi li[data-keadaan='selesai'] .nomor-langkah {
+  border-color: var(--teks);
+  background: var(--teks);
+  color: var(--latar);
+}
+
+.langkah-transaksi li[data-keadaan='gagal'] {
+  color: var(--teks);
+  font-weight: 600;
+}
+
+.langkah-transaksi li[data-keadaan='gagal'] .nomor-langkah {
+  border: 2px solid var(--teks);
+}
+
+/* Kartu hasil: lembar putih bergaris tinta 2 px. Bukan warna status (ini bukan status indeks). */
+.kartu-hasil {
+  max-width: 62ch;
+  margin: 0.75rem 0;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--teks);
+  border-radius: var(--sudut-tombol);
+  background: var(--kartu);
+}
+
+.judul-hasil {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.kartu-hasil dl {
+  margin: 0 0 0.5rem;
+}
+
+.kartu-hasil dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.kartu-hasil dt {
+  color: var(--redup);
+}
+
+.kartu-hasil dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.tautan-tx {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* "See details": lipatan untuk rincian teknis (alamat kontrak, penjelasan panjang). Tidak dihapus, hanya dilipat. */
+.rincian-meja {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--garis);
+  padding-top: 0.5rem;
+}
+
+.rincian-meja > summary {
+  padding: 0.65rem 0;
+  font-weight: 600;
+}
+
+.rincian-meja .catatan {
+  overflow-wrap: anywhere;
 }
 
 .daftar-dompet {
@@ -2216,7 +2525,7 @@ summary {
   color: var(--teks);
 }
 
-.panel-risiko h3 {
+.panel-risiko h5 {
   margin-top: 0;
   color: var(--siaga);
   font-size: 1.5rem;
@@ -2604,6 +2913,11 @@ summary {
   /* Sesi 8A: riwayat TANPA grafik (kosong, tidak tersedia, gagal) cukup setinggi isinya, supaya satu kalimat tidak
      ditaruh di tengah layar dengan ruang kosong besar di atas judul. */
   .lembar.riwayat.riwayat-ringkas {
+    min-height: 0;
+  }
+
+  /* Sesi 8B: tabel per saham sebelum update pertama (satu pesan kosong) juga cukup setinggi isinya. */
+  .lembar.buku.buku-kosong {
     min-height: 0;
   }
 

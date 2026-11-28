@@ -193,7 +193,40 @@ Sumber: `github.com/Nutlope/hallmark`. Isi dan cara pakainya belum dibaca, jadi 
 5. Sebelum update pertama (`waktuUpdateTerakhir = 0`) alasan per saham "Not measured yet: there has been no update since the contract was deployed."; alasan lama tetap untuk keadaan lain.
 6. Score history tanpa grafik (kosong, tidak tersedia, gagal) tidak lagi setinggi satu layar di desktop (1440 px: dari ±815 px menjadi 316 px). Selama memuat tingginya tetap, supaya halaman tidak melompat.
 
-**Temuan sesi 8A (belum diputuskan):** di mode mainnet, SDK Base Account (`@base-org/account`) mencoba mengirim data analitik ke `cca-lite.coinbase.com` saat halaman dibuka, juga TANPA wallet tersambung. Di tangkapan permintaan itu diblokir. Bukan akibat perubahan sesi ini.
+**Temuan sesi 8A (belum diputuskan):** di mode mainnet, SDK Base Account (`@base-org/account`) mencoba mengirim data analitik ke `cca-lite.coinbase.com` saat halaman dibuka, juga TANPA wallet tersambung. Di tangkapan permintaan itu diblokir. Bukan akibat perubahan sesi ini. **→ Diselesaikan di sesi 8B** (bagian 6): dimatikan dengan opsi resmi `preference.telemetry: false`.
+
+## 6. Sesi 8B (28 November 2026): meja kasir, nama wallet, analitik SDK, tabel saham — DIKERJAKAN
+
+Kontrak tidak disentuh (`git diff v1-dikunci -- src/` kosong). Rincian ada di `README.md` ("Meja kasir", "Analitik SDK dimatikan", aturan warna butir 3). Uji: `test/poles-8b.test.tsx`. Tangkapan: `tangkapan/sesi-8b/`.
+
+- **A. Nama wallet:** "Base Account" → "Coinbase Wallet (Base Account)" di semua teks situs (EN/ID). Tombol resmi "Sign in with Base" tidak diubah.
+- **B. Analitik SDK:** opsi resmi ada (`preference.telemetry`, bawaan `true`). Dimatikan; dibuktikan dengan Playwright (0 permintaan ke `cca-lite.coinbase.com`; pembanding dengan pengaturan bawaan: ada permintaan). Tidak perlu kalimat di About.
+- **C. Tombol jingga "Your position" di pembuka:** tetap (keputusan pemilik).
+- **Meja kasir:** satu panel, angka besar, cuaca + gerbang, tab Deposit | Withdraw, satu tombol jingga per tab (pudar + alasan / penuh), langkah 1→2→3, kartu hasil, peringatan inti selalu terlihat, rincian teknis dilipat.
+- **Tabel per saham:** pesan kosong sebelum update pertama; penanda status sama dengan peta.
+
+**Perlu keputusan pemilik (sesi 8B):**
+1. Tombol "Record that I understand the risk" (panel risiko saat Siaga) sekarang bergaris tinta tebal, bukan jingga, supaya tab Setor tetap punya satu tombol jingga. Padahal saat Siaga, langkah berikutnya bagi pengguna justru pernyataan itu. Pilihan lain: saat pernyataan dibutuhkan, tombol pernyataan yang jingga dan tombol Deposit tinta.
+2. Gambar lama di `tangkapan/` (lihat daftar di bawah): dipindah ke `tangkapan/arsip/` atau dibiarkan.
+
+**Gambar lama di `web/tangkapan/` (belum dipindah, menunggu keputusan):**
+
+| Berkas/folder | Isi | Usulan |
+|---|---|---|
+| 8 berkas di akar `tangkapan/` (`alert-*`, `clear-*`, desktop/ponsel) | Sebelum sesi poles Furrow (tampilan pertama) | arsip |
+| `sebelum/` (8) | Sebelum sesi poles Furrow | arsip |
+| `sesudah/` (8) | Sesudah sesi poles Furrow | arsip |
+| `sesudah-2/` (24) | Sesi poles 2, susunan per halaman | arsip |
+| `sesudah-3/` (9) | Sesi poles 3, peta stasiun pertama | arsip |
+| `sesudah-4/` (11) | Sesi poles 4, kepala halaman dan latar pembuka | arsip |
+| `sesudah-5g/` (20) | Bagian bawah dan About; dirujuk README sebagai "yang berlaku" | tetap (atau arsip sesudah README diubah) |
+| `sesudah-5h/` | Score history; dirujuk README | tetap (sama) |
+| `periksa-5i/` (±60, 39 MB) | Pemeriksaan menyeluruh sesi 5I, termasuk gejala menu salah | arsip |
+| `sesudah-5j/` (49 MB) | Kepala ringkas dan Your position sebelum meja kasir | arsip |
+| `sesi-8a/` | Poles 8A; formulir setor/tarik versi lama | arsip (tabel/riwayat masih berlaku untuk Score history) |
+| `sesi-8b/` | Sesi ini | tetap |
+
+Catatan: memindah folder = mengubah jalur yang disebut di `README.md` (beberapa tempat) dan di skrip `periksa-menyeluruh.mjs`/`tangkap-*.mjs` (folder tujuan bawaan). Semua gambar tetap ada di sejarah git.
 
 Dicatat dari uji setor/tarik pemilik dengan Base Account (bagian 1c). Urut dari yang paling penting untuk pengguna. Tidak ada yang menyentuh kontrak (`src/` tetap dikunci).
 

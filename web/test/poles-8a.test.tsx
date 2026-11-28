@@ -186,7 +186,7 @@ describe('1 dan 2. formulir setor', () => {
     expect(tombol.dataset.siap).toBe('ya')
   })
 
-  it('catatan izin USDC milik wallet ada di dekat tombol setor (sesudah formulir, sebelum daftar alamat), dua bahasa', () => {
+  it('catatan izin USDC milik wallet ada di dekat tombol setor dan TIDAK dilipat; daftar alamat di "See details", dua bahasa', () => {
     bungkus(<Setor data={dompet()} r={ringkasan} atomik="ya" />)
     const catatan = screen.getByTestId('catatan-izin-wallet')
     expect(catatan.textContent).toContain(en.setor.izinWalletJudul)
@@ -194,10 +194,13 @@ describe('1 dan 2. formulir setor', () => {
     expect(catatan.textContent).toContain('This app can withdraw all your USDC')
     expect(catatan.textContent).toMatch(/only asks permission for exactly the amount you deposit/)
     expect(catatan.textContent).toMatch(/choose ETH/)
-    // tepat sesudah formulir yang berisi tombol setor
+    // Sesi 8B: sesudah formulir (tombol setor, langkah, hasil), di luar lipatan "See details"
     const form = screen.getByTestId('tombol-setor').closest('form')!
-    expect(form.nextElementSibling).toBe(catatan)
-    expect(catatan.nextElementSibling?.textContent).toMatch(/^This site sends three calls\..*Some wallets add a call of their own/)
+    expect(form.compareDocumentPosition(catatan) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(catatan.closest('details')).toBeNull()
+    const alamat = screen.getByTestId('alamat-setor')
+    expect(alamat.textContent).toMatch(/^This site sends three calls\..*Some wallets add a call of their own/)
+    expect(alamat.closest('details')).toBe(screen.getByTestId('rincian-setor'))
     cleanup()
     bungkus(<Setor data={dompet()} r={ringkasan} atomik="ya" />, 'id')
     expect(screen.getByTestId('catatan-izin-wallet').textContent).toContain(id.setor.izinWalletJudul)
@@ -209,11 +212,12 @@ describe('1 dan 2. formulir setor', () => {
     expect(screen.queryByTestId('catatan-izin-wallet')).toBeNull()
   })
 
-  it('gaya: tombol Deposit yang mati tetap bergaris tinta 2 px, tidak jingga; jingga tetap hanya untuk yang aktif', () => {
-    const mati = /\n\.tombol-utama\.tombol-setor:disabled \{([^}]*)\}/.exec(gaya)?.[1] ?? ''
-    expect(mati).toContain('border: 2px solid var(--redup)')
-    expect(mati).toContain('background: var(--kartu)')
-    expect(mati).not.toContain('--aksen')
+  it('gaya: tombol Deposit tetap tebal; sejak sesi 8B yang mati = jingga PUDAR bergaris putus-putus (keputusan pemilik)', () => {
+    // Aturan 8A ("mati = garis tinta, tanpa jingga") diganti di sesi 8B; rinciannya diuji di test/poles-8b.test.tsx.
+    expect(/\n\.tombol-utama\.tombol-setor:disabled \{/.test(gaya)).toBe(false)
+    const mati = /\n\.tombol-utama\.tombol-aksi:disabled \{([^}]*)\}/.exec(gaya)?.[1] ?? ''
+    expect(mati).toContain('background: var(--aksen-pudar)')
+    expect(mati).toContain('border: 2px dashed var(--aksen)')
     expect(/\n\.tombol-setor \{([^}]*)\}/.exec(gaya)?.[1]).toContain('font-weight: 600')
   })
 })
@@ -265,16 +269,16 @@ describe('5. tabel per saham sebelum update pertama', () => {
     poolLemah: false,
   })
 
-  it('belum pernah update: alasannya "belum ada update sejak kontrak dipasang"', () => {
+  it('belum pernah update: TIDAK ada alasan "reference price too old" (sejak sesi 8B: satu pesan kosong, tanpa baris)', () => {
     render(
       <PenyediaBahasa awal="en">
         <TabelSaham rincian={[kosong('AAPLc'), kosong('NVDAc')]} waktuBlok={WAKTU} belumUpdate />
       </PenyediaBahasa>,
     )
-    const sel = screen.getByTestId('batang-AAPLc')
-    expect(sel.textContent).toContain(en.batang.belumUpdate)
-    expect(sel.textContent).not.toContain('reference price too old')
-    expect(screen.getByTestId('tabel-saham').textContent).not.toContain('pause status unreadable')
+    expect(screen.queryByTestId('batang-AAPLc')).toBeNull()
+    expect(screen.getByTestId('tabel-kosong').textContent).toContain(en.tabel.kosongJudul)
+    expect(screen.getByTestId('batang-selisih').textContent).not.toContain('reference price too old')
+    expect(screen.getByTestId('batang-selisih').textContent).not.toContain('pause status unreadable')
   })
 
   it('sudah pernah update: alasan lama tetap dipakai untuk saham yang memang tidak dihitung', () => {
@@ -293,7 +297,8 @@ describe('5. tabel per saham sebelum update pertama', () => {
         <TabelSaham rincian={[kosong('AAPLc')]} waktuBlok={WAKTU} belumUpdate />
       </PenyediaBahasa>,
     )
-    expect(screen.getByTestId('batang-AAPLc').textContent).toContain('Belum diukur: belum ada update sejak kontrak dipasang.')
+    expect(screen.getByTestId('tabel-kosong').textContent).toContain('Belum ada pengukuran')
+    expect(screen.getByTestId('tabel-kosong').textContent).toContain('belum pernah diperbarui sejak kontrak dipasang')
   })
 })
 

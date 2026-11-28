@@ -344,9 +344,20 @@ describe('B. TIDAK ada permukaan jingga di mana pun (sesi poles 5F; dulu: blok j
     // setiap aturan yang memakai --aksen, dengan selektornya
     const pemakai = [...aturanSaja.matchAll(/\n([^\n{}]+) \{[^}]*var\(--aksen\)[^}]*\}/g)].map((m) => m[1].trim())
     // (aturan cincin stasiun punya dua selektor; yang tertangkap adalah baris selektor terakhirnya)
+    // Sesi 8B: tombol aksi meja kasir yang belum bisa dipakai bergaris putus-putus jingga (keputusan pemilik).
     expect(pemakai.sort()).toEqual(
-      ['.cincin-pilih', '.navigasi a[aria-current]', ".stasiun[aria-pressed='true'] .ikon-bentuk", '.tombol-utama', '.tombol-utama:hover:not(:disabled)'].sort(),
+      [
+        '.cincin-pilih',
+        '.navigasi a[aria-current]',
+        ".stasiun[aria-pressed='true'] .ikon-bentuk",
+        '.tombol-utama',
+        '.tombol-utama:hover:not(:disabled)',
+        '.tombol-utama.tombol-aksi:disabled',
+      ].sort(),
     )
+    // jingga PUDAR (sesi 8B) hanya dipakai di satu aturan: isian tombol aksi yang belum bisa dipakai
+    const pudar = [...aturanSaja.matchAll(/\n([^\n{}]+) \{[^}]*var\(--aksen-pudar\)[^}]*\}/g)].map((m) => m[1].trim())
+    expect(pudar).toEqual(['.tombol-utama.tombol-aksi:disabled'])
     // cincin fokus memakai tokennya sendiri (--fokus), hanya sebagai garis luar
     const fokus = [...aturanSaja.matchAll(/([a-z-]+):[^;{}]*var\(--fokus\)/g)].map((m) => m[1])
     expect(fokus.length).toBeGreaterThan(0)

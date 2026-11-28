@@ -7,35 +7,35 @@ import { spokeAbi } from '../abi/luar'
 import { useBahasa } from '../lib/bahasa'
 import { useAtomik, type HasilAtomik } from '../lib/atomik'
 import { kenaliGalat, periksaJumlahSetor, susunPaketSetor, type KodeGalat } from '../lib/dompet'
-import { formatUsdcTeliti, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
+import { formatUsdcTeliti, formatUsdcTepat, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
 import { kirimPaketSetor, kirimPernyataan, simulasikanPaket } from '../lib/setor'
 import type { DataDompet, Dompet } from '../lib/useDompet'
 import { JARINGAN } from '../konfigurasi'
+import { JEJAK_AWAL, KartuHasil, LangkahTransaksi, TautanTx, type Jejak } from './Transaksi'
 
 type Tahap = 'isi' | 'cek-gerbang' | 'simulasi' | 'wallet' | 'hasil'
 type Pesan =
-  | { jenis: 'berhasil'; posisi: bigint | null; hash: string | null }
+  | { jenis: 'berhasil'; jumlah: bigint; posisi: bigint | null; hash: string | null }
   | { jenis: 'gagal-simulasi'; kode: KodeGalat; rincian: string }
   | { jenis: 'gagal-terkirim'; hash: string | null }
   | { jenis: 'galat'; kode: KodeGalat; rincian: string }
   | { jenis: 'gerbang-berubah' }
 
 /**
- * Layar 3 — Setor lewat pintu (rancangan-tampilan.md Bagian 2):
+ * TAB SETOR di meja kasir (rancangan-tampilan.md Bagian 2; susunan sesi 8B):
  * 1. wallet tanpa paket atomik DITOLAK sejak awal (formulir tidak ditampilkan sama sekali);
  * 2. bolehSetor() dibaca sebelum mengirim apa pun;
  * 3. kalau sirene menyala: penjelasan risiko, nyatakanPahamRisiko() sebagai transaksi tersendiri, hitung mundur dari waktu blok;
  * 4. paket [cek(), approve pas, supply(7, jumlah, pengguna)] lewat wallet_sendCalls dengan atomicRequired: true.
+ * Selalu terlihat (tidak dilipat): "Passing the gate is not a guarantee of safety" dan catatan "Unlimited USDC".
+ * Dilipat di "See details": penjelasan paket tiga langkah, rincian gerbang, dan deretan alamat kontrak.
  */
-export function Setor({ data, r, atomik }: { data: DataDompet; r: Ringkasan; atomik: HasilAtomik | null }) {
+export function Setor({ data, r, atomik, hidden = false }: { data: DataDompet; r: Ringkasan; atomik: HasilAtomik | null; hidden?: boolean }) {
   const { t } = useBahasa()
   return (
-    <section id="setor" className="bagian-aksi" aria-labelledby="judul-setor" data-testid="bagian-setor">
-      <h2 id="judul-setor" className="judul-bagian">
-        {t.setor.judul}
-      </h2>
-      <p className="teks-baca">{t.setor.intro}</p>
-      {/* Ringkasan status/skor/saham bermasalah/pool lemah ada di RingkasCuaca.tsx, di kolom kanan (selalu terlihat). */}
+    <section id="setor" className="tab-isi" role="tabpanel" aria-labelledby="tab-setor" hidden={hidden} tabIndex={0} data-testid="bagian-setor">
+      <h4 className="judul-tab-isi">{t.setor.judul}</h4>
+      {/* Ringkasan status/skor/saham bermasalah/pool lemah ada di RingkasCuaca.tsx, di samping panel (selalu terlihat). */}
       <p className="kalimat-tetap" data-testid="bukan-jaminan">
         <strong>{t.setor.tidakJaminanA}</strong> {t.setor.tidakJaminanB}
       </p>
@@ -48,8 +48,64 @@ export function Setor({ data, r, atomik }: { data: DataDompet; r: Ringkasan; ato
         </p>
       )}
       {data.keadaan === 'siap' && atomik === 'ya' && <FormulirSetor d={data.d} r={r} muatUlang={data.muatUlang} />}
+
+      <details className="rincian-meja" data-testid="rincian-setor">
+        <summary>{t.meja.rincian}</summary>
+        <p className="teks-baca">{t.setor.intro}</p>
+        {data.keadaan === 'siap' && <DaftarGerbang data={data} />}
+        <p className="catatan" data-testid="alamat-setor">
+          {t.setor.periksaAlamat(JARINGAN.pintu ?? '—', JARINGAN.usdc, JARINGAN.mag7Spoke)}
+        </p>
+      </details>
     </section>
   )
+}
+
+/** Rincian yang dulu ada di daftar "Your position": sisa ruang, pernyataan risiko, jawaban gerbang, alamat wallet. */
+function DaftarGerbang({ data }: { data: Extract<DataDompet, { keadaan: 'siap' }> }) {
+  const { t } = useBahasa()
+  const d = data.d
+  return (
+    <>
+      <dl className="daftar-dompet">
+        <div>
+          <dt>{t.dompet.ruang}</dt>
+          <dd className="mono" data-testid="ruang-setor">
+            {d.ruang === null ? t.dompet.tanpaBatas : formatUsdcTepat(d.ruang)}
+          </dd>
+        </div>
+        <div>
+          <dt>{t.dompet.pernyataan}</dt>
+          <dd data-testid="keadaan-pernyataan" data-jenis={d.pernyataan.jenis}>
+            {teksPernyataan(t, d)}
+          </dd>
+        </div>
+        <div>
+          <dt>{t.dompet.boleh}</dt>
+          <dd data-testid="boleh-setor" data-boleh={String(d.boleh)} className={d.boleh ? '' : 'merah'}>
+            {!d.boleh ? t.dompet.bolehTidak : d.siaga ? t.dompet.bolehYaPernyataan : t.dompet.bolehYaPadam}
+          </dd>
+        </div>
+      </dl>
+      <p className="catatan">
+        {t.dompet.catatanAlamat} <span className="mono">{d.alamat}</span>
+      </p>
+    </>
+  )
+}
+
+function teksPernyataan(t: ReturnType<typeof useBahasa>['t'], d: Dompet): string {
+  const p = d.pernyataan
+  switch (p.jenis) {
+    case 'belum':
+      return t.dompet.pernyataanBelum
+    case 'menunggu':
+      return t.dompet.pernyataanMenunggu(p.sisaDetik)
+    case 'berlaku':
+      return t.dompet.pernyataanBerlaku(formatWaktuUtc(p.berlakuSampai))
+    case 'kedaluwarsa':
+      return t.dompet.pernyataanKedaluwarsa(formatWaktuUtc(p.berlakuSampai))
+  }
 }
 
 function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang: () => Promise<unknown> }) {
@@ -58,6 +114,7 @@ function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang
   const [teks, setTeks] = useState('')
   const [tahap, setTahap] = useState<Tahap>('isi')
   const [pesan, setPesan] = useState<Pesan | null>(null)
+  const [jejak, setJejak] = useState<Jejak>(JEJAK_AWAL)
   const [catatanSimulasi, setCatatanSimulasi] = useState(false)
 
   const cekJumlah = periksaJumlahSetor(teks, d.saldo, d.ruang)
@@ -75,12 +132,16 @@ function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang
     const jumlah = cekJumlah.jumlah
     setPesan(null)
     setCatatanSimulasi(false)
+    // Langkah 1 (simulasi) mencakup membaca ulang gerbang dan mensimulasikan seluruh paket.
+    setJejak({ langkah: 1, akhir: null })
+    const gagal = () => setJejak((j) => ({ ...j, akhir: 'gagal' }))
     try {
       // 1. Baca ulang pintu tepat sebelum mengirim (jawaban bisa berubah sejak layar terakhir diperbarui).
       setTahap('cek-gerbang')
       const [boleh] = await readContract(config, { address: JARINGAN.pintu!, abi: pintuAbi, functionName: 'bolehSetor', args: [d.alamat] })
       if (!boleh) {
         setPesan({ jenis: 'gerbang-berubah' })
+        gagal()
         return
       }
       // 2. Simulasi seluruh paket dari alamat wallet: kegagalan terlihat sebelum membayar gas.
@@ -88,21 +149,36 @@ function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang
       const sim = await simulasikanPaket(config, susunPaketSetor(JARINGAN, jumlah, d.alamat), d.alamat)
       if (sim.jenis === 'gagal') {
         setPesan({ jenis: 'gagal-simulasi', kode: sim.kode, rincian: sim.rincian })
+        gagal()
         return
       }
       setCatatanSimulasi(sim.jenis === 'tidak-tersedia')
       // 3. Satu permintaan wallet_sendCalls, atomicRequired: true.
       setTahap('wallet')
-      const hasil = await kirimPaketSetor(config, { jumlah, pengguna: d.alamat, atomik: 'ya', terkirim: () => setTahap('hasil') })
+      setJejak({ langkah: 2, akhir: null })
+      const hasil = await kirimPaketSetor(config, {
+        jumlah,
+        pengguna: d.alamat,
+        atomik: 'ya',
+        terkirim: () => {
+          setTahap('hasil')
+          setJejak({ langkah: 3, akhir: null })
+        },
+      })
       await muatUlang()
       if (hasil.berhasil) {
         const posisi = await bacaPosisi()
-        setPesan({ jenis: 'berhasil', posisi, hash: hasil.hashTransaksi })
+        setPesan({ jenis: 'berhasil', jumlah, posisi, hash: hasil.hashTransaksi })
+        setJejak({ langkah: 3, akhir: 'selesai' })
         setTeks('')
-      } else setPesan({ jenis: 'gagal-terkirim', hash: hasil.hashTransaksi })
+      } else {
+        setPesan({ jenis: 'gagal-terkirim', hash: hasil.hashTransaksi })
+        gagal()
+      }
     } catch (e) {
       const g = kenaliGalat(e)
       setPesan({ jenis: 'galat', ...g })
+      gagal()
     } finally {
       setTahap('isi')
     }
@@ -146,19 +222,21 @@ function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang
           <button type="button" onClick={() => setTeks(formatUnits(maks, 6))} disabled={maks === 0n}>
             {t.setor.maks}
           </button>
-          <button
-            type="button"
-            className="tombol-utama tombol-setor"
-            disabled={!bisa}
-            onClick={() => bisa && void setor()}
-            data-testid="tombol-setor"
-            data-siap={bisa ? 'ya' : 'tidak'}
-          >
-            {t.setor.tombol}
-          </button>
         </div>
-        {alasan.length > 0 && teks !== '' && (
-          <div className="catatan" data-testid="alasan-setor">
+        {/* SATU tombol aksi jingga di tab ini: jingga pudar + alasan tertulis saat belum bisa, jingga penuh saat bisa. */}
+        <button
+          type="button"
+          className="tombol-utama tombol-setor tombol-aksi"
+          disabled={!bisa}
+          aria-describedby={bisa ? undefined : 'alasan-setor'}
+          onClick={() => bisa && void setor()}
+          data-testid="tombol-setor"
+          data-siap={bisa ? 'ya' : 'tidak'}
+        >
+          {t.setor.tombol}
+        </button>
+        {alasan.length > 0 && (
+          <div className="alasan-aksi" id="alasan-setor" data-testid="alasan-setor">
             {t.setor.alasanJudul}
             <ul>
               {alasan.map((a) => (
@@ -167,25 +245,21 @@ function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang
             </ul>
           </div>
         )}
-        {alasan.length > 0 && teks === '' && !d.boleh && (
-          <p className="catatan" data-testid="alasan-setor">
-            {t.setor.alasan['gerbang-tertutup']}
-          </p>
-        )}
       </form>
-      {/* Sesi 8A: penjelasan jujur tentang izin USDC yang bisa ditambahkan wallet sendiri (bukti: TODO-akhir.md 1c). */}
+      <LangkahTransaksi jejak={jejak} testid="langkah-setor" />
+      <div aria-live="polite" data-testid="hasil-setor" data-tahap={tahap} data-pesan={pesan?.jenis ?? ''}>
+        {tahap !== 'isi' && <p className="kotak-proses">{t.setor.tahap[tahap]}</p>}
+        {catatanSimulasi && <p className="catatan">{t.setor.simulasiTidakTersedia}</p>}
+        {pesan && <TampilPesan p={pesan} />}
+      </div>
+      {/* Sesi 8A: penjelasan jujur tentang izin USDC yang bisa ditambahkan wallet sendiri (bukti: TODO-akhir.md 1c).
+          Sesi 8B: tetap TERLIHAT (tidak dilipat), tepat di bawah langkah dan hasil. */}
       <div className="kotak-catatan" data-testid="catatan-izin-wallet">
         <p>
           <strong>{t.setor.izinWalletJudul}</strong>
         </p>
         <p>{t.setor.izinWallet}</p>
         <p>{t.setor.izinWalletEth}</p>
-      </div>
-      <p className="catatan">{t.setor.periksaAlamat(JARINGAN.pintu!, JARINGAN.usdc, JARINGAN.mag7Spoke)}</p>
-      <div aria-live="polite" data-testid="hasil-setor" data-tahap={tahap} data-pesan={pesan?.jenis ?? ''}>
-        {tahap !== 'isi' && <p className="kotak-proses">{t.setor.tahap[tahap]}</p>}
-        {catatanSimulasi && <p className="catatan">{t.setor.simulasiTidakTersedia}</p>}
-        {pesan && <TampilPesan p={pesan} />}
       </div>
     </>
   )
@@ -196,9 +270,13 @@ function TampilPesan({ p }: { p: Pesan }) {
   switch (p.jenis) {
     case 'berhasil':
       return (
-        <p className="kotak-hasil hijau">
-          {t.setor.berhasil(p.posisi === null ? '—' : formatUsdcTeliti(p.posisi))} <TautanTx hash={p.hash} />
-        </p>
+        <KartuHasil
+          judul={t.meja.hasilSetor}
+          jumlah={formatUsdcTeliti(p.jumlah)}
+          posisi={p.posisi === null ? '—' : formatUsdcTeliti(p.posisi)}
+          hash={p.hash}
+          testid="kartu-hasil-setor"
+        />
       )
     case 'gagal-simulasi':
       return (
@@ -231,27 +309,8 @@ function TampilPesan({ p }: { p: Pesan }) {
   }
 }
 
-export function TautanTx({ hash }: { hash: string | null }) {
-  const { t } = useBahasa()
-  if (!hash) return null
-  const pendek = `${hash.slice(0, 10)}…${hash.slice(-6)}`
-  return (
-    <span className="catatan">
-      {t.setor.transaksi}:{' '}
-      {JARINGAN.penjelajah ? (
-        <a className="mono" href={`${JARINGAN.penjelajah}/tx/${hash}`} target="_blank" rel="noreferrer">
-          {pendek}
-        </a>
-      ) : (
-        <span className="mono" title={hash}>
-          {pendek}
-        </span>
-      )}
-    </span>
-  )
-}
-
-/** Langkah 4: sirene menyala. Penjelasan risiko, pernyataan sebagai transaksi tersendiri, lalu hitung mundur. */
+/** Langkah 4: sirene menyala. Penjelasan risiko, pernyataan sebagai transaksi tersendiri, lalu hitung mundur.
+ *  Sesi 8B: tombol pernyataan bergaris tinta tebal (bukan jingga), supaya tab Setor tetap punya SATU tombol jingga. */
 function PanelRisiko({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang: () => Promise<unknown> }) {
   const { t } = useBahasa()
   const config = useConfig()
@@ -278,7 +337,7 @@ function PanelRisiko({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang: 
 
   return (
     <div className="panel-risiko" role="region" aria-labelledby="judul-risiko" data-testid="panel-risiko">
-      <h3 id="judul-risiko">{t.risiko.judul}</h3>
+      <h5 id="judul-risiko">{t.risiko.judul}</h5>
       <ul>
         <li>{t.risiko.artiSiaga}</li>
         <li>{t.risiko.angka(r.skor, r.jumlahBermasalah, r.jumlahSegar, r.jumlahPoolLemah)}</li>
@@ -297,7 +356,7 @@ function PanelRisiko({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang: 
             {t.risiko.centang}
           </label>
           <p>
-            <button className="tombol-utama" disabled={!dibaca || mengirim} onClick={() => void nyatakan()} data-testid="tombol-pernyataan">
+            <button className="tombol-tebal" disabled={!dibaca || mengirim} onClick={() => void nyatakan()} data-testid="tombol-pernyataan">
               {t.risiko.tombol}
             </button>
           </p>

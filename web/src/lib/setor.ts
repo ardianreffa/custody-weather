@@ -96,12 +96,13 @@ export function pilihJalur(atomik: HasilAtomik | null): JalurKirim {
 
 /** Kirim SATU panggilan sebagai paket wallet_sendCalls dengan kemampuan dataSuffix (optional: true, seperti setoran),
  *  lalu tunggu statusnya sampai selesai lewat wallet_getCallsStatus. */
-async function kirimSatuLewatPaket(config: Config, panggilan: Panggilan, j: Jaringan): Promise<HasilTransaksi> {
+async function kirimSatuLewatPaket(config: Config, panggilan: Panggilan, j: Jaringan, terkirim?: () => void): Promise<HasilTransaksi> {
   const { id } = await sendCalls(config, {
     calls: [panggilan],
     chainId: j.chainId as never,
     ...(DATA_SUFFIX ? { capabilities: { dataSuffix: { value: DATA_SUFFIX, optional: true } } } : {}),
   })
+  terkirim?.()
   const status = await waitForCallsStatus(config, { id, timeout: 180_000 })
   const hash = status.receipts?.[status.receipts.length - 1]?.transactionHash ?? null
   return { berhasil: status.status === 'success', hash }
@@ -132,12 +133,15 @@ export async function kirimPernyataan(config: Config, pengguna: Address, atomik:
  */
 export async function kirimTarik(
   config: Config,
-  p: { jumlah: bigint; pengguna: Address; atomik?: HasilAtomik | null },
+  // `tahap` (sesi 8B): memberi tahu layar langkah mana yang sedang berjalan: simulasi selesai → 'wallet' (menunggu
+  // tanda tangan), wallet sudah mengirim → 'rantai' (menunggu tercatat di blockchain).
+  p: { jumlah: bigint; pengguna: Address; atomik?: HasilAtomik | null; tahap?: (t: 'wallet' | 'rantai') => void },
 ): Promise<HasilTransaksi> {
   const args = [JARINGAN.reserveUsdc, p.jumlah, p.pengguna] as const
   await simulateContract(config, { account: p.pengguna, address: JARINGAN.mag7Spoke, abi: spokeAbi, functionName: 'withdraw', args })
+  p.tahap?.('wallet')
   if (pilihJalur(p.atomik ?? null) === 'paket')
-    return kirimSatuLewatPaket(config, { to: JARINGAN.mag7Spoke, data: encodeFunctionData({ abi: spokeAbi, functionName: 'withdraw', args }) }, JARINGAN)
+    return kirimSatuLewatPaket(config, { to: JARINGAN.mag7Spoke, data: encodeFunctionData({ abi: spokeAbi, functionName: 'withdraw', args }) }, JARINGAN, () => p.tahap?.('rantai'))
   const hash = await writeContract(config, {
     address: JARINGAN.mag7Spoke,
     abi: spokeAbi,
@@ -146,6 +150,7 @@ export async function kirimTarik(
     chainId: JARINGAN.chainId as never,
     dataSuffix: DATA_SUFFIX,
   })
+  p.tahap?.('rantai')
   const r = await waitForTransactionReceipt(config, { hash })
   return { berhasil: r.status === 'success', hash }
 }

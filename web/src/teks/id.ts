@@ -35,7 +35,7 @@ export const id: Teks = {
     simulasiNonAtomikCatatan: 'Khusus fork lokal. Dipakai untuk memeriksa bahwa wallet seperti ini ditolak untuk setoran.',
     catatanFork:
       'Halaman ini tersambung ke fork lokal. Wallet sungguhan tidak ditawarkan di sini, karena akan mengirim transaksi sungguhan ke Base.',
-    baseAccountCatatan: 'Disarankan. Base Account bisa menjalankan semua langkah setoran sebagai satu paket.',
+    baseAccountCatatan: 'Disarankan. Coinbase Wallet (Base Account) bisa menjalankan semua langkah setoran sebagai satu paket.',
     lain: 'Wallet lain',
     lainCatatan:
       'Wajib mendukung paket atomik (EIP-5792, “supported” atau “ready”). Kalau tidak, setoran dimatikan untuk wallet itu.',
@@ -102,6 +102,15 @@ export const id: Teks = {
     basi: 'basi',
     catatanSelisih:
       'Selisih dihitung ulang di peramban dari dua harga. Yang menentukan tetap tanda “murah” dari kontrak.',
+    kosongJudul: 'Belum ada pengukuran',
+    kosong:
+      'Indeks belum pernah diperbarui sejak kontrak dipasang, jadi belum ada saham yang diukur. Update dikirim oleh bot penjaga (siapa saja juga boleh mengirimnya, lihat “Lanjutan” di bawah). Angka muncul di sini sesudah update pertama. Kontrak menolak update selama ia menganggap bursa saham AS tutup (akhir pekan).',
+    kosongTutup: 'Menurut kontrak, bursa sedang tutup sekarang, jadi update belum bisa dilakukan.',
+    penanda: {
+      bertanda: 'ditandai kontrak',
+      biasa: 'dihitung, tanpa tanda',
+      tanpa: 'tidak dihitung atau pool lemah',
+    },
   },
 
   pembuka: {
@@ -182,6 +191,44 @@ export const id: Teks = {
     catatanAlamat: 'Dibaca dari blockchain untuk wallet',
   },
 
+  meja: {
+    judul: 'Setor dan tarik',
+    diWallet: 'USDC di wallet',
+    diAave: 'USDC di Aave (Mag-7 Spoke)',
+    cuacaKini: 'Cuaca saat ini:',
+    gerbangTerbuka: 'gerbang terbuka',
+    gerbangTertutup: 'gerbang tertutup',
+    gerbangPadam: 'sakelar Siaga padam',
+    gerbangPernyataan: 'pernyataan risiko Anda berlaku',
+    gerbangPerluPernyataan: 'sakelar Siaga MENYALA; perlu pernyataan risiko yang berlaku',
+    gerbangTanpaWallet: 'sakelar Siaga MENYALA; tiap wallet perlu pernyataan risiko yang berlaku',
+    belumTersambung:
+      'Sambungkan wallet untuk melihat USDC Anda di sini dan untuk menyetor atau menarik. Menyambungkan wallet tidak memindahkan dana apa pun.',
+    tombolSambung: 'Sambungkan wallet',
+    tabLabel: 'Setor atau tarik',
+    tabSetor: 'Setor',
+    tabTarik: 'Tarik',
+    rincian: 'Lihat rincian',
+    langkahJudul: 'Yang terjadi saat tombol ditekan',
+    langkah: {
+      simulasi: 'Simulasi',
+      wallet: 'Setujui di wallet',
+      rantai: 'Tercatat di blockchain',
+    },
+    keadaanLangkah: {
+      menunggu: 'belum mulai',
+      berjalan: 'sedang berjalan',
+      selesai: 'selesai',
+      gagal: 'berhenti di sini',
+    },
+    hasilSetor: 'Setoran tercatat',
+    hasilTarik: 'Penarikan tercatat',
+    hasilJumlah: 'Jumlah',
+    hasilSemua: 'Semuanya (posisi + bunga)',
+    hasilPosisi: 'USDC Anda di Aave sekarang',
+    lihatBasescan: 'Lihat di Basescan',
+  },
+
   setor: {
     judul: 'Setor lewat pintu',
     intro:
@@ -194,12 +241,13 @@ export const id: Teks = {
     tidakJaminanB: 'Pintu hanya memeriksa sakelar Siaga.',
     perluWallet: 'Sambungkan wallet untuk menyetor.',
     ditolakAtomik:
-      'Wallet ini tidak bisa menjalankan langkah setoran sebagai satu paket. Untuk melindungi Anda, setoran dimatikan untuk wallet ini. Pakailah wallet yang mendukung paket atomik, misalnya Base Account. Tidak ada jalan pintas langkah demi langkah.',
+      'Wallet ini tidak bisa menjalankan langkah setoran sebagai satu paket. Untuk melindungi Anda, setoran dimatikan untuk wallet ini. Pakailah wallet yang mendukung paket atomik, misalnya Coinbase Wallet (Base Account). Tidak ada jalan pintas langkah demi langkah.',
     memeriksaAtomik: 'Memeriksa apakah wallet ini bisa menjalankan langkah-langkah sebagai satu paket…',
     jumlah: 'Jumlah (USDC)',
     maks: 'Maks',
     tombol: 'Setor',
     alasanJudul: 'Tombol setor mati karena:',
+    alasanJudulTarik: 'Tombol tarik mati karena:',
     alasan: {
       kosong: 'Isi jumlahnya.',
       'tidak-sah': 'Pakai angka dengan titik untuk desimal (misalnya 250.5), tanpa pemisah ribuan, paling banyak 6 angka desimal.',
@@ -215,7 +263,7 @@ export const id: Teks = {
       `Situs ini mengirim tiga panggilan. Periksa tujuannya di wallet Anda: pintu (PintuCuaca) ${pintu}, USDC ${usdc}, Aave Mag-7 Spoke ${spoke}. Alamat yang sama tercantum di “Alamat kontrak”. Sebagian wallet menambahkan satu panggilan sendiri untuk biaya jaringan (lihat catatan di atas).`,
     izinWalletJudul: 'Kalau wallet Anda menulis “Unlimited USDC”',
     izinWallet:
-      'Sebagian wallet (misalnya Coinbase Wallet / Base Account) bisa menambahkan izin USDC miliknya sendiri, supaya biaya jaringan bisa dibayar dengan USDC. Layar wallet lalu bisa menulis “Unlimited USDC” atau “This app can withdraw all your USDC”. Izin itu untuk pembayaran biaya oleh wallet. Izin itu tidak berasal dari situs ini: situs ini hanya meminta izin sebesar jumlah yang Anda setor.',
+      'Sebagian wallet, misalnya Coinbase Wallet (Base Account), bisa menambahkan izin USDC miliknya sendiri, supaya biaya jaringan bisa dibayar dengan USDC. Layar wallet lalu bisa menulis “Unlimited USDC” atau “This app can withdraw all your USDC”. Izin itu untuk pembayaran biaya oleh wallet. Izin itu tidak berasal dari situs ini: situs ini hanya meminta izin sebesar jumlah yang Anda setor.',
     izinWalletEth:
       'Kalau wallet Anda membolehkan memilih cara membayar biaya jaringan, Anda bisa memilih ETH. Di uji kami sendiri (28 November 2026), wallet menambahkan izin 5 USDC untuk layanan biayanya saat biaya dibayar dengan USDC (di blockchain 5 USDC, bukan tak terbatas); transaksi berikutnya yang dibayar dengan ETH tidak membawa izin tambahan.',
     tahap: {
@@ -228,7 +276,7 @@ export const id: Teks = {
     berhasil: (posisi: string) => `Setoran selesai. Posisi Anda sekarang ${posisi}.`,
     gagalSimulasi: 'Tidak ada yang dikirim. Simulasi menunjukkan paket ini akan gagal:',
     gagalTerkirim: 'Paket gagal. Tidak ada USDC yang berpindah: seluruh paket dibatalkan.',
-    catatanR4: 'Dengan sebagian smart wallet (misalnya Base Account), paket yang gagal mungkin tetap membayar sedikit gas.',
+    catatanR4: 'Dengan sebagian smart wallet, misalnya Coinbase Wallet (Base Account), paket yang gagal mungkin tetap membayar sedikit gas.',
     gerbangBerubah: 'Jawaban pintu berubah: sakelar Siaga sekarang MENYALA. Tidak ada yang dikirim.',
     transaksi: 'Transaksi',
   },
@@ -264,6 +312,8 @@ export const id: Teks = {
       'Penarikan langsung ke Aave Mag-7 Spoke dengan fungsi withdraw milik Aave sendiri. Pintu tidak terlibat: pintu tidak bisa menghalangi penarikan dan tidak bisa membantunya.',
     jujur: (likuiditas: string) =>
       `Penarikan bisa gagal. Misalnya: sebagian besar USDC di Aave sedang dipinjamkan (yang bebas ditarik saat ini: ${likuiditas}), Aave menjeda pasar ini, atau hub menghentikan Spoke ini. Halaman ini tidak bisa memaksa penarikan.`,
+    jujurUmum:
+      'Penarikan bisa gagal. Misalnya: sebagian besar USDC di Aave sedang dipinjamkan, Aave menjeda pasar ini, atau hub menghentikan Spoke ini. Halaman ini tidak bisa memaksa penarikan.',
     posisi: 'Posisi Anda',
     jumlah: 'Jumlah (USDC)',
     semua: 'Tarik semuanya (termasuk bunga sampai transaksi dijalankan)',

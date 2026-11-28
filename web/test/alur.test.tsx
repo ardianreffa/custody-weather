@@ -89,11 +89,10 @@ describe('cuaca dompet dan setor lewat pintu (sirene padam)', LAMA, () => {
     const dompet = await screen.findByTestId('cuaca-dompet', {}, TUNGGU)
     await waitFor(() => expect(within(dompet).getByTestId('saldo-usdc').textContent).toBe('10,000.00 USDC'), TUNGGU)
     expect(within(dompet).getByTestId('posisi-aave').textContent).toBe('0.00 USDC')
-    expect(within(dompet).getByTestId('kalimat-penghubung').textContent).toBe(
-      'The index currently shows Clear. You hold 0.00 USDC in this market.',
-    )
-    expect(within(dompet).getByTestId('boleh-setor').dataset.boleh).toBe('true')
-    expect(within(dompet).getByTestId('keadaan-pernyataan').dataset.jenis).toBe('belum')
+    // Sesi 8B: cuaca + gerbang dalam satu baris di atas meja kasir; rincian gerbang di "See details" tab Setor.
+    expect(within(dompet).getByTestId('baris-cuaca-meja').textContent).toBe('Weather now: Clear · , gate open (the alert switch is off)')
+    expect(screen.getByTestId('boleh-setor').dataset.boleh).toBe('true')
+    expect(screen.getByTestId('keadaan-pernyataan').dataset.jenis).toBe('belum')
     // Berdampingan: kartu status dan kartu dompet berada di wadah yang sama.
     expect(screen.getByTestId('kartu-status').closest('.berdampingan')).toBe(dompet.closest('.berdampingan'))
     // Di dekat tombol setor: status, skor, saham bermasalah, pool lemah, dan kalimat "bukan jaminan".
@@ -104,6 +103,12 @@ describe('cuaca dompet dan setor lewat pintu (sirene padam)', LAMA, () => {
     await setorLewatLayar('100')
     expect(await posisi()).toBeGreaterThanOrEqual(99_999_998n)
     expect(await saldo()).toBe(9_900_000_000n)
+    // Sesi 8B: ketiga langkah selesai, lalu kartu hasil berisi jumlah, posisi baru, dan nomor transaksi.
+    expect([...screen.getByTestId('langkah-setor').querySelectorAll('li')].map((li) => li.dataset.keadaan)).toEqual(['selesai', 'selesai', 'selesai'])
+    const kartu = screen.getByTestId('kartu-hasil-setor')
+    expect(kartu.textContent).toContain('Amount100.00 USDC')
+    expect(within(kartu).getByTestId('kartu-hasil-setor-posisi').textContent).toMatch(/^(99\.99\d{0,4}|100\.00) USDC$/)
+    expect(kartu.textContent).toMatch(/Transaction: 0x/)
 
     // Transaksi terakhir = SATU executeBatch berisi persis [cek(), approve pas, supply] tanpa perantara.
     const blok = await klien.getBlock({ includeTransactions: true })
@@ -144,7 +149,8 @@ describe('alur sirene menyala: penjelasan risiko -> pernyataan (transaksi tersen
     expect(risiko.textContent).toMatch(/wrong in both directions/)
     expect(risiko.textContent).toMatch(/recorded publicly .* valid for 24 hours/)
     expect(risiko.textContent).toMatch(/not financial advice/)
-    expect(within(screen.getByTestId('cuaca-dompet')).getByTestId('boleh-setor').dataset.boleh).toBe('false')
+    expect(screen.getByTestId('boleh-setor').dataset.boleh).toBe('false')
+    expect(screen.getByTestId('baris-cuaca-meja').dataset.gerbang).toBe('tertutup')
 
     // Tombol setor mati selama belum ada pernyataan yang berlaku.
     fireEvent.change(await screen.findByTestId('masukan-setor', {}, TUNGGU), { target: { value: '50' } })
@@ -177,7 +183,7 @@ describe('alur sirene menyala: penjelasan risiko -> pernyataan (transaksi tersen
     // Waktu blockchain dimajukan 60 detik (di Base: cukup menunggu). Hitung mundur selesai, pintu terbuka.
     await majukanWaktu(JARINGAN, 60)
     await screen.findByTestId('pernyataan-berlaku', {}, TUNGGU)
-    await waitFor(() => expect(within(screen.getByTestId('cuaca-dompet')).getByTestId('boleh-setor').dataset.boleh).toBe('true'), TUNGGU)
+    await waitFor(() => expect(screen.getByTestId('boleh-setor').dataset.boleh).toBe('true'), TUNGGU)
 
     await setorLewatLayar('50')
     expect((await posisi()) - posisiAwal).toBeGreaterThanOrEqual(49_999_998n)
@@ -190,6 +196,9 @@ describe('tarik dana langsung dari Aave (tanpa pintu)', LAMA, () => {
     tampilkan()
     await sambungWalletSimulasi()
     await setorLewatLayar('100')
+    // Sesi 8B: tarik ada di tab kedua meja kasir.
+    fireEvent.click(screen.getByTestId('tab-tarik'))
+    expect(screen.getByTestId('bagian-tarik').hidden).toBe(false)
     const jujur = await screen.findByTestId('tarik-bisa-gagal', {}, TUNGGU)
     expect(jujur.textContent).toMatch(/A withdrawal can fail/)
     expect(jujur.textContent).toMatch(/lent out \(free to withdraw right now: [\d,]+\.\d{2} USDC\)/)
@@ -199,6 +208,8 @@ describe('tarik dana langsung dari Aave (tanpa pintu)', LAMA, () => {
     await waitFor(() => expect((screen.getByTestId('tombol-tarik') as HTMLButtonElement).disabled).toBe(false), TUNGGU)
     fireEvent.click(screen.getByTestId('tombol-tarik'))
     await waitFor(() => expect(screen.getByTestId('hasil-tarik').dataset.pesan).toBe('berhasil'), TUNGGU)
+    expect(screen.getByTestId('kartu-hasil-tarik').textContent).toContain('Amount40.00 USDC')
+    expect([...screen.getByTestId('langkah-tarik').querySelectorAll('li')].map((li) => li.dataset.keadaan)).toEqual(['selesai', 'selesai', 'selesai'])
     const p1 = await posisi()
     expect(p1).toBeGreaterThanOrEqual(59_999_997n)
     expect(p1).toBeLessThanOrEqual(60_000_001n)
@@ -220,6 +231,7 @@ describe('tarik dana langsung dari Aave (tanpa pintu)', LAMA, () => {
     await waitFor(() => expect((screen.getByTestId('tombol-tarik') as HTMLButtonElement).disabled).toBe(false), TUNGGU)
     fireEvent.click(screen.getByTestId('tombol-tarik'))
     await waitFor(() => expect(screen.getByTestId('hasil-tarik').dataset.pesan).toBe('berhasil'), TUNGGU)
+    expect(screen.getByTestId('kartu-hasil-tarik').textContent).toContain('AmountEverything (position + interest)')
     expect(await posisi()).toBe(0n)
     expect(await saldo()).toBeGreaterThanOrEqual(9_999_999_990n)
     await putuskan()

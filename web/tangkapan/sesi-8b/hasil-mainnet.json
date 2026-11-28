@@ -1,0 +1,247 @@
+[
+  {
+    "nama": "mainnet tabel en-terang-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "kosong": true,
+      "teks": "Per-stock details No measurements yet The index has not been updated since the contract was deployed, so no stock has been measured. Updates are sent by a keeper bot (anyone may also send one, see “Advanced” below). The numbers appear here after the first update. The contract refuses updates while it treats the US stock market as closed (weekends). According to the contract, the market is closed right now, so no update is possible yet.",
+      "barisArsiran": 0
+    },
+    "permintaanAnalitik": 0,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet tabel en-terang-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "kosong": true,
+      "teks": "Per-stock details No measurements yet The index has not been updated since the contract was deployed, so no stock has been measured. Updates are sent by a keeper bot (anyone may also send one, see “Advanced” below). The numbers appear here after the first update. The contract refuses updates while it treats the US stock market as closed (weekends). According to the contract, the market is closed right now, so no update is possible yet.",
+      "barisArsiran": 0
+    },
+    "permintaanAnalitik": 0,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet tabel en-gelap-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "kosong": true,
+      "teks": "Per-stock details No measurements yet The index has not been updated since the contract was deployed, so no stock has been measured. Updates are sent by a keeper bot (anyone may also send one, see “Advanced” below). The numbers appear here after the first update. The contract refuses updates while it treats the US stock market as closed (weekends). According to the contract, the market is closed right now, so no update is possible yet.",
+      "barisArsiran": 0
+    },
+    "permintaanAnalitik": 0,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet tabel en-gelap-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Deposit",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Withdraw",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "kosong": true,
+      "teks": "Per-stock details No measurements yet The index has not been updated since the contract was deployed, so no stock has been measured. Updates are sent by a keeper bot (anyone may also send one, see “Advanced” below). The numbers appear here after the first update. The contract refuses updates while it treats the US stock market as closed (weekends). According to the contract, the market is closed right now, so no update is possible yet.",
+      "barisArsiran": 0
+    },
+    "permintaanAnalitik": 0,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet tabel id-terang-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "kosong": true,
+      "teks": "Rincian per saham Belum ada pengukuran Indeks belum pernah diperbarui sejak kontrak dipasang, jadi belum ada saham yang diukur. Update dikirim oleh bot penjaga (siapa saja juga boleh mengirimnya, lihat “Lanjutan” di bawah). Angka muncul di sini sesudah update pertama. Kontrak menolak update selama ia menganggap bursa saham AS tutup (akhir pekan). Menurut kontrak, bursa sedang tutup sekarang, jadi update belum bisa dilakukan.",
+      "barisArsiran": 0
+    },
+    "permintaanAnalitik": 0,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet tabel id-terang-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "kosong": true,
+      "teks": "Rincian per saham Belum ada pengukuran Indeks belum pernah diperbarui sejak kontrak dipasang, jadi belum ada saham yang diukur. Update dikirim oleh bot penjaga (siapa saja juga boleh mengirimnya, lihat “Lanjutan” di bawah). Angka muncul di sini sesudah update pertama. Kontrak menolak update selama ia menganggap bursa saham AS tutup (akhir pekan). Menurut kontrak, bursa sedang tutup sekarang, jadi update belum bisa dilakukan.",
+      "barisArsiran": 0
+    },
+    "permintaanAnalitik": 0,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet tabel id-gelap-1440.png",
+    "lebarJendela": 1440,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 332,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 332,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "kosong": true,
+      "teks": "Rincian per saham Belum ada pengukuran Indeks belum pernah diperbarui sejak kontrak dipasang, jadi belum ada saham yang diukur. Update dikirim oleh bot penjaga (siapa saja juga boleh mengirimnya, lihat “Lanjutan” di bawah). Angka muncul di sini sesudah update pertama. Kontrak menolak update selama ia menganggap bursa saham AS tutup (akhir pekan). Menurut kontrak, bursa sedang tutup sekarang, jadi update belum bisa dilakukan.",
+      "barisArsiran": 0
+    },
+    "permintaanAnalitik": 0,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet tabel id-gelap-390.png",
+    "lebarJendela": 390,
+    "meluber": false,
+    "tabTerpotong": false,
+    "tab": [
+      {
+        "teks": "Setor",
+        "lebar": 155,
+        "tinggi": 52
+      },
+      {
+        "teks": "Tarik",
+        "lebar": 155,
+        "tinggi": 52
+      }
+    ],
+    "jinggaTerlihat": 1,
+    "tabel": {
+      "kosong": true,
+      "teks": "Rincian per saham Belum ada pengukuran Indeks belum pernah diperbarui sejak kontrak dipasang, jadi belum ada saham yang diukur. Update dikirim oleh bot penjaga (siapa saja juga boleh mengirimnya, lihat “Lanjutan” di bawah). Angka muncul di sini sesudah update pertama. Kontrak menolak update selama ia menganggap bursa saham AS tutup (akhir pekan). Menurut kontrak, bursa sedang tutup sekarang, jadi update belum bisa dilakukan.",
+      "barisArsiran": 0
+    },
+    "permintaanAnalitik": 0,
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet analitik: situs ini (telemetry: false)",
+    "permintaanAnalitik": 0,
+    "asalLuar": [
+      "https://mainnet.base.org",
+      "https://base-rpc.publicnode.com"
+    ],
+    "sdkJalan": {
+      "simpanan": true,
+      "clientAnalytics": "undefined"
+    },
+    "analitikSesudahJendela": "undefined",
+    "galatKonsol": [],
+    "ditolak": []
+  },
+  {
+    "nama": "mainnet analitik: pembanding (pengaturan bawaan)",
+    "pembanding": true,
+    "clientAnalytics": "object",
+    "permintaanAnalitik": 2,
+    "galatKonsol": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Analytics SDK: TypeError: Failed to fetch\n    at _t (<anonymous>:1:64025)\n    at <anonymous>:1:68106 {context: AnalyticsSDKApiError}",
+      "Failed to load resource: net::ERR_FAILED"
+    ],
+    "ditolak": [
+      "https://cca-lite.coinbase.com"
+    ]
+  }
+]

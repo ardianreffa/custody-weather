@@ -7,12 +7,10 @@ import { useRiwayat } from './lib/useRiwayat'
 import { dokumenDariHash, useHash } from './lib/rute'
 import { AtasLengket } from './komponen/Kepala'
 import { PapanCuaca } from './komponen/PapanCuaca'
-import { CuacaDompet } from './komponen/CuacaDompet'
+import { MejaKasir } from './komponen/MejaKasir'
 import { TabelSaham } from './komponen/TabelSaham'
 import { RingkasCuaca } from './komponen/RingkasCuaca'
 import { RiwayatSkor } from './komponen/RiwayatSkor'
-import { Setor } from './komponen/Setor'
-import { Tarik } from './komponen/Tarik'
 import { Lanjutan } from './komponen/Lanjutan'
 import { WalletPosisi } from './komponen/WalletPosisi'
 import { PanelSimulasi } from './komponen/PanelSimulasi'
@@ -93,7 +91,12 @@ function Utama() {
             />
             {/* Halaman 2: "buku" 10 saham (batang selisih ada di dalam baris). Halaman 3: riwayat skor.
                 Sebelum update pertama, rincian kontrak masih kosong: tabel menulis alasan yang benar (sesi 8A). */}
-            <TabelSaham rincian={data.rincian} waktuBlok={data.waktuBlok} belumUpdate={data.ringkasan.waktuUpdateTerakhir === 0} />
+            <TabelSaham
+              rincian={data.rincian}
+              waktuBlok={data.waktuBlok}
+              belumUpdate={data.ringkasan.waktuUpdateTerakhir === 0}
+              bursaTutup={data.bursaTutup}
+            />
             <RiwayatSkor data={riwayat} />
             <Lanjutan r={data.ringkasan} bursaTutup={data.bursaTutup} waktuBlok={data.waktuBlok} />
           </>
@@ -112,13 +115,8 @@ function Utama() {
             <WalletPosisi />
             {/* Pesan keadaan data hanya ditulis sekali (di "Weather"); di sini cukup tanda memuat. */}
             {data.keadaan === 'memuat' && <p className="catatan">{t.memuat}</p>}
-            {data.keadaan === 'siap' && (
-              <>
-                <CuacaDompet data={dompet} r={data.ringkasan} />
-                <Setor data={dompet} r={data.ringkasan} atomik={atomik} />
-                <Tarik data={dompet} />
-              </>
-            )}
+            {/* Sesi 8B: "meja kasir" — SATU panel untuk angka, setor, dan tarik (dua tab). */}
+            {data.keadaan === 'siap' && <MejaKasir data={dompet} r={data.ringkasan} atomik={atomik} />}
           </div>
           {data.keadaan === 'siap' && <RingkasCuaca r={data.ringkasan} />}
         </div>

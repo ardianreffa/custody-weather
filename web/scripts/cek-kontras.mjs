@@ -42,6 +42,7 @@ const PASANGAN = [
   ['teks', 'latar'], ['teks', 'kartu'], ['teks', 'latar-3'], ['teks-2', 'latar'], ['teks-2', 'latar-3'], ['teks-2', 'kartu'],
   ['redup', 'latar'], ['redup', 'kartu'], ['redup', 'latar-3'], ['latar', 'teks'],
   ['aksen-teks', 'aksen'],
+  ['teks-2', 'aksen-pudar'], // tombol aksi meja kasir yang belum bisa dipakai (sesi 8B)
   ['teks', 'cerah-latar'], ['teks-2', 'cerah-latar'], ['cerah', 'cerah-latar'], ['cerah', 'latar'], ['cerah', 'kartu'],
   ['teks', 'waspada-latar'], ['teks-2', 'waspada-latar'], ['waspada', 'waspada-latar'], ['waspada', 'latar'], ['waspada', 'kartu'],
   ['teks', 'siaga-latar'], ['teks-2', 'siaga-latar'], ['siaga', 'siaga-latar'], ['siaga', 'latar'], ['siaga', 'kartu'], ['kartu', 'siaga'], ['kartu', 'cerah'],

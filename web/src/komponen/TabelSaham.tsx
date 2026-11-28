@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { useBahasa } from '../lib/bahasa'
 import { BATAS_UMUR_FEED, formatHarga, formatUmur, formatUsdc, type Rincian } from '../lib/indeks'
 import { useKurangiGerak } from '../lib/visual'
+import { jenisStasiun } from '../lib/peta'
 import { SelBatang, SkalaBatang } from './BatangSelisih'
+import { IkonBentuk } from './PetaStasiun'
 
 type Saringan = 'semua' | 'bertanda' | 'lemah' | 'tidakDihitung'
 const SARINGAN: Saringan[] = ['semua', 'bertanda', 'lemah', 'tidakDihitung']
@@ -15,11 +17,45 @@ const cocok = (s: Rincian, f: Saringan) =>
  * Batang selisih (dulu bagian tersendiri) sekarang berada di dalam baris, di kolom "Difference".
  * Saringan di kanan atas hanya menyembunyikan baris di layar; tidak mengubah data, dan jumlah tiap saringan tertulis.
  */
-export function TabelSaham({ rincian, waktuBlok, belumUpdate = false }: { rincian: Rincian[]; waktuBlok: number; belumUpdate?: boolean }) {
+export function TabelSaham({
+  rincian,
+  waktuBlok,
+  belumUpdate = false,
+  bursaTutup = false,
+}: {
+  rincian: Rincian[]
+  waktuBlok: number
+  belumUpdate?: boolean
+  bursaTutup?: boolean
+}) {
   const { t } = useBahasa()
   const kurangi = useKurangiGerak()
   const [saring, setSaring] = useState<Saringan>('semua')
   const tampil = rincian.filter((s) => cocok(s, saring))
+  // Sesi 8B: sebelum update pertama, SATU pesan kosong yang jujur menggantikan 10 baris arsiran (dan saringan,
+  // legenda, catatan skala, yang semuanya tidak berarti tanpa pengukuran). Tidak ada jam pasti: hanya
+  // bursaTutup(waktu blok) yang dibaca dari kontrak.
+  if (belumUpdate)
+    return (
+      <section id="saham" className="lembar buku buku-kosong" aria-labelledby="judul-tabel" data-testid="batang-selisih" data-kosong="ya">
+        <div className="kepala-lembar">
+          <div>
+            <h2 id="judul-tabel" className="judul-lembar">
+              {t.tabel.judul}
+            </h2>
+          </div>
+        </div>
+        <div className="tabel-kosong" data-testid="tabel-kosong">
+          <h3>{t.tabel.kosongJudul}</h3>
+          <p className="teks-baca">{t.tabel.kosong}</p>
+          {bursaTutup && (
+            <p className="teks-baca" data-testid="tabel-kosong-tutup">
+              {t.tabel.kosongTutup}
+            </p>
+          )}
+        </div>
+      </section>
+    )
   return (
     <section
       id="saham"
@@ -62,9 +98,21 @@ export function TabelSaham({ rincian, waktuBlok, belumUpdate = false }: { rincia
           <tbody>
             {tampil.map((s) => {
               const umur = s.waktuResmi ? waktuBlok - s.waktuResmi : -1
+              const jenis = jenisStasiun(s)
               return (
-                <tr key={s.token} data-testid={`baris-${s.simbol}`} className={s.bermasalah ? 'baris-bermasalah' : ''}>
+                <tr
+                  key={s.token}
+                  data-testid={`baris-${s.simbol}`}
+                  data-jenis={jenis}
+                  className={jenis === 'bertanda' ? 'baris-bermasalah' : jenis === 'tanpa' ? 'baris-tanpa' : ''}
+                >
                   <th scope="row" className="nama-saham">
+                    {/* Sesi 8B: penanda status sebelum nama, bentuk dan warna SAMA dengan stasiun di peta (segitiga merah
+                        bata = ditandai kontrak; lingkaran hijau = dihitung tanpa tanda; lingkaran putus-putus abu = tidak
+                        dihitung atau pool lemah). Bentuk dan teks pembaca layar, bukan hanya warna. */}
+                    <span className="penanda-saham" role="img" aria-label={t.tabel.penanda[jenis]} data-testid={`penanda-${s.simbol}`} data-jenis={jenis}>
+                      <IkonBentuk jenis={jenis} />
+                    </span>
                     {s.simbol}
                   </th>
                   <td className="mono">{formatHarga(s.hargaResmi)}</td>
@@ -110,6 +158,15 @@ export function TabelSaham({ rincian, waktuBlok, belumUpdate = false }: { rincia
         </table>
       </div>
       <ul className="legenda" aria-label={t.batang.judul}>
+        <li>
+          <IkonBentuk jenis="bertanda" /> {t.tabel.penanda.bertanda}
+        </li>
+        <li>
+          <IkonBentuk jenis="biasa" /> {t.tabel.penanda.biasa}
+        </li>
+        <li>
+          <IkonBentuk jenis="tanpa" /> {t.tabel.penanda.tanpa}
+        </li>
         <li>
           <span className="contoh contoh-murah" aria-hidden="true" /> {t.batang.murahKontrak}
         </li>

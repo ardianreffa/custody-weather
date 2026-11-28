@@ -38,7 +38,9 @@ export const en = {
     simulasiNonAtomikCatatan: 'Local fork only. Used to check that such wallets are refused for deposits.',
     catatanFork:
       'This page is connected to a local fork. Real wallets are not offered here, because they would send real transactions to Base.',
-    baseAccountCatatan: 'Recommended. Base Account can run all deposit steps as one package.',
+    // Sesi 8B: nama wallet mengikuti jendela resmi keys.coinbase.com ("Base Account is now Coinbase Wallet").
+    // Tombol resmi "Sign in with Base" dari SDK TIDAK diubah.
+    baseAccountCatatan: 'Recommended. Coinbase Wallet (Base Account) can run all deposit steps as one package.',
     lain: 'Other wallet',
     lainCatatan:
       'Must support atomic batches (EIP-5792, “supported” or “ready”). If it does not, deposits are disabled for it.',
@@ -105,6 +107,17 @@ export const en = {
     basi: 'stale',
     catatanSelisih:
       'Difference is recomputed in the browser from the two prices. The contract’s own “discounted” flag is what counts.',
+    // Sesi 8B: sebelum update pertama, satu pesan kosong menggantikan 10 baris arsiran.
+    kosongJudul: 'No measurements yet',
+    kosong:
+      'The index has not been updated since the contract was deployed, so no stock has been measured. Updates are sent by a keeper bot (anyone may also send one, see “Advanced” below). The numbers appear here after the first update. The contract refuses updates while it treats the US stock market as closed (weekends).',
+    kosongTutup: 'According to the contract, the market is closed right now, so no update is possible yet.',
+    // Penanda status di kolom saham: bentuk dan warna sama dengan peta stasiun.
+    penanda: {
+      bertanda: 'flagged by the contract',
+      biasa: 'counted, no flag',
+      tanpa: 'not counted or weak pool reading',
+    },
   },
 
   pembuka: {
@@ -186,6 +199,45 @@ export const en = {
     catatanAlamat: 'Read from the blockchain for wallet',
   },
 
+  // Sesi 8B: "meja kasir" — satu panel untuk setor dan tarik, satu-satunya tempat uang pengguna bergerak.
+  meja: {
+    judul: 'Deposit and withdraw',
+    diWallet: 'USDC in your wallet',
+    diAave: 'USDC in Aave (Mag-7 Spoke)',
+    cuacaKini: 'Weather now:',
+    gerbangTerbuka: 'gate open',
+    gerbangTertutup: 'gate closed',
+    gerbangPadam: 'the alert switch is off',
+    gerbangPernyataan: 'your risk statement is valid',
+    gerbangPerluPernyataan: 'the alert switch is ON; a valid risk statement is needed',
+    gerbangTanpaWallet: 'the alert switch is ON; each wallet needs a valid risk statement',
+    belumTersambung:
+      'Connect a wallet to see your USDC here and to deposit or withdraw. Connecting does not move any funds.',
+    tombolSambung: 'Connect wallet',
+    tabLabel: 'Deposit or withdraw',
+    tabSetor: 'Deposit',
+    tabTarik: 'Withdraw',
+    rincian: 'See details',
+    langkahJudul: 'What happens when you press the button',
+    langkah: {
+      simulasi: 'Simulate',
+      wallet: 'Approve in your wallet',
+      rantai: 'Recorded on the blockchain',
+    },
+    keadaanLangkah: {
+      menunggu: 'not started',
+      berjalan: 'in progress',
+      selesai: 'done',
+      gagal: 'stopped here',
+    },
+    hasilSetor: 'Deposit recorded',
+    hasilTarik: 'Withdrawal recorded',
+    hasilJumlah: 'Amount',
+    hasilSemua: 'Everything (position + interest)',
+    hasilPosisi: 'Your USDC in Aave now',
+    lihatBasescan: 'View on Basescan',
+  },
+
   setor: {
     judul: 'Deposit through the gate',
     intro:
@@ -198,12 +250,13 @@ export const en = {
     tidakJaminanB: 'The gate only checks the alert switch.',
     perluWallet: 'Connect a wallet to deposit.',
     ditolakAtomik:
-      'This wallet cannot run the deposit steps as one package. To protect you, deposits are disabled for this wallet. Please use a wallet that supports atomic batches, such as Base Account. There is no step-by-step alternative.',
+      'This wallet cannot run the deposit steps as one package. To protect you, deposits are disabled for this wallet. Please use a wallet that supports atomic batches, such as Coinbase Wallet (Base Account). There is no step-by-step alternative.',
     memeriksaAtomik: 'Checking whether this wallet can run the steps as one package…',
     jumlah: 'Amount (USDC)',
     maks: 'Max',
     tombol: 'Deposit',
     alasanJudul: 'The deposit button is off because:',
+    alasanJudulTarik: 'The withdraw button is off because:',
     alasan: {
       kosong: 'Enter an amount.',
       'tidak-sah': 'Use digits with a dot for decimals (for example 250.5), no thousands separators, at most 6 decimals.',
@@ -220,7 +273,7 @@ export const en = {
     // Sesi 8A: dari uji mainnet sungguhan (web/TODO-akhir.md bagian 1c).
     izinWalletJudul: 'If your wallet says “Unlimited USDC”',
     izinWallet:
-      'Some wallets (for example Coinbase Wallet / Base Account) can add a USDC permission of their own, so the network fee can be paid in USDC. The wallet screen may then say “Unlimited USDC” or “This app can withdraw all your USDC”. That permission is for the wallet’s fee payment. It does not come from this site: this site only asks permission for exactly the amount you deposit.',
+      'Some wallets, for example Coinbase Wallet (Base Account), can add a USDC permission of their own, so the network fee can be paid in USDC. The wallet screen may then say “Unlimited USDC” or “This app can withdraw all your USDC”. That permission is for the wallet’s fee payment. It does not come from this site: this site only asks permission for exactly the amount you deposit.',
     izinWalletEth:
       'If your wallet lets you choose how to pay the network fee, you can choose ETH. In our own test (28 November 2026), the wallet added a 5 USDC permission for its fee service when the fee was paid in USDC (5 USDC onchain, not unlimited); a later transaction paid in ETH had no extra permission.',
     tahap: {
@@ -233,7 +286,7 @@ export const en = {
     berhasil: (posisi: string) => `Deposit done. Your position is now ${posisi}.`,
     gagalSimulasi: 'Nothing was sent. A simulation shows the package would fail:',
     gagalTerkirim: 'The package failed. No USDC moved: the whole package was cancelled.',
-    catatanR4: 'With some smart wallets (for example Base Account), a failed package may still cost a small gas fee.',
+    catatanR4: 'With some smart wallets, for example Coinbase Wallet (Base Account), a failed package may still cost a small gas fee.',
     gerbangBerubah: 'The gate changed its answer: the alert switch is ON now. Nothing was sent.',
     transaksi: 'Transaction',
   },
@@ -269,6 +322,9 @@ export const en = {
       'Withdrawals go straight to the Aave Mag-7 Spoke with Aave’s own withdraw function. The gate is not involved: it cannot block a withdrawal and cannot help one.',
     jujur: (likuiditas: string) =>
       `A withdrawal can fail. For example: most of Aave’s USDC may be lent out (free to withdraw right now: ${likuiditas}), Aave may pause the market, or the hub may halt this Spoke. This page cannot force a withdrawal.`,
+    // Sesi 8B: sama dengan `jujur`, untuk saat wallet belum tersambung (angka likuiditas baru dibaca sesudah tersambung).
+    jujurUmum:
+      'A withdrawal can fail. For example: most of Aave’s USDC may be lent out, Aave may pause the market, or the hub may halt this Spoke. This page cannot force a withdrawal.',
     posisi: 'Your position',
     jumlah: 'Amount (USDC)',
     semua: 'Withdraw everything (including interest earned until the transaction runs)',
