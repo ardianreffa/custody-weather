@@ -276,6 +276,10 @@ Penyebab: `forge verify-contract` dijalankan tanpa `--license-type`, sehingga Ba
 
 `web/src/konfigurasi.ts` berisi alamat dan `blokAwalLog` 63.311.800. Mode mainnet: `cd web && npm run dev:mainnet`. Fork tetap bawaan. RPC `eth_simulateV1` dan `eth_getLogs`: `web/README.md`.
 
+### 11d. Uji setor/tarik dengan wallet sungguhan: LULUS (sesi 7F, 28 Nov 2026)
+
+Pemilik menyetor 1 USDC lalu menarik semuanya lewat situs mode mainnet dengan Base Account `0x79ac…9eb5`. Setor: tx `0xd5f8e718…cc4124ee` (blok 63.330.443). Tarik: tx `0x1c65fef9…3cc76` (blok 63.331.939), kembali 0,999999 USDC. Keduanya sukses, dan cap builder code `bc_mbd243sv` terbukti ada di ujung `callData` UserOp. Bot penjaga sudah berjalan di VPS tiap 5 menit (akhir pekan: "LEWATI"). Rincian, sisa izin USDC, dan daftar poles: `web/TODO-akhir.md` bagian 1b, 1c, dan 5.
+
 ## 12. Usulan memasang situs di internet (BELUM dikerjakan, sesi 7D)
 
 Situs ini statis (`npm run build:mainnet` → folder `web/dist/`, ±beberapa MB, tanpa server dan tanpa rahasia), jadi cukup hosting statis. Harga dan syarat di bawah dari pengetahuan umum, **belum dicek ulang hari ini**; periksa halaman harga resmi sebelum memilih.

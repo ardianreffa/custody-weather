@@ -18,6 +18,8 @@ Catatan: klaim gas pada paket gagal berasal dari temuan audit R-4 (`audit-indepe
 
 ## 1b. Builder code (sesi 6A, 25 November 2026, cabang `persiapan-mainnet`)
 
+**TERBUKTI di mainnet dengan Base Account (sesi 7F, 28 November 2026):** setor dan tarik lewat situs keduanya membawa cap. Di kedua transaksi, `callData` UserOp berakhir dengan `…62635f6d626432343373760b0080218021802180218021802180218021` dan `Attribution.fromData` membaca `{ codes: ["bc_mbd243sv"], id: 0 }`. Setor: tx `0xd5f8e71843949b9c130dd67d1a699d233251b1ba6854296570882088cc4124ee`, UserOp `0x556716176d83503fd06346c9fefe6ba2d390b8634daaa8604ff0f193f6a5362a`. Tarik: tx `0x1c65fef9bc2d25b1df90309540e798cd5a540e4ea70a657694a14e24efc3cc76`, UserOp `0xd956beecef2aa1c6cb4791765776e9e02650de5fe79355a159389c973676a998`. Catatan: data transaksi luar (`handleOps` dari bundler ke EntryPoint `0x5FF1…2789`) TIDAK terbaca sebagai cap; ini wajar untuk ERC-4337, cap ada di UserOp. Base Dashboard (apakah aktivitas tercatat) belum diperiksa; hanya pemilik yang bisa membukanya. Rincian di bagian 1c.
+
 Kode proyek `bc_mbd243sv` terisi (`src/konfigurasi.ts`). Akhiran ERC-8021: `0x62635f6d626432343373760b0080218021802180218021802180218021` (kode ASCII, panjang 0x0b, skema 0x00, lalu 16 byte penanda `8021` berulang).
 
 **Sesi 6B (25 November 2026): keputusan pemilik "pilihan 2 dengan cadangan" SUDAH DIKERJAKAN.** Temuan di bawah SELESAI untuk wallet yang mendukung paket; bukti akhir dengan transaksi mainnet sungguhan (terutama Base Account) MASIH MENUNGGU.
@@ -50,6 +52,21 @@ Hasil di fork (`test/builder-code.test.tsx`): lewat wallet simulasi (smart walle
 3. Pastikan dulu dengan satu transaksi sungguhan di mainnet (butuh keputusan pemilik soal mainnet).
 
 ## 1c. Uji sesudah deploy dengan wallet sungguhan (rencana sesi 7C-1, 28 November 2026)
+
+**HASIL Uji A: TERBUKTI (sesi 7F, 28 November 2026).** Ditandatangani pemilik lewat situs mode mainnet dengan Base Account `0x79ac…9eb5`. Diperiksa Claude hanya dengan membaca (PublicNode).
+
+| | Setor 1 USDC | Tarik semuanya |
+|---|---|---|
+| Tx | `0xd5f8e71843949b9c130dd67d1a699d233251b1ba6854296570882088cc4124ee` (blok 63.330.443, sukses) | `0x1c65fef9bc2d25b1df90309540e798cd5a540e4ea70a657694a14e24efc3cc76` (blok 63.331.939, sukses) |
+| UserOp | `0x556716176d83503fd06346c9fefe6ba2d390b8634daaa8604ff0f193f6a5362a` (cocok dengan `UserOperationEvent`, sukses) | `0xd956beecef2aa1c6cb4791765776e9e02650de5fe79355a159389c973676a998` (cocok, sukses) |
+| Isi paket (`executeBatch`) | 4 panggilan dalam SATU paket atomik: (1) `USDC.approve(paymaster Coinbase 0x2FAE…FD4c, 5 USDC)` — ditambahkan wallet sendiri, bukan dari situs; (2) `PintuCuaca.cek()`; (3) `USDC.approve(Mag7 Spoke, 1 USDC)`; (4) `Spoke.supply(…)` | 1 panggilan: `Spoke.withdraw(…)` langsung ke Spoke |
+| Cap `bc_mbd243sv` di ujung `callData` UserOp | **ya** | **ya** |
+| Biaya | 0,00468 USDC (dibayar lewat paymaster Coinbase) | 0,0000017559 ETH (tanpa paymaster) |
+| USDC bergerak | 1 USDC ke Hub `0xa4d5…864E` | 0,999999 USDC kembali dari Hub |
+
+**Sisa izin USDC dari `0x79ac…` (blok 63.332.638):** ke paymaster Coinbase **4,99532 USDC** (5 USDC dikurangi biaya 0,00468; jadi di rantai BUKAN tak terbatas, walaupun layar wallet menulis "Unlimited USDC"); ke Mag7 Spoke **0**; ke PintuCuaca **0**. Saldo USDC akun 4,989518. Izin paymaster itu milik wallet, bukan situs; pemilik bisa mencabutnya sendiri kalau mau (misalnya lewat revoke.cash), tidak wajib.
+
+Uji B (Rabby) belum dijalankan.
 
 Tujuan: membuktikan dengan transaksi mainnet sungguhan bahwa (a) setor dan tarik lewat situs berjalan, dan (b) cap builder code `bc_mbd243sv` ikut terbawa, terutama di Base Account (bagian 1b, "belum dipastikan"). Syarat: kedua kontrak sudah dipasang, `src/konfigurasi.ts` sudah diarahkan ke mainnet, sirene padam, dan pemilik memutuskan harinya. Pemilik sendiri yang menandatangani. Claude hanya membaca hasilnya lewat RPC publik.
 
@@ -165,3 +182,14 @@ Sumber: `github.com/Nutlope/hallmark`. Isi dan cara pakainya belum dibaca, jadi 
   - peringatan bahwa penarikan bisa gagal;
   - status selalu ditulis dengan teks dan ikon, bukan hanya warna;
   - tidak memakai logo pihak lain dan tidak memakai kata terlarang.
+
+## 5. DAFTAR POLES dari uji mainnet sungguhan (sesi 7F, 28 November 2026) — BELUM dikerjakan
+
+Dicatat dari uji setor/tarik pemilik dengan Base Account (bagian 1c). Urut dari yang paling penting untuk pengguna. Tidak ada yang menyentuh kontrak (`src/` tetap dikunci).
+
+1. **Tombol Deposit kurang menonjol.** Di mode gelap hanya berupa garis tipis, dan dari atas halaman jalan ke bagian setor kurang jelas.
+2. **Wallet menulis "Unlimited USDC / This app can withdraw all your USDC".** Penyebabnya izin biaya jaringan milik wallet sendiri (`approve` ke paymaster Coinbase `0x2FAE…FD4c` yang ditambahkan wallet ke dalam paket setor), bukan dari situs. Di rantai izinnya 5 USDC, bukan tak terbatas (bagian 1c). Situs perlu penjelasan jujur di dekat tombol setor, atau saran memilih ETH sebagai pembayar biaya.
+3. **"Base Account" sekarang disebut "Coinbase Wallet" oleh wallet** ("Base Account is now Coinbase Wallet"). Periksa tulisan di situs (misalnya `wallet.baseAccountCatatan`, `setor.ditolakAtomik`, `setor.catatanR4` di `src/teks/en.ts` dan `id.ts`), dan pastikan nama resminya dulu dari sumber resmi.
+4. **Tarik: angka "1" ditolak** karena posisi sebenarnya 0,999999 tetapi tampil "1.00". Saat "Withdraw everything" dicentang, kotak angka kosong tanpa penjelasan.
+5. **Tabel per saham sebelum update pertama** menulis alasan "reference price too old, or pause status unreadable" (`tidakDihitung`), padahal sebabnya belum pernah ada update.
+6. **Ruang kosong besar di atas "Score history"** saat riwayat masih kosong.

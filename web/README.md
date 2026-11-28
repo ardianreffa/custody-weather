@@ -46,7 +46,7 @@ Semua yang bisa diganti ada di `src/konfigurasi.ts`:
 
 - `JARINGAN_AKTIF`: dipilih otomatis. `'base-mainnet'` hanya kalau Vite berjalan dengan `--mode mainnet` (`npm run dev:mainnet`, `npm run build:mainnet`); selain itu `'fork-lokal'`
 - alamat IndeksCuaca dan PintuCuaca per jaringan (mainnet: `0x36Db…9151` dan `0x2cfa…8c57`, `blokAwalLog` 63.311.800), RPC event (`rpcLog`) dan rentang blok per permintaan (`rentangLog`)
-- `BUILDER_CODE`: kode dari Base Dashboard, `bc_mbd243sv` (sejak sesi 6A). Ditempel di setiap transaksi situs (`src/lib/setor.ts`). Setoran selalu paket (`wallet_sendCalls`) dengan kemampuan `dataSuffix` (`optional: true`). Pernyataan, tarik, dan update (sejak sesi 6B): kalau wallet mendukung paket atomik, dikirim sebagai paket berisi SATU panggilan dengan kemampuan yang sama (wallet menempelkan cap di ujung transaksi, juga untuk smart wallet); kalau tidak, `writeContract` dengan `dataSuffix`. Diuji di `test/builder-code.test.tsx`: di fork, 16 byte terakhir transaksi di rantai = `8021` berulang dan terbaca `bc_mbd243sv`. Bukti dengan transaksi mainnet sungguhan belum ada.
+- `BUILDER_CODE`: kode dari Base Dashboard, `bc_mbd243sv` (sejak sesi 6A). Ditempel di setiap transaksi situs (`src/lib/setor.ts`). Setoran selalu paket (`wallet_sendCalls`) dengan kemampuan `dataSuffix` (`optional: true`). Pernyataan, tarik, dan update (sejak sesi 6B): kalau wallet mendukung paket atomik, dikirim sebagai paket berisi SATU panggilan dengan kemampuan yang sama (wallet menempelkan cap di ujung transaksi, juga untuk smart wallet); kalau tidak, `writeContract` dengan `dataSuffix`. Diuji di `test/builder-code.test.tsx`: di fork, 16 byte terakhir transaksi di rantai = `8021` berulang dan terbaca `bc_mbd243sv`. **Terbukti di mainnet (sesi 7F, 28 Nov 2026):** setor (tx `0xd5f8e718…cc4124ee`) dan tarik (tx `0x1c65fef9…3cc76`) dari Base Account membawa cap di ujung `callData` UserOp, terbaca `bc_mbd243sv`. Rincian di `TODO-akhir.md` bagian 1c.
 
 ## Wajah tampilan: huruf, warna, susunan
 
@@ -222,6 +222,8 @@ Keduanya tampil sebagai **halaman di dalam situs** (`#/docs/known-weaknesses` da
 | Simulation controls | **Khusus fork lokal** (lihat di bawah) | `PanelSimulasi.tsx`, `simulasi/kendali.ts` |
 
 Sumber fungsi Aave: repo resmi `github.com/aave/aave-v4`, commit `4885a7a` (`ISpoke.sol`, `Spoke.sol`, `Hub.sol`). `withdraw` mengirim USDC ke pemanggil; gagal dengan `InsufficientLiquidity` kalau USDC bebas di Hub tidak cukup, dan `ReservePaused` kalau Aave menjeda pasar.
+
+**Dipastikan dengan uang sungguhan (sesi 7F, 28 Nov 2026):** setor 1 USDC dan tarik semuanya lewat situs dengan Base Account berhasil. Base Account menambahkan sendiri `approve` 5 USDC ke paymaster Coinbase di awal paket setor (untuk membayar biaya dengan USDC), sehingga paketnya berisi 4 panggilan; layar wallet menyebutnya "Unlimited USDC". Sesudah uji, izin USDC ke Spoke dan PintuCuaca = 0. Rincian di `TODO-akhir.md` bagian 1c.
 
 **Dipastikan (sesi 7D, 28 Nov 2026):** RPC Base mainnet (`mainnet.base.org`) menjawab simulasi paket (`eth_simulateV1`). Paket setor 1 USDC dari Base Account pemilik disimulasikan dengan `simulateCalls` viem terhadap kontrak sungguhan (hanya membaca): ketiga langkah `success` (cek 26.563 gas, approve 55.437, supply 149.495). Jalur "simulasi tidak tersedia" tetap ada sebagai cadangan.
 
