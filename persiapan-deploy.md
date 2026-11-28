@@ -10,7 +10,7 @@ Status: **belum ada apa pun yang dipasang di mainnet.** Cara menandatangani menu
 - Memakai `cast`, bukan `forge script`: mesin `forge` tidak mengenal token B20 (konstruktor IndeksCuaca membaca `decimals()` token B20), lihat `script/uji-fork.sh`.
 - Isinya isi mainnet: USDC dan 10 saham dari `script/DaftarSaham.sol`, kontrak dari `src/`.
 - Pagar: berhenti kalau `src/` berbeda dari `v1-dikunci`, kalau chainId bukan 8453, kalau ada alamat masukan tanpa kode, kalau alamat hasil tidak sesuai perkiraan, atau kalau pintu tidak menunjuk indeks.
-- Saat ini **hanya mode gladi** (RPC wajib localhost). Mode mainnet dibuat setelah pemilik memilih cara menandatangani.
+- Sejak sesi 7B ada tiga mode: `gladi` (bawaan), `latihan-mainnet`, dan `mainnet` (lihat bagian 6). Verifikasi: `script/verifikasi-cuaca.sh`. Bot penjaga: `penjaga/`.
 - Keadaan fork dikembalikan otomatis di akhir (`evm_snapshot` / `evm_revert`).
 
 ## 2. Hasil gladi bersih (fork lokal, blok 61.620.004)
@@ -90,9 +90,74 @@ Tidak ada, di kedua kontrak. Alamat pemasang tidak mendapat hak apa pun sesudah 
 
 Wallet harus akun biasa (ekstensi peramban seperti Rabby atau MetaMask), **bukan** smart wallet (Base Account): smart wallet tidak bisa mengirim transaksi pasang kontrak secara langsung. Saldo yang disarankan: ±0,001 ETH di Base (biaya normal ±0,0001 ETH).
 
-## 5. Keputusan yang menunggu pemilik
+## 5. Keputusan pemilik (sesi 7B, 28 Nov 2026)
 
-1. Cara menandatangani (pilihan A/B/C di laporan sesi 7A).
-2. Verifikasi Basescan: kunci API Basescan (bukan kunci wallet) atau unggah manual lewat halaman Basescan, atau Sourcify (tanpa kunci; tampil di Basescan belum dipastikan).
-3. Penjaga `update()`: 30 atau 60 menit, dan dari mana dijalankan. Bot otomatis butuh kunci wallet yang tersimpan di suatu tempat; itu bertentangan dengan aturan "kunci tidak disimpan di berkas" dan perlu dibahas terpisah (misalnya wallet penjaga khusus berisi sedikit ETH).
-4. Hari deploy: kapan saja; `update()` pertama hanya di hari bursa.
+1. Tanda tangan: **pilihan A**, wallet peramban bawaan Foundry (`cast send --browser`). Wallet deploy = wallet ekstensi biasa (MetaMask/Rabby), bukan Base Account.
+2. Verifikasi: **Basescan dengan kunci API gratis.**
+3. Penjaga: **bot otomatis tiap 30 menit**, wallet bot terpisah berisi sedikit ETH. Kode dan petunjuk: `penjaga/README.md`.
+4. Hari deploy: belum ditentukan. Tidak ada transaksi sungguhan sebelum pemilik memutuskan.
+
+## 6. Mode skrip pasang (sesi 7B)
+
+| Mode | Ke mana | Tanda tangan | Catatan |
+|---|---|---|---|
+| `gladi` (bawaan) | fork lokal | tidak ada (alamat uji) | mengukur gas; fork dikembalikan |
+| `latihan-mainnet` | fork lokal | tidak ada (alamat uji) | alur hari-H yang SAMA (layar ringkasan, "ya", pemeriksaan, berkas catatan `out/catatan-latihan-mainnet.txt`); fork dikembalikan |
+| `mainnet` | Base mainnet | wallet peramban | hanya kalau `MODE=mainnet`, `PEMASANG=<alamat>`, dan dijalankan langsung di Terminal |
+
+Pagar mode mainnet: `src/` = `v1-dikunci`; chainId 8453; 31 alamat masukan berisi kode; perkiraan gas lewat `eth_estimateGas` (kalau ditolak, berhenti); saldo ≥ 3× perkiraan biaya; layar ringkasan dan jawaban "ya" sebelum **setiap** tanda tangan; sesudah pasang, isi kontrak dibaca ulang (USDC, 10 saham, `INDEKS()`); alamat, tx, dan blok ditulis ke `catatan-deploy-mainnet.txt` (bukan rahasia, boleh masuk git). Kalau IndeksCuaca sudah tercatat, skrip melanjutkan ke PintuCuaca saja. Kalau keduanya sudah tercatat, skrip menolak memasang lagi.
+
+Catatan jujur: Foundry sendiri menulis "Browser wallet is still in early development. Use with caution!". Halamannya (localhost:9545) memakai viem, yang menolak mengirim kalau jaringan wallet berbeda (terlihat di kode halaman). Alur dengan wallet sungguhan **belum pernah dicoba**, karena mencobanya di fork tidak aman (fork memakai chainId yang sama dengan mainnet).
+
+## 7. Verifikasi Basescan: cara mengisi kunci API sendiri
+
+Kunci API Basescan **bukan** kunci wallet: kunci ini hanya izin memakai layanan Basescan, tidak bisa memindahkan uang. Tetap jangan dibagikan.
+
+1. Buka **etherscan.io** di peramban, lalu daftar atau masuk. Sejak Etherscan API V2, satu kunci dari etherscan.io berlaku untuk Base juga. Menurut Etherscan, verifikasi kontrak tetap tersedia di paket gratis.
+2. Klik nama akun → **API Dashboard** (atau "API Keys") → **Add**, beri nama misalnya `cuaca`, lalu salin kuncinya.
+3. Di Terminal (folder proyek), ketik `read -rs ETHERSCAN_API_KEY` lalu Enter. Tempel kunci (tidak terlihat), lalu Enter.
+4. Ketik `export ETHERSCAN_API_KEY` lalu Enter.
+5. Jalankan `./script/verifikasi-cuaca.sh`. Tunggu sampai kedua kontrak tertulis "Pass - Verified".
+6. Tutup jendela Terminal itu: kuncinya ikut hilang dari ingatan komputer. Tidak ada berkas yang menyimpannya.
+
+Uji tanpa kunci (sesi 7B): `PERIKSA_SAJA=1 CATATAN=out/catatan-latihan-mainnet.txt ./script/verifikasi-cuaca.sh` menyiapkan bahan verifikasi kedua kontrak (kompiler 0.8.28, pengoptimal 200). Pengiriman sungguhan ke Basescan baru bisa diuji sesudah deploy.
+
+## 8. Hari-H: yang dilakukan pemilik, langkah demi langkah
+
+**Sebelum hari-H**
+1. Buat **wallet deploy baru** di MetaMask atau Rabby, lalu tulis frasa pemulihannya di kertas (jangan difoto atau diketik). Catat alamatnya (0x…).
+2. Buat **wallet bot** terpisah (akun lain). Kunci privatnya nanti hanya ditempel di VPS lewat `isi-rahasia.sh`.
+3. Kirim ±0,002 ETH ke wallet deploy dan ±0,03 ETH ke wallet bot. **Pilih jaringan Base** saat mengirim dari bursa atau wallet lain.
+4. Buat kunci API di etherscan.io (bagian 7, langkah 1–2).
+5. Pasang bot di VPS sampai langkah 5 di `penjaga/README.md` (tanpa cron dulu).
+
+**Hari-H (di laptop)**
+1. Buka Terminal di folder proyek. Ketik `MODE=mainnet PEMASANG=0xALAMAT-WALLET-DEPLOY ./script/pasang-cuaca.sh`.
+2. Baca layar ringkasan: **"Jaringan tujuan: BASE MAINNET … chainId 8453"**, yang dipasang IndeksCuaca, perkiraan biaya ±$0,04. Kalau ada yang aneh, ketik apa saja selain `ya`.
+3. Ketik `ya`. Peramban membuka halaman Foundry (localhost:9545). Sambungkan wallet deploy.
+4. **Di jendela wallet, periksa:**
+   - jaringan tertulis **Base** (logo biru);
+   - jenis transaksi "Deploy contract" / "Contract creation";
+   - jumlah yang dikirim **0 ETH**;
+   - biaya jaringan beberapa sen dolar.
+   Kalau tertulis Ethereum, OP, atau biaya puluhan dolar, **tolak**.
+5. Setujui. Terminal menulis "IndeksCuaca TERPASANG di 0x…" dan hasil pemeriksaannya.
+6. Ulangi langkah 2–5 untuk PintuCuaca (tanda tangan ke-2).
+7. Terminal menulis "SELESAI" dan berkas `catatan-deploy-mainnet.txt` berisi kedua alamat.
+8. Verifikasi: bagian 7, langkah 3–6.
+9. Buka `https://basescan.org/address/<alamat>` untuk kedua alamat: harus ada centang hijau dan kode sumbernya.
+10. Beri tahu Claude untuk mengisi `web/src/konfigurasi.ts` (alamat, `blokAwalLog` = `INDEKS_BLOK` di catatan).
+11. Di VPS: isi `PENJAGA_INDEKS`, jalankan `./jalankan.sh` sekali, lalu pasang cron (README langkah 7–8). Update pertama terjadi di hari bursa (Senin 01:30 UTC sampai Jumat).
+
+**Cara memastikan menandatangani di Base:** ada empat tanda.
+- Terminal: baris "chainId 8453".
+- Wallet: nama jaringan **Base**.
+- Biayanya beberapa sen (di Ethereum, transaksi yang sama berharga puluhan dolar).
+- Sesudahnya, alamatnya terlihat di **basescan.org**, bukan di etherscan.io.
+
+## 9. Gladi ulang (sesi 7B, fork lokal blok 61.620.004)
+
+- `gladi`: gas sama persis dengan sesi 7A (3.464.713 / 448.548 / 9.556.487 / 2.293.219).
+- `latihan-mainnet`: dua layar ringkasan, dua kali "ya", kedua kontrak terpasang dan diperiksa, berkas catatan tertulis. Jawaban selain "ya" membatalkan tanpa mengirim. `MODE=mainnet` tanpa Terminal langsung ditolak. Mode latihan ke RPC bukan localhost juga ditolak.
+- Bot: 14 skenario lulus (`penjaga/README.md`, bagian uji).
+- Fork sebelum dan sesudah: blok 61.620.004, USDC wallet uji 10.000, Aave 0, sirene padam.

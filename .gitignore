@@ -7,3 +7,16 @@ web/node_modules/
 web/dist/
 # catatan kerja pemeriksa Hallmark (bisa dibuat ulang)
 web/.hallmark/
+# RAHASIA: kunci wallet dan kunci API TIDAK PERNAH masuk git (sesi 7B).
+# Di repo ini tidak ada berkas rahasia; pola ini hanya jaring pengaman.
+.env
+.env.*
+*.env
+rahasia*
+*.key
+keystore/
+# Bot penjaga: catatan log dan berkas penanda di VPS (bukan bagian kode)
+penjaga/node_modules/
+penjaga/log/
+penjaga/*.berhenti
+penjaga/*.hitung

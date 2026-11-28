@@ -1,0 +1,16 @@
+{
+  "name": "penjaga-cuaca",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bot penjaga: memanggil IndeksCuaca.update() kira-kira tiap 30 menit di jam yang diizinkan kontrak.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "jalan": "node penjaga.mjs"
+  },
+  "dependencies": {
+    "viem": "2.58.6"
+  }
+}

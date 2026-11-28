@@ -1,0 +1,20 @@
+# Pengaturan bot penjaga (BUKAN rahasia). Salin ke ~/.config/penjaga-cuaca/pengaturan.env lalu isi.
+# Kunci wallet TIDAK ditulis di sini; kunci diisi lewat ./isi-rahasia.sh.
+
+# Alamat IndeksCuaca di Base mainnet (dari catatan-deploy-mainnet.txt, baris INDEKS=).
+PENJAGA_INDEKS=0x0000000000000000000000000000000000000000
+
+# RPC publik Base (tanpa kunci API).
+PENJAGA_RPC=https://mainnet.base.org
+
+# Di bawah saldo ini bot berhenti mengirim dan menulis PERINGATAN SALDO di log (lanjut sendiri sesudah diisi).
+PENJAGA_SALDO_MIN_ETH=0.002
+
+# Kalau harga gas dasar Base di atas ini (gwei), putaran dilewati. Hari ini ±0,005 gwei; 0,05 = ±10x.
+PENJAGA_MAKS_GWEI=0.05
+
+# Batas gas satu update (terukur ±9,6 juta saat pool ramai).
+PENJAGA_MAKS_GAS=15000000
+
+# 1 = hemat: lewati update saat pasar tutup menurut feed (status tetap "Tidak diketahui"). 0 = selalu tiap 30 menit.
+PENJAGA_HEMAT=1
