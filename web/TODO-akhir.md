@@ -49,6 +49,32 @@ Hasil di fork (`test/builder-code.test.tsx`): lewat wallet simulasi (smart walle
 2. Kirim juga pernyataan, tarik, dan update lewat `wallet_sendCalls` berisi satu panggilan dengan kemampuan `dataSuffix`, sehingga wallet yang menempelkan akhiran di ujung (untuk smart wallet: di ujung `callData` UserOp). Ini mengubah alur dan ujinya.
 3. Pastikan dulu dengan satu transaksi sungguhan di mainnet (butuh keputusan pemilik soal mainnet).
 
+## 1c. Uji sesudah deploy dengan wallet sungguhan (rencana sesi 7C-1, 28 November 2026)
+
+Tujuan: membuktikan dengan transaksi mainnet sungguhan bahwa (a) setor dan tarik lewat situs berjalan, dan (b) cap builder code `bc_mbd243sv` ikut terbawa, terutama di Base Account (bagian 1b, "belum dipastikan"). Syarat: kedua kontrak sudah dipasang, `src/konfigurasi.ts` sudah diarahkan ke mainnet, sirene padam, dan pemilik memutuskan harinya. Pemilik sendiri yang menandatangani. Claude hanya membaca hasilnya lewat RPC publik.
+
+Saldo terbaca 28 Nov 2026 (blok 63.304.066):
+
+| Wallet | Jenis | ETH | USDC (`0x8335…2913`) | Cukup untuk uji? |
+|---|---|---|---|---|
+| Base Account `0x79ac7ef6cae94f9816d4a6d2031f5a00fec49eb5` | smart wallet (ada kode 61 byte) | 0,00212 | 4,994 | **ya**: biaya setor/tarik beberapa sen |
+| Rabby `0xbb33c7a9aFc3BBe085b86E590Fc2d0a738125963` | akun biasa | 0,0000004 | 0 | **tidak**: perlu ±1 USDC dan ±0,0001 ETH dulu |
+
+**Uji A — Base Account (wajib, bukti bagian 1b):**
+1. Buka situs mainnet, sambungkan Base Account.
+2. Setor **1 USDC**. Wallet menampilkan satu paket (setujui pemakaian USDC, lalu setor). Catat hash transaksi atau hash operasinya.
+3. Periksa di layar: "Your position" ±1 USDC.
+4. Tarik semuanya. Catat hashnya.
+5. Kirim kedua hash ke Claude. Claude membaca transaksinya (hanya membaca) dan memeriksa apakah `callData` operasi berakhir dengan `…0b0080218021802180218021802180218021` dan terbaca `bc_mbd243sv` (`Attribution.fromData`). Periksa juga Base Dashboard (Builder Code): apakah aktivitasnya tercatat.
+6. Catat hasilnya di bagian 1b: "terbukti" atau "tidak tertempel", beserta hash. Kalau tidak tertempel: catat saja, jangan langsung mengubah kode; putuskan dulu bersama pemilik.
+
+**Uji B — Rabby (hanya kalau sudah diisi ±1 USDC + ±0,0001 ETH):**
+- Setoran harus **DITOLAK** situs dengan pesan bahwa wallet tidak mendukung paket atomik, kecuali Rabby melaporkan paket "supported"/"ready". Catat mana yang terjadi.
+- Kalau setoran berhasil lewat paket, ulangi langkah 2–5 Uji A untuk Rabby. Di wallet biasa, penanda harus berada di paling akhir data transaksi.
+- Tarik hanya bisa diuji kalau setoran berhasil.
+
+Batas: uji ini memakai uang sungguhan dalam jumlah kecil (biaya ±$0,01–0,05 per transaksi). USDC kembali utuh sesudah tarik, dikurangi pembulatan Aave (beberapa satuan terkecil).
+
 ## 2. Simulasi paket di RPC Base mainnet
 
 Pastikan apakah RPC Base mainnet (`https://mainnet.base.org`) mendukung `eth_simulateV1`, yang dipakai `simulateCalls` dari viem di `src/lib/setor.ts`. Di fork lokal (anvil 1.10) berjalan. Kalau tidak didukung, layar sekarang menampilkan catatan dan melewati langkah itu. Catat hasilnya di `web/README.md` dan `rancangan-tampilan.md` Bagian 8.

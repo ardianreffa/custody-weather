@@ -160,8 +160,12 @@ tanya_ya() {
 
 kirim_pasang() { # $1 = data, $2 = batas gas -> baris gas_dan_alamat
   if [ "$MODE" = "mainnet" ]; then
-    echo "Membuka wallet peramban... Periksa jaringan di jendela wallet: harus Base." >&2
-    cast send --browser --gas-limit "$2" --timeout 900 -r "$RPC" --json --create "$1" | gas_dan_alamat
+    # Peramban TIDAK dibuka otomatis (bisa terbuka di profil Chrome yang salah). Pemilik membuka sendiri
+    # alamat di bawah, di profil Chrome yang hanya berisi wallet deploy.
+    echo >&2
+    echo ">>> Buka profil Chrome WALLET DEPLOY, lalu ketik di kolom alamat:  http://localhost:9545" >&2
+    echo ">>> Sambungkan wallet, periksa jaringan = Base, lalu setujui. Terminal ini menunggu (maks 15 menit)." >&2
+    cast send --browser --browser-disable-open --browser-port 9545 --gas-limit "$2" --timeout 900 -r "$RPC" --json --create "$1" | gas_dan_alamat
   else
     cast send --from "$PEMASANG" --unlocked --gas-limit "$2" --timeout 900 -r "$RPC" --json --create "$1" | gas_dan_alamat
   fi

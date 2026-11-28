@@ -131,23 +131,63 @@ Uji tanpa kunci (sesi 7B): `PERIKSA_SAJA=1 CATATAN=out/catatan-latihan-mainnet.t
 4. Buat kunci API di etherscan.io (bagian 7, langkah 1–2).
 5. Pasang bot di VPS sampai langkah 5 di `penjaga/README.md` (tanpa cron dulu).
 
-**Hari-H (di laptop)**
-1. Buka Terminal di folder proyek. Ketik `MODE=mainnet PEMASANG=0xALAMAT-WALLET-DEPLOY ./script/pasang-cuaca.sh`.
-2. Baca layar ringkasan: **"Jaringan tujuan: BASE MAINNET … chainId 8453"**, yang dipasang IndeksCuaca, perkiraan biaya ±$0,04. Kalau ada yang aneh, ketik apa saja selain `ya`.
-3. Ketik `ya`. Peramban membuka halaman Foundry (localhost:9545). Sambungkan wallet deploy.
-4. **Di jendela wallet, periksa:**
-   - jaringan tertulis **Base** (logo biru);
-   - jenis transaksi "Deploy contract" / "Contract creation";
-   - jumlah yang dikirim **0 ETH**;
-   - biaya jaringan beberapa sen dolar.
-   Kalau tertulis Ethereum, OP, atau biaya puluhan dolar, **tolak**.
-5. Setujui. Terminal menulis "IndeksCuaca TERPASANG di 0x…" dan hasil pemeriksaannya.
-6. Ulangi langkah 2–5 untuk PintuCuaca (tanda tangan ke-2).
-7. Terminal menulis "SELESAI" dan berkas `catatan-deploy-mainnet.txt` berisi kedua alamat.
-8. Verifikasi: bagian 7, langkah 3–6.
-9. Buka `https://basescan.org/address/<alamat>` untuk kedua alamat: harus ada centang hijau dan kode sumbernya.
-10. Beri tahu Claude untuk mengisi `web/src/konfigurasi.ts` (alamat, `blokAwalLog` = `INDEKS_BLOK` di catatan).
-11. Di VPS: isi `PENJAGA_INDEKS`, jalankan `./jalankan.sh` sekali, lalu pasang cron (README langkah 7–8). Update pertama terjadi di hari bursa (Senin 01:30 UTC sampai Jumat).
+**Hari-H (di laptop), versi persis (sesi 7C-1)**
+
+Wallet deploy: `0x2F8aE8B3ed3A93D63b070815BFC7b37233F56cf4`. Nonce di mainnet 28 Nov 2026 = **1**, jadi wallet ini sudah pernah mengirim satu transaksi. Dengan nonce 1, alamat kontrak nanti:
+- IndeksCuaca = `0x36DbBf8e5D376A537d69Da99b076ABffb51A9151`
+- PintuCuaca = `0x2cfa3a1202677aCf555F03a51A52fB2978D08c57`
+
+Kalau wallet mengirim transaksi lain sebelum hari-H, kedua alamat itu berubah (tidak berbahaya, tetapi layar akan menunjukkan alamat lain).
+
+Biaya nyata (harga 28 Nov): IndeksCuaca ±$0,035, PintuCuaca ±$0,005. Layar latihan di fork menunjukkan angka lebih besar karena harga gas buatan anvil; itu bukan biaya mainnet.
+
+1. Buka aplikasi **Terminal** sendiri (jendela kedua, **bukan** Claude Code). Ketik baris demi baris, masing-masing diakhiri Enter:
+   ```
+   cd ~/stocksmaxxing
+   git branch --show-current
+   git status --short
+   export PATH="$PATH:$HOME/.foundry/bin"
+   MODE=mainnet PEMASANG=0x2F8aE8B3ed3A93D63b070815BFC7b37233F56cf4 ./script/pasang-cuaca.sh
+   ```
+   Baris kedua harus menjawab `persiapan-mainnet`. Baris ketiga harus tidak menjawab apa-apa (kosong). Kalau tidak begitu, berhenti dan tanya Claude.
+2. Tunggu ±1 menit. Muncul "Pemeriksaan awal lulus…", lalu kotak **"TANDA TANGAN: 1 dari 2 — pasang IndeksCuaca"**. Periksa:
+   - Jaringan tujuan: `BASE MAINNET … chainId 8453`
+   - Wallet pemasang: `0x2F8a…6cf4`, saldo ±0,0012 ETH
+   - Alamat kontrak: `0x36DbBf8e…51A9151`
+   - Sidik data: `0x7e2c5dbd…1e4d68e9`
+   - Perkiraan biaya: beberapa sen
+
+   Kalau ada yang tidak cocok, ketik `tidak` lalu Enter (tidak ada yang dikirim).
+3. Kalau semua cocok, ketik `ya` lalu Enter. Terminal menulis `>>> Buka profil Chrome WALLET DEPLOY, lalu ketik di kolom alamat: http://localhost:9545` dan menunggu.
+4. **Membuka di profil Chrome yang benar** (skrip sengaja tidak membuka peramban sendiri, supaya tidak terbuka di profil lain):
+   1. Di Chrome, klik ikon profil di kanan atas, lalu pilih profil wallet deploy. Jendela baru terbuka.
+   2. Pastikan ikon ekstensi wallet ada di jendela itu.
+   3. Ketik `http://localhost:9545` di kolom alamat **jendela itu**, lalu Enter. Halaman berjudul "Foundry" muncul.
+   4. Tekan tombol sambung (Connect) dan pilih wallet. Kalau wallet meminta pindah ke jaringan Base, setujui.
+5. **Di jendela wallet, periksa sebelum menyetujui:**
+   - akun: `0x2F8a…6cf4`;
+   - jaringan: **Base**;
+   - jenis: "Deploy contract" / "Contract creation";
+   - jumlah dikirim: **0 ETH**;
+   - biaya jaringan: kurang dari $0,10.
+
+   Kalau jaringan Ethereum atau yang lain, atau biayanya dolaran, tekan **Reject**. Kalau semua cocok, tekan **Confirm**.
+6. Kembali ke Terminal. Dalam ±10–30 detik muncul `IndeksCuaca TERPASANG di 0x36db… Diperiksa: USDC dan 10 saham cocok.`
+7. Muncul kotak **"TANDA TANGAN: 2 dari 2 — pasang PintuCuaca"** dengan alamat `0x2cfa3a12…D08c57`. Ketik `ya`, lalu di tab Chrome tadi **muat ulang** halaman `http://localhost:9545` (tekan Cmd+R). Sambungkan lagi kalau diminta, periksa seperti langkah 5, lalu Confirm.
+8. Terminal menulis `PintuCuaca TERPASANG …`, lalu `SELESAI` beserta kedua alamat dan `blokAwalLog`.
+9. Ketik `cat catatan-deploy-mainnet.txt` lalu Enter. **Salin seluruh isinya dan kirim ke Claude.** Isinya hanya alamat, nomor transaksi, dan nomor blok, bukan rahasia.
+10. Verifikasi Basescan (bagian 7, langkah 3–6) di Terminal yang sama. Kirim ke Claude beberapa baris terakhir hasilnya (yang memuat "Pass - Verified" atau pesan galat). **Jangan kirim kuncinya.**
+
+**Kalau ada yang macet:**
+- Kalau kamu belum menekan Confirm: tekan Ctrl+C di Terminal. Tidak ada yang terkirim.
+- Kalau sudah Confirm tetapi Terminal tidak menulis "TERPASANG": **jangan menjalankan skrip lagi**. Buka `https://basescan.org/address/0x2F8aE8B3ed3A93D63b070815BFC7b37233F56cf4`, lalu kirim ke Claude apa yang terlihat (transaksi terakhir dan statusnya). Kalau skrip dijalankan ulang tanpa catatan, kontrak bisa terpasang dua kali (rugi beberapa sen, dan alamatnya membingungkan).
+**Sesudah itu**
+1. Buka `https://basescan.org/address/<alamat>` untuk kedua alamat: harus ada centang hijau dan kode sumbernya.
+2. Claude mengisi `web/src/konfigurasi.ts` (alamat, `blokAwalLog` = `INDEKS_BLOK` di catatan).
+3. Di VPS: isi `PENJAGA_INDEKS`, jalankan `./jalankan.sh` sekali, lalu pasang cron (README langkah 7–8). Update pertama terjadi di hari bursa (Senin 01:30 UTC sampai Jumat).
+4. Uji setor dan tarik dengan wallet sungguhan: `web/TODO-akhir.md` bagian 1c.
+
+**Saldo wallet (28 Nov 2026, blok 63.304.066):** wallet deploy 0,00124 ETH (±$2,05; butuh ±0,000024 ETH, jadi ±50× cukup). Wallet bot 0,0182 ETH (±$30). Ambang bot 0,002 ETH tetap wajar (±11% isi, setara ±20 update termahal). Kebutuhan terburuk tanpa mode hemat sampai 12 Desember ±0,027 ETH, jadi pantau log; kemungkinan besar perlu diisi lagi kalau pool ramai.
 
 **Cara memastikan menandatangani di Base:** ada empat tanda.
 - Terminal: baris "chainId 8453".
