@@ -415,6 +415,61 @@ export const id: Teks = {
     alamatFork: '(fork lokal)',
   },
 
+  bukti: {
+    judul: 'Bukti di Base mainnet',
+    pengantar:
+      'Semua di bawah ini adalah kontrak atau transaksi sungguhan di Base mainnet. Tiap tautan membuka Basescan atau Sourcify, jadi Anda bisa memeriksanya sendiri. Basescan dan Sourcify adalah situs pihak lain, bukan bagian situs ini.',
+    hanyaMainnet:
+      'Bukti hanya ada di Base mainnet. Fork lokal ini simulasi, jadi tidak ada tautan Basescan di sini.',
+    blok: (blok: string, waktu: string) => `Blok ${blok} · ${waktu}`,
+
+    kontrakJudul: '1. Kontrak yang terpasang',
+    kontrakTeks:
+      'Kedua kontrak dipasang pada 28 Nov 2026 (UTC). Keduanya tidak punya pemilik atau admin: tidak ada yang bisa mengubah, menjeda, atau memperbaruinya, dan keduanya tidak pernah memegang dana.',
+    alamat: 'Alamat',
+    transaksiPasang: 'Transaksi pemasangan',
+    kodeLabel: 'Kode sumber terverifikasi',
+    kodeBasescan: 'Basescan (Exact Match)',
+    kodeSourcify: 'Sourcify (exact match)',
+    dipasangDari: 'Dipasang dari (wallet proyek)',
+
+    builderJudul: '2. Builder code di transaksi sungguhan',
+    builderLabel: 'Uji oleh pemilik proyek, bukan oleh pengguna.',
+    builderTeks:
+      'Pemilik proyek menyetor 1 USDC lalu menarik semuanya lewat situs ini, dengan Coinbase Wallet (Base Account). Kedua transaksi membawa builder code proyek bc_mbd243sv (ERC-8021).',
+    wallet: 'Coinbase Wallet (Base Account)',
+    setor: 'Setor 1 USDC',
+    tarik: 'Tarik semuanya',
+    userOp: 'Hash UserOperation',
+    caraJudul: 'Cara memeriksa sendiri',
+    cara: [
+      'Coinbase Wallet (Base Account) adalah smart wallet. Di Basescan, transaksinya dikirim oleh bundler ke kontrak EntryPoint, jadi kodenya tidak ada di ujung data transaksi luar. Kodenya ada di ujung callData UserOperation di dalamnya.',
+      'Buka transaksinya di Basescan dan uraikan data input-nya (handleOps). Cari operasi yang sender-nya wallet di atas.',
+    ],
+    caraAkhiran: (akhiran: string) =>
+      `callData-nya berakhir dengan …${akhiran}: “bc_mbd243sv” dalam heksadesimal, panjangnya (0b), skema (00), dan penanda 8021 yang diulang 8 kali.`,
+    caraAlat: 'Atau tempel hash UserOperation ke alat Builder Code Validation yang ditautkan dokumentasi Base (alat pihak lain):',
+    alatPemeriksa: 'Alat Builder Code Validation',
+    dokumenBase: 'Dokumentasi Base: Verify Attribution',
+
+    botJudul: '3. Siapa yang memanggil update()',
+    botTeks:
+      'Sebuah bot kecil yang dijalankan proyek memanggil update() di IndeksCuaca. Setiap update yang dikirimnya terlihat di riwayat wallet ini di Basescan. Ini transaksi proyek sendiri, bukan aktivitas pengguna, dan TIDAK membawa builder code.',
+    botWallet: 'Wallet bot',
+    botCatatan:
+      'Transaksi pertamanya (28 Nov 2026) adalah kiriman ETH biasa saat menyiapkan wallet, bukan update.',
+
+    hidupJudul: '4. Dibaca langsung dari kontrak',
+    jumlahUpdate: 'Jumlah update sejauh ini',
+    updateTerakhir: 'Update terakhir',
+    belumAda: 'belum ada',
+    sumberHidup: 'Dibaca langsung dari IndeksCuaca (nomorUpdate dan waktuUpdateTerakhir), kira-kira tiap menit.',
+    gagalHidup: 'Tidak bisa dibaca saat ini.',
+
+    diperiksa: (tanggal: string, blok: string) =>
+      `Setiap hash dan alamat di bagian ini sudah dicocokkan dengan Base mainnet pada ${tanggal} (sampai blok ${blok}).`,
+  },
+
   navigasi: {
     label: 'Bagian halaman',
     cuaca: 'Cuaca',

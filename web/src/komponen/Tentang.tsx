@@ -2,6 +2,7 @@ import { useBahasa } from '../lib/bahasa'
 import { RUTE_DOKUMEN } from '../lib/rute'
 import { JARINGAN } from '../konfigurasi'
 import { CaraKerja } from './CaraKerja'
+import { Bukti } from './Bukti'
 
 /** Dokumen lengkap untuk juri (terjemahan bahasa Inggris yang setia), ditampilkan sebagai halaman di dalam situs
  *  (src/dokumen/*.md, lihat HalamanDokumen.tsx), bukan file .md mentah. */
@@ -69,6 +70,9 @@ export function Tentang() {
           </li>
         ))}
       </ul>
+      {/* Bukti di Base mainnet (sesi 8E): tepat sesudah daftar alamat, karena alamat yang sama dibuktikan di sini.
+          Satu elemen pembungkus, supaya susunan kolom About (judul menempel, span 12 baris) tidak berubah. */}
+      <Bukti />
       {/* Versi kontrak: di akhir About, dan juga di bawah garis kaki halaman. */}
       <p className="catatan mono versi-kontrak" data-testid="versi-kontrak">
         {t.versi}

@@ -94,7 +94,9 @@ describe('1. kepala satu baris', () => {
     tampil('en', <Tentang />)
     expect(screen.getByTestId('versi-kontrak').textContent).toBe('Contracts: v1-locked')
     expect(screen.getByTestId('versi-kontrak').closest('#tentang')).toBeTruthy()
-    expect(screen.getByTestId('daftar-alamat').nextElementSibling).toBe(screen.getByTestId('versi-kontrak'))
+    // sejak sesi 8E bagian Bukti berada di antara daftar alamat dan versi kontrak
+    expect(screen.getByTestId('daftar-alamat').nextElementSibling).toBe(screen.getByTestId('bukti'))
+    expect(screen.getByTestId('bukti').nextElementSibling).toBe(screen.getByTestId('versi-kontrak'))
   })
 })
 

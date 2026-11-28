@@ -2734,6 +2734,29 @@ summary {
   font-weight: 500;
 }
 
+/* BAGIAN BUKTI (sesi 8E, di About sesudah daftar alamat): daftar bergaris yang sama dengan daftar alamat, sub-judul
+   kecil <h4> bergaya tinta. Hanya tinta dan kertas: tidak ada warna baru, tidak ada tombol. */
+.bukti h4 {
+  font-family: var(--huruf-judul);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+}
+
+.daftar-bukti {
+  margin-bottom: 1rem;
+}
+
+/* deret heksadesimal panjang (akhiran builder code, hash UserOperation) boleh dipatah di mana saja kalau tidak muat;
+   kata biasa tetap utuh selama muat */
+.bukti {
+  overflow-wrap: anywhere;
+}
+
+.daftar-bukti li > span:first-child {
+  min-width: 15rem;
+}
+
 /* garis tinta kaki halaman SELEBAR LAYAR PENUH (elemen ini tidak dibatasi lebarnya; isinya yang dibatasi
    oleh .isi-kaki), lalu keterangan kecil */
 .kaki-bawah {
@@ -2962,7 +2985,8 @@ summary {
   }
 
   #tentang > .cara-kerja,
-  #tentang > .daftar-alamat {
+  #tentang > .daftar-alamat,
+  #tentang > .bukti {
     max-width: none;
   }
 

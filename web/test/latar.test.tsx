@@ -400,8 +400,9 @@ describe('C. About kembali di atas kertas biasa: tanpa kartu, daftar alamat di d
   it('isi About TIDAK berada di dalam kartu: semua anak langsung bagian About, sub-judul <h3> biasa', () => {
     tampil()
     const tentang = screen.getByTestId('kelompok-tentang')
-    // urutan anak langsung: judul, cara kerja, lalu pasangan sub-judul + isi, lalu versi kontrak
-    expect([...tentang.children].map((e) => e.tagName)).toEqual(['H2', 'DIV', 'H3', 'P', 'H3', 'UL', 'H3', 'UL', 'H3', 'UL', 'P'])
+    // urutan anak langsung: judul, cara kerja, lalu pasangan sub-judul + isi, bagian Bukti (sesi 8E, satu
+    // pembungkus), lalu versi kontrak
+    expect([...tentang.children].map((e) => e.tagName)).toEqual(['H2', 'DIV', 'H3', 'P', 'H3', 'UL', 'H3', 'UL', 'H3', 'UL', 'DIV', 'P'])
     expect(tentang.querySelector('article, .kepala-catatan')).toBeNull()
     const judul = [...tentang.querySelectorAll('h3')]
     expect(judul.map((h) => h.textContent)).toEqual([
@@ -410,9 +411,12 @@ describe('C. About kembali di atas kertas biasa: tanpa kartu, daftar alamat di d
       'Known weaknesses (summary)',
       'Full documents (English translations of the Indonesian originals)',
       `Contract addresses ${en.tentang.alamatFork}`,
+      en.bukti.judul,
     ])
-    // sub-judul tidak dibungkus apa pun selain bagian About (cara kerja punya pembungkusnya sendiri sejak dulu)
-    for (const h of judul.slice(1)) expect(h.parentElement, h.textContent ?? '').toBe(tentang)
+    // sub-judul tidak dibungkus apa pun selain bagian About (cara kerja punya pembungkusnya sendiri sejak dulu;
+    // bagian Bukti, sesi 8E, juga punya pembungkus sendiri tanpa kartu)
+    for (const h of judul.slice(1, -1)) expect(h.parentElement, h.textContent ?? '').toBe(tentang)
+    expect(judul.at(-1)!.parentElement).toBe(screen.getByTestId('bukti'))
     expect(judul[0].parentElement).toBe(screen.getByTestId('cara-kerja'))
     expect(screen.getByTestId('cara-kerja').tagName).toBe('DIV')
     expect(within(tentang).getByRole('heading', { level: 2 }).textContent).toBe('About')
@@ -457,8 +461,9 @@ describe('C. About kembali di atas kertas biasa: tanpa kartu, daftar alamat di d
       expect(li.querySelector('.mono')?.textContent).toMatch(/^0x[0-9a-fA-F]{40}$/)
       expect(li.children).toHaveLength(2)
     }
-    // versi kontrak tepat di bawah daftar, dan tetap ada juga di bawah garis kaki halaman
-    expect(daftar.nextElementSibling).toBe(screen.getByTestId('versi-kontrak'))
+    // sesudah daftar: bagian Bukti (sesi 8E), lalu versi kontrak; versi tetap ada juga di bawah garis kaki halaman
+    expect(daftar.nextElementSibling).toBe(screen.getByTestId('bukti'))
+    expect(screen.getByTestId('bukti').nextElementSibling).toBe(screen.getByTestId('versi-kontrak'))
     expect(screen.getByTestId('garis-kaki').textContent).toMatch(/Contracts: v1-locked/)
   })
 
@@ -509,14 +514,14 @@ describe('C. About kembali di atas kertas biasa: tanpa kartu, daftar alamat di d
     expect(judul).toMatch(/grid-column:\s*1/)
     expect(judul).toMatch(/position:\s*sticky/)
     expect(judul).toMatch(/top:\s*calc\(var\(--tinggi-atas\) \+ 2rem\)/)
-    // cara kerja dan daftar alamat boleh selebar kolom
-    expect(desktop).toMatch(/#tentang > \.cara-kerja,\n  #tentang > \.daftar-alamat \{\s*max-width:\s*none;/)
+    // cara kerja, daftar alamat, dan bagian Bukti (sesi 8E) boleh selebar kolom
+    expect(desktop).toMatch(/#tentang > \.cara-kerja,\n  #tentang > \.daftar-alamat,\n  #tentang > \.bukti \{\s*max-width:\s*none;/)
   })
 
   it('dua bahasa: versi Indonesia punya susunan yang sama', () => {
     tampil('id')
     const tentang = screen.getByTestId('kelompok-tentang')
-    expect([...tentang.children].map((e) => e.tagName)).toEqual(['H2', 'DIV', 'H3', 'P', 'H3', 'UL', 'H3', 'UL', 'H3', 'UL', 'P'])
+    expect([...tentang.children].map((e) => e.tagName)).toEqual(['H2', 'DIV', 'H3', 'P', 'H3', 'UL', 'H3', 'UL', 'H3', 'UL', 'DIV', 'P'])
     expect(within(tentang).getByRole('heading', { level: 2 }).textContent).toBe('Tentang')
     expect(screen.getByTestId('judul-alamat').textContent).toBe('Alamat kontrak (fork lokal)')
   })

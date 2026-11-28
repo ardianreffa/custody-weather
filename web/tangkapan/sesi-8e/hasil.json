@@ -1,0 +1,94 @@
+{
+  "alamat": "http://127.0.0.1:5174/",
+  "hasil": [
+    {
+      "nama": "bukti-en-terang-1440.png",
+      "lebarGulir": 1440,
+      "lebarLayar": 1440,
+      "tautan": 15,
+      "jumlahUpdate": "0",
+      "updateTerakhir": "none yet",
+      "tombol": 0,
+      "ditolak": [],
+      "galat": []
+    },
+    {
+      "nama": "bukti-en-terang-390.png",
+      "lebarGulir": 390,
+      "lebarLayar": 390,
+      "tautan": 15,
+      "jumlahUpdate": "0",
+      "updateTerakhir": "none yet",
+      "tombol": 0,
+      "ditolak": [],
+      "galat": []
+    },
+    {
+      "nama": "bukti-en-gelap-1440.png",
+      "lebarGulir": 1440,
+      "lebarLayar": 1440,
+      "tautan": 15,
+      "jumlahUpdate": "0",
+      "updateTerakhir": "none yet",
+      "tombol": 0,
+      "ditolak": [],
+      "galat": []
+    },
+    {
+      "nama": "bukti-en-gelap-390.png",
+      "lebarGulir": 390,
+      "lebarLayar": 390,
+      "tautan": 15,
+      "jumlahUpdate": "0",
+      "updateTerakhir": "none yet",
+      "tombol": 0,
+      "ditolak": [],
+      "galat": []
+    },
+    {
+      "nama": "bukti-id-terang-1440.png",
+      "lebarGulir": 1440,
+      "lebarLayar": 1440,
+      "tautan": 15,
+      "jumlahUpdate": "0",
+      "updateTerakhir": "belum ada",
+      "tombol": 0,
+      "ditolak": [],
+      "galat": []
+    },
+    {
+      "nama": "bukti-id-terang-390.png",
+      "lebarGulir": 390,
+      "lebarLayar": 390,
+      "tautan": 15,
+      "jumlahUpdate": "0",
+      "updateTerakhir": "belum ada",
+      "tombol": 0,
+      "ditolak": [],
+      "galat": []
+    },
+    {
+      "nama": "bukti-id-gelap-1440.png",
+      "lebarGulir": 1440,
+      "lebarLayar": 1440,
+      "tautan": 15,
+      "jumlahUpdate": "0",
+      "updateTerakhir": "belum ada",
+      "tombol": 0,
+      "ditolak": [],
+      "galat": []
+    },
+    {
+      "nama": "bukti-id-gelap-390.png",
+      "lebarGulir": 390,
+      "lebarLayar": 390,
+      "tautan": 15,
+      "jumlahUpdate": "0",
+      "updateTerakhir": "belum ada",
+      "tombol": 0,
+      "ditolak": [],
+      "galat": []
+    }
+  ],
+  "gagal": []
+}
