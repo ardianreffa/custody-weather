@@ -180,6 +180,7 @@ Honest notes on timing:
 - Work before 24 Nov (research, design drafts, early contract versions) is **not recorded in git**, so this repository cannot prove when it started.
 - The parameters were chosen from **historical onchain data from 3 Aug – 24 Nov 2026** (24,119 Chainlink feed updates; `rancangan-indeks.md` section 3). That is data from before the contest, analyzed for this project — not earlier code.
 - `lib/uniswap-v4-math/` contains `TickMath` and `FullMath` (with their small helpers) copied from Uniswap v4-core (MIT; commit in `lib/uniswap-v4-math/COMMIT`). `lib/forge-std/` is the standard Foundry library.
+- **About this public history:** the history in this public repository has the same content and the same dates as the owner's local history; only the author/committer email was replaced with a GitHub noreply address. Because of that, commit hashes mentioned in older Indonesian notes can differ from the commit hashes shown on GitHub.
 
 ## 9. Security and honesty
 

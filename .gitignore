@@ -22,3 +22,5 @@ penjaga/*.berhenti
 penjaga/*.hitung
 # paket kiriman ke VPS (dibuat ulang dari folder penjaga/)
 penjaga.tar.gz
+# catatan siaran Foundry (forge script --broadcast); tidak dimasukkan ke git
+broadcast/
