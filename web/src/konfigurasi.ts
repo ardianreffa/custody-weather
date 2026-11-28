@@ -1,15 +1,17 @@
 // =====================================================================================
 // SATU-SATUNYA FILE KONFIGURASI TAMPILAN WEB.
-// Untuk pindah dari fork lokal ke Base mainnet, ubah JARINGAN_AKTIF di bawah dan isi alamat
-// IndeksCuaca dan PintuCuaca mainnet (setelah dipasang — BELUM diizinkan pemilik).
+// Jaringan dipilih saat situs dijalankan/dibangun (lihat JARINGAN_AKTIF): bawaan fork lokal;
+// `npm run dev:mainnet` / `npm run build:mainnet` = Base mainnet (kontrak terpasang 28 Nov 2026).
 // File ini TIDAK berisi rahasia apa pun. Semua isinya boleh dilihat publik.
 // =====================================================================================
 import type { Address } from 'viem'
 
 export type NamaJaringan = 'fork-lokal' | 'base-mainnet'
 
-/** Jaringan yang dipakai web. 'fork-lokal' = simulasi di komputer sendiri (web/scripts/fork-lokal.sh). */
-export const JARINGAN_AKTIF: NamaJaringan = 'fork-lokal'
+/** Jaringan yang dipakai web. Bawaan 'fork-lokal' = simulasi di komputer sendiri (web/scripts/fork-lokal.sh),
+ *  juga untuk semua uji. 'base-mainnet' hanya kalau Vite dijalankan dengan `--mode mainnet` (dipakai
+ *  `npm run dev:mainnet` dan `npm run build:mainnet`). Mode lain apa pun = fork lokal. */
+export const JARINGAN_AKTIF: NamaJaringan = import.meta.env.MODE === 'mainnet' ? 'base-mainnet' : 'fork-lokal'
 
 /**
  * Builder Code proyek ini dari Base Dashboard (Settings → Project Settings → Builder Code), diisi sesi 6A.
@@ -41,6 +43,11 @@ export type Jaringan = {
   simulasi: boolean
   chainId: number
   rpc: string
+  /** RPC khusus untuk membaca event (riwayat skor, eth_getLogs). Di mainnet BERBEDA dari `rpc`: RPC publik Base
+   *  menolak semua eth_getLogs (HTTP 429, diuji 28 Nov 2026; web/TODO-akhir.md bagian 3b). */
+  rpcLog: string
+  /** Rentang blok paling besar per permintaan eth_getLogs. Riwayat dibaca mundur per potongan sebesar ini. */
+  rentangLog: bigint
   penjelajah: string | null
   /** Kontrak kita. null = belum dipasang di jaringan ini. */
   indeks: Address | null
@@ -72,6 +79,8 @@ export const DAFTAR_JARINGAN: Record<NamaJaringan, Jaringan> = {
     nama: 'fork-lokal',
     simulasi: true,
     rpc: 'http://127.0.0.1:8545',
+    rpcLog: 'http://127.0.0.1:8545',
+    rentangLog: 100_000n,
     penjelajah: null,
     // Alamat pasti yang dihasilkan web/scripts/fork-lokal.sh (skrip itu memeriksa kecocokannya).
     indeks: '0xe7043B8095D51285734643E7a7811aDE60eF5F1D',
@@ -85,12 +94,16 @@ export const DAFTAR_JARINGAN: Record<NamaJaringan, Jaringan> = {
     nama: 'base-mainnet',
     simulasi: false,
     rpc: 'https://mainnet.base.org',
+    // PublicNode (gratis, tanpa kunci): menerima eth_getLogs sampai 49.999 blok sekaligus (50.000 ditolak), dan
+    // mengizinkan dipanggil dari situs mana pun (CORS *). Diuji 28 Nov 2026. Hanya untuk membaca event.
+    rpcLog: 'https://base-rpc.publicnode.com',
+    rentangLog: 49_999n,
     penjelajah: 'https://basescan.org',
-    indeks: null, // BELUM DIPASANG. Pemasangan ke mainnet belum diizinkan.
-    pintu: null, // BELUM DIPASANG.
-    // Isi dengan nomor blok pemasangan IndeksCuaca. BELUM DIPASTIKAN: berapa rentang blok yang boleh diminta
-    // sekaligus dari RPC publik Base (eth_getLogs); mungkin perlu dibaca bertahap.
-    blokAwalLog: null,
+    // TERPASANG 28 Nov 2026 dan terverifikasi di Basescan (persiapan-deploy.md bagian 11).
+    indeks: '0x36DbBf8e5D376A537d69Da99b076ABffb51A9151', // tx 0xba3c6bd2…3848be8, blok 63.311.800
+    pintu: '0x2cfa3a1202677aCf555F03a51A52fB2978D08c57', // tx 0x73749983…4c76e3, blok 63.312.064
+    // Blok transaksi pasang IndeksCuaca: tidak ada event sebelum blok ini.
+    blokAwalLog: 63_311_800n,
   },
 }
 

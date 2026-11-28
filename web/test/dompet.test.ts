@@ -89,8 +89,9 @@ describe('paket setoran: PERSIS [cek(), approve pas, supply(7, jumlah, pengguna)
     expect(() => susunPaketSetor(j, 0n, pengguna)).toThrow()
     expect(() => susunPaketSetor(j, maxUint256, pengguna)).toThrow()
   })
-  it('menolak kalau PintuCuaca belum dipasang (mainnet)', () => {
-    expect(() => susunPaketSetor(DAFTAR_JARINGAN['base-mainnet'], USDC(1), pengguna)).toThrow(/belum dipasang/)
+  it('menolak kalau PintuCuaca belum dipasang (jaringan tanpa pintu)', () => {
+    // Sejak sesi 7D mainnet sudah punya pintu; penjagaannya tetap diuji dengan salinan yang pintunya kosong.
+    expect(() => susunPaketSetor({ ...DAFTAR_JARINGAN['base-mainnet'], pintu: null }, USDC(1), pengguna)).toThrow(/belum dipasang/)
   })
 })
 

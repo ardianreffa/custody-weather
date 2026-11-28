@@ -12,7 +12,13 @@ import { createPublicClient, http } from 'viem'
 // supaya papan cuaca benar-benar tampil penuh dalam mode mainnet. Konfigurasi asli tidak tersentuh.
 vi.mock('../src/konfigurasi', async (asli) => {
   const m = await asli<typeof import('../src/konfigurasi')>()
-  return { ...m, JARINGAN_AKTIF: 'base-mainnet', JARINGAN: { ...m.DAFTAR_JARINGAN['base-mainnet'] } }
+  // Sejak sesi 7D konfigurasi mainnet berisi alamat sungguhan. Uji TIDAK boleh membaca mainnet (jaringan luar,
+  // hasil berubah-ubah), jadi salinan ini dimulai dalam keadaan "belum dipasang".
+  return {
+    ...m,
+    JARINGAN_AKTIF: 'base-mainnet',
+    JARINGAN: { ...m.DAFTAR_JARINGAN['base-mainnet'], indeks: null, pintu: null, blokAwalLog: null },
+  }
 })
 
 afterEach(cleanup)
@@ -98,7 +104,7 @@ describe('mode MAINNET', () => {
     const k = await import('../src/konfigurasi')
     const fork = k.DAFTAR_JARINGAN['fork-lokal']
     const semula = { ...k.JARINGAN }
-    Object.assign(k.JARINGAN, { rpc: fork.rpc, indeks: fork.indeks, pintu: fork.pintu })
+    Object.assign(k.JARINGAN, { rpc: fork.rpc, rpcLog: fork.rpcLog, indeks: fork.indeks, pintu: fork.pintu })
     try {
       const { JARINGAN } = await muatAplikasi()
       expect(JARINGAN.simulasi).toBe(false)

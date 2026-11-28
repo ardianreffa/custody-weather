@@ -3,7 +3,18 @@
 Situs statis (tanpa server, tanpa rahasia) untuk IndeksCuaca dan PintuCuaca.
 Rancangan: `../rancangan-tampilan.md`. Kontrak yang dibaca: versi dikunci `v1-dikunci` (folder `../src/` tidak diubah).
 
-**Status: dalam pengerjaan.** Hanya terhubung ke fork lokal. Pemasangan ke mainnet belum diizinkan.
+**Status (sesi 7D, 28 Nov 2026):** kontrak TERPASANG dan TERVERIFIKASI di Base mainnet (`../persiapan-deploy.md` bagian 11). Situs punya dua mode: fork lokal (bawaan, juga untuk semua uji) dan mainnet (`npm run dev:mainnet`). Situs belum dipasang di internet.
+
+## Menjalankan (mode mainnet, hanya untuk melihat)
+
+```bash
+cd web
+npm run dev:mainnet   # buka http://localhost:5173
+```
+
+Membaca kontrak sungguhan di Base mainnet. Fork lokal tidak perlu berjalan. Tidak ada spanduk SIMULATION dan tidak ada panel simulasi. Wallet yang ditawarkan wallet SUNGGUHAN (Base Account dan wallet peramban): tombol setor, tarik, dan update di mode ini mengirim transaksi sungguhan. Situs statis untuk mainnet: `npm run build:mainnet` (hasil di `web/dist/`).
+
+RPC mainnet: `https://mainnet.base.org` untuk semua bacaan biasa; `https://base-rpc.publicnode.com` hanya untuk riwayat skor (event), karena RPC publik Base menolak semua `eth_getLogs` (lihat "Visual yang menjelaskan").
 
 ## Menjalankan (fork lokal)
 
@@ -33,8 +44,8 @@ npm run abi        # membuat ulang ABI dari kontrak yang dikunci (menolak kalau 
 
 Semua yang bisa diganti ada di `src/konfigurasi.ts`:
 
-- `JARINGAN_AKTIF`: `'fork-lokal'` atau `'base-mainnet'`
-- alamat IndeksCuaca dan PintuCuaca per jaringan (mainnet masih `null`: belum dipasang)
+- `JARINGAN_AKTIF`: dipilih otomatis. `'base-mainnet'` hanya kalau Vite berjalan dengan `--mode mainnet` (`npm run dev:mainnet`, `npm run build:mainnet`); selain itu `'fork-lokal'`
+- alamat IndeksCuaca dan PintuCuaca per jaringan (mainnet: `0x36Db…9151` dan `0x2cfa…8c57`, `blokAwalLog` 63.311.800), RPC event (`rpcLog`) dan rentang blok per permintaan (`rentangLog`)
 - `BUILDER_CODE`: kode dari Base Dashboard, `bc_mbd243sv` (sejak sesi 6A). Ditempel di setiap transaksi situs (`src/lib/setor.ts`). Setoran selalu paket (`wallet_sendCalls`) dengan kemampuan `dataSuffix` (`optional: true`). Pernyataan, tarik, dan update (sejak sesi 6B): kalau wallet mendukung paket atomik, dikirim sebagai paket berisi SATU panggilan dengan kemampuan yang sama (wallet menempelkan cap di ujung transaksi, juga untuk smart wallet); kalau tidak, `writeContract` dengan `dataSuffix`. Diuji di `test/builder-code.test.tsx`: di fork, 16 byte terakhir transaksi di rantai = `8021` berulang dan terbaca `bc_mbd243sv`. Bukti dengan transaksi mainnet sungguhan belum ada.
 
 ## Wajah tampilan: huruf, warna, susunan
@@ -212,7 +223,7 @@ Keduanya tampil sebagai **halaman di dalam situs** (`#/docs/known-weaknesses` da
 
 Sumber fungsi Aave: repo resmi `github.com/aave/aave-v4`, commit `4885a7a` (`ISpoke.sol`, `Spoke.sol`, `Hub.sol`). `withdraw` mengirim USDC ke pemanggil; gagal dengan `InsufficientLiquidity` kalau USDC bebas di Hub tidak cukup, dan `ReservePaused` kalau Aave menjeda pasar.
 
-**Belum dipastikan:** apakah RPC Base mainnet (`mainnet.base.org`) menjawab simulasi paket (`eth_simulateV1`). Di fork lokal berjalan. Kalau tidak tersedia, langkah simulasi dilewati dengan catatan di layar, dan wallet tetap memeriksa paketnya.
+**Dipastikan (sesi 7D, 28 Nov 2026):** RPC Base mainnet (`mainnet.base.org`) menjawab simulasi paket (`eth_simulateV1`). Paket setor 1 USDC dari Base Account pemilik disimulasikan dengan `simulateCalls` viem terhadap kontrak sungguhan (hanya membaca): ketiga langkah `success` (cek 26.563 gas, approve 55.437, supply 149.495). Jalur "simulasi tidak tersedia" tetap ada sebagai cadangan.
 
 ## Visual yang menjelaskan (sesi visual)
 
@@ -250,7 +261,12 @@ Patokan Hallmark untuk memastikan tidak ada tautan, aksi, atau kait uji yang hil
 
 Memakai `playwright` 1.65.0 (devDependency, versi pasti) dengan Chromium tanpa layar milik Playwright sendiri (`npx playwright install chromium-headless-shell`). Peramban ini bukan Chrome pengguna dan selalu mulai dengan profil kosong (tanpa ekstensi, login, atau wallet). Skrip membatalkan setiap permintaan yang bukan ke `127.0.0.1`/`localhost`, lalu melaporkan permintaan yang dibatalkan, galat konsol, dan apakah isi halaman meluber ke samping.
 
-**Belum dipastikan:** riwayat di mainnet. `blokAwalLog` mainnet masih `null` (kontrak belum dipasang), dan belum diketahui berapa rentang blok yang boleh diminta sekaligus dari RPC publik Base (`eth_getLogs`). Mungkin perlu dibaca bertahap. Sampai itu diatur, layar menulis "History is not available".
+**Riwayat di mainnet (sesi 7D, 28 Nov 2026):**
+- `mainnet.base.org` menolak SEMUA `eth_getLogs` dengan HTTP 429 "request limit reached", bahkan rentang 1 blok dan setelah jeda (metode lain dijawab). Jadi riwayat dibaca dari `https://base-rpc.publicnode.com` (gratis, tanpa kunci, CORS `*`): menerima sampai 49.999 blok sekaligus, menolak 50.000 ("exceed maximum block range"). RPC lain yang dicoba: drpc (≤ 100 blok, paket gratis), 1rpc (≤ 50 blok), meowrpc (tidak mendukung `eth_getLogs`), llamarpc (galat 525).
+- `src/lib/useRiwayat.ts` membaca **mundur** dari blok terbaru per 49.999 blok sampai terkumpul 32 update atau sampai `blokAwalLog` 63.311.800 (satu permintaan per potongan, semua event indeks sekaligus). Diuji dengan klien tiruan di `test/riwayat-bertahap.test.ts`.
+- Blok Base sekarang tiap **0,2 detik** (diukur: 1.000 blok = 200 detik), jadi 49.999 blok ≈ 2,8 jam. Senin pagi (32 update terakhir melewati akhir pekan, ±70 jam) butuh ±25 permintaan berurutan; riwayat bisa beberapa detik lebih lambat muncul.
+- Kelemahan: riwayat bergantung pada satu layanan pihak ketiga (PublicNode). Kalau layanan itu mati atau membatasi, layar menulis riwayat gagal dibaca; status, skor, setor, dan tarik tidak terpengaruh.
+- Ikut diperbaiki: `useBlock` di `useIndeks.ts` dan `useDompet.ts` sekarang `emitMissed: false`. Tanpa itu viem mengambil setiap blok yang terlewat (±20 per 4 detik karena blok 0,2 detik): terukur 123 permintaan ke `mainnet.base.org` dalam 25 detik dengan beberapa 429; sesudahnya 16, tanpa 429.
 
 ## Panel "Simulation controls" (KHUSUS fork lokal)
 

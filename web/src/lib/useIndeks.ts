@@ -25,7 +25,10 @@ export function useIndeks(): DataIndeks {
   const alamat = JARINGAN.indeks
   // `enabled: true` WAJIB ditulis: di wagmi, `watch` berbentuk objek tanpa `enabled` berarti TIDAK memantau
   // (wagmi src/hooks/useBlock.ts). Tanpa ini, waktu blok di layar tidak pernah maju.
-  const blok = useBlock({ watch: { enabled: true, pollingInterval: 4_000 }, query: { enabled: alamat !== null } })
+  // `emitMissed: false` (sesi 7D): blok Base mainnet sekarang tiap 0,2 detik (viem base.blockTime = 200), jadi
+  // tanpa ini viem mengambil SETIAP blok yang terlewat (±20 per 4 detik) dan RPC publik membalas 429. Yang
+  // dibutuhkan hanya waktu blok terbaru.
+  const blok = useBlock({ watch: { enabled: true, pollingInterval: 4_000, emitMissed: false }, query: { enabled: alamat !== null } })
   const waktuBlok = blok.data ? Number(blok.data.timestamp) : 0
   const baca = useReadContracts({
     allowFailure: false,

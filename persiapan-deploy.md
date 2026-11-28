@@ -1,7 +1,7 @@
-# Persiapan Deploy ke Base Mainnet (Sesi 7A — gladi bersih, BUKAN deploy)
+# Persiapan Deploy ke Base Mainnet
 
 Tanggal: 28 November 2026. Cabang `persiapan-mainnet`. Kontrak: `v1-dikunci` (`git diff v1-dikunci -- src/` kosong).
-Status: **belum ada apa pun yang dipasang di mainnet.** Cara menandatangani menunggu keputusan pemilik.
+Status: **TERPASANG dan TERVERIFIKASI di Base mainnet (28 Nov 2026).** IndeksCuaca `0x36DbBf8e5D376A537d69Da99b076ABffb51A9151`, PintuCuaca `0x2cfa3a1202677aCf555F03a51A52fB2978D08c57`. Hasil dan pemeriksaan: bagian 11. Bagian 1–10 di bawah adalah catatan persiapan (sesi 7A–7C) dan dibiarkan apa adanya.
 
 ## 1. Skrip
 
@@ -222,3 +222,83 @@ Biaya nyata (harga 28 Nov): IndeksCuaca ±$0,035, PintuCuaca ±$0,005. Layar lat
 - Port 9545 sudah benar.
 
 **Perbaikan:** petunjuk di skrip dan di bagian 8 sekarang memakai `http://127.0.0.1:9545`. Kesalahan ada di petunjuk sesi 7C-1 (menulis `localhost`), bukan di Foundry atau wallet.
+
+## 11. HASIL DEPLOY: TERPASANG dan TERVERIFIKASI (28 Nov 2026, sesi 7D)
+
+Ditandatangani pemilik sendiri lewat Rabby (`pasang-cuaca.sh` mode `mainnet`). Catatan mentah: `catatan-deploy-mainnet.txt`.
+
+| | IndeksCuaca | PintuCuaca |
+|---|---|---|
+| Alamat | `0x36DbBf8e5D376A537d69Da99b076ABffb51A9151` | `0x2cfa3a1202677aCf555F03a51A52fB2978D08c57` |
+| Transaksi | `0xba3c6bd2b0b768bd0ad37feba7f3f072084cc4ff5ad490167a55663803848be8` | `0x7374998313a701108e85ae400bdd30e1ed9ca499c266b398f36949628e4c76e3` |
+| Blok | 63.311.800 | 63.312.064 |
+| Gas L2 | 3.464.713 (sama persis dengan gladi) | 448.560 (gladi 448.548; selisih 12 karena alamat indeks berbeda) |
+| Harga gas | 0,008373 gwei | 0,01 gwei |
+| Biaya data L1 | 0,000000036 ETH | 0,0000000053 ETH |
+| **Biaya nyata** | **0,00002905 ETH ≈ $0,048** | **0,00000449 ETH ≈ $0,0074** |
+
+Total **0,0000335 ETH ≈ $0,056** (ETH $1.656,54, harga yang sama dengan bagian 3). Perkiraan bagian 3 ($0,04) sedikit di bawah karena harga gas saat deploy lebih tinggi (0,008–0,01 gwei, bukan 0,006).
+
+**Pemeriksaan sesi 7D (hanya membaca, RPC publik, blok ±63.314.600):**
+- kedua alamat berisi kode (IndeksCuaca 10.377 byte, PintuCuaca 1.782 byte);
+- `PintuCuaca.INDEKS()` = IndeksCuaca;
+- `IndeksCuaca.USDC()` = `0x8335…2913`; `jumlahSaham()` = 10; ke-10 (token, feed, pool) sama persis dengan `script/DaftarSaham.sol`;
+- kedua transaksi status 1 (sukses), dikirim dari `0x2F8aE8B3ed3A93D63b070815BFC7b37233F56cf4`;
+- nonce wallet deploy = 3; saldo tersisa 0,001208 ETH;
+- belum ada `update()` (status di situs "Unknown"; update pertama baru bisa Senin 01:30 UTC).
+
+**Verifikasi (dijalankan pemilik):** kedua kontrak "Pass - Verified", Basescan "Source Code Verified — Exact Match", juga dikirim ke Sourcify.
+
+### 11a. Tanda ⚠ di sebelah kompiler v0.8.28 di Basescan
+
+Basescan menandai versi kompiler yang punya bug yang sudah diketahui. Daftar resmi Solidity (`docs/bugs_by_version.json` dan `docs/bugs.json` di repo `ethereum/solidity`, dibaca 28 Nov 2026) mencatat 10 bug untuk 0.8.28. Pengaturan kompilasi kontrak: pengoptimal menyala (200), **tanpa via-IR**, evm `prague`, ABI coder v2 (bawaan 0.8).
+
+| Bug (tingkat) | Syarat | Kena IndeksCuaca/PintuCuaca? |
+|---|---|---|
+| TransientStorageClearingHelperCollision (tinggi) | via-IR | tidak (tanpa via-IR; juga tidak ada transient storage) |
+| UnsoundSpillInMutualRecursion (sedang) | via-IR | tidak |
+| SpillSlotCollisionAcrossMutualRecursion (rendah/sedang) | via-IR | tidak |
+| OverlappingRecursiveStorageStructCopyCorruptionViaIR (sedang) | via-IR | tidak |
+| MisorderedNamedParametersInRequireWithCustomErrors (sangat rendah) | via-IR | tidak |
+| OverlappingRecursiveStorageStructCopyCorruption (sedang) | struct rekursif (struct berisi larik dirinya sendiri) | tidak: struct `Saham`, `Rincian`, `Pernyataan` tidak rekursif |
+| MemoryByteArrayElementDeleteClearsWholeWord (rendah/sedang) | `delete` pada satu elemen `bytes` di memori | tidak: tidak ada `delete` di `src/` |
+| ABIDecodeStaticArrayMemoryAliasing (sangat rendah) | ABI coder v1 | tidak (v2) |
+| LostStorageArrayWriteOnSlotOverflow (rendah) | larik storage yang melintasi ujung storage (slot 2²⁵⁶) | tidak: tidak ada perakitan yang mengatur letak storage |
+| YulOptimizerKnowledgeBaseStaleBookkeeping (rendah) | pengoptimal Yul; tanpa via-IR hanya pada perakitan yang **tidak** menyebut variabel Solidity, dan fungsi bantu Yul buatan kompiler | perakitan kita (`_baca`, `_kata`) menyebut variabel Solidity, jadi tidak kena. Fungsi bantu buatan kompiler (misalnya pengodean ABI) **tidak bisa dibuktikan 100% bebas**; bug ini juga butuh dua alamat yang kebetulan sama saat berjalan. Kemungkinan sangat kecil; kode yang terpasang adalah kode yang sama persis dengan yang diuji (Exact Match) |
+
+Kesimpulan: 9 dari 10 tidak berlaku; 1 (tingkat rendah) tidak bisa dikesampingkan sepenuhnya, tanpa tanda masalah di semua uji. Tidak ada tindakan yang mungkin tanpa memasang ulang, dan memasang ulang tidak diperlukan.
+
+### 11b. Kolom License "-NA-"
+
+Penyebab: `forge verify-contract` dijalankan tanpa `--license-type`, sehingga Basescan mencatat jenis lisensi bawaannya ("No License"). Kode sumber yang tampil di Basescan tetap memuat baris `SPDX-License-Identifier: MIT`, dan itulah yang berlaku. Kolom ini hanya label tampilan; tidak memengaruhi kontrak, uang, atau verifikasi. `script/verifikasi-cuaca.sh` sekarang mengirim `--license-type MIT` (untuk pemasangan berikutnya). Untuk kontrak yang sudah terverifikasi, verifikasi ulang biasanya ditolak ("already verified"); mengubah label hanya mungkin lewat permintaan ke Basescan (belum dipastikan apakah mereka melayani). **Tidak perlu diperbaiki.**
+
+### 11c. Situs
+
+`web/src/konfigurasi.ts` berisi alamat dan `blokAwalLog` 63.311.800. Mode mainnet: `cd web && npm run dev:mainnet`. Fork tetap bawaan. RPC `eth_simulateV1` dan `eth_getLogs`: `web/README.md`.
+
+## 12. Usulan memasang situs di internet (BELUM dikerjakan, sesi 7D)
+
+Situs ini statis (`npm run build:mainnet` → folder `web/dist/`, ±beberapa MB, tanpa server dan tanpa rahasia), jadi cukup hosting statis. Harga dan syarat di bawah dari pengetahuan umum, **belum dicek ulang hari ini**; periksa halaman harga resmi sebelum memilih.
+
+| Pilihan | Biaya | Kelebihan | Risiko / kekurangan |
+|---|---|---|---|
+| **Cloudflare Pages** (disarankan) | gratis | bandwidth tanpa batas di paket gratis; bisa unggah folder `dist` langsung tanpa GitHub; HTTPS otomatis; alamat `*.pages.dev` | akun Cloudflare harus dijaga (2FA) |
+| **Vercel** | gratis (Hobby) | paling mudah kalau repo di GitHub: tiap push dibangun otomatis; alamat `*.vercel.app` | paket Hobby hanya untuk pemakaian non-komersial; butuh repo di GitHub (berarti push, keputusan pemilik) |
+| Netlify | gratis dengan batas | "Netlify Drop": seret folder `dist` ke halaman | sejak 2025 memakai sistem kredit; batasnya perlu dicek |
+| GitHub Pages | gratis untuk repo publik | sederhana | repo harus publik; pengaturan sub-folder sedikit lebih rumit |
+
+Opsional: nama domain sendiri ±$10–15/tahun (misalnya lewat Cloudflare Registrar).
+
+**Risiko yang sama untuk semua pilihan:**
+- Situs jadi bisa dibuka siapa saja, dan tombolnya memindahkan uang sungguhan. Kelemahan di `rancangan-indeks.md` bagian 6 berlaku untuk pengguna sungguhan.
+- RPC gratis: `mainnet.base.org` membatasi ±5 permintaan/detik per alamat IP pengunjung (cukup untuk satu tab); riwayat bergantung pada PublicNode. Untuk pengunjung banyak, pertimbangkan RPC berbayar dengan kunci khusus situs (kunci itu akan terlihat publik, jadi harus dibatasi ke domain situs).
+- Akun hosting yang dibobol bisa mengganti situs dengan situs penipu. Pakai 2FA, jangan bagikan akses.
+- Penipu bisa membuat salinan situs; kontrak tetap aman, tetapi pengguna bisa tertipu. Tulis alamat resmi di README/media sosial.
+
+**Yang harus dilakukan pemilik sendiri (contoh Cloudflare Pages, unggah langsung):**
+1. Daftar di dash.cloudflare.com, aktifkan 2FA.
+2. Di Terminal: `cd ~/stocksmaxxing/web && npm run build:mainnet`.
+3. Workers & Pages → Create → Pages → Upload assets → beri nama proyek → seret folder `web/dist`.
+4. Buka alamat `*.pages.dev`, periksa: tidak ada spanduk SIMULATION, alamat kontrak benar, status terbaca.
+5. Setiap ada perubahan: ulangi langkah 2–3.
+Claude bisa menyiapkan dan memeriksa hasil build, tetapi tidak bisa (dan tidak boleh) masuk ke akun hosting pemilik.

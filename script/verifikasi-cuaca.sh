@@ -55,10 +55,12 @@ for a in "$INDEKS" "$PINTU"; do
   [ "$(cast code "$a" -r https://mainnet.base.org)" != "0x" ] || berhenti "tidak ada kontrak di $a di Base mainnet."
 done
 
+# --license-type MIT (sesi 7D): tanpa ini Basescan mencatat lisensi "-NA-" (No License), walaupun kode
+# bertuliskan SPDX MIT. Kontrak 28 Nov 2026 diverifikasi TANPA tanda ini; berlaku untuk pemasangan berikutnya.
 echo "Memverifikasi IndeksCuaca di $INDEKS ..."
-forge verify-contract --chain 8453 --watch --constructor-args "$ARGS_INDEKS" "$INDEKS" src/IndeksCuaca.sol:IndeksCuaca
+forge verify-contract --chain 8453 --watch --license-type MIT --constructor-args "$ARGS_INDEKS" "$INDEKS" src/IndeksCuaca.sol:IndeksCuaca
 echo "Memverifikasi PintuCuaca di $PINTU ..."
-forge verify-contract --chain 8453 --watch --constructor-args "$ARGS_PINTU" "$PINTU" src/PintuCuaca.sol:PintuCuaca
+forge verify-contract --chain 8453 --watch --license-type MIT --constructor-args "$ARGS_PINTU" "$PINTU" src/PintuCuaca.sol:PintuCuaca
 echo
 echo "SELESAI. Periksa tanda centang hijau 'Contract Source Code Verified' di:"
 echo "  https://basescan.org/address/$INDEKS#code"

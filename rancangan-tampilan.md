@@ -1,7 +1,8 @@
 # Rancangan Tampilan Web
 
 Tampilan web untuk IndeksCuaca dan PintuCuaca.
-Versi: 24 November 2026. Status: rancangan disetujui; **sesi 1 dan 2 sudah dibangun di `web/`** (hanya fork lokal). Perubahan sesudah persetujuan dicatat di Bagian 8.
+Versi: 24 November 2026. Status: rancangan disetujui; **sesi 1 dan 2 sudah dibangun di `web/`**. Perubahan sesudah persetujuan dicatat di Bagian 8.
+**Sesi 7D (28 Nov 2026):** kontrak terpasang dan terverifikasi di Base mainnet; situs punya mode mainnet (`npm run dev:mainnet`) di samping fork lokal (bawaan). Situs belum dipasang di internet. Lihat `persiapan-deploy.md` bagian 11 dan `web/README.md`.
 
 Kontrak sudah dikunci (tanda git `v1-dikunci`) dan **tidak diubah** oleh pekerjaan ini. Kode web nanti ditaruh di folder terpisah `web/`.
 
@@ -323,7 +324,7 @@ Aku berhenti di sini dan menunggu persetujuanmu sebelum membangun apa pun.
 
 ### Tambahan pada alur setor (Bagian 2)
 
-- Sebelum wallet diminta menandatangani, seluruh paket **disimulasikan** dari alamat wallet (`eth_simulateV1` lewat `simulateCalls` dari viem). Kalau simulasi menunjukkan paket akan gagal, tidak ada yang dikirim dan alasannya dijelaskan. **Belum dipastikan** apakah RPC Base mainnet mendukung simulasi ini; kalau tidak, langkah ini dilewati dengan catatan di layar.
+- Sebelum wallet diminta menandatangani, seluruh paket **disimulasikan** dari alamat wallet (`eth_simulateV1` lewat `simulateCalls` dari viem). Kalau simulasi menunjukkan paket akan gagal, tidak ada yang dikirim dan alasannya dijelaskan. **Dipastikan di sesi 7D (28 Nov 2026): RPC Base mainnet mendukung simulasi ini** (paket setor 1 USDC disimulasikan terhadap kontrak sungguhan, lolos). Kalau suatu saat tidak tersedia, langkah ini dilewati dengan catatan di layar.
 - Jumlah hanya boleh ditulis dengan titik desimal. Koma ditolak, karena "1,000" berarti seribu dalam bahasa Inggris tetapi satu dalam bahasa Indonesia.
 
 ### Cacat yang ditemukan dan diperbaiki
@@ -344,7 +345,7 @@ Tujuan: indeks bisa dipahami dalam 10 detik. Setiap gambar hanya memperlihatkan 
 - **Susunan baru:** tiga kelompok (Weather / Your position / About) dengan navigasi lengket. **Ini mengubah Bagian 1 Layar 2:** cuaca dompet tidak lagi berdampingan dengan kartu status, melainkan pindah ke kelompok "Your position" bersama setor dan tarik. Kotak ringkas di dekat tombol setor (status, skor, saham bermasalah, pool lemah) tetap ada.
 - **Barometer, lampu, batang selisih, riwayat, cara kerja:** lihat `web/README.md`. Riwayat dibaca dari event `IndeksDiperbarui` dan `SiagaBerubah`; tidak ada data yang dikarang.
 - Baris "Toward alert" / "Toward all-clear" di deretan angka diganti lampu (hitungan tetap tertulis).
-- **Belum dipastikan:** pembacaan riwayat di RPC publik Base mainnet (batas rentang `eth_getLogs`).
+- ~~**Belum dipastikan:** pembacaan riwayat di RPC publik Base mainnet (batas rentang `eth_getLogs`).~~ **Sesi 7D (28 Nov 2026):** RPC publik Base menolak semua `eth_getLogs`; riwayat dibaca dari PublicNode (≤ 49.999 blok per permintaan), mundur per potongan. Rincian di `web/README.md`.
 
 ---
 

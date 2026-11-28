@@ -47,7 +47,8 @@ export function useDompet(): DataDompet {
   const pintu = JARINGAN.pintu
   const aktif = isConnected && !!address && pintu !== null
   // `enabled: true` wajib (lihat useIndeks.ts): tanpa itu hitung mundur tidak pernah bergerak.
-  const blok = useBlock({ watch: { enabled: aktif, pollingInterval: 2_000 }, query: { enabled: aktif } })
+  // `emitMissed: false`: lihat useIndeks.ts (blok 0,2 detik; jangan ambil setiap blok yang terlewat).
+  const blok = useBlock({ watch: { enabled: aktif, pollingInterval: 2_000, emitMissed: false }, query: { enabled: aktif } })
   const j = JARINGAN
   const baca = useReadContracts({
     allowFailure: false,

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:mainnet": "vite --mode mainnet",
     "build": "tsc --noEmit -p . && vite build",
+    "build:mainnet": "tsc --noEmit -p . && vite build --mode mainnet",
     "periksa": "tsc --noEmit -p .",
     "preview": "vite preview",
     "test": "vitest run",

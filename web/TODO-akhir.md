@@ -77,7 +77,9 @@ Batas: uji ini memakai uang sungguhan dalam jumlah kecil (biaya ±$0,01–0,05 p
 
 ## 2. Simulasi paket di RPC Base mainnet
 
-Pastikan apakah RPC Base mainnet (`https://mainnet.base.org`) mendukung `eth_simulateV1`, yang dipakai `simulateCalls` dari viem di `src/lib/setor.ts`. Di fork lokal (anvil 1.10) berjalan. Kalau tidak didukung, layar sekarang menampilkan catatan dan melewati langkah itu. Catat hasilnya di `web/README.md` dan `rancangan-tampilan.md` Bagian 8.
+**SELESAI (sesi 7D, 28 Nov 2026): didukung.** `eth_simulateV1` di `https://mainnet.base.org` menjawab, dan simulasi paket setor 1 USDC dari Base Account `0x79ac…9eb5` terhadap PintuCuaca dan Aave sungguhan lolos ketiga langkah (hanya membaca). Rincian di `web/README.md` ("Alur yang ada di layar").
+
+Catatan lama: Pastikan apakah RPC Base mainnet (`https://mainnet.base.org`) mendukung `eth_simulateV1`, yang dipakai `simulateCalls` dari viem di `src/lib/setor.ts`.
 
 ## 3. Bagian cerita di situs
 
@@ -85,11 +87,13 @@ Pastikan apakah RPC Base mainnet (`https://mainnet.base.org`) mendukung `eth_sim
 - **"Fair questions":** pertanyaan jujur yang mungkin diajukan juri atau pengguna, misalnya "kenapa tidak diaudit pihak luar?", "apa yang terjadi kalau sumber data mati?", dan "siapa yang memanggil update()?". Setiap jawaban berpasangan Inggris/Indonesia.
 - **"Proof":** transaksi nyata di Basescan.
 
-Catatan: "Proof" dan tautan Basescan butuh kontrak yang sudah dipasang di mainnet. Itu **keputusan terpisah dari pemilik** (`rancangan-tampilan.md` Bagian 7, nomor 6) dan saat ini dilarang aturan.
+Catatan: "Proof" dan tautan Basescan butuh kontrak yang sudah dipasang di mainnet. **Sejak 28 Nov 2026 kontrak sudah terpasang dan terverifikasi**, jadi bagian ini sekarang bisa dikerjakan (belum dikerjakan; tunggu keputusan pemilik). Transaksi nyata pertama untuk "Proof": dua transaksi pasang, lalu `update()` pertama dan uji setor/tarik (bagian 1c).
 
 ## 3b. Riwayat skor di mainnet (dari sesi visual)
 
-Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak dipasang, lalu pastikan batas rentang `eth_getLogs` di RPC publik Base. Kalau ada batas, baca event bertahap di `src/lib/useRiwayat.ts`.
+**SELESAI (sesi 7D, 28 Nov 2026).** `blokAwalLog` = 63.311.800. RPC publik Base menolak SEMUA `eth_getLogs` (HTTP 429), jadi riwayat dibaca dari PublicNode (`rpcLog`, batas 49.999 blok), mundur per potongan sampai 32 update. Rincian dan kelemahan di `web/README.md` ("Riwayat di mainnet"). Sisa: riwayat bergantung pada satu layanan pihak ketiga; kalau kelak dipasang di internet, pertimbangkan RPC berbayar dengan kunci khusus situs.
+
+Catatan lama: Isi `blokAwalLog` mainnet di `src/konfigurasi.ts` setelah kontrak dipasang, lalu pastikan batas rentang `eth_getLogs` di RPC publik Base.
 
 ## 4. Poles tampilan dengan skill Hallmark
 
