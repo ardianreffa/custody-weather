@@ -20,3 +20,5 @@ penjaga/node_modules/
 penjaga/log/
 penjaga/*.berhenti
 penjaga/*.hitung
+# paket kiriman ke VPS (dibuat ulang dari folder penjaga/)
+penjaga.tar.gz

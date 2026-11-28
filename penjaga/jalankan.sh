@@ -3,6 +3,8 @@
 # Rahasia ada di ~/.config/penjaga-cuaca/rahasia.env (dibuat oleh isi-rahasia.sh, izin 600, tidak di git).
 set -euo pipefail
 cd "$(dirname "$0")"
+# Node pribadi (kalau dipasang di ~/node-penjaga, lihat README) dipakai lebih dulu; cron tidak membaca PATH kamu.
+[ -x "$HOME/node-penjaga/bin/node" ] && PATH="$HOME/node-penjaga/bin:$PATH"
 DIR_PENGATURAN="${PENJAGA_DIR_PENGATURAN:-$HOME/.config/penjaga-cuaca}"
 RAHASIA="$DIR_PENGATURAN/rahasia.env"
 PENGATURAN="$DIR_PENGATURAN/pengaturan.env"

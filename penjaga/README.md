@@ -1,5 +1,176 @@
 # Bot penjaga IndeksCuaca
 
+## PETUNJUK VPS (sesi 7E) — salin baris per baris
+
+Yang perlu kamu tahu: kotak abu-abu = satu perintah; salin, tempel, Enter. Ganti `NAMA@ALAMAT-VPS` dengan yang biasa kamu pakai untuk `ssh`. Tidak ada perintah yang memakai `sudo`, jadi program lain di VPS tidak tersentuh.
+
+### a. Kirim paket ke VPS dan buka
+
+Di **Terminal laptop** (bukan VPS):
+
+```
+scp ~/stocksmaxxing/penjaga.tar.gz NAMA@ALAMAT-VPS:~/
+ssh NAMA@ALAMAT-VPS
+```
+
+Mulai sekarang semua di **VPS**:
+
+```
+cd ~ && tar -xzf penjaga.tar.gz
+ls ~/penjaga
+```
+
+Harus terlihat: `README.md  contoh-pengaturan.txt  isi-rahasia.sh  jalankan.sh  package-lock.json  package.json  penjaga.mjs`.
+
+### b. Periksa Node
+
+```
+node --version
+```
+
+- Muncul `v18…` atau angka lebih besar (v20, v22, …): **lewati ke langkah c**.
+- Angka lebih kecil, atau `command not found`: pasang Node **pribadi** di folder `~/node-penjaga`. Ibarat membawa termos sendiri, bukan mengganti dispenser kantor: Node sistem dan program lain di VPS tidak diubah. Salin satu per satu:
+
+```
+cd ~
+ARSI=$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+curl -fsSLO https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt
+BERKAS=$(grep "linux-$ARSI.tar.xz$" SHASUMS256.txt | awk '{print $2}') && echo $BERKAS
+curl -fsSLO "https://nodejs.org/dist/latest-v22.x/$BERKAS"
+grep " $BERKAS\$" SHASUMS256.txt | sha256sum -c -
+mkdir -p ~/node-penjaga && tar -xJf "$BERKAS" -C ~/node-penjaga --strip-components=1
+export PATH="$HOME/node-penjaga/bin:$PATH"
+node --version
+```
+
+Baris `sha256sum` harus menulis `OK` (berkas tidak rusak/dipalsukan). Baris terakhir harus `v22…`. Kalau `curl` atau `tar` menolak (`not found`, `xz: Cannot exec`), berhenti dan tanyakan dulu.
+`jalankan.sh` dan `isi-rahasia.sh` menemukan `~/node-penjaga` sendiri. Baris `export PATH=…` hanya berlaku sampai kamu keluar dari SSH; kalau login lagi dan perlu `npm`, ketik baris itu lagi.
+
+### c. Pasang paket bot (hanya di folder ini)
+
+```
+cd ~/penjaga && npm ci
+```
+
+Harus berakhir dengan `added … packages`. Tulisan `npm warn` boleh; `npm ERR!` berarti berhenti dan tanyakan.
+
+### d. Ambil kunci privat wallet bot dari Rabby (di laptop)
+
+1. Buka Rabby, klik alamat di bagian atas untuk membuka daftar alamat (Address Management).
+2. Klik alamat **0x508f…DDCD** (wallet bot, bukan wallet lain!).
+3. Pilih **Backup Private Key** (cari tulisan "Private Key" kalau labelnya sedikit berbeda), masukkan sandi Rabby, lalu **salin**.
+4. Jangan tempel ke mana pun selain terminal VPS di langkah e: bukan ke Claude, chat, Notes, atau berkas.
+
+Soal `0x`: kunci privat = 64 huruf/angka (0–9, a–f). Rabby sering menampilkannya **tanpa** `0x`. Tidak apa-apa: `isi-rahasia.sh` menambahkan `0x` sendiri. (Cara manual: saat diminta, ketik `0x` dulu lalu tempel. Tulisan memang tidak terlihat.)
+
+### e. Simpan kunci di VPS
+
+```
+cd ~/penjaga && ./isi-rahasia.sh
+```
+
+Tempel kunci (Cmd+V di Terminal Mac), tekan Enter. Baris terakhir harus persis:
+
+`Alamat wallet bot (…): 0x508fd4583337a27b91C85568C8D714108aAFDDCD`
+
+Kalau alamatnya lain: kunci yang ditempel bukan kunci wallet bot. Jalankan perintah yang sama lagi dengan kunci yang benar (yang lama tertimpa). Sesudah selesai, salin teks lain di laptop supaya kunci tidak tertinggal di papan salin.
+
+### f. Pengaturan
+
+```
+cp ~/penjaga/contoh-pengaturan.txt ~/.config/penjaga-cuaca/pengaturan.env
+grep -E "INDEKS|ALAMAT|SALDO" ~/.config/penjaga-cuaca/pengaturan.env
+```
+
+Harus tampil:
+
+```
+PENJAGA_INDEKS=0x36DbBf8e5D376A537d69Da99b076ABffb51A9151
+PENJAGA_ALAMAT=0x508fd4583337a27b91C85568C8D714108aAFDDCD
+PENJAGA_SALDO_MIN_ETH=0.002
+```
+
+Semua sudah terisi; tidak perlu diubah. (Kalau ingin mengubah: `nano ~/.config/penjaga-cuaca/pengaturan.env`, simpan Ctrl+O, Enter, keluar Ctrl+X.) `PENJAGA_ALAMAT` adalah pengaman: kalau kunci yang tersimpan bukan milik alamat ini, bot menolak jalan.
+
+### g. Uji kering sekali (tidak mengirim apa pun)
+
+```
+cd ~/penjaga && PERIKSA_SAJA=1 ./jalankan.sh
+```
+
+Ibarat gladi: petugas memeriksa semuanya dengan data sungguhan dan berkata apa yang **akan** ia lakukan, tetapi tangannya tidak menyentuh tombol. Hasil yang benar di akhir pekan (hasil laptop, 28 Nov 2026):
+
+```
+  [v] tidak ada transaksi menunggu …
+  [v] saldo 0.0182… ETH >= ambang 0.002 ETH
+  [v] jeda 30 menit: belum pernah ada update, boleh
+  [X] LEWATI: akhir pekan, kontrak menolak update.
+  [v] harga gas dasar 0.005 gwei <= batas 0.05 gwei
+  [X] LEWATI: simulasi update() ditolak: BursaTutup(1796002200).
+… UJI KERING: TIDAK akan mengirim. Alasan pertama: LEWATI: akhir pekan, kontrak menolak update.
+```
+
+(`1796002200` = Senin 30 Nov 2026 01:30 UTC, saat kontrak mulai menerima.) Kalau muncul `GALAT: kunci yang tersimpan milik …`, ulangi langkah e.
+
+### h. Jadwalkan tiap 5 menit, cek, baca log, hentikan
+
+Lihat dulu jadwal yang sudah ada (supaya tidak terhapus): `crontab -l`. Lalu:
+
+```
+crontab -e
+```
+
+(Kalau ditanya editor, pilih `nano`.) Pergi ke baris paling bawah, tambahkan baris ini, simpan (Ctrl+O, Enter, Ctrl+X). Jangan ubah baris lain.
+
+```
+*/5 * * * * $HOME/penjaga/jalankan.sh >> $HOME/penjaga/log/cron.log 2>&1
+```
+
+**Cek bahwa cron jalan** (tunggu ±10 menit):
+
+```
+crontab -l
+tail -n 5 ~/penjaga/log/penjaga.log
+```
+
+Harus ada baris baru tiap 5 menit, akhir pekan ini: `LEWATI: akhir pekan, kontrak menolak update.` Kalau tidak ada baris baru: `tail -n 20 ~/penjaga/log/cron.log` (galat dari pembungkus tertulis di sana).
+
+**Membaca log kapan saja:**
+
+```
+tail -n 20 ~/penjaga/log/penjaga.log
+grep -E "PERINGATAN|GAGAL|GALAT|BERHENTI|MENUNGGU" ~/penjaga/log/penjaga.log | tail -n 20
+```
+
+Log tidak pernah memuat kunci; aman disalin ke Claude kalau ada masalah.
+
+**Menghentikan bot kalau ada masalah** (cepat, bisa dilanjutkan):
+
+```
+echo "dihentikan pemilik" > ~/penjaga/penjaga.berhenti
+```
+
+Cron tetap berjalan, tetapi tiap putaran hanya menulis `BERHENTI: …` tanpa mengirim. Melanjutkan: `rm ~/penjaga/penjaga.berhenti`.
+**Mematikan permanen:** `crontab -e`, hapus baris `penjaga`, simpan.
+
+### i. Yang seharusnya terlihat Senin 30 Nov pagi (01:30 UTC = 08:30 WIB)
+
+Bot memakai jam **rantai**, bukan jam VPS. Urutan yang diharapkan di `tail -n 20 ~/penjaga/log/penjaga.log`:
+
+1. Sampai 01:30 UTC: `LEWATI: akhir pekan …`.
+2. Putaran pertama sesudah 01:30 UTC (01:30 atau 01:35): **`UPDATE BERHASIL #1: tx 0x…, gas ±3,2 juta, biaya ±0,00002 ETH, saldo sisa ±0,0182 ETH.`** Transaksi pertama selalu dikirim (mode hemat tidak berlaku untuk update pertama). Di fork lokal: gas 3.236.804, biaya 0,0000193 ETH (±$0,03).
+3. ±25 menit berikutnya: `LEWATI: belum 30 menit (boleh mulai 02:0x UTC).`
+4. Sesudah itu salah satu:
+   - `LEWATI (hemat): pasar tutup menurut feed (0 feed baru < 2) …` — normal selama feed harga saham belum bergerak (Sabtu ini 0 dari 10 feed bergerak dalam 4 jam). Bot tidak membayar gas sampai feed bergerak lagi;
+   - atau `UPDATE BERHASIL #2 …` kalau feed sudah bergerak, lalu tiap ±30–35 menit.
+5. Situs (mode mainnet) berubah dari "Unknown" sesudah update #1.
+
+Kalau jam 08:45 WIB belum ada `UPDATE BERHASIL`, atau ada `GALAT`/`GAGAL`: salin 20 baris terakhir log ke Claude.
+
+Saldo 0,018 ETH cukup untuk ±900 update dengan harga gas hari ini, jauh di atas kebutuhan sampai 12 Desember.
+
+---
+
 Bot kecil yang menekan tombol `update()` di IndeksCuaca kira-kira tiap 30 menit, hanya saat kontrak mengizinkan.
 
 Analogi: petugas jaga lewat tiap 5 menit. Setiap kali lewat, ia **melihat dulu** (gratis): sudah 30 menit belum? Akhir pekan? Pasar tutup? Gas mahal? Saldo cukup? Baru kalau semuanya beres ia **menekan tombol** (bayar gas). Kalau tombolnya macet 3 kali berturut-turut, ia berhenti dan menunggu kamu.
@@ -34,31 +205,17 @@ Semua kejadian dicatat satu baris per putaran di `log/penjaga.log` (waktu UTC). 
 
 Satu update ±$0,02 (pool sepi) sampai ±$0,09 (pool ramai), harga 28 Nov 2026. Tanpa mode hemat: paling banyak ±$4,5 per hari bursa, ±$45 sampai 12 Desember. **Isi wallet bot ±0,03 ETH di jaringan Base.** Ambang berhenti 0,002 ETH; di bawah 0,006 ETH log menulis "saldo menipis".
 
-## Memasang di VPS Ubuntu (langkah demi langkah)
+## Memasang di VPS
 
-Semua perintah diketik di VPS (lewat SSH), sebagai pengguna biasa (bukan `root`).
+Lihat **PETUNJUK VPS** di bagian paling atas.
 
-1. **Pasang Node.js** (sekali saja). Ubuntu 24.04:
-   `sudo apt update && sudo apt install -y nodejs npm git`
-   Periksa: `node --version` harus v18 atau lebih baru. Kalau lebih lama (misalnya Ubuntu 22.04), berhenti dan tanyakan dulu.
-2. **Ambil kode.** Salin folder `penjaga/` dari repo ke VPS, misalnya ke `~/penjaga` (lewat `git clone` setelah repo di-push, atau `scp -r penjaga NAMA@ALAMAT-VPS:~/` dari laptop).
-3. **Pasang paket** (hanya di folder itu, tidak global):
-   `cd ~/penjaga && npm ci`
-4. **Isi kunci wallet bot**, jangan pakai wallet deploy atau wallet pribadi:
-   `./isi-rahasia.sh`
-   Tempel kunci privat wallet bot lalu tekan Enter. Tulisan tidak terlihat; itu memang disengaja. Layar lalu menampilkan **alamat** wallet bot. Kunci tersimpan di `~/.config/penjaga-cuaca/rahasia.env` (hanya akunmu yang bisa membaca).
-5. **Isi pengaturan:**
-   `cp contoh-pengaturan.txt ~/.config/penjaga-cuaca/pengaturan.env`
-   `nano ~/.config/penjaga-cuaca/pengaturan.env`
-   Ganti `PENJAGA_INDEKS=` dengan alamat IndeksCuaca (dari `catatan-deploy-mainnet.txt`). Simpan: Ctrl+O, Enter, lalu Ctrl+X.
-6. **Kirim ±0,03 ETH di jaringan Base** ke alamat wallet bot dari langkah 4.
-7. **Coba satu putaran:** `./jalankan.sh`
-   Harus muncul satu baris, misalnya `UPDATE BERHASIL #1 …`, atau `LEWATI: …` beserta alasannya.
-8. **Jadwalkan tiap 5 menit:** `crontab -e` (pilih `nano` kalau ditanya), lalu tambahkan baris ini di paling bawah:
-   `*/5 * * * * $HOME/penjaga/jalankan.sh >/dev/null 2>&1`
-   Simpan dan keluar.
-9. **Memantau:** `tail -n 20 ~/penjaga/log/penjaga.log`
-   Cari kata `PERINGATAN`, `GAGAL`, atau `BERHENTI`.
+## RPC, blok 0,2 detik, dan uji kering (sesi 7E)
+
+- RPC bawaan: `https://base-rpc.publicnode.com`, cadangan otomatis `https://mainnet.base.org` (viem `fallback`). Semua `readContract` dalam satu langkah digabung jadi satu panggilan multicall, jadi satu putaran ±10 permintaan, bukan ±35. Bot tidak memakai `eth_getLogs` (yang ditolak mainnet.base.org).
+- Blok Base 0,2 detik: viem otomatis menanyakan struk tiap 0,5 detik; bot memakai 2 detik supaya menunggu 3 menit = 90 permintaan, bukan 360. Pemeriksaan jeda dan akhir pekan memakai jam blok, tidak terpengaruh panjang blok.
+- Transaksi dikirim hanya lewat RPC pertama, tanpa ulang otomatis (tidak ada kiriman ganda).
+- `PERIKSA_SAJA=1`: semua pemeriksaan dijalankan, tiap hasil ditulis `[v]`/`[X]`, satu baris putusan masuk log, **tanpa** transaksi dan tanpa mengubah `penjaga.hitung`/`penjaga.berhenti`. Kunci tidak wajib (cukup `PENJAGA_ALAMAT`).
+- Diuji 28 Nov 2026: uji kering terhadap mainnet (PublicNode, dan 3 kali hanya lewat mainnet.base.org) → "akhir pekan"; di fork lokal yang jamnya dimajukan ke Senin 02:00 UTC (akun uji anvil): uji kering → "AKAN mengirim", kirim → `UPDATE BERHASIL #1` (gas 3.236.804), putaran berikutnya → "belum 30 menit"; kunci yang bukan milik `PENJAGA_ALAMAT` ditolak; `isi-rahasia.sh` menerima kunci tanpa `0x` dan menolak bentuk salah.
 
 ### Kalau bot berhenti total
 

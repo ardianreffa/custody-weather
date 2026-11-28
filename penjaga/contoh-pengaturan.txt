@@ -1,19 +1,24 @@
-# Pengaturan bot penjaga (BUKAN rahasia). Salin ke ~/.config/penjaga-cuaca/pengaturan.env lalu isi.
+# Pengaturan bot penjaga (BUKAN rahasia). Salin ke ~/.config/penjaga-cuaca/pengaturan.env lalu periksa.
 # Kunci wallet TIDAK ditulis di sini; kunci diisi lewat ./isi-rahasia.sh.
 
-# Alamat IndeksCuaca di Base mainnet (dari catatan-deploy-mainnet.txt, baris INDEKS=).
-PENJAGA_INDEKS=0x0000000000000000000000000000000000000000
+# Alamat IndeksCuaca di Base mainnet (terpasang 28 Nov 2026, blok 63.311.800; catatan-deploy-mainnet.txt).
+PENJAGA_INDEKS=0x36DbBf8e5D376A537d69Da99b076ABffb51A9151
 
-# RPC publik Base (tanpa kunci API).
-PENJAGA_RPC=https://mainnet.base.org
+# Alamat (publik) wallet bot. Pengaman: kalau kunci yang tersimpan bukan milik alamat ini, bot menolak jalan.
+PENJAGA_ALAMAT=0x508fd4583337a27b91C85568C8D714108aAFDDCD
+
+# RPC publik Base tanpa kunci API, dipisah koma. Yang pertama dipakai; kalau menolak/gagal, pindah ke berikutnya.
+# PublicNode lebih dulu karena mainnet.base.org membatasi permintaan (temuan sesi 7D).
+PENJAGA_RPC=https://base-rpc.publicnode.com,https://mainnet.base.org
 
 # Di bawah saldo ini bot berhenti mengirim dan menulis PERINGATAN SALDO di log (lanjut sendiri sesudah diisi).
+# Di bawah 3x angka ini, log menambahkan "saldo menipis".
 PENJAGA_SALDO_MIN_ETH=0.002
 
-# Kalau harga gas dasar Base di atas ini (gwei), putaran dilewati. Hari ini ±0,005 gwei; 0,05 = ±10x.
+# Kalau harga gas dasar Base di atas ini (gwei), putaran dilewati. 28 Nov 2026: ±0,005 gwei; 0,05 = ±10x.
 PENJAGA_MAKS_GWEI=0.05
 
-# Batas gas satu update (terukur ±9,6 juta saat pool ramai).
+# Batas gas satu update (terukur ±3,2 juta di fork 28 Nov; ±9,6 juta saat pool ramai).
 PENJAGA_MAKS_GAS=15000000
 
 # 1 = hemat: lewati update saat pasar tutup menurut feed (status tetap "Tidak diketahui"). 0 = selalu tiap 30 menit.
