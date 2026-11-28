@@ -162,9 +162,14 @@ kirim_pasang() { # $1 = data, $2 = batas gas -> baris gas_dan_alamat
   if [ "$MODE" = "mainnet" ]; then
     # Peramban TIDAK dibuka otomatis (bisa terbuka di profil Chrome yang salah). Pemilik membuka sendiri
     # alamat di bawah, di profil Chrome yang hanya berisi wallet deploy.
+    # HARUS 127.0.0.1, BUKAN localhost: halaman Foundry selalu memanggil server di http://127.0.0.1:<port>.
+    # Dibuka lewat localhost, Chrome memblokirnya (CORS) dan halaman menulis "Session ended" (terjadi di
+    # percobaan hari-H pertama, 28 Nov 2026; dibuktikan dengan Chromium di fork, sesi 7C-2).
     echo >&2
-    echo ">>> Buka profil Chrome WALLET DEPLOY, lalu ketik di kolom alamat:  http://localhost:9545" >&2
-    echo ">>> Sambungkan wallet, periksa jaringan = Base, lalu setujui. Terminal ini menunggu (maks 15 menit)." >&2
+    echo ">>> Buka profil Chrome WALLET DEPLOY, lalu ketik di kolom alamat:  http://127.0.0.1:9545" >&2
+    echo ">>>   (persis begitu, angka 127.0.0.1 — BUKAN localhost)" >&2
+    echo ">>> Tulisan 'Opening browser...' di bawah ini boleh diabaikan: peramban tidak dibuka sendiri." >&2
+    echo ">>> Tekan Connect Wallet, periksa jaringan = Base, lalu setujui. Terminal ini menunggu." >&2
     cast send --browser --browser-disable-open --browser-port 9545 --gas-limit "$2" --timeout 900 -r "$RPC" --json --create "$1" | gas_dan_alamat
   else
     cast send --from "$PEMASANG" --unlocked --gas-limit "$2" --timeout 900 -r "$RPC" --json --create "$1" | gas_dan_alamat

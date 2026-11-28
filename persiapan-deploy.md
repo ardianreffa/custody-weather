@@ -107,7 +107,7 @@ Wallet harus akun biasa (ekstensi peramban seperti Rabby atau MetaMask), **bukan
 
 Pagar mode mainnet: `src/` = `v1-dikunci`; chainId 8453; 31 alamat masukan berisi kode; perkiraan gas lewat `eth_estimateGas` (kalau ditolak, berhenti); saldo ≥ 3× perkiraan biaya; layar ringkasan dan jawaban "ya" sebelum **setiap** tanda tangan; sesudah pasang, isi kontrak dibaca ulang (USDC, 10 saham, `INDEKS()`); alamat, tx, dan blok ditulis ke `catatan-deploy-mainnet.txt` (bukan rahasia, boleh masuk git). Kalau IndeksCuaca sudah tercatat, skrip melanjutkan ke PintuCuaca saja. Kalau keduanya sudah tercatat, skrip menolak memasang lagi.
 
-Catatan jujur: Foundry sendiri menulis "Browser wallet is still in early development. Use with caution!". Halamannya (localhost:9545) memakai viem, yang menolak mengirim kalau jaringan wallet berbeda (terlihat di kode halaman). Alur dengan wallet sungguhan **belum pernah dicoba**, karena mencobanya di fork tidak aman (fork memakai chainId yang sama dengan mainnet).
+Catatan jujur: Foundry sendiri menulis "Browser wallet is still in early development. Use with caution!". Halamannya (`http://127.0.0.1:9545`; **bukan** `localhost`, lihat bagian 10) memakai viem, yang menolak mengirim kalau jaringan wallet berbeda (terlihat di kode halaman). Alur dengan wallet sungguhan **belum pernah dicoba**, karena mencobanya di fork tidak aman (fork memakai chainId yang sama dengan mainnet).
 
 ## 7. Verifikasi Basescan: cara mengisi kunci API sendiri
 
@@ -158,11 +158,11 @@ Biaya nyata (harga 28 Nov): IndeksCuaca ±$0,035, PintuCuaca ±$0,005. Layar lat
    - Perkiraan biaya: beberapa sen
 
    Kalau ada yang tidak cocok, ketik `tidak` lalu Enter (tidak ada yang dikirim).
-3. Kalau semua cocok, ketik `ya` lalu Enter. Terminal menulis `>>> Buka profil Chrome WALLET DEPLOY, lalu ketik di kolom alamat: http://localhost:9545` dan menunggu.
+3. Kalau semua cocok, ketik `ya` lalu Enter. Terminal menulis `>>> Buka profil Chrome WALLET DEPLOY, lalu ketik di kolom alamat: http://127.0.0.1:9545` dan menunggu. Tulisan "Opening browser for wallet connection..." boleh diabaikan: peramban tidak dibuka sendiri.
 4. **Membuka di profil Chrome yang benar** (skrip sengaja tidak membuka peramban sendiri, supaya tidak terbuka di profil lain):
    1. Di Chrome, klik ikon profil di kanan atas, lalu pilih profil wallet deploy. Jendela baru terbuka.
    2. Pastikan ikon ekstensi wallet ada di jendela itu.
-   3. Ketik `http://localhost:9545` di kolom alamat **jendela itu**, lalu Enter. Halaman berjudul "Foundry" muncul.
+   3. Ketik `http://127.0.0.1:9545` (persis begitu, **bukan** `localhost`) di kolom alamat **jendela itu**, lalu Enter. Halaman Foundry muncul dengan tombol **Connect Wallet**. Kalau yang muncul "Session ended", periksa alamatnya: hampir pasti tertulis `localhost`.
    4. Tekan tombol sambung (Connect) dan pilih wallet. Kalau wallet meminta pindah ke jaringan Base, setujui.
 5. **Di jendela wallet, periksa sebelum menyetujui:**
    - akun: `0x2F8a…6cf4`;
@@ -173,7 +173,7 @@ Biaya nyata (harga 28 Nov): IndeksCuaca ±$0,035, PintuCuaca ±$0,005. Layar lat
 
    Kalau jaringan Ethereum atau yang lain, atau biayanya dolaran, tekan **Reject**. Kalau semua cocok, tekan **Confirm**.
 6. Kembali ke Terminal. Dalam ±10–30 detik muncul `IndeksCuaca TERPASANG di 0x36db… Diperiksa: USDC dan 10 saham cocok.`
-7. Muncul kotak **"TANDA TANGAN: 2 dari 2 — pasang PintuCuaca"** dengan alamat `0x2cfa3a12…D08c57`. Ketik `ya`, lalu di tab Chrome tadi **muat ulang** halaman `http://localhost:9545` (tekan Cmd+R). Sambungkan lagi kalau diminta, periksa seperti langkah 5, lalu Confirm.
+7. Muncul kotak **"TANDA TANGAN: 2 dari 2 — pasang PintuCuaca"** dengan alamat `0x2cfa3a12…D08c57`. Di tab Chrome tadi halaman sekarang menulis "Session ended"; itu wajar, karena sesi tanda tangan pertama sudah selesai. Ketik `ya` di Terminal **dulu**, baru **muat ulang** halaman `http://127.0.0.1:9545` (tekan Cmd+R). Setiap tanda tangan punya token sesi baru, jadi urutannya penting: Terminal dulu, lalu muat ulang. Sambungkan lagi kalau diminta, periksa seperti langkah 5, lalu Confirm.
 8. Terminal menulis `PintuCuaca TERPASANG …`, lalu `SELESAI` beserta kedua alamat dan `blokAwalLog`.
 9. Ketik `cat catatan-deploy-mainnet.txt` lalu Enter. **Salin seluruh isinya dan kirim ke Claude.** Isinya hanya alamat, nomor transaksi, dan nomor blok, bukan rahasia.
 10. Verifikasi Basescan (bagian 7, langkah 3–6) di Terminal yang sama. Kirim ke Claude beberapa baris terakhir hasilnya (yang memuat "Pass - Verified" atau pesan galat). **Jangan kirim kuncinya.**
@@ -201,3 +201,24 @@ Biaya nyata (harga 28 Nov): IndeksCuaca ±$0,035, PintuCuaca ±$0,005. Layar lat
 - `latihan-mainnet`: dua layar ringkasan, dua kali "ya", kedua kontrak terpasang dan diperiksa, berkas catatan tertulis. Jawaban selain "ya" membatalkan tanpa mengirim. `MODE=mainnet` tanpa Terminal langsung ditolak. Mode latihan ke RPC bukan localhost juga ditolak.
 - Bot: 14 skenario lulus (`penjaga/README.md`, bagian uji).
 - Fork sebelum dan sesudah: blok 61.620.004, USDC wallet uji 10.000, Aave 0, sirene padam.
+
+## 10. Percobaan hari-H pertama gagal tersambung (28 Nov 2026), penyebab dan perbaikan (sesi 7C-2)
+
+**Kejadian:** halaman tanda tangan dibuka di `http://localhost:9545` dan menulis "Session ended. The script has finished or the server is no longer reachable." Pemilik membatalkan dengan Ctrl+C.
+
+**Dipastikan tidak ada yang terkirim:**
+- nonce wallet deploy di mainnet tetap 1;
+- tidak ada kode di kedua alamat perkiraan;
+- `catatan-deploy-mainnet.txt` tidak ada.
+
+**Penyebab (dibuktikan):** halaman Foundry (Foundry 1.10.0) selalu memanggil server di `http://127.0.0.1:<port>` (alamat itu tertulis di program `cast`). Kalau halaman dibuka lewat `localhost`, bagi Chrome itu "asal" yang berbeda, sehingga panggilan diblokir aturan CORS dan halaman mengira sesi sudah berakhir. Ibaratnya: rumah yang sama, tetapi satpam hanya mengenali nama jalan resminya.
+
+**Bukti dengan Chromium (Playwright) di fork, tanpa wallet:**
+- `http://localhost:9545`: "Session ended", galat konsol "blocked by CORS policy".
+- `http://127.0.0.1:9545`: tombol **Connect Wallet** muncul, tanpa galat.
+
+**Fakta lain:**
+- Token sesi disisipkan server di `main.js`, tidak disimpan di cache, dan berganti setiap kali skrip memulai tanda tangan. Karena itu, untuk tanda tangan ke-2, ketik `ya` dulu, baru muat ulang halaman.
+- Port 9545 sudah benar.
+
+**Perbaikan:** petunjuk di skrip dan di bagian 8 sekarang memakai `http://127.0.0.1:9545`. Kesalahan ada di petunjuk sesi 7C-1 (menulis `localhost`), bukan di Foundry atau wallet.
