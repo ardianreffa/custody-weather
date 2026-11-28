@@ -227,6 +227,8 @@ export const id: Teks = {
     hasilSemua: 'Semuanya (posisi + bunga)',
     hasilPosisi: 'USDC Anda di Aave sekarang',
     lihatBasescan: 'Lihat di Basescan',
+    semuaTransaksi: 'Lihat semua transaksi wallet ini di Basescan',
+    catatanBasescan: 'Basescan adalah situs lain (penjelajah blockchain publik), bukan bagian situs ini. Terbuka di tab baru.',
   },
 
   setor: {

@@ -236,6 +236,8 @@ export const en = {
     hasilSemua: 'Everything (position + interest)',
     hasilPosisi: 'Your USDC in Aave now',
     lihatBasescan: 'View on Basescan',
+    semuaTransaksi: 'View all transactions of this wallet on Basescan',
+    catatanBasescan: 'Basescan is a separate website (a public blockchain explorer), not part of this site. It opens in a new tab.',
   },
 
   setor: {

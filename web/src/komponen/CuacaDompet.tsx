@@ -2,6 +2,7 @@ import { useBahasa } from '../lib/bahasa'
 // Angka TELITI (sampai 6 desimal; sesi 8A), supaya 0.999999 tidak tampil sebagai "1.00".
 import { formatUsdcTeliti, varianStatus, type Ringkasan } from '../lib/indeks'
 import type { DataDompet } from '../lib/useDompet'
+import { JARINGAN } from '../konfigurasi'
 import { IkonCuaca, IkonWallet } from './Ikon'
 
 /**
@@ -60,6 +61,17 @@ export function CuacaDompet({ data, r, sambung }: { data: DataDompet; r: Ringkas
             </dd>
           </div>
         </dl>
+      )}
+      {/* Sesi 8D: riwayat transaksi wallet ada di Basescan (situs pihak lain). Hanya di jaringan yang punya
+          penjelajah (mainnet); di fork lokal penjelajah = null, jadi tautan ini tidak tampil. */}
+      {data.keadaan === 'siap' && JARINGAN.penjelajah && (
+        <p className="catatan tautan-riwayat" data-testid="tautan-riwayat-wallet">
+          <a href={`${JARINGAN.penjelajah}/address/${data.d.alamat}`} target="_blank" rel="noreferrer">
+            {t.meja.semuaTransaksi}
+          </a>
+          <br />
+          <small>{t.meja.catatanBasescan}</small>
+        </p>
       )}
       <p className={`baris-cuaca-meja varian-${varian}`} data-testid="baris-cuaca-meja" data-gerbang={terbuka ? 'terbuka' : 'tertutup'}>
         <span className="ikon-status" aria-hidden="true">
