@@ -127,14 +127,41 @@ function IsiBukti() {
         </li>
       </ol>
 
+      {/* Sesi 9E: uji MetaMask oleh pemilik (builder code tidak menempel). */}
+      <h4 data-testid="bukti-metamask-judul">{b.metaMaskJudul}</h4>
+      <p className="teks-baca">
+        <strong data-testid="bukti-label-pemilik-metamask">{b.builderLabel}</strong> {b.metaMaskTeks}
+      </p>
+      <ul className="daftar-alamat daftar-bukti" data-testid="bukti-metamask">
+        <li>
+          <span>{b.metaMaskWallet}</span> {alamat(B.ujiMetaMask.wallet)}
+        </li>
+        <li>
+          <span>{b.metaMaskSetor}</span> {tx(B.ujiMetaMask.setor)}
+        </li>
+        <li>
+          <span>{b.metaMaskTarik}</span> {tx(B.ujiMetaMask.tarik)}
+        </li>
+        <li>
+          <span>{b.metaMaskDelegasi}</span> {alamat(B.ujiMetaMask.delegasi)}
+        </li>
+      </ul>
+      <p className="teks-baca" data-testid="bukti-metamask-builder">
+        {b.metaMaskBuilder}
+      </p>
+
       <h4 data-testid="bukti-c">{b.botJudul}</h4>
       <p className="teks-baca">{b.botTeks}</p>
       <ul className="daftar-alamat daftar-bukti" data-testid="bukti-bot">
         <li>
           <span>{b.botWallet}</span> {alamat(B.bot)}
         </li>
+        <li>
+          <span>{b.botUpdatePertama}</span> {tx(B.updatePertama)}
+        </li>
       </ul>
       <p className="catatan teks-baca">{b.botCatatan}</p>
+      <p className="catatan teks-baca">{b.botJadwal}</p>
 
       {JARINGAN.indeks !== null && <AngkaHidup />}
 

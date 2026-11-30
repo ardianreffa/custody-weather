@@ -68,7 +68,7 @@ A deliberate decision. Its price: a 1.5-hour disturbance on Friday night makes t
 ### A.8 It needs a diligent keeper to press the button
 
 - If nobody calls `update()` for 2 hours, the status becomes Unknown and the counters restart.
-- If only an attacker calls it, the attacker chooses the moment that suits them (finding S-6, test `test_A5_MASIH_BERHASIL_…`). An honest bot every 30 minutes closes this gap, but the contract cannot force it and pays no reward.
+- If only an attacker calls it, the attacker chooses the moment that suits them (finding S-6, test `test_A5_MASIH_BERHASIL_…`). An honest bot narrows this gap. The project's bot calls `update()` regularly, every 30 to 60 minutes depending on the gas budget; the contract allows at most one update per 30 minutes. A bot that updates less often than every 30 minutes leaves the attacker more room, and the contract cannot force any bot to run and pays no reward. If the gap between updates grows beyond about 2 hours, the status becomes Unknown and the counters restart.
 
 ### A.9 Everything is locked forever
 

@@ -1,0 +1,130 @@
+{
+  "hasil": [
+    {
+      "nama": "A: tidak ada permintaan pindah jaringan saat halaman dibuka",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "A: peringatan jaringan",
+      "ok": true,
+      "rinci": "Wrong network: Ethereum. This site only works on Base."
+    },
+    {
+      "nama": "A: pesan pindah ditolak",
+      "ok": true,
+      "rinci": "The switch to Base was not approved. Switch your wallet to Base and try again.\n\nUser rejected the request."
+    },
+    {
+      "nama": "A: tidak ada kiriman ke wallet",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "A: tanpa permintaan ke luar daftar",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "A-id: tidak ada permintaan pindah jaringan saat halaman dibuka",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "A-id: peringatan jaringan",
+      "ok": true,
+      "rinci": "Jaringan salah: Polygon. Situs ini hanya bekerja di Base."
+    },
+    {
+      "nama": "B-en: tidak ada permintaan pindah jaringan saat halaman dibuka",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "B-en: teks upgrade",
+      "ok": true,
+      "rinci": "Your wallet reports that it must upgrade your account (EIP-7"
+    },
+    {
+      "nama": "B-en: tanpa peringatan jaringan",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "B-en: tidak meluber ke samping",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "B-id: tidak ada permintaan pindah jaringan saat halaman dibuka",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "B-id: teks upgrade",
+      "ok": true,
+      "rinci": "Wallet Anda melaporkan bahwa akun Anda harus di-upgrade (EIP"
+    },
+    {
+      "nama": "B-id: tanpa peringatan jaringan",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "B-id: tidak meluber ke samping",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "C: tidak ada permintaan pindah jaringan saat halaman dibuka",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "C: pesan wallet tidak menerima",
+      "ok": true,
+      "rinci": "Your wallet did not accept the request. Check that your wallet is on Base, then try again. The wallet’s own message is below.\n\nInvalid parameters were provided to the RPC method."
+    },
+    {
+      "nama": "C: pesan asli wallet tetap tampil",
+      "ok": true,
+      "rinci": "Your wallet did not accept the request. Check that your wallet is on Base, then try again. The wallet’s own message is below.\n\nInvalid parameters were provided to the RPC method."
+    },
+    {
+      "nama": "C: teks lama tidak dipakai",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "D: tidak ada permintaan pindah jaringan saat halaman dibuka",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "D: pindah diminta lalu paket dikirim",
+      "ok": true,
+      "rinci": "wallet_requestPermissions,wallet_getCapabilities,wallet_getCapabilities,wallet_getCapabilities,wallet_switchEthereumChain,wallet_sendCalls"
+    },
+    {
+      "nama": "D: peringatan jaringan hilang sesudah pindah",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "D: pesan wallet tidak menerima",
+      "ok": true,
+      "rinci": "Your wallet did not accept the request. Check that your wallet is on Base, then try again. The wallet’s own message is below.\n\nInvalid parameters were provided to the RPC method."
+    },
+    {
+      "nama": "D: pesan asli wallet tetap tampil",
+      "ok": true,
+      "rinci": "Your wallet did not accept the request. Check that your wallet is on Base, then try again. The wallet’s own message is below.\n\nInvalid parameters were provided to the RPC method."
+    },
+    {
+      "nama": "D: teks lama tidak dipakai",
+      "ok": true,
+      "rinci": ""
+    }
+  ],
+  "gagal": []
+}

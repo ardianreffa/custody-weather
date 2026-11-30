@@ -133,6 +133,10 @@ export type KodeGalat =
   | 'saldo-kurang'
   | 'izin-kurang'
   | 'atomik-tidak-didukung'
+  /** Sesi 9E: wallet tidak pindah ke Base saat diminta (lib/jaringan.ts pastikanBase). */
+  | 'jaringan-ditolak'
+  /** Sesi 9E: wallet menolak permintaan dengan galat RPC yang tidak dikenali (misalnya -32602 Invalid params). */
+  | 'wallet-tidak-menerima'
   | 'tidak-diketahui'
 
 const PETA_NAMA_GALAT: Record<string, KodeGalat> = {
@@ -179,6 +183,9 @@ export function kenaliGalat(err: unknown): { kode: KodeGalat; rincian: string } 
   else daftar.push(err)
   for (const e of daftar) {
     const o = e as { code?: unknown; name?: unknown; data?: unknown; errorName?: unknown; shortMessage?: unknown; message?: unknown }
+    // Pindah jaringan ditolak/gagal: diperiksa PALING DULU, supaya penolakan (4001) di dalamnya tetap dijelaskan
+    // sebagai "perpindahan ke Base tidak disetujui", bukan "permintaan dibatalkan".
+    if (o.name === 'GalatPindahJaringan') return { kode: 'jaringan-ditolak', rincian }
     if (o.code === 4001 || o.name === 'UserRejectedRequestError') return { kode: 'ditolak-pengguna', rincian }
     if (o.name === 'AtomicityNotSupportedError' || o.code === 5760) return { kode: 'atomik-tidak-didukung', rincian }
     const dariData =
@@ -194,7 +201,30 @@ export function kenaliGalat(err: unknown): { kode: KodeGalat; rincian: string } 
     const k = kodeDariTeks([o.shortMessage, o.message, o.details].filter((x) => typeof x === 'string').join('\n'))
     if (k) return { kode: k, rincian }
   }
+  if (dariWallet(daftar)) return { kode: 'wallet-tidak-menerima', rincian }
   return { kode: 'tidak-diketahui', rincian }
+}
+
+/** Galat yang menandakan revert kontrak (bukan penolakan oleh wallet). */
+const NAMA_REVERT = new Set(['ContractFunctionRevertedError', 'ExecutionRevertedError', 'RawContractError'])
+/** Kode revert dari node RPC ("execution reverted"). */
+const KODE_REVERT = new Set([3])
+
+/**
+ * Sesi 9E: apakah galat yang tidak dikenali ini datang dari WALLET (galat RPC/EIP-1193 dengan kode angka, misalnya
+ * -32602 "Invalid params" yang dijawab MetaMask saat jaringannya bukan Base), dan bukan revert kontrak.
+ */
+function dariWallet(daftar: unknown[]): boolean {
+  let adaKode = false
+  for (const e of daftar) {
+    const o = e as { code?: unknown; name?: unknown }
+    if (typeof o?.name === 'string' && NAMA_REVERT.has(o.name)) return false
+    if (typeof o?.code === 'number') {
+      if (KODE_REVERT.has(o.code)) return false
+      adaKode = true
+    }
+  }
+  return adaKode
 }
 
 /** Baris pertama pesan galat, untuk ditampilkan kecil di bawah penjelasan. */

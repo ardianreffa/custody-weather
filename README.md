@@ -149,16 +149,34 @@ Shown live on the site: **https://custody-weather.pages.dev/#bukti** (About → 
 | Deploy PintuCuaca | [`0x73749983…4c76e3`](https://basescan.org/tx/0x7374998313a701108e85ae400bdd30e1ed9ca499c266b398f36949628e4c76e3) | 63,312,064 · 2026-11-28 07:59:48 |
 | Deposit 1 USDC through the gate | [`0xd5f8e718…cc4124ee`](https://basescan.org/tx/0xd5f8e71843949b9c130dd67d1a699d233251b1ba6854296570882088cc4124ee) · UserOp `0x55671617…f5a5362a` | 63,330,443 · 2026-11-28 09:01:04 |
 | Withdraw everything (direct to Aave) | [`0x1c65fef9…3cc76`](https://basescan.org/tx/0x1c65fef9bc2d25b1df90309540e798cd5a540e4ea70a657694a14e24efc3cc76) · UserOp `0xd956beec…3676a998` | 63,331,939 · 2026-11-28 09:06:03 |
+| MetaMask deposit 1 USDC (EIP-7702 transaction) | [`0xe57ac05e…195cced8`](https://basescan.org/tx/0xe57ac05e242d648cd98172a2a62b100a157ad6ba7967e5f0a2d54d67195cced8) | 63,609,489 · 2026-11-29 00:31:13 |
+| MetaMask withdraw everything (0.999999 USDC) | [`0xd5a4bfb5…a07572aa`](https://basescan.org/tx/0xd5a4bfb5f0a16d43124f2a9d9d99d351dbbc58fa9adbb18d95f45f30a07572aa) | 63,609,911 · 2026-11-29 00:32:37 |
+| First `update()` by the keeper bot | [`0x0415059e…6a017cfb`](https://basescan.org/tx/0x0415059eee516135815d91da0d084f5a97bb6244b28c46ee9c4b7e5a6a017cfb) | 64,059,150 · 2026-11-30 01:30:05 |
 
 - Deployer wallet: `0x2F8aE8B3ed3A93D63b070815BFC7b37233F56cf4`.
-- **The deposit and withdrawal are a test by the project owner, not by a user**, from the owner's Coinbase Wallet (Base Account) `0x79aC7eF6cae94f9816D4A6D2031f5a00fec49Eb5`, through the live site. The wallet itself added a 5 USDC approval for its own fee paymaster to the deposit batch (paying the network fee in USDC); that did not come from the site.
-- **Keeper bot wallet:** `0x508fd4583337a27b91C85568C8D714108aAFDDCD` — calls `update()`. Its only transaction so far (nonce 1) is a plain ETH transfer made while setting up the wallet, **not** an update. Deployment happened on a Saturday, and `update()` reverts on weekends, so `nomorUpdate()` was still `0` when this README was written (28 Nov 2026). The first update is possible from Monday 30 Nov 2026, 01:30 UTC. The site shows the live `nomorUpdate` and last update time.
+- **All deposits and withdrawals above are tests by the project owner, not by users.**
+- Coinbase Wallet (Base Account) `0x79aC7eF6cae94f9816D4A6D2031f5a00fec49Eb5`, through the live site. The wallet itself added a 5 USDC approval for its own fee paymaster to the deposit batch (paying the network fee in USDC); that did not come from the site.
+- MetaMask `0xbb33c7a9aFc3BBe085b86E590Fc2d0a738125963`, through the live site. Before the deposit, MetaMask upgraded the account to its own smart account (EIP-7702; the authorization names contract `0x63c0c19a282a1b52b07dd5a65b58948a07dae32b`) and then ran the 3 steps (check, approve exactly 1 USDC, supply) as one package.
+- **Keeper bot wallet:** `0x508fd4583337a27b91C85568C8D714108aAFDDCD` — calls `update()`. Its first transaction (nonce 0, 28 Nov 2026) was a plain ETH transfer made while setting up the wallet, not an update. Its **first `update()`** is in the table above (Monday 30 Nov 2026, 01:30:05 UTC, fee about 0.000057 ETH). The site shows the live `nomorUpdate` and last update time.
+- **Update rhythm:** the project's bot calls `update()` regularly, every 30 to 60 minutes depending on the gas budget. The contract allows at most one update per 30 minutes. If the gap ever grows beyond about 2 hours, the index shows Unknown and the siren counters restart.
+
+### Wallet tests on mainnet (by the owner)
+
+| Wallet | Result | Builder code |
+|---|---|---|
+| Coinbase Wallet (Base Account) | Works: deposit and withdraw | **Attached** (end of the UserOp `callData`) |
+| MetaMask | Works, through MetaMask's own smart account upgrade (EIP-7702) | **Not attached**: MetaMask ignored the optional `dataSuffix` request |
+| Rabby | Connects; **deposit blocked by design** (Rabby does not report atomic batch support). No transaction was sent | — |
+
+### "Malicious site" warning (28–29 Nov 2026)
+
+On 28–29 Nov 2026, MetaMask showed a "Malicious site" warning for this site's domain. The warning came from Blockaid's scanning, which MetaMask uses. The owner reported it. Blockaid replied that the flag came from the reputation of the `pages.dev` hosting domain, not from a finding that this app drains wallets, and updated its classification on 29 Nov 2026. MetaMask's scan now returns `recommendedAction: NONE` for the site. This does not mean anyone has reviewed or verified the project.
 
 ## 7. Builder codes (ERC-8021)
 
 Builder code: **`bc_mbd243sv`** (`web/src/konfigurasi.ts`).
 
-- Every transaction the site asks a wallet to send carries the ERC-8021 suffix: deposit, withdraw, risk statement, and manual `update()`.
+- The site **asks** for the ERC-8021 suffix on every transaction it sends to a wallet: deposit, withdraw, risk statement, and manual `update()`. Whether the suffix ends up onchain depends on the wallet: Coinbase Wallet (Base Account) attached it; MetaMask did not (it ignores the optional `dataSuffix` capability).
 - The site sends them with **`wallet_sendCalls`** and the **`dataSuffix`** capability (`optional: true`). The deposit is a 3-call atomic batch; withdraw, risk statement, and update are a batch with one call, so a smart wallet appends the suffix at the end of the UserOp `callData`. Wallets without batch support fall back to `writeContract` with `dataSuffix`. Code: `web/src/lib/setor.ts`; tests: `web/test/builder-code.test.tsx`.
 - Suffix (last 29 bytes): `62635f6d626432343373760b0080218021802180218021802180218021` = ASCII `bc_mbd243sv`, length `0x0b`, schema `0x00`, marker `8021`×8.
 - **Proven on mainnet** for the owner's deposit and withdrawal above: the UserOp `callData` ends with this suffix and `Attribution.fromData` (`ox/erc8021`) reads `{ codes: ['bc_mbd243sv'], id: 0 }`. The outer `handleOps` transaction from the bundler does not carry it — expected for ERC-4337. You can check with the Builder Code Validation tool linked from the Base docs (https://builder-code-checker.vercel.app/, third-party tool; docs: https://docs.base.org/apps/builder-codes/app-developers).
@@ -166,7 +184,7 @@ Builder code: **`bc_mbd243sv`** (`web/src/konfigurasi.ts`).
 
 ## 8. What was built during the contest (5 Nov – 12 Dec 2026)
 
-From `git log` (37 commits). The repository's first commit is **24 Nov 2026**; every commit falls inside the contest period.
+From `git log`. The repository's first commit is **24 Nov 2026**; every commit falls inside the contest period.
 
 | Date | Work |
 |---|---|
@@ -174,10 +192,10 @@ From `git log` (37 commits). The repository's first commit is **24 Nov 2026**; e
 | 24–25 Nov | Visual design passes (barometer, siren lamps, per-stock bars, score history, map) |
 | 25 Nov | Builder code `bc_mbd243sv` added and tested on a local fork |
 | 28 Nov | Deployment scripts and dry runs; **mainnet deployment and verification**; mainnet mode of the site; keeper bot; owner's mainnet deposit/withdraw test; deposit-desk UI; SDK analytics turned off; Proof section |
+| 29–30 Nov | Owner's MetaMask and Rabby tests on mainnet; keeper's first `update()`; site asks the wallet to switch to Base before an action, clearer wallet error messages, honest update-rhythm texts |
 
 Honest notes on timing:
-- **According to the project owner**, the idea and the code of this project were started after the contest opened on 5 Nov 2026; the work between 5 and 24 Nov (research, design, early versions) is not recorded in git. This is the owner's statement, not something git proves.
-- Work before 24 Nov (research, design drafts, early contract versions) is **not recorded in git**, so this repository cannot prove when it started.
+- **According to the project owner**, the idea and the code of this project were started after the contest opened on 5 Nov 2026. The work between 5 and 24 Nov (research, design drafts, early contract versions) is **not recorded in git**, so this repository cannot prove when it started; this is the owner's statement, not something git proves.
 - The parameters were chosen from **historical onchain data from 3 Aug – 24 Nov 2026** (24,119 Chainlink feed updates; `rancangan-indeks.md` section 3). That is data from before the contest, analyzed for this project — not earlier code.
 - `lib/uniswap-v4-math/` contains `TickMath` and `FullMath` (with their small helpers) copied from Uniswap v4-core (MIT; commit in `lib/uniswap-v4-math/COMMIT`). `lib/forge-std/` is the standard Foundry library.
 - **About this public history:** the history in this public repository has the same content and the same dates as the owner's local history; only the author/committer email was replaced with a GitHub noreply address. Because of that, commit hashes mentioned in older Indonesian notes can differ from the commit hashes shown on GitHub.
@@ -234,18 +252,19 @@ Local fork (simulation, with a "SIMULATION / LOCAL FORK" banner and simulation c
 cd web && npm run dev           # terminal 2
 ```
 
-Last run for this README (28 Nov 2026): `forge test` 131 passed, 0 failed (3 fork suites skipped); `npm test` 288 passed, 33 skipped (fork tests), 0 failed.
+Last run for this README (30 Nov 2026): `forge test` 131 passed, 0 failed (3 fork suites skipped); `npm test` with the local fork running: 342 passed, 0 skipped, 0 failed.
 
 ## 11. Known limitations right now
 
-- **Very little real-user traction.** So far the only mainnet deposit/withdraw is the project owner's own test.
-- **No `update()` yet at the time of writing** (deployed on a weekend). The index shows Unknown until the keeper's first update.
+- **Very little real-user traction.** So far the only mainnet deposits/withdrawals are the project owner's own tests (Coinbase Wallet and MetaMask).
+- **Update rhythm varies.** The keeper's first `update()` was on 30 Nov 2026 01:30:05 UTC. Since then the bot runs every 30 to 60 minutes depending on the gas budget, not on a fixed 30-minute schedule.
 - **Depends on one keeper.** Anyone may call `update()`, but in practice the project's bot does. If it stops, the index becomes Unknown after 2 hours, and the gate keeps following the last siren state (the switch is not reset by time).
 - **Score history is read through a public RPC** (PublicNode), because `mainnet.base.org` rejects `eth_getLogs`. If that service fails, history does not load; status, score, deposit, and withdraw are unaffected.
 - **Thin pools** ($10k–$800k depth at the time of design) make the signal manipulable; see Known weaknesses.
 - A crisis that starts on a weekend is only judged from Monday 01:30 UTC.
 - Only Aave v4's Mag-7 Spoke USDC reserve is wired into the site.
-- Only Coinbase Wallet (Base Account) was tested on mainnet; other wallets (e.g. Rabby) were not.
+- Only three wallets were tried on mainnet: Coinbase Wallet (Base Account) and MetaMask work; Rabby is blocked from depositing by design. Other wallets were not tested.
+- **The builder code is not attached for every wallet** (MetaMask ignores it), so builder-code attribution undercounts activity from such wallets.
 - Contracts are locked: fixes would need a new deployment (plan: [`rencana-pindah.md`](rencana-pindah.md), Indonesian).
 
 ## License

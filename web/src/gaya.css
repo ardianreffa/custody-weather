@@ -618,6 +618,20 @@ button[aria-pressed='true'] {
   color: var(--teks);
 }
 
+/* Sesi 9E: jaringan salah ditulis tebal; penjelasan upgrade wallet dibatasi lebarnya supaya mudah dibaca. */
+.status-jaringan {
+  font-weight: 600;
+}
+
+.status-upgrade {
+  justify-self: end;
+  max-width: 60ch;
+}
+
+.wallet-posisi .status-upgrade {
+  justify-self: start;
+}
+
 /* Kalimat tentang proyek: kecil dan tenang di bawah tombol ajakan. */
 .subjudul {
   color: var(--redup);

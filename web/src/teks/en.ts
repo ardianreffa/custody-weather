@@ -47,6 +47,11 @@ export const en = {
     memeriksaAtomik: 'Checking whether this wallet supports atomic batches…',
     atomikYa: 'Atomic batches: supported',
     atomikTidak: 'This wallet cannot run the deposit steps as one package. Deposits are disabled for this wallet.',
+    // Sesi 9E: shown while the wallet is on another network. The wallet is asked to switch only when an action button is pressed.
+    jaringanSalah: (jaringan: string) => `Wrong network: ${jaringan}. This site only works on Base.`,
+    // Sesi 9E: shown only when the wallet reports atomic status "ready" (EIP-5792).
+    perluUpgrade:
+      'Your wallet reports that it must upgrade your account (EIP-7702) before it can run the steps as one package. Your wallet will ask you to approve that upgrade first. The upgrade is offered and run by your wallet, not by this site, and it changes how your account works onchain. Read your wallet’s explanation before you decide.',
   },
 
   status: {
@@ -162,10 +167,11 @@ export const en = {
     biaya: (gas: string, gwei: string, usd: string) => `Estimated cost now: about ${gas} gas × ${gwei} gwei ≈ ${usd}`,
     biayaFork: (gas: string, gwei: string, usd: string) =>
       `Local fork estimate: about ${gas} gas × ${gwei} gwei ≈ ${usd}. The fork’s gas price does NOT represent Base: it is a default of the local simulator, far above what Base usually charges.`,
-    biayaTerukur: (perUpdate: string, perHari: string) =>
-      `Measured for Base mainnet: about ${perUpdate} per update, about ${perHari} per trading day (48 updates, one every 30 minutes).`,
+    // Sesi 9E: honest range instead of a fixed "every 30 minutes" schedule.
+    biayaTerukur: (perUpdate: string) =>
+      `On Base mainnet, the bot’s updates have cost about 0.000052–0.000057 ETH each. The project’s bot calls update() regularly, every 30 to 60 minutes depending on the gas budget, so roughly 23–46 updates per trading day. The contract allows at most one update per 30 minutes. These are observed figures, not a promise: gas prices change. Before deployment, the fork measurement was about ${perUpdate} per update.`,
     biayaSumber:
-      'Source: rancangan-indeks.md, section 5 “Cost” (measured on a fork with the real tokens; gas price 0.006 gwei, ETH $1,681.67, 24 November 2026). The same figure is in the',
+      'Source of the fork figure: rancangan-indeks.md, section 5 “Cost” (measured on a fork with the real tokens; gas price 0.006 gwei, ETH $1,681.67, 24 November 2026). The same figure is in the',
     biayaSumberTautan: 'audit summary',
     biayaTidakDiketahui: 'Estimated cost: unknown',
     belum30Menit: (menit: number) =>
@@ -252,7 +258,7 @@ export const en = {
     tidakJaminanB: 'The gate only checks the alert switch.',
     perluWallet: 'Connect a wallet to deposit.',
     ditolakAtomik:
-      'This wallet cannot run the deposit steps as one package. To protect you, deposits are disabled for this wallet. Please use a wallet that supports atomic batches, such as Coinbase Wallet (Base Account). There is no step-by-step alternative.',
+      'This wallet cannot run the deposit steps as one package. To protect you, deposits are disabled for this wallet. Please use a wallet that supports atomic batches, such as Coinbase Wallet (Base Account) or MetaMask (after its smart account upgrade). There is no step-by-step alternative.',
     memeriksaAtomik: 'Checking whether this wallet can run the steps as one package…',
     jumlah: 'Amount (USDC)',
     maks: 'Max',
@@ -361,6 +367,9 @@ export const en = {
     'izin-kurang': 'The USDC allowance for Aave was too small.',
     'atomik-tidak-didukung':
       'Your wallet refused to run the steps as one package. Nothing was sent. Deposits need a wallet that supports atomic batches.',
+    'jaringan-ditolak': 'The switch to Base was not approved. Switch your wallet to Base and try again.',
+    'wallet-tidak-menerima':
+      'Your wallet did not accept the request. Check that your wallet is on Base, then try again. The wallet’s own message is below.',
     'tidak-diketahui': 'The request failed for a reason this page could not identify.',
   },
 
@@ -464,14 +473,28 @@ export const en = {
     alatPemeriksa: 'Builder Code Validation tool',
     dokumenBase: 'Base documentation: Verify Attribution',
 
-    botJudul: '3. Who calls update()',
+    // Sesi 9E: MetaMask test by the owner.
+    metaMaskJudul: '3. MetaMask test',
+    metaMaskTeks:
+      'The project owner deposited 1 USDC and then withdrew everything through this site with MetaMask. Before the deposit, MetaMask upgraded the account to its own smart account (EIP-7702, the wallet’s own feature) and then ran the three steps (check, approve exactly 1 USDC, supply) as one package. The withdrawal returned 0.999999 USDC.',
+    metaMaskBuilder:
+      'The builder code is NOT attached to either MetaMask transaction: MetaMask ignored the optional dataSuffix request. The site does not attach it any other way.',
+    metaMaskWallet: 'MetaMask wallet (owner’s)',
+    metaMaskDelegasi: 'Smart account contract named in the EIP-7702 authorization',
+    metaMaskSetor: 'Deposit 1 USDC (EIP-7702 transaction)',
+    metaMaskTarik: 'Withdraw everything',
+
+    botJudul: '4. Who calls update()',
     botTeks:
       'A small bot run by the project calls update() on IndeksCuaca. Every update it sends appears in this wallet’s history on Basescan. These are the project’s own transactions, not user activity, and they do NOT carry the builder code.',
     botWallet: 'Bot wallet',
     botCatatan:
       'Its first transaction (28 Nov 2026) is a plain ETH transfer made while setting up the wallet, not an update.',
+    botUpdatePertama: 'First update() by the bot',
+    botJadwal:
+      'The project’s bot calls update() regularly, every 30 to 60 minutes depending on the gas budget. The contract allows at most one update per 30 minutes.',
 
-    hidupJudul: '4. Read live from the contract',
+    hidupJudul: '5. Read live from the contract',
     jumlahUpdate: 'Updates so far',
     updateTerakhir: 'Last update',
     belumAda: 'none yet',

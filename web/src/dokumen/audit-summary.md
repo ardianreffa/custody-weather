@@ -179,7 +179,7 @@ The owner decided the eight remaining open items. With that, both contracts are 
 | 4 | Renewing a statement extends validity by 24 hours | Approved | R-3 |
 | 5 | Preventing the siren from turning on is still cheap | **Accepted as a weakness.** The documents state that the score and the number of stocks with a warning sign stay visible while the siren is prevented | S-1 |
 | 6 | Pools drained before the siren turns on | **Accepted as a weakness**, on condition that the web interface must show the number of weak pool readings next to the status | S-2, new weakness above |
-| 7 | Cost of `update()` (about $4.6 per trading day) | A bot calls it every 30 minutes during the competition, then it is evaluated | S-6 |
+| 7 | Cost of `update()` (fork estimate before deployment: about $4.6 per trading day at 48 updates) | The project's bot calls `update()` regularly during the competition, every 30 to 60 minutes depending on the gas budget (on mainnet about 0.000052–0.000057 ETH per update, roughly 23–46 updates per trading day). The contract allows at most one update per 30 minutes. Evaluated afterwards | S-6 |
 | 8 | Keeper bot and contract migration plan | Next phase; plan written in `rencana-pindah.md` | S-6, S-7 |
 
 **S-1 is now formally accepted** by the owner. What limits its effect: the attack only holds the switch. The score and the number of stocks with a warning sign are still recorded as they are on every update (proven by test `test_A1_MASIH_BERHASIL_…`: a score of 60 and 6 stocks with a warning sign are still recorded on 18 of 24 updates).

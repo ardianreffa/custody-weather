@@ -42,6 +42,11 @@ export const id: Teks = {
     memeriksaAtomik: 'Memeriksa apakah wallet ini mendukung paket atomik…',
     atomikYa: 'Paket atomik: didukung',
     atomikTidak: 'Wallet ini tidak bisa menjalankan langkah setoran sebagai satu paket. Setoran dimatikan untuk wallet ini.',
+    // Sesi 9E: tampil selama wallet berada di jaringan lain. Wallet baru diminta pindah saat tombol aksi ditekan.
+    jaringanSalah: (jaringan: string) => `Jaringan salah: ${jaringan}. Situs ini hanya bekerja di Base.`,
+    // Sesi 9E: hanya tampil kalau wallet melapor status atomic "ready" (EIP-5792).
+    perluUpgrade:
+      'Wallet Anda melaporkan bahwa akun Anda harus di-upgrade (EIP-7702) sebelum bisa menjalankan langkah-langkah sebagai satu paket. Wallet Anda akan meminta persetujuan upgrade itu lebih dulu. Upgrade itu ditawarkan dan dijalankan oleh wallet Anda, bukan oleh situs ini, dan mengubah cara kerja akun Anda di blockchain. Bacalah penjelasan dari wallet Anda sebelum memutuskan.',
   },
 
   status: {
@@ -155,10 +160,11 @@ export const id: Teks = {
     biaya: (gas: string, gwei: string, usd: string) => `Perkiraan biaya saat ini: sekitar ${gas} gas × ${gwei} gwei ≈ ${usd}`,
     biayaFork: (gas: string, gwei: string, usd: string) =>
       `Perkiraan di fork lokal: sekitar ${gas} gas × ${gwei} gwei ≈ ${usd}. Harga gas fork TIDAK mewakili Base: itu angka bawaan simulator lokal, jauh di atas harga gas Base yang biasa.`,
-    biayaTerukur: (perUpdate: string, perHari: string) =>
-      `Hasil ukur untuk Base mainnet: sekitar ${perUpdate} per update, sekitar ${perHari} per hari bursa (48 update, tiap 30 menit).`,
+    // Sesi 9E: rentang jujur, bukan jadwal pasti "tiap 30 menit".
+    biayaTerukur: (perUpdate: string) =>
+      `Di Base mainnet, setiap update bot sejauh ini berbiaya sekitar 0,000052–0,000057 ETH. Bot proyek memanggil update() secara rutin, tiap 30 sampai 60 menit tergantung anggaran gas, jadi kira-kira 23–46 update per hari bursa. Kontrak hanya mengizinkan paling banyak satu update per 30 menit. Ini angka pengamatan, bukan janji: harga gas berubah-ubah. Sebelum pemasangan, hasil ukur di fork sekitar ${perUpdate} per update.`,
     biayaSumber:
-      'Sumber: rancangan-indeks.md, Bagian 5 “Biaya” (diukur di fork dengan token asli; harga gas 0,006 gwei, ETH $1.681,67, 24 November 2026). Angka yang sama ada di',
+      'Sumber angka fork: rancangan-indeks.md, Bagian 5 “Biaya” (diukur di fork dengan token asli; harga gas 0,006 gwei, ETH $1.681,67, 24 November 2026). Angka yang sama ada di',
     biayaSumberTautan: 'ringkasan audit',
     biayaTidakDiketahui: 'Perkiraan biaya: tidak diketahui',
     belum30Menit: (menit: number) => `Belum boleh: tunggu sekitar ${menit} menit lagi.`,
@@ -243,7 +249,7 @@ export const id: Teks = {
     tidakJaminanB: 'Pintu hanya memeriksa sakelar Siaga.',
     perluWallet: 'Sambungkan wallet untuk menyetor.',
     ditolakAtomik:
-      'Wallet ini tidak bisa menjalankan langkah setoran sebagai satu paket. Untuk melindungi Anda, setoran dimatikan untuk wallet ini. Pakailah wallet yang mendukung paket atomik, misalnya Coinbase Wallet (Base Account). Tidak ada jalan pintas langkah demi langkah.',
+      'Wallet ini tidak bisa menjalankan langkah setoran sebagai satu paket. Untuk melindungi Anda, setoran dimatikan untuk wallet ini. Pakailah wallet yang mendukung paket atomik, misalnya Coinbase Wallet (Base Account) atau MetaMask (sesudah upgrade smart account-nya). Tidak ada jalan pintas langkah demi langkah.',
     memeriksaAtomik: 'Memeriksa apakah wallet ini bisa menjalankan langkah-langkah sebagai satu paket…',
     jumlah: 'Jumlah (USDC)',
     maks: 'Maks',
@@ -349,6 +355,9 @@ export const id: Teks = {
     'izin-kurang': 'Izin USDC untuk Aave terlalu kecil.',
     'atomik-tidak-didukung':
       'Wallet Anda menolak menjalankan langkah-langkah sebagai satu paket. Tidak ada yang dikirim. Setoran butuh wallet yang mendukung paket atomik.',
+    'jaringan-ditolak': 'Perpindahan ke Base tidak disetujui. Pindahkan wallet Anda ke Base, lalu coba lagi.',
+    'wallet-tidak-menerima':
+      'Wallet Anda tidak menerima permintaan ini. Pastikan wallet Anda berada di jaringan Base, lalu coba lagi. Pesan asli dari wallet ada di bawah.',
     'tidak-diketahui': 'Permintaan gagal karena alasan yang tidak bisa dikenali halaman ini.',
   },
 
@@ -452,14 +461,28 @@ export const id: Teks = {
     alatPemeriksa: 'Alat Builder Code Validation',
     dokumenBase: 'Dokumentasi Base: Verify Attribution',
 
-    botJudul: '3. Siapa yang memanggil update()',
+    // Sesi 9E: uji MetaMask oleh pemilik.
+    metaMaskJudul: '3. Uji MetaMask',
+    metaMaskTeks:
+      'Pemilik proyek menyetor 1 USDC lalu menarik semuanya lewat situs ini dengan MetaMask. Sebelum setoran, MetaMask meng-upgrade akun menjadi smart account miliknya sendiri (EIP-7702, fitur wallet itu sendiri), lalu menjalankan tiga langkah (cek, approve tepat 1 USDC, supply) sebagai satu paket. Penarikan mengembalikan 0,999999 USDC.',
+    metaMaskBuilder:
+      'Builder code TIDAK menempel di kedua transaksi MetaMask: MetaMask mengabaikan permintaan dataSuffix yang opsional. Situs ini tidak menempelkannya dengan cara lain.',
+    metaMaskWallet: 'Wallet MetaMask (milik pemilik)',
+    metaMaskDelegasi: 'Kontrak smart account yang disebut di otorisasi EIP-7702',
+    metaMaskSetor: 'Setor 1 USDC (transaksi EIP-7702)',
+    metaMaskTarik: 'Tarik semuanya',
+
+    botJudul: '4. Siapa yang memanggil update()',
     botTeks:
       'Sebuah bot kecil yang dijalankan proyek memanggil update() di IndeksCuaca. Setiap update yang dikirimnya terlihat di riwayat wallet ini di Basescan. Ini transaksi proyek sendiri, bukan aktivitas pengguna, dan TIDAK membawa builder code.',
     botWallet: 'Wallet bot',
     botCatatan:
       'Transaksi pertamanya (28 Nov 2026) adalah kiriman ETH biasa saat menyiapkan wallet, bukan update.',
+    botUpdatePertama: 'update() pertama oleh bot',
+    botJadwal:
+      'Bot proyek memanggil update() secara rutin, tiap 30 sampai 60 menit tergantung anggaran gas. Kontrak hanya mengizinkan paling banyak satu update per 30 menit.',
 
-    hidupJudul: '4. Dibaca langsung dari kontrak',
+    hidupJudul: '5. Dibaca langsung dari kontrak',
     jumlahUpdate: 'Jumlah update sejauh ini',
     updateTerakhir: 'Update terakhir',
     belumAda: 'belum ada',

@@ -60,7 +60,8 @@ describe('aturan kejujuran', () => {
 
   it('tidak ada kata yang menjanjikan keamanan atau dukungan resmi', () => {
     // "safe" hanya boleh muncul dalam kalimat penyangkalan ("does not mean ... safe", "not a guarantee of safety").
-    const terlarang = [/\bguarantee(d|s)?\b(?! of safety)/, /\bofficial\b/, /\bapproved\b/, /\bprotected\b/, /\bendorsed\b(?! by, or sponsored)/, /\brisk[- ]free\b/]
+    // Sesi 9E: "was not approved" (penolakan pindah jaringan oleh pengguna) boleh; "approved" sebagai klaim tetap dilarang.
+    const terlarang = [/\bguarantee(d|s)?\b(?! of safety)/, /\bofficial\b/, /(?<!not )\bapproved\b/, /\bprotected\b/, /\bendorsed\b(?! by, or sponsored)/, /\brisk[- ]free\b/]
     for (const pola of terlarang) expect(inggris).not.toMatch(pola)
     const kalimatSafe = inggris.split('\n').filter((k) => /\bsafe(ty)?\b/.test(k))
     for (const k of kalimatSafe) expect(k).toMatch(/does not mean|not a guarantee|bukan/)

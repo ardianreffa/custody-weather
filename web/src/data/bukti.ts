@@ -24,7 +24,8 @@ export type TxBukti = {
 
 export const BUKTI_MAINNET = {
   /** Kapan dan sampai blok berapa semua isi berkas ini diperiksa di mainnet. */
-  diperiksa: { tanggal: '2026-11-28', blok: 63_428_064 },
+  // Sesi 9E: isi baru (uji MetaMask, update pertama) diperiksa 30 Nov 2026 sampai blok 64.270.172.
+  diperiksa: { tanggal: '2026-11-30', blok: 64_270_172 },
 
   /** Wallet yang menandatangani kedua transaksi pasang (Rabby milik pemilik). */
   pemasang: '0x2F8aE8B3ed3A93D63b070815BFC7b37233F56cf4' as Address,
@@ -78,8 +79,38 @@ export const BUKTI_MAINNET = {
   alatPemeriksa: 'https://builder-code-checker.vercel.app/',
   dokumenBase: 'https://docs.base.org/apps/builder-codes/app-developers',
 
+  /**
+   * Sesi 9E: uji MetaMask OLEH PEMILIK PROYEK (wallet 0xbb33…, juga dipakai untuk uji Rabby). Diperiksa di mainnet
+   * 30 Nov 2026 (hanya membaca): keduanya sukses; setor bertipe EIP-7702 (daftar otorisasi menunjuk kontrak
+   * 0x63c0c19a…dae32b yang dipilih MetaMask), dikirim dari wallet ke dirinya sendiri; tarik transaksi biasa ke
+   * Mag-7 Spoke. Data input KEDUA transaksi tidak memuat akhiran ERC-8021 (tidak ada 8021 berulang, tidak ada
+   * "bc_mbd243sv"): MetaMask mengabaikan kemampuan dataSuffix yang opsional.
+   */
+  ujiMetaMask: {
+    wallet: '0xbb33c7a9aFc3BBe085b86E590Fc2d0a738125963' as Address,
+    delegasi: '0x63c0c19a282a1b52b07dd5a65b58948a07dae32b' as Address,
+    setor: {
+      hash: '0xe57ac05e242d648cd98172a2a62b100a157ad6ba7967e5f0a2d54d67195cced8',
+      blok: 63_609_489,
+      waktuUtc: '2026-11-29 00:31:13 UTC',
+    } satisfies TxBukti,
+    tarik: {
+      hash: '0xd5a4bfb5f0a16d43124f2a9d9d99d351dbbc58fa9adbb18d95f45f30a07572aa',
+      blok: 63_609_911,
+      waktuUtc: '2026-11-29 00:32:37 UTC',
+    } satisfies TxBukti,
+  },
+
   /** Wallet bot penjaga yang memanggil update() (penjaga/contoh-pengaturan.txt, PENJAGA_ALAMAT). */
   bot: '0x508fd4583337a27b91C85568C8D714108aAFDDCD' as Address,
+
+  /** Sesi 9E: update() pertama oleh bot (diperiksa 30 Nov 2026: sukses, dari wallet bot ke IndeksCuaca,
+   *  biaya ±0,0000573 ETH termasuk biaya L1, tanpa builder code). Waktu = waktu blok. */
+  updatePertama: {
+    hash: '0x0415059eee516135815d91da0d084f5a97bb6244b28c46ee9c4b7e5a6a017cfb',
+    blok: 64_059_150,
+    waktuUtc: '2026-11-30 01:30:05 UTC',
+  } satisfies TxBukti,
 } as const
 
 /** Hash panjang dipendekkan untuk layar: 10 karakter depan + … + 8 belakang. Hash lengkap tetap di tautan. */

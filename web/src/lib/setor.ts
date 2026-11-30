@@ -17,6 +17,7 @@ import { spokeAbi } from '../abi/luar'
 import { JARINGAN, type Jaringan } from '../konfigurasi'
 import { kenaliGalat, susunPaketSetor, type KodeGalat, type Panggilan } from './dompet'
 import { DATA_SUFFIX } from './wagmi'
+import { pastikanBase } from './jaringan'
 import type { HasilAtomik } from './atomik'
 
 export type HasilSimulasi = { jenis: 'lolos' } | { jenis: 'gagal'; kode: KodeGalat; rincian: string } | { jenis: 'tidak-tersedia' }
@@ -36,7 +37,9 @@ export async function simulasikanPaket(config: Config, calls: Panggilan[], pengg
   }
   const gagal = hasil.results.find((r) => r.status !== 'success')
   if (!gagal) return { jenis: 'lolos' }
-  const g = kenaliGalat(gagal.error ?? new Error('simulation failed'))
+  const g0 = kenaliGalat(gagal.error ?? new Error('simulation failed'))
+  // Simulasi berjalan di RPC publik, bukan di wallet: galat di sini tidak pernah "ditolak wallet".
+  const g = g0.kode === 'wallet-tidak-menerima' ? { ...g0, kode: 'tidak-diketahui' as const } : g0
   // Data revert mentah juga dicoba (kalau viem tidak bisa menamai galatnya).
   if (g.kode === 'tidak-diketahui' && 'data' in gagal) {
     const g2 = kenaliGalat({ data: (gagal as { data?: Hex }).data })
@@ -59,6 +62,7 @@ export async function kirimPaketSetor(
 ): Promise<HasilKirim> {
   if (p.atomik !== 'ya') throw new Error('ATOMIK_WAJIB: wallet ini tidak mendukung paket atomik; tidak ada yang dikirim.')
   const j = p.jaringan ?? JARINGAN
+  await pastikanBase(config, j.chainId)
   const calls = susunPaketSetor(j, p.jumlah, p.pengguna)
   const { id } = await sendCalls(config, {
     calls,
@@ -112,6 +116,7 @@ async function kirimSatuLewatPaket(config: Config, panggilan: Panggilan, j: Jari
 export async function kirimPernyataan(config: Config, pengguna: Address, atomik: HasilAtomik | null = null): Promise<HasilTransaksi> {
   const pintu = JARINGAN.pintu
   if (!pintu) throw new Error('PintuCuaca belum dipasang.')
+  await pastikanBase(config)
   await simulateContract(config, { account: pengguna, address: pintu, abi: pintuAbi, functionName: 'nyatakanPahamRisiko' })
   if (pilihJalur(atomik) === 'paket')
     return kirimSatuLewatPaket(config, { to: pintu, data: encodeFunctionData({ abi: pintuAbi, functionName: 'nyatakanPahamRisiko' }) }, JARINGAN)
@@ -138,6 +143,7 @@ export async function kirimTarik(
   p: { jumlah: bigint; pengguna: Address; atomik?: HasilAtomik | null; tahap?: (t: 'wallet' | 'rantai') => void },
 ): Promise<HasilTransaksi> {
   const args = [JARINGAN.reserveUsdc, p.jumlah, p.pengguna] as const
+  await pastikanBase(config)
   await simulateContract(config, { account: p.pengguna, address: JARINGAN.mag7Spoke, abi: spokeAbi, functionName: 'withdraw', args })
   p.tahap?.('wallet')
   if (pilihJalur(p.atomik ?? null) === 'paket')
@@ -162,6 +168,7 @@ export async function kirimTarik(
 export async function kirimUpdate(config: Config, p: { atomik: HasilAtomik | null; gas: bigint }): Promise<HasilTransaksi> {
   const indeks = JARINGAN.indeks
   if (!indeks) throw new Error('IndeksCuaca belum dipasang.')
+  await pastikanBase(config)
   if (pilihJalur(p.atomik) === 'paket')
     return kirimSatuLewatPaket(config, { to: indeks, data: encodeFunctionData({ abi: indeksAbi, functionName: 'update' }) }, JARINGAN)
   const hash = await writeContract(config, {

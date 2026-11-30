@@ -162,7 +162,7 @@ Bot memakai jam **rantai**, bukan jam VPS. Urutan yang diharapkan di `tail -n 20
 3. ±25 menit berikutnya: `LEWATI: belum 30 menit (boleh mulai 02:0x UTC).`
 4. Sesudah itu salah satu:
    - `LEWATI (hemat): pasar tutup menurut feed (0 feed baru < 2) …` — normal selama feed harga saham belum bergerak (Sabtu ini 0 dari 10 feed bergerak dalam 4 jam). Bot tidak membayar gas sampai feed bergerak lagi;
-   - atau `UPDATE BERHASIL #2 …` kalau feed sudah bergerak, lalu tiap ±30–35 menit.
+   - atau `UPDATE BERHASIL #2 …` kalau feed sudah bergerak, lalu sesuai jadwal cron (±30 atau ±60 menit, lihat "Jadwal").
 5. Situs (mode mainnet) berubah dari "Unknown" sesudah update #1.
 
 Kalau jam 08:45 WIB belum ada `UPDATE BERHASIL`, atau ada `GALAT`/`GAGAL`: salin 20 baris terakhir log ke Claude.
@@ -171,9 +171,11 @@ Saldo 0,018 ETH cukup untuk ±900 update dengan harga gas hari ini, jauh di atas
 
 ---
 
-Bot kecil yang menekan tombol `update()` di IndeksCuaca kira-kira tiap 30 menit, hanya saat kontrak mengizinkan.
+**Update pertama (sudah terjadi):** Senin 30 Nov 2026, blok 64.059.150 (01:30:05 UTC), tx `0x0415059eee516135815d91da0d084f5a97bb6244b28c46ee9c4b7e5a6a017cfb`, biaya ±0,0000573 ETH.
 
-Analogi: petugas jaga lewat tiap 5 menit. Setiap kali lewat, ia **melihat dulu** (gratis): sudah 30 menit belum? Akhir pekan? Pasar tutup? Gas mahal? Saldo cukup? Baru kalau semuanya beres ia **menekan tombol** (bayar gas). Kalau tombolnya macet 3 kali berturut-turut, ia berhenti dan menunggu kamu.
+Bot kecil yang menekan tombol `update()` di IndeksCuaca secara rutin, hanya saat kontrak mengizinkan. Bot proyek memanggil update() secara rutin, tiap 30 sampai 60 menit tergantung anggaran gas (jadwal cron, lihat "Jadwal" di bawah). Kontrak hanya mengizinkan paling banyak satu update per 30 menit.
+
+Analogi: petugas jaga lewat sesuai jadwal cron. Setiap kali lewat, ia **melihat dulu** (gratis): sudah 30 menit belum? Akhir pekan? Pasar tutup? Gas mahal? Saldo cukup? Baru kalau semuanya beres ia **menekan tombol** (bayar gas). Kalau tombolnya macet 3 kali berturut-turut, ia berhenti dan menunggu kamu.
 
 ## Cara kerja satu putaran (`penjaga.mjs`)
 
@@ -192,14 +194,20 @@ Analogi: petugas jaga lewat tiap 5 menit. Setiap kali lewat, ia **melihat dulu**
 
 Semua kejadian dicatat satu baris per putaran di `log/penjaga.log` (waktu UTC). Kunci tidak pernah ditulis ke log.
 
-## Jadwal yang disarankan
+## Jadwal
 
-**Cron tiap 5 menit, setiap hari; bot sendiri yang memutuskan kapan mengirim. Mode hemat menyala.**
+Bot sendiri yang memutuskan kapan mengirim; cron hanya menentukan seberapa sering bot "lewat". Pemilik memilih salah satu dari dua jadwal ini, tergantung anggaran gas. Jadi jarak antar-update **berubah-ubah antara ±30 dan ±60 menit**; jangan menjanjikan angka pasti.
 
-- **Kenapa tiap 5 menit, bukan tepat tiap 30 menit?** Kontrak menolak update yang datang kurang dari 30 menit sesudah update sebelumnya. Kalau cron berjalan tepat di :00 dan :30, sedangkan update sebelumnya masuk beberapa detik sesudah :00, maka percobaan di :30 ditolak dan jedanya menjadi 60 menit. Dengan cek tiap 5 menit, jeda nyata 30–35 menit. Pengecekan itu hanya membaca, jadi gratis.
-- **Kenapa tidak tiap 60 menit?** Indeks dianggap basi setelah 2 jam. Dengan jeda 30 menit, ada 3 kesempatan cadangan sebelum status menjadi "Tidak diketahui". Dengan 60 menit, satu kali terlewat langsung "Tidak diketahui", dan sirene baru menyala ±3–4 jam setelah masalah mulai (dengan 30 menit: ±1,5–2 jam).
-- **Kenapa mode hemat aman?** Kalau update terakhir sudah mencatat "pasar tutup" dan feed masih diam, update baru pasti hasilnya sama: status "Tidak diketahui". Hitungan sirene juga tidak berubah, karena kontrak sendiri mengosongkannya sesudah jeda lebih dari 2 jam. Jadi bot tidak membayar gas di malam hari dan hari libur, dan langsung kembali tiap 30 menit begitu feed bergerak lagi. Berapa banyak yang dihemat belum diukur di mainnet; nanti terlihat dari log (baris `LEWATI (hemat)`).
+| Jadwal cron | Jarak update | Kapan dipakai |
+|---|---|---|
+| `7,12,17,22 * * * *` | ±60 menit. Bot lewat di menit 7; menit 12, 17, dan 22 adalah 3 kesempatan ulang kalau putaran menit 7 terlewat atau gagal | Hemat gas (dipakai sejak 30 Nov 2026 ±03:30 UTC) |
+| `*/5 * * * *` | ±30 menit (jeda nyata 30–35 menit) | Lebih rapat, biaya ±2× lipat |
+
+- **Kenapa tidak tepat di :00 dan :30?** Kontrak menolak update yang datang kurang dari 30 menit sesudah update sebelumnya. Kalau cron berjalan tepat di :00 dan :30, sedangkan update sebelumnya masuk beberapa detik sesudah :00, percobaan di :30 ditolak dan jedanya menjadi 60 menit. Dengan `*/5`, jeda nyata 30–35 menit. Pengecekan hanya membaca, jadi gratis.
+- **Risiko jarak ±60 menit:** indeks dianggap basi setelah ±2 jam. Kalau jarak antar-update lebih dari ±2 jam (misalnya satu jam terlewat seluruhnya, termasuk 3 kesempatan ulangnya), status menjadi **"Tidak diketahui" (Unknown)** dan **hitungan sirene mulai lagi dari nol**. Dengan ±60 menit, sirene juga baru bisa menyala lebih lambat (±3–4 jam setelah masalah mulai; dengan ±30 menit: ±1,5–2 jam). Dengan ±30 menit ada lebih banyak cadangan sebelum batas 2 jam.
+- **Mode hemat:** kalau update terakhir sudah mencatat "pasar tutup" dan feed masih diam, update baru pasti hasilnya sama ("Tidak diketahui"), jadi bot melewatinya tanpa membayar gas. **Catatan koreksi (sesi 9E):** kalimat lama "bot tidak membayar gas di malam hari" KELIRU. Feed harga saham berjalan hampir 24 jam dari Minggu malam sampai Jumat malam waktu New York, jadi pada hari bursa bot tetap mengirim update siang dan malam. Mode hemat terutama berlaku saat feed benar-benar diam (misalnya hari libur bursa). Berapa yang dihemat terlihat dari log (baris `LEWATI (hemat)`).
 - Akhir pekan tidak perlu diatur di cron: kontrak menolak, dan bot membacanya dulu tanpa membayar.
+- Biaya nyata di mainnet sejauh ini: ±0,000052–0,000057 ETH per update. Dengan ±23 jam feed per hari bursa: kira-kira 23 update per hari (±60 menit) sampai 46 update per hari (±30 menit). Ini angka pengamatan; harga gas berubah-ubah.
 
 ## Biaya dan isi wallet bot
 

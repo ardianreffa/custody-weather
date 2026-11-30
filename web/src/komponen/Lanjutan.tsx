@@ -7,6 +7,7 @@ import { useAtomik } from '../lib/atomik'
 import { BIAYA_TERUKUR_MAINNET, bolehUpdate, formatDolar, formatGwei, type Ringkasan } from '../lib/indeks'
 import { RUTE_DOKUMEN } from '../lib/rute'
 import { kirimUpdate } from '../lib/setor'
+import { kenaliGalat, type KodeGalat } from '../lib/dompet'
 import { JARINGAN } from '../konfigurasi'
 
 /** Feed Chainlink ETH/USD di Base (WETH_ORACLE di aave-address-book AaveV3Base.sol). Hanya untuk perkiraan biaya. */
@@ -61,7 +62,8 @@ export function Lanjutan({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTutu
   const atomik = useAtomik()
   const [isPending, setPending] = useState(false)
   const [isSuccess, setSuccess] = useState(false)
-  const [error, setError] = useState<Error | null>(null)
+  // Sesi 9E: galat dijelaskan lewat kenaliGalat (sama seperti setor/tarik); pesan asli wallet tetap tampil di bawahnya.
+  const [error, setError] = useState<{ kode: KodeGalat; rincian: string } | null>(null)
   async function kirim() {
     setPending(true)
     setSuccess(false)
@@ -69,9 +71,9 @@ export function Lanjutan({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTutu
     try {
       const h = await kirimUpdate(config, { atomik, gas })
       if (h.berhasil) setSuccess(true)
-      else setError(new Error(t.galat['tidak-diketahui']))
+      else setError({ kode: 'tidak-diketahui', rincian: '' })
     } catch (e) {
-      setError(e instanceof Error ? e : new Error(String(e)))
+      setError(kenaliGalat(e))
     } finally {
       setPending(false)
     }
@@ -93,7 +95,7 @@ export function Lanjutan({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTutu
         {teksBiaya}
       </p>
       <p data-testid="biaya-terukur">
-        {t.lanjutan.biayaTerukur(formatDolar(BIAYA_TERUKUR_MAINNET.perUpdate), formatDolar(BIAYA_TERUKUR_MAINNET.perHariBursa))}{' '}
+        {t.lanjutan.biayaTerukur(formatDolar(BIAYA_TERUKUR_MAINNET.perUpdate))}{' '}
         <span className="catatan">
           {t.lanjutan.biayaSumber} <a href={RUTE_DOKUMEN.audit}>{t.lanjutan.biayaSumberTautan}</a>.
         </span>
@@ -112,7 +114,17 @@ export function Lanjutan({ r, bursaTutup, waktuBlok }: { r: Ringkasan; bursaTutu
         {t.lanjutan.tombol}
       </button>
       {isSuccess && <p>{t.lanjutan.terkirim}</p>}
-      {error && <p className="merah">{error.message.split('\n')[0]}</p>}
+      {error &&
+        (error.kode === 'ditolak-pengguna' ? (
+          <p className="catatan" data-testid="galat-update">
+            {t.galat['ditolak-pengguna']}
+          </p>
+        ) : (
+          <div className="merah" role="alert" data-testid="galat-update" data-kode={error.kode}>
+            <p>{t.galat[error.kode]}</p>
+            {error.rincian && <small className="mono">{error.rincian}</small>}
+          </div>
+        ))}
     </details>
   )
 }

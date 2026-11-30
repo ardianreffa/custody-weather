@@ -9,6 +9,7 @@ import { useAtomik, type HasilAtomik } from '../lib/atomik'
 import { kenaliGalat, periksaJumlahSetor, susunPaketSetor, type KodeGalat } from '../lib/dompet'
 import { formatUsdcTeliti, formatUsdcTepat, formatWaktuUtc, type Ringkasan } from '../lib/indeks'
 import { kirimPaketSetor, kirimPernyataan, simulasikanPaket } from '../lib/setor'
+import { pastikanBase } from '../lib/jaringan'
 import type { DataDompet, Dompet } from '../lib/useDompet'
 import { JARINGAN } from '../konfigurasi'
 import { JEJAK_AWAL, KartuHasil, LangkahTransaksi, TautanTx, type Jejak } from './Transaksi'
@@ -136,6 +137,8 @@ function FormulirSetor({ d, r, muatUlang }: { d: Dompet; r: Ringkasan; muatUlang
     setJejak({ langkah: 1, akhir: null })
     const gagal = () => setJejak((j) => ({ ...j, akhir: 'gagal' }))
     try {
+      // 0. Sesi 9E: wallet harus di Base. Kalau belum, wallet diminta pindah SEKARANG (saat tombol ditekan).
+      await pastikanBase(config)
       // 1. Baca ulang pintu tepat sebelum mengirim (jawaban bisa berubah sejak layar terakhir diperbarui).
       setTahap('cek-gerbang')
       const [boleh] = await readContract(config, { address: JARINGAN.pintu!, abi: pintuAbi, functionName: 'bolehSetor', args: [d.alamat] })

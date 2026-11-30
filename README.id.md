@@ -1,4 +1,21 @@
-Catatan lama (24 Nov 2026), sebelum pemasangan ke mainnet. Keadaan terbaru ada di README.md (bahasa Inggris).
+Catatan lama (24 Nov 2026), sebelum pemasangan ke mainnet. Keadaan terbaru ada di README.md (bahasa Inggris); ringkasannya di bawah.
+
+## Pembaruan singkat (30 Nov 2026)
+
+- **Terpasang di Base mainnet** 28 Nov 2026: IndeksCuaca `0x36DbBf8e5D376A537d69Da99b076ABffb51A9151`, PintuCuaca `0x2cfa3a1202677aCf555F03a51A52fB2978D08c57`. Isi `src/` tetap sama dengan tanda `v1-dikunci`.
+- **Update pertama oleh bot:** Senin 30 Nov 2026, blok 64.059.150 (01:30:05 UTC), tx [`0x0415059e…6a017cfb`](https://basescan.org/tx/0x0415059eee516135815d91da0d084f5a97bb6244b28c46ee9c4b7e5a6a017cfb), biaya ±0,000057 ETH.
+- **Irama update:** bot proyek memanggil update() secara rutin, tiap 30 sampai 60 menit tergantung anggaran gas. Kontrak hanya mengizinkan paling banyak satu update per 30 menit. Kalau jaraknya lebih dari ±2 jam, indeks menjadi "Tidak diketahui" dan hitungan sirene mulai lagi dari nol.
+- **Uji wallet di mainnet (oleh pemilik proyek, bukan pengguna):**
+
+| Wallet | Hasil | Builder code |
+|---|---|---|
+| Coinbase Wallet (Base Account) | Berfungsi: setor dan tarik | **Menempel** (di ujung `callData` UserOp) |
+| MetaMask | Berfungsi, lewat upgrade smart account milik MetaMask (EIP-7702). Setor [`0xe57ac05e…195cced8`](https://basescan.org/tx/0xe57ac05e242d648cd98172a2a62b100a157ad6ba7967e5f0a2d54d67195cced8), tarik [`0xd5a4bfb5…a07572aa`](https://basescan.org/tx/0xd5a4bfb5f0a16d43124f2a9d9d99d351dbbc58fa9adbb18d95f45f30a07572aa) | **Tidak menempel**: MetaMask mengabaikan permintaan `dataSuffix` yang opsional |
+| Rabby | Tersambung; **setor diblokir sesuai desain** (Rabby tidak melapor dukungan paket atomik). Tidak ada transaksi | — |
+
+- **Peringatan "Malicious site" (28–29 Nov 2026):** MetaMask sempat menampilkan peringatan "Malicious site" untuk domain situs ini. Sumbernya pemindaian Blockaid yang dipakai MetaMask. Pemilik melapor; Blockaid menjawab bahwa tanda itu berasal dari reputasi domain hosting `pages.dev`, bukan temuan bahwa aplikasi ini menguras wallet, dan memperbarui klasifikasinya pada 29 Nov 2026. Pemindaian MetaMask sekarang menulis `recommendedAction: NONE`. Ini tidak berarti proyek ini sudah diperiksa atau diverifikasi siapa pun.
+
+---
 
 # Indeks Cuaca dan Pintu Cuaca — risiko kustodian saham tokenisasi Coinbase di Base
 

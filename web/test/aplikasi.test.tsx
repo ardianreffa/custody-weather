@@ -66,7 +66,12 @@ describe('aplikasi lengkap terhadap fork lokal', { timeout: 60_000 }, () => {
     expect(biaya).toMatch(/≈ \$\d{1,3}(,\d{3})*\.\d{2}\./) // dolar dengan tepat 2 desimal
     expect(biaya).toMatch(/× \d+(\.\d{1,3})? gwei/) // gwei secukupnya, bukan angka panjang
     const terukur = screen.getByTestId('biaya-terukur')
-    expect(terukur.textContent).toMatch(/Measured for Base mainnet: about \$0\.10 per update, about \$4\.60 per trading day/)
+    // Sesi 9E: rentang jujur (30–60 menit), biaya nyata per update di mainnet, dan angka fork sebagai pembanding.
+    expect(terukur.textContent).toMatch(/about 0\.000052–0\.000057 ETH each/)
+    expect(terukur.textContent).toMatch(/every 30 to 60 minutes depending on the gas budget, so roughly 23–46 updates per trading day/)
+    expect(terukur.textContent).toMatch(/at most one update per 30 minutes/)
+    expect(terukur.textContent).toMatch(/fork measurement was about \$0\.10 per update/)
+    expect(terukur.textContent).not.toMatch(/48 updates|one every 30 minutes/)
     expect(terukur.textContent).toMatch(/rancangan-indeks\.md, section 5/)
     expect(within(terukur).getByRole('link').getAttribute('href')).toBe('#/docs/audit-summary')
   })
