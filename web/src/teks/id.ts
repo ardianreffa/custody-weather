@@ -58,7 +58,7 @@ export const id: Teks = {
       TidakDiketahui: 'Indeks tidak bisa menilai saat ini. Ini tidak sama dengan “semuanya baik-baik saja”.',
       Cerah: 'Tidak ada tanda bahaya yang terlihat di blockchain. Ini bukan berarti pasar aman.',
       Waspada: 'Seperempat atau lebih saham yang dihitung menunjukkan tanda bahaya.',
-      Siaga: 'Separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama ±2 jam.',
+      Siaga: 'Separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama sekitar 2 sampai 4 jam, tergantung seberapa sering update() dipanggil (tiap 30 sampai 60 menit).',
     },
   },
   poolLemah: (n: number) => `${n} data pool lemah`,
@@ -292,7 +292,7 @@ export const id: Teks = {
   risiko: {
     judul: 'Sakelar Siaga MENYALA',
     artiSiaga:
-      'Siaga artinya: separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama ±2 jam (4 update berturut-turut).',
+      'Siaga artinya: separuh atau lebih saham yang dihitung (minimal 5) menunjukkan tanda bahaya selama 4 update berturut-turut: sekitar 2 sampai 4 jam, tergantung seberapa sering update() dipanggil (tiap 30 sampai 60 menit).',
     angka: (skor: number, b: number, d: number, lemah: number) =>
       `Saat ini: skor ${skor}, ${b} dari ${d} saham yang dihitung punya tanda bahaya, ${lemah} data pool lemah.`,
     duaArah:
@@ -578,7 +578,7 @@ export const id: Teks = {
       'Satu alat ukur untuk tiap token saham. Di setiap update (paling sering tiap 30 menit) alat itu membandingkan harga pool dengan harga resmi (3% lebih murah atau lebih = tanda bahaya) dan memeriksa apakah tokennya dijeda. Skor = saham bertanda bahaya ÷ saham yang dihitung.',
     langkah2Judul: 'Sirene: 4 update berturut-turut',
     langkah2Teks:
-      'Sirene menyala setelah 4 update berturut-turut (sekitar 2 jam) dengan skor 50 atau lebih dan minimal 5 saham bertanda bahaya. Sirene hanya padam setelah 4 update berturut-turut yang jelas normal.',
+      'Sirene menyala setelah 4 update berturut-turut dengan skor 50 atau lebih dan minimal 5 saham bertanda bahaya: sekitar 2 sampai 4 jam, tergantung seberapa sering update() dipanggil (tiap 30 sampai 60 menit). Sirene hanya padam setelah 4 update berturut-turut yang jelas normal.',
     langkah3Judul: 'Penjaga pintu: "saya paham risikonya"',
     langkah3Teks:
       'Selama sirene menyala, pintu setoran hanya meloloskan wallet yang sudah mencatat "saya paham risikonya" (aktif setelah 60 detik, berlaku 24 jam). Pintu tidak pernah memegang dana. Lolos pintu bukan jaminan aman.',

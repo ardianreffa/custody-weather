@@ -63,7 +63,7 @@ export const en = {
       TidakDiketahui: 'The index cannot judge right now. This is not the same as “everything is fine”.',
       Cerah: 'No warning signs are visible onchain. This does not mean the market is safe.',
       Waspada: 'A quarter or more of the counted stocks show a warning sign.',
-      Siaga: 'Half or more of the counted stocks (at least 5) showed warning signs for about 2 hours.',
+      Siaga: 'Half or more of the counted stocks (at least 5) showed warning signs for about 2 to 4 hours, depending on how often update() is called (every 30 to 60 minutes).',
     },
   },
   poolLemah: (n: number) => (n === 1 ? '1 weak pool reading' : `${n} weak pool readings`),
@@ -302,7 +302,7 @@ export const en = {
   risiko: {
     judul: 'The alert switch is ON',
     artiSiaga:
-      'Alert means: half or more of the counted stocks (at least 5) showed a warning sign for about 2 hours (4 updates in a row).',
+      'Alert means: half or more of the counted stocks (at least 5) showed a warning sign for 4 updates in a row: about 2 to 4 hours, depending on how often update() is called (every 30 to 60 minutes).',
     angka: (skor: number, b: number, d: number, lemah: number) =>
       `Right now: score ${skor}, ${b} of ${d} counted stocks with a warning sign, ${lemah} weak pool reading${lemah === 1 ? '' : 's'}.`,
     duaArah:
@@ -591,7 +591,7 @@ export const en = {
       'One instrument per stock token. At each update (at most every 30 minutes) it compares the pool price with the reference price (3% cheaper or more = warning sign) and checks whether the token is paused. Score = stocks with a warning sign ÷ stocks counted.',
     langkah2Judul: 'Siren: 4 updates in a row',
     langkah2Teks:
-      'The siren switches ON after 4 updates in a row (about 2 hours) with a score of 50 or more and at least 5 stocks with a warning sign. It switches off only after 4 clearly normal updates in a row.',
+      'The siren switches ON after 4 updates in a row with a score of 50 or more and at least 5 stocks with a warning sign: about 2 to 4 hours, depending on how often update() is called (every 30 to 60 minutes). It switches off only after 4 clearly normal updates in a row.',
     langkah3Judul: 'Gatekeeper: “I understand the risk”',
     langkah3Teks:
       'While the siren is ON, the deposit gate only lets through wallets that recorded “I understand the risk” (active after 60 seconds, valid for 24 hours). The gate never holds funds. Passing it is not a guarantee of safety.',

@@ -59,7 +59,7 @@ A Chainlink price older than **12 hours** (`BATAS_UMUR_FEED`) is stale; that sto
 | Minimum stocks counted, else Unknown | 6 (`MIN_SAHAM_SEGAR`) |
 | Caution | score ≥ 25 (`SKOR_WASPADA`) |
 | "Danger" update | score ≥ 50 (`SKOR_SIAGA`) **and** ≥ 5 stocks with a warning sign (`MIN_BERMASALAH_SIAGA`) |
-| Siren (Alert) switches ON | 4 danger updates in a row (`UPDATE_SIAGA`), about 2 hours |
+| Siren (Alert) switches ON | 4 danger updates in a row (`UPDATE_SIAGA`): about 2 to 4 hours, depending on how often update() is called (every 30 to 60 minutes) |
 | Siren switches OFF | only after 4 *clearly normal* updates in a row (`UPDATE_PULIH`); never by time, weekend, or missing data |
 | Streak frozen at most | 2 hours since the last update that could be judged |
 
@@ -170,7 +170,7 @@ Shown live on the site: **https://custody-weather.pages.dev/#bukti** (About → 
 
 ### "Malicious site" warning (28–29 Nov 2026)
 
-On 28–29 Nov 2026, MetaMask showed a "Malicious site" warning for this site's domain. The warning came from Blockaid's scanning, which MetaMask uses. The owner reported it. Blockaid replied that the flag came from the reputation of the `pages.dev` hosting domain, not from a finding that this app drains wallets, and updated its classification on 29 Nov 2026. MetaMask's scan now returns `recommendedAction: NONE` for the site. This does not mean anyone has reviewed or verified the project.
+On 28–29 Nov 2026, MetaMask showed a "Malicious site" warning for this site's domain. The warning came from Blockaid's scanning, which MetaMask uses. The owner reported it. Blockaid replied that the flag came from the reputation of the `pages.dev` hosting domain, not from a finding that this app drains wallets, and updated its classification on 29 Nov 2026. MetaMask's scan now returns `recommendedAction: NONE` for the site. This is not an audit, and the project is not marked as verified.
 
 ## 7. Builder codes (ERC-8021)
 

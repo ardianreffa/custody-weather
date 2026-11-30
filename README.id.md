@@ -13,7 +13,7 @@ Catatan lama (24 Nov 2026), sebelum pemasangan ke mainnet. Keadaan terbaru ada d
 | MetaMask | Berfungsi, lewat upgrade smart account milik MetaMask (EIP-7702). Setor [`0xe57ac05e…195cced8`](https://basescan.org/tx/0xe57ac05e242d648cd98172a2a62b100a157ad6ba7967e5f0a2d54d67195cced8), tarik [`0xd5a4bfb5…a07572aa`](https://basescan.org/tx/0xd5a4bfb5f0a16d43124f2a9d9d99d351dbbc58fa9adbb18d95f45f30a07572aa) | **Tidak menempel**: MetaMask mengabaikan permintaan `dataSuffix` yang opsional |
 | Rabby | Tersambung; **setor diblokir sesuai desain** (Rabby tidak melapor dukungan paket atomik). Tidak ada transaksi | — |
 
-- **Peringatan "Malicious site" (28–29 Nov 2026):** MetaMask sempat menampilkan peringatan "Malicious site" untuk domain situs ini. Sumbernya pemindaian Blockaid yang dipakai MetaMask. Pemilik melapor; Blockaid menjawab bahwa tanda itu berasal dari reputasi domain hosting `pages.dev`, bukan temuan bahwa aplikasi ini menguras wallet, dan memperbarui klasifikasinya pada 29 Nov 2026. Pemindaian MetaMask sekarang menulis `recommendedAction: NONE`. Ini tidak berarti proyek ini sudah diperiksa atau diverifikasi siapa pun.
+- **Peringatan "Malicious site" (28–29 Nov 2026):** MetaMask sempat menampilkan peringatan "Malicious site" untuk domain situs ini. Sumbernya pemindaian Blockaid yang dipakai MetaMask. Pemilik melapor; Blockaid menjawab bahwa tanda itu berasal dari reputasi domain hosting `pages.dev`, bukan temuan bahwa aplikasi ini menguras wallet, dan memperbarui klasifikasinya pada 29 Nov 2026. Pemindaian MetaMask sekarang menulis `recommendedAction: NONE`. Ini bukan audit, dan proyek ini belum berstatus terverifikasi.
 
 ---
 
