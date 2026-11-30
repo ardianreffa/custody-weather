@@ -45,3 +45,8 @@ d2fbc8ea28323a847ea9558ebf8fd0640d62b510 -> 67f5d5965277844f597309eee2762722c6b7
 1a468b130b4ad28de768a3667f4caadfce5015fc -> 1cc748905c09c140b29e4bd0087bde84fee6aa64  Sesi 8F: README.md bahasa Inggris untuk juri (apa itu Custody Weather,
 fc33c31d8275154d1ace72d46c50d5e659359e16 -> 7aa0d879e0d2ded12b98390494b9ff40b4c71cfb  Sesi 8G: perbaikan kecil README + LICENSE MIT
 96068122793aa7dc8da0b12e17ae4b960796b884 -> 2860cc3d205a3a7a2ce673578c345e822fb0a613  Sesi 9B: broadcast/ masuk .gitignore; catatan README bagian 8 tentang
+5ca33172ac69f9e208a352d0be2e4578df8ad8ac -> dedbb1048bb70791a818d3c0a44e1e8822ae4e19  Sesi 9B: catatan pasangan kode commit asli -> publik dan petunjuk sinkr
+388144b4e01aef21c849001be024bf100ea446c2 -> 2dc0ae420202fd9f2be1c23b58b37ad03efc1493  Sesi 9E: wallet diminta pindah ke Base saat tombol aksi ditekan, penand
+918fbab1fbec3dd4e969cf917a1e61a610b478c5 -> 45dc5363a83586893b12055e1bdf6cb62b05ae06  Sesi 9F: teks waktu sirene jujur (sekitar 2 sampai 4 jam, tergantung ja
+Sejak sinkron sesi 9F (30 Nov 2026), tanggal committer di salinan = waktu cherry-pick; tanggal penulis tetap sama.
+Commit yang memperbarui catatan ini sendiri tidak bisa mencatat pasangannya; lihat commit berikutnya.
