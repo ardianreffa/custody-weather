@@ -10,13 +10,21 @@ import { MenuBahasa } from './MenuBahasa'
 import { Navigasi } from './Navigasi'
 import { StatusAtomik } from './WalletPosisi'
 
-/** Spanduk tinta di paling atas, HANYA di fork lokal. Di mainnet tidak merender apa pun (diuji). */
+/**
+ * Spanduk tinta di paling atas, HANYA di fork lokal. Di mainnet tidak merender apa pun (diuji di
+ * test/mainnet.test.tsx dan test/sesi-9g.test.tsx; build mainnet juga tidak memuat teksnya).
+ * Sesi 9G: tulisan utamanya BESAR dan selalu terlihat (ikut menempel di atas), supaya setiap potongan
+ * video demo jelas berlabel simulasi: "SIMULATION · local fork of Base, not mainnet".
+ */
 export function SpandukSimulasi() {
   const { t } = useBahasa()
   if (!JARINGAN.simulasi) return null
   return (
     <div className="spanduk-simulasi" role="status" data-testid="spanduk-simulasi">
-      <strong>{t.simulasi.label}.</strong> <span className="spanduk-teks">{t.simulasi.teks}</span>
+      <strong className="spanduk-label" data-testid="spanduk-label">
+        {t.simulasi.label}
+      </strong>{' '}
+      <span className="spanduk-teks">{t.simulasi.teks}</span>
     </div>
   )
 }

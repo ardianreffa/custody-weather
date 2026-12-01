@@ -38,7 +38,7 @@ describe('aplikasi lengkap terhadap fork lokal', { timeout: 60_000 }, () => {
   it('menampilkan label simulasi, status, jumlah pool lemah, tabel 10 saham, versi, dan kaki halaman', async (ctx) => {
     if (!forkJalan) ctx.skip()
     tampilkan()
-    expect(screen.getByTestId('spanduk-simulasi').textContent).toMatch(/SIMULATION \/ LOCAL FORK/)
+    expect(screen.getByTestId('spanduk-simulasi').textContent).toMatch(/SIMULATION · local fork of Base, not mainnet/)
     await waitFor(() => expect(screen.getByTestId('nama-status')).toBeTruthy(), { timeout: 30_000 })
     const kartu = screen.getByTestId('kartu-status')
     expect(within(kartu).getByTestId('jumlah-pool-lemah').textContent).toMatch(/weak pool reading/)

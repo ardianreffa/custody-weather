@@ -28,7 +28,25 @@ npm install
 npm run dev        # buka alamat yang ditampilkan (biasanya http://localhost:5173)
 ```
 
-Saat terhubung ke fork, halaman menampilkan spanduk berlatar tinta **"SIMULATION / LOCAL FORK"**, dan hanya wallet simulasi yang ditawarkan. Base Account dan wallet peramban sengaja tidak ditawarkan di fork, karena fork memakai nomor jaringan yang sama dengan Base sungguhan (8453), sehingga wallet sungguhan bisa mengirim transaksi sungguhan.
+Saat terhubung ke fork, halaman menampilkan spanduk berlatar tinta dengan tulisan besar **"SIMULATION · local fork of Base, not mainnet"** (Indonesia: "SIMULASI · salinan lokal Base, bukan mainnet"; sejak sesi 9G, sebelumnya "SIMULATION / LOCAL FORK"), dan hanya wallet simulasi yang ditawarkan. Base Account dan wallet peramban sengaja tidak ditawarkan di fork, karena fork memakai nomor jaringan yang sama dengan Base sungguhan (8453), sehingga wallet sungguhan bisa mengirim transaksi sungguhan.
+
+## Simulasi sirene untuk video demo (sesi 9G, khusus fork lokal)
+
+Panduan lengkap untuk pemilik: `../video/cara-rekam-simulasi.md`. Ringkasnya, dengan fork dan situs menyala:
+
+```bash
+cd web
+npm run sim:status   # hanya membaca: tabel saham, skor, lampu, sirene
+npm run sim:dorong   # jual 6 saham ke pool Aerodrome sampai 4% di bawah Chainlink, maju 30 menit, update #1
+npm run sim:update   # maju 30 menit + update (ulangi 3 kali; sirene menyala di update ke-4)
+npm run sim:maju60   # maju 60 detik (masa tunggu pernyataan paham risiko)
+npm run sim:reset    # kembali ke keadaan awal
+```
+
+- Skrip: `scripts/simulasi-sirene.mjs`. Alamat RPC dikunci ke `http://127.0.0.1:<PORT>`, dan skrip berhenti kalau yang menjawab bukan anvil buatan `fork-lokal.sh`. Tidak ada kunci.
+- Cara harga turun: **penjualan sungguhan ke pool Aerodrome asli di fork** (fungsi `swap` pool), lewat kontrak pembantu khusus fork `../script/PenjualFork.sol`. Feed Chainlink tidak disentuh. Yang dipinjam: token yang dijual berasal dari saldo Hub Aave, yang di fork dipakai tanpa kunci (mustahil di mainnet); sisanya dikembalikan.
+- Spanduk simulasi tidak dirender di mode mainnet (`test/mainnet.test.tsx`, `test/sesi-9g.test.tsx`), dan kalimatnya tidak ikut ke hasil build mainnet: `npm run build:mainnet && node scripts/cek-build-mainnet.mjs`.
+- Uji tampilan lengkap: `node scripts/tangkap-9g.mjs` (hasil di `tangkapan/sesi-9g/`, 28 pemeriksaan).
 
 ## Uji
 
@@ -72,7 +90,7 @@ Ibarat gedung: **kertas** adalah dindingnya, **tinta** adalah tulisan di dinding
 | 2. Tinta | `--teks`, `--teks-2`, `--redup` | Teks, garis, struktur tabel dan data (termasuk batang "not discounted", garis grafik, tuts terpilih) | |
 | 3. Sekunder | Jingga: `--aksen`, `--aksen-pudar` (sesi 8B), `--fokus` | **Hanya** ajakan dan merek: tombol utama, garis penanda menu aktif, cincin fokus, jarum logo, dan (sejak sesi poles 3) **cincin** penanda stasiun yang sedang dipilih di peta. Paling banyak satu tombol jingga per layar. **Sejak sesi 8B:** tombol aksi meja kasir (Deposit, Withdraw, Connect wallet; satu per tab) yang BELUM bisa dipakai berwarna jingga **pudar** (`--aksen-pudar`, garis putus-putus jingga, alasan selalu tertulis di bawahnya); jingga **penuh** = bisa diklik sekarang | Teks, status, angka, data, isian stasiun. **Tidak ada permukaan jingga di mana pun**: jingga tidak pernah menjadi latar bagian apa pun. Blok jingga di About (sesi poles 5) dihapus di sesi poles 5F beserta tokennya (diuji: `--aksen` hanya dipakai di lima aturan ajakan dan merek, dan sebagai latar hanya di tombol utama) |
 | 4. Tersier | Status: `--cerah`, `--waspada`, `--siaga`, `--abu` dan latar lembutnya | **Hanya** elemen status: cap status, ikon status, lampu, zona barometer, pita dan titik riwayat, batang/angka/baris/tanda yang ditandai kontrak, garis −3%, sakelar "ON", "Deposits allowed: no", panel risiko saat Siaga | Hiasan, tombol, pesan galat biasa |
-| 5. Simulasi = tinta | `--teks` di atas `--latar` (ungu dihapus di sesi poles 3) | Spanduk simulasi berlatar tinta dengan tulisan kertas (di mode gelap otomatis terbalik); cap di navigasi, tombol panel simulasi, dan catatan biaya fork bergaris tinta. Yang membuatnya jelas sebagai simulasi adalah tulisannya ("SIMULATION / LOCAL FORK") dan garis putus-putus, bukan warna | Apa pun di mainnet |
+| 5. Simulasi = tinta | `--teks` di atas `--latar` (ungu dihapus di sesi poles 3) | Spanduk simulasi berlatar tinta dengan tulisan kertas (di mode gelap otomatis terbalik); cap di navigasi, tombol panel simulasi, dan catatan biaya fork bergaris tinta. Yang membuatnya jelas sebagai simulasi adalah tulisannya ("SIMULATION · local fork of Base, not mainnet", besar sejak sesi 9G) dan garis putus-putus, bukan warna | Apa pun di mainnet |
 
 **Perubahan sesi 8B (jingga pudar), dan alasannya.** Sampai sesi 8A, tombol Deposit yang belum bisa dipakai tidak jingga sama sekali (garis tinta). Di meja kasir, pemilik ingin orang langsung tahu *tombol mana* yang akan dipakai, bahkan sebelum jumlahnya valid. Ibarat lampu tombol lift: pintunya sudah ditandai sejak awal, lampunya baru menyala penuh saat lift siap. Jadi tombol aksi yang mati sekarang jingga pudar, dan bedanya dengan yang aktif bukan hanya warna: garis putus-putus, kursor "tidak boleh", dan alasan tertulis. Aturan "paling banyak satu tombol jingga" tetap: di tiap tab hanya satu (diuji di `test/poles-8b.test.tsx` dan diukur di tangkapan). Karena itu tombol "Record that I understand the risk" di panel risiko sekarang bergaris tinta tebal (`.tombol-tebal`), bukan jingga. **Keputusan pemilik (sesi 8C): tetap tinta tebal, juga saat Siaga, walaupun saat itu pernyataan itulah langkah berikutnya.** Alasannya: saat sirene menyala, situs tidak boleh mendorong orang melewati peringatannya sendiri. Gesekan kecil ini disengaja: tombol pernyataan tidak boleh menjadi "pintu yang dicat mencolok". Jangan diganti jingga tanpa keputusan baru pemilik. Kontras tulisan di atas jingga pudar: 11,0 : 1 (terang), 8,1 : 1 (gelap). Token `--aksen-pudar` hanya dipakai di satu aturan (diuji di `test/latar.test.tsx`).
 

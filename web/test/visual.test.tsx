@@ -426,7 +426,7 @@ describe('6. navigasi tiga bagian', () => {
     expect(screen.queryByTestId('nav-simulasi')).toBeNull()
     cleanup()
     render(bungkus(<SpandukSimulasi />))
-    expect(screen.getByTestId('spanduk-simulasi').textContent).toMatch(/^SIMULATION \/ LOCAL FORK\./)
+    expect(screen.getByTestId('spanduk-simulasi').textContent).toMatch(/^SIMULATION · local fork of Base, not mainnet/)
   })
 })
 

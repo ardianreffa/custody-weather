@@ -416,13 +416,13 @@ describe('5. gerak dan simulasi', () => {
     expect(screen.getByTestId('pusaran-AMZNc')).toBeTruthy()
   })
 
-  it('spanduk simulasi tetap ada dan tetap berbunyi SIMULATION / LOCAL FORK', () => {
+  it('spanduk simulasi tetap ada dan berbunyi SIMULATION (sejak sesi 9G: "SIMULATION · local fork of Base, not mainnet")', () => {
     render(
       <PenyediaBahasa awal="en">
         <SpandukSimulasi />
       </PenyediaBahasa>,
     )
-    expect(screen.getByTestId('spanduk-simulasi').textContent).toMatch(/^SIMULATION \/ LOCAL FORK\. /)
+    expect(screen.getByTestId('spanduk-simulasi').textContent).toMatch(/^SIMULATION · local fork of Base, not mainnet /)
     expect(screen.getByTestId('spanduk-simulasi').getAttribute('role')).toBe('status')
   })
 })

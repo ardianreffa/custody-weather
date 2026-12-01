@@ -9,7 +9,10 @@ export const en = {
     'A warning light for tokenized-stock custody risk on Base. It reads two signals onchain: discounts against the reference price, and token pauses.',
   versi: 'Contracts: v1-locked',
   simulasi: {
-    label: 'SIMULATION / LOCAL FORK',
+    // Session 9G: large banner label, fork mode only. In a mainnet build (`vite --mode mainnet`) the sentence is
+    // replaced by an empty string at build time, so it is not even present in the built files
+    // (checked by scripts/cek-build-mainnet.mjs). The banner itself is never rendered on mainnet.
+    label: import.meta.env.MODE === 'mainnet' ? '' : 'SIMULATION · local fork of Base, not mainnet',
     teks: 'Data comes from a local copy of Base running on this computer. No real transactions are possible here.',
   },
   belumDipasang: 'The index contract is not deployed on this network yet. Nothing to show.',

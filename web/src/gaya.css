@@ -398,9 +398,20 @@ button[aria-pressed='true'] {
   background: var(--teks);
   color: var(--latar);
   text-align: center;
-  padding: 0.3rem 20px;
+  padding: 0.45rem 20px 0.4rem;
   font-size: var(--ukuran-label);
   line-height: 1.4;
+}
+
+/* Sesi 9G: tulisan utama spanduk BESAR, di barisnya sendiri, supaya tiap potongan video jelas berlabel simulasi. */
+.spanduk-label {
+  display: block;
+  font-family: var(--huruf-judul);
+  font-size: clamp(1rem, 0.7rem + 1.3vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
 }
 
 /* kepala: kiri logo tulisan, tengah menu, kanan ikon dan wallet */
@@ -3198,6 +3209,10 @@ summary {
   }
   .spanduk-simulasi {
     white-space: nowrap;
+  }
+  /* sesi 9G: tulisan utama yang besar boleh turun baris di layar sempit, supaya tidak pernah terpotong */
+  .spanduk-label {
+    white-space: normal;
   }
   /* kalimat panjang spanduk tetap ada untuk pembaca layar, tetapi tidak digambar di layar sempit */
   .spanduk-teks {

@@ -1,0 +1,453 @@
+{
+  "tahap": [
+    {
+      "nama": "1-normal",
+      "kontrak": {
+        "update": 1,
+        "waktuFork": "Selasa 2026-11-24 09:59 UTC",
+        "skor": 0,
+        "bermasalah": 0,
+        "dihitung": 9,
+        "status": "Clear (Cerah)",
+        "lampuMenujuSirene": 0,
+        "sirene": false,
+        "pasarBuka": true,
+        "ditandai": []
+      },
+      "layar": {
+        "status": "Clear",
+        "skor": "0",
+        "ditandai": "0 of 9 counted",
+        "pasar": "Open",
+        "sakelar": "off",
+        "updateTerakhir": "just now",
+        "lampu": "0 of 4 updates",
+        "spanduk": "SIMULATION · local fork of Base, not mainnet"
+      }
+    },
+    {
+      "nama": "2-dorong-update-1",
+      "kontrak": {
+        "update": 2,
+        "waktuFork": "Selasa 2026-11-24 10:29 UTC",
+        "skor": 66,
+        "bermasalah": 6,
+        "dihitung": 9,
+        "status": "Caution (Waspada)",
+        "lampuMenujuSirene": 1,
+        "sirene": false,
+        "pasarBuka": true,
+        "ditandai": [
+          "AMZNc",
+          "GOOGLc",
+          "METAc",
+          "MSFTc",
+          "NVDAc",
+          "TSLAc"
+        ]
+      },
+      "layar": {
+        "status": "Caution",
+        "skor": "66",
+        "ditandai": "6 of 9 counted",
+        "pasar": "Open",
+        "sakelar": "off",
+        "updateTerakhir": "just now",
+        "lampu": "1 of 4 updates",
+        "spanduk": "SIMULATION · local fork of Base, not mainnet"
+      }
+    },
+    {
+      "nama": "3-update-2",
+      "kontrak": {
+        "update": 3,
+        "waktuFork": "Selasa 2026-11-24 10:59 UTC",
+        "skor": 66,
+        "bermasalah": 6,
+        "dihitung": 9,
+        "status": "Caution (Waspada)",
+        "lampuMenujuSirene": 2,
+        "sirene": false,
+        "pasarBuka": true,
+        "ditandai": [
+          "AMZNc",
+          "GOOGLc",
+          "METAc",
+          "MSFTc",
+          "NVDAc",
+          "TSLAc"
+        ]
+      },
+      "layar": {
+        "status": "Caution",
+        "skor": "66",
+        "ditandai": "6 of 9 counted",
+        "pasar": "Open",
+        "sakelar": "off",
+        "updateTerakhir": "just now",
+        "lampu": "2 of 4 updates",
+        "spanduk": "SIMULATION · local fork of Base, not mainnet"
+      }
+    },
+    {
+      "nama": "3-update-3",
+      "kontrak": {
+        "update": 4,
+        "waktuFork": "Selasa 2026-11-24 11:29 UTC",
+        "skor": 66,
+        "bermasalah": 6,
+        "dihitung": 9,
+        "status": "Caution (Waspada)",
+        "lampuMenujuSirene": 3,
+        "sirene": false,
+        "pasarBuka": true,
+        "ditandai": [
+          "AMZNc",
+          "GOOGLc",
+          "METAc",
+          "MSFTc",
+          "NVDAc",
+          "TSLAc"
+        ]
+      },
+      "layar": {
+        "status": "Caution",
+        "skor": "66",
+        "ditandai": "6 of 9 counted",
+        "pasar": "Open",
+        "sakelar": "off",
+        "updateTerakhir": "just now",
+        "lampu": "3 of 4 updates",
+        "spanduk": "SIMULATION · local fork of Base, not mainnet"
+      }
+    },
+    {
+      "nama": "3-update-4",
+      "kontrak": {
+        "update": 5,
+        "waktuFork": "Selasa 2026-11-24 11:59 UTC",
+        "skor": 66,
+        "bermasalah": 6,
+        "dihitung": 9,
+        "status": "Alert (Siaga)",
+        "lampuMenujuSirene": 4,
+        "sirene": true,
+        "pasarBuka": true,
+        "ditandai": [
+          "AMZNc",
+          "GOOGLc",
+          "METAc",
+          "MSFTc",
+          "NVDAc",
+          "TSLAc"
+        ]
+      },
+      "layar": {
+        "status": "Alert",
+        "skor": "66",
+        "ditandai": "6 of 9 counted",
+        "pasar": "Open",
+        "sakelar": "ON",
+        "updateTerakhir": "just now",
+        "lampu": "0 of 4 updates",
+        "spanduk": "SIMULATION · local fork of Base, not mainnet"
+      }
+    },
+    {
+      "nama": "5-akhir-alert",
+      "kontrak": {
+        "update": 5,
+        "waktuFork": "Selasa 2026-11-24 12:00 UTC",
+        "skor": 66,
+        "bermasalah": 6,
+        "dihitung": 9,
+        "status": "Alert (Siaga)",
+        "lampuMenujuSirene": 4,
+        "sirene": true,
+        "pasarBuka": true,
+        "ditandai": [
+          "AMZNc",
+          "GOOGLc",
+          "METAc",
+          "MSFTc",
+          "NVDAc",
+          "TSLAc"
+        ]
+      },
+      "layar": {
+        "status": "Alert",
+        "skor": "66",
+        "ditandai": "6 of 9 counted",
+        "pasar": "Open",
+        "sakelar": "ON",
+        "updateTerakhir": "1 minute ago",
+        "lampu": "0 of 4 updates",
+        "spanduk": "SIMULATION · local fork of Base, not mainnet"
+      }
+    },
+    {
+      "nama": "6-reset",
+      "kontrak": {
+        "update": 1,
+        "waktuFork": "Selasa 2026-11-24 09:59 UTC",
+        "skor": 0,
+        "bermasalah": 0,
+        "dihitung": 9,
+        "status": "Clear (Cerah)",
+        "lampuMenujuSirene": 0,
+        "sirene": false,
+        "pasarBuka": true,
+        "ditandai": []
+      },
+      "layar": {
+        "status": "Clear",
+        "skor": "0",
+        "ditandai": "0 of 9 counted",
+        "pasar": "Open",
+        "sakelar": "off",
+        "updateTerakhir": "just now",
+        "lampu": "0 of 4 updates",
+        "spanduk": "SIMULATION · local fork of Base, not mainnet"
+      }
+    }
+  ],
+  "cek": [
+    {
+      "nama": "1 normal: status Clear di layar",
+      "ok": true,
+      "rinci": "Clear"
+    },
+    {
+      "nama": "1 normal: spanduk berbunyi persis",
+      "ok": true,
+      "rinci": "SIMULATION · local fork of Base, not mainnet"
+    },
+    {
+      "nama": "spanduk besar (huruf 24 px atau lebih di 1440 px), selebar layar, di paling atas",
+      "ok": true,
+      "rinci": "{\"hurufPx\":26,\"tinggiSpanduk\":62.953125,\"atas\":0,\"lebar\":1440,\"lebarJendela\":1440}"
+    },
+    {
+      "nama": "2 update #1: kontrak menandai 6 dari 9, skor 66, lampu 1, sirene padam",
+      "ok": true,
+      "rinci": "{\"update\":2,\"waktuFork\":\"Selasa 2026-11-24 10:29 UTC\",\"skor\":66,\"bermasalah\":6,\"dihitung\":9,\"status\":\"Caution (Waspada)\",\"lampuMenujuSirene\":1,\"sirene\":false,\"pasarBuka\":true,\"ditandai\":[\"AMZNc\",\"GOOGLc\",\"METAc\",\"MSFTc\",\"NVDAc\",\"TSLAc\"]}"
+    },
+    {
+      "nama": "2 update #1: layar sama dengan kontrak",
+      "ok": true,
+      "rinci": "{\"status\":\"Caution\",\"skor\":\"66\",\"ditandai\":\"6 of 9 counted\",\"pasar\":\"Open\",\"sakelar\":\"off\",\"updateTerakhir\":\"just now\",\"lampu\":\"1 of 4 updates\",\"spanduk\":\"SIMULATION · local fork of Base, not mainnet\"}"
+    },
+    {
+      "nama": "3 update #2: skor 66, 6 dari 9, lampu 2, sirene padam",
+      "ok": true,
+      "rinci": "{\"update\":3,\"waktuFork\":\"Selasa 2026-11-24 10:59 UTC\",\"skor\":66,\"bermasalah\":6,\"dihitung\":9,\"status\":\"Caution (Waspada)\",\"lampuMenujuSirene\":2,\"sirene\":false,\"pasarBuka\":true,\"ditandai\":[\"AMZNc\",\"GOOGLc\",\"METAc\",\"MSFTc\",\"NVDAc\",\"TSLAc\"]}"
+    },
+    {
+      "nama": "3 update #2: status di layar Caution; \"Last update\" masuk akal",
+      "ok": true,
+      "rinci": "{\"status\":\"Caution\",\"skor\":\"66\",\"ditandai\":\"6 of 9 counted\",\"pasar\":\"Open\",\"sakelar\":\"off\",\"updateTerakhir\":\"just now\",\"lampu\":\"2 of 4 updates\",\"spanduk\":\"SIMULATION · local fork of Base, not mainnet\"}"
+    },
+    {
+      "nama": "3 update #3: skor 66, 6 dari 9, lampu 3, sirene padam",
+      "ok": true,
+      "rinci": "{\"update\":4,\"waktuFork\":\"Selasa 2026-11-24 11:29 UTC\",\"skor\":66,\"bermasalah\":6,\"dihitung\":9,\"status\":\"Caution (Waspada)\",\"lampuMenujuSirene\":3,\"sirene\":false,\"pasarBuka\":true,\"ditandai\":[\"AMZNc\",\"GOOGLc\",\"METAc\",\"MSFTc\",\"NVDAc\",\"TSLAc\"]}"
+    },
+    {
+      "nama": "3 update #3: status di layar Caution; \"Last update\" masuk akal",
+      "ok": true,
+      "rinci": "{\"status\":\"Caution\",\"skor\":\"66\",\"ditandai\":\"6 of 9 counted\",\"pasar\":\"Open\",\"sakelar\":\"off\",\"updateTerakhir\":\"just now\",\"lampu\":\"3 of 4 updates\",\"spanduk\":\"SIMULATION · local fork of Base, not mainnet\"}"
+    },
+    {
+      "nama": "3 update #4: skor 66, 6 dari 9, lampu 4, sirene MENYALA",
+      "ok": true,
+      "rinci": "{\"update\":5,\"waktuFork\":\"Selasa 2026-11-24 11:59 UTC\",\"skor\":66,\"bermasalah\":6,\"dihitung\":9,\"status\":\"Alert (Siaga)\",\"lampuMenujuSirene\":4,\"sirene\":true,\"pasarBuka\":true,\"ditandai\":[\"AMZNc\",\"GOOGLc\",\"METAc\",\"MSFTc\",\"NVDAc\",\"TSLAc\"]}"
+    },
+    {
+      "nama": "3 update #4: status di layar Alert; \"Last update\" masuk akal",
+      "ok": true,
+      "rinci": "{\"status\":\"Alert\",\"skor\":\"66\",\"ditandai\":\"6 of 9 counted\",\"pasar\":\"Open\",\"sakelar\":\"ON\",\"updateTerakhir\":\"just now\",\"lampu\":\"0 of 4 updates\",\"spanduk\":\"SIMULATION · local fork of Base, not mainnet\"}"
+    },
+    {
+      "nama": "riwayat skor: 5 update tercatat dengan waktu fork (24 Nov 2026), berjarak 30 menit",
+      "ok": true,
+      "rinci": "2026-11-24 09:59 | 2026-11-24 10:29 | 2026-11-24 10:59 | 2026-11-24 11:29 | 2026-11-24 11:59"
+    },
+    {
+      "nama": "4 Deposit saat Alert tanpa pernyataan: tombol mati dan alasannya tertulis",
+      "ok": true,
+      "rinci": "The deposit button is off because:The alert switch is ON and this wallet has no valid risk statement yet (see above)."
+    },
+    {
+      "nama": "4 kontrak pintu: cek() DITOLAK untuk wallet uji sebelum pernyataan",
+      "ok": true,
+      "rinci": "ditolak (eth_call: execution reverted: custom error 0xf05aec6d: 0000000000000000000000003)"
+    },
+    {
+      "nama": "4 sesudah pernyataan, sebelum 60 detik: pintu masih menolak",
+      "ok": true,
+      "rinci": "ditolak (eth_call: execution reverted: custom error 0xf05aec6d: 0000000000000000000000003)"
+    },
+    {
+      "nama": "4 sesudah 60 detik (waktu fork): pintu meloloskan, tombol Deposit aktif",
+      "ok": true,
+      "rinci": "lolos"
+    },
+    {
+      "nama": "4 setoran 100 USDC berhasil saat Alert (sesudah pernyataan + 60 detik)",
+      "ok": true,
+      "rinci": "✓ Deposit recordedAmount100.00 USDCYour USDC in Aave now99.999999 USDCTransaction: 0xb933548b…0e7dff"
+    },
+    {
+      "nama": "5 penarikan 40 USDC berhasil sementara sirene masih menyala",
+      "ok": true,
+      "rinci": "✓ Withdrawal recordedAmount40.00 USDCYour USDC in Aave now59.999999 USDCTransaction: 0x1c12b54d…7bb991"
+    },
+    {
+      "nama": "teks waktu sesudah waktu dimajukan: \"Last update\" tetap dalam menit, status tetap Alert",
+      "ok": true,
+      "rinci": "1 minute ago"
+    },
+    {
+      "nama": "spanduk id 1440px: teks persis, tidak terpotong, tanpa gulir samping",
+      "ok": true,
+      "rinci": "{\"teks\":\"SIMULASI · salinan lokal Base, bukan mainnet\",\"hurufPx\":26,\"kiri\":20,\"kanan\":1420,\"lebarJendela\":1440,\"gulirSamping\":false}"
+    },
+    {
+      "nama": "spanduk id 1440px: tetap menempel di atas saat digulir",
+      "ok": true,
+      "rinci": "top=0"
+    },
+    {
+      "nama": "spanduk en 390px: teks persis, tidak terpotong, tanpa gulir samping",
+      "ok": true,
+      "rinci": "{\"teks\":\"SIMULATION · local fork of Base, not mainnet\",\"hurufPx\":16.27,\"kiri\":12,\"kanan\":378,\"lebarJendela\":390,\"gulirSamping\":false}"
+    },
+    {
+      "nama": "spanduk en 390px: tetap menempel di atas saat digulir",
+      "ok": true,
+      "rinci": "top=0"
+    },
+    {
+      "nama": "spanduk id 390px: teks persis, tidak terpotong, tanpa gulir samping",
+      "ok": true,
+      "rinci": "{\"teks\":\"SIMULASI · salinan lokal Base, bukan mainnet\",\"hurufPx\":16.27,\"kiri\":12,\"kanan\":378,\"lebarJendela\":390,\"gulirSamping\":false}"
+    },
+    {
+      "nama": "spanduk id 390px: tetap menempel di atas saat digulir",
+      "ok": true,
+      "rinci": "top=0"
+    },
+    {
+      "nama": "6 reset: kembali Clear, skor 0, sirene padam, waktu fork kembali ke awal",
+      "ok": true,
+      "rinci": "{\"update\":1,\"waktuFork\":\"Selasa 2026-11-24 09:59 UTC\",\"skor\":0,\"bermasalah\":0,\"dihitung\":9,\"status\":\"Clear (Cerah)\",\"lampuMenujuSirene\":0,\"sirene\":false,\"pasarBuka\":true,\"ditandai\":[]}"
+    },
+    {
+      "nama": "tidak ada permintaan peramban ke luar komputer ini",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "tidak ada galat di konsol peramban",
+      "ok": true,
+      "rinci": ""
+    }
+  ],
+  "luar": [],
+  "galatKonsol": [],
+  "spanduk1440": {
+    "hurufPx": 26,
+    "tinggiSpanduk": 62.953125,
+    "atas": 0,
+    "lebar": 1440,
+    "lebarJendela": 1440
+  },
+  "penjualan": [
+    {
+      "simbol": "AMZNc",
+      "tokenTerjual": 54.09705647,
+      "usdcDiterima": 13577.323087
+    },
+    {
+      "simbol": "GOOGLc",
+      "tokenTerjual": 3.3519141,
+      "usdcDiterima": 927.468037
+    },
+    {
+      "simbol": "METAc",
+      "tokenTerjual": 1.40384661,
+      "usdcDiterima": 815.549785
+    },
+    {
+      "simbol": "MSFTc",
+      "tokenTerjual": 1.25096419,
+      "usdcDiterima": 610.669655
+    },
+    {
+      "simbol": "NVDAc",
+      "tokenTerjual": 1.32916575,
+      "usdcDiterima": 205.222211
+    },
+    {
+      "simbol": "TSLAc",
+      "tokenTerjual": 6.9311407,
+      "usdcDiterima": 2560.809588
+    }
+  ],
+  "tabelSesudahDorong": [
+    "AAPLc$350.49$351.15—Not counted by the contract (reference price too old, or pause status unreadable).15.0 hstale63,194 USDCnot counted",
+    "AMZNc$255.14$244.94-4.00%1.3 h22,042 USDCcounteddiscounted ≥3%",
+    "GOOGLc$281.96$270.70-3.99%1.5 h35,232 USDCcounteddiscounted ≥3%",
+    "METAc$592.36$568.72-3.99%34 min35,327 USDCcounteddiscounted ≥3%",
+    "MSFTc$495.31$475.51-4.00%4.9 h5,495 USDCcounteddiscounted ≥3%",
+    "MSTRc$81.28$81.12-0.19%39 min134,819 USDCcounted",
+    "NVDAc$157.54$151.25-3.99%33 min9,327 USDCcounteddiscounted ≥3%",
+    "SNDKc$672.04$670.87-0.17%35 min50,214 USDCcounted",
+    "SPCXc$132.44$132.07-0.28%1.1 h31,137 USDCcounted",
+    "TSLAc$382.76$367.46-4.00%34 min940,533 USDCcounteddiscounted ≥3%",
+    "Weather now: Caution · , gate open (the alert switch is off)"
+  ],
+  "riwayat": [
+    "12026-11-24 09:59 UTC0Clear",
+    "22026-11-24 10:29 UTC66Caution",
+    "32026-11-24 10:59 UTC66Caution",
+    "42026-11-24 11:29 UTC66Caution",
+    "52026-11-24 11:59 UTC66AlertAlert ON"
+  ],
+  "setorDitolak": {
+    "tombolSiap": "tidak",
+    "tombolMati": true,
+    "alasan": "The deposit button is off because:The alert switch is ON and this wallet has no valid risk statement yet (see above).",
+    "panelRisiko": "The alert switch is ONAlert means: half or more of the counted stocks (at least 5) showed a warning sign for 4 updates in a row: about 2 to 4 hours, depending on how often update() is called (every 30 to 60 minutes).Right now: score 66, 6 of 9 counted stocks with a warning sign, 0 weak pool readings.The siren can be wrong in both directions: it can be switched on by pushing prices in thin pools, a"
+  },
+  "pintuSebelumPernyataan": "ditolak (eth_call: execution reverted: custom error 0xf05aec6d: 0000000000000000000000003)",
+  "hitungMundur": "Your statement is recorded. It becomes active in 60 s (blockchain time).On the local fork, blockchain time only moves when a block is made. Use “Simulation controls → Advance 60 seconds”.",
+  "pintuDalam60Detik": "ditolak (eth_call: execution reverted: custom error 0xf05aec6d: 0000000000000000000000003)",
+  "pintuSesudah60Detik": "lolos",
+  "setorBerhasil": "✓ Deposit recordedAmount100.00 USDCYour USDC in Aave now99.999999 USDCTransaction: 0xb933548b…0e7dff",
+  "tarikBerhasil": "✓ Withdrawal recordedAmount40.00 USDCYour USDC in Aave now59.999999 USDCTransaction: 0x1c12b54d…7bb991",
+  "spanduk-id-1440": {
+    "teks": "SIMULASI · salinan lokal Base, bukan mainnet",
+    "hurufPx": 26,
+    "kiri": 20,
+    "kanan": 1420,
+    "lebarJendela": 1440,
+    "gulirSamping": false
+  },
+  "spanduk-en-390": {
+    "teks": "SIMULATION · local fork of Base, not mainnet",
+    "hurufPx": 16.27,
+    "kiri": 12,
+    "kanan": 378,
+    "lebarJendela": 390,
+    "gulirSamping": false
+  },
+  "spanduk-id-390": {
+    "teks": "SIMULASI · salinan lokal Base, bukan mainnet",
+    "hurufPx": 16.27,
+    "kiri": 12,
+    "kanan": 378,
+    "lebarJendela": 390,
+    "gulirSamping": false
+  }
+}

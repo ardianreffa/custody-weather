@@ -9,7 +9,9 @@ export const id: Teks = {
     'Lampu peringatan risiko kustodian saham tokenisasi di Base. Ia membaca dua tanda di blockchain: diskon terhadap harga resmi, dan jeda token.',
   versi: 'Kontrak: v1-locked (v1-dikunci)',
   simulasi: {
-    label: 'SIMULASI / FORK LOKAL',
+    // Sesi 9G: tulisan besar spanduk, khusus mode fork. Di build mainnet kalimat ini diganti teks kosong saat
+    // situs dibangun, jadi tidak ada di berkas hasil build (diperiksa scripts/cek-build-mainnet.mjs).
+    label: import.meta.env.MODE === 'mainnet' ? '' : 'SIMULASI · salinan lokal Base, bukan mainnet',
     teks: 'Data berasal dari salinan Base yang berjalan di komputer ini. Tidak ada transaksi sungguhan yang bisa terjadi di sini.',
   },
   belumDipasang: 'Kontrak indeks belum dipasang di jaringan ini. Belum ada yang bisa ditampilkan.',

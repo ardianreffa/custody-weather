@@ -12,7 +12,12 @@
     "preview": "vite preview",
     "test": "vitest run",
     "abi": "node scripts/buat-abi.mjs",
-    "peta": "node scripts/buat-peta.mjs"
+    "peta": "node scripts/buat-peta.mjs",
+    "sim:status": "node scripts/simulasi-sirene.mjs status",
+    "sim:dorong": "node scripts/simulasi-sirene.mjs dorong",
+    "sim:update": "node scripts/simulasi-sirene.mjs update",
+    "sim:maju60": "node scripts/simulasi-sirene.mjs maju60",
+    "sim:reset": "node scripts/simulasi-sirene.mjs reset"
   },
   "dependencies": {
     "@base-org/account": "2.6.0",

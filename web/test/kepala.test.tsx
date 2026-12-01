@@ -219,7 +219,7 @@ describe('3. menempel di atas, bersama spanduk simulasi', () => {
     tampil()
     const lengket = screen.getByTestId('atas-lengket')
     const spanduk = within(lengket).getByTestId('spanduk-simulasi')
-    expect(spanduk.textContent).toMatch(/^SIMULATION \/ LOCAL FORK\. Data comes from a local copy of Base/)
+    expect(spanduk.textContent).toMatch(/^SIMULATION · local fork of Base, not mainnet Data comes from a local copy of Base/)
     expect(within(lengket).getByTestId('kepala')).toBeTruthy()
     expect(lengket.firstElementChild).toBe(spanduk)
     expect(lengket.lastElementChild).toBe(screen.getByTestId('kepala'))

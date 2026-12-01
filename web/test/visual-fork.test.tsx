@@ -66,7 +66,7 @@ describe('visual di fork lokal', { timeout: 300_000 }, () => {
     expect(screen.getByTestId('spanduk-simulasi')).toBeTruthy()
     expect(screen.getByTestId('panel-simulasi')).toBeTruthy()
     // tanda simulasi yang selalu terlihat: spanduk ikut menempel bersama kepala halaman (dulu cap di baris menu)
-    expect(within(screen.getByTestId('atas-lengket')).getByTestId('spanduk-simulasi').textContent).toMatch(/SIMULATION \/ LOCAL FORK/)
+    expect(within(screen.getByTestId('atas-lengket')).getByTestId('spanduk-simulasi').textContent).toMatch(/SIMULATION · local fork of Base, not mainnet/)
     expect(within(screen.getByTestId('atas-lengket')).getByTestId('navigasi')).toBeTruthy()
     // kertas milimeter di SELURUH aplikasi: tepat dua (Score history dan penutup); tidak di pembuka, tabel saham,
     // Your position, atau About
