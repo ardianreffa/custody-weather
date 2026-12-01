@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analogy animation</title>
 <!--
-  ANIMASI ANALOGI untuk video demo (sesi 9H). Adegan A1 (0–7 dtk), A2 (7–15 dtk), A3 (15–24 dtk). 1920×1080, tanpa suara.
+  ANIMASI ANALOGI untuk video demo (sesi 9H, diselaraskan dengan narasi di sesi 9H2).
+  Adegan A1 (0–7,6 dtk), A2 (7,6–17 dtk), A3 (17–27 dtk). 1920×1080. Halaman ini sendiri tanpa suara;
+  suara narasi a1/a2/a3 ditempel saat ekspor (mulai 0,00 / 7,60 / 17,00), lihat video/cara-rekam-animasi.md.
   Semua gambar digambar sendiri (SVG). Huruf diambil dari berkas di repo (web/node_modules/@fontsource-variable),
   tidak ada yang dimuat dari internet. Warna disalin dari token mode terang situs (web/src/gaya.css).
 
@@ -187,7 +189,7 @@
       <g id="tumpukan"></g>
       <text x="400" y="196" text-anchor="middle" class="t-mono" style="font-size: 32px; fill: var(--teks-2)">shares</text>
       <!-- pintu brankas terbuka ke kiri -->
-      <polygon points="170,124 66,166 66,526 170,568" style="fill: var(--latar-3); stroke: var(--teks); stroke-width: 5; stroke-linejoin: round" />
+      <polygon id="pintu-brankas" points="170,124 66,166 66,526 170,568" style="fill: var(--latar-3); stroke: var(--teks); stroke-width: 5; stroke-linejoin: round" />
       <g id="roda" transform="translate(118 346)">
         <circle r="36" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 5" />
         <circle r="8" style="fill: var(--teks)" />
@@ -256,6 +258,7 @@
       <circle cx="1556" cy="438" r="8" style="fill: var(--teks)" />
     </g>
     <g id="pintu-keluar">
+      <rect id="sorot-keluar" x="1636" y="114" width="268" height="500" rx="16" style="fill: none; stroke: var(--cerah); stroke-width: 7; opacity: 0" />
       <rect x="1655" y="132" width="230" height="104" rx="8" style="fill: var(--kartu); stroke: var(--cerah); stroke-width: 5" />
       <text x="1770" y="176" text-anchor="middle" style="font-size: 33px; font-weight: 600">Exit:</text>
       <text x="1770" y="216" text-anchor="middle" style="font-size: 33px; font-weight: 600">always open</text>
@@ -266,14 +269,14 @@
   </svg>
 
   <div id="garis-teks"></div>
-  <p class="teks-layar" id="teks-A1"><span class="baris"><span data-mulai="0.2">Tokenized stock ≈ a receipt ·</span></span> <span class="baris"><span data-mulai="1.3">shares held by a custodian</span></span></p>
-  <p class="teks-layar" id="teks-A2"><span class="baris"><span data-mulai="8.3">≥3% below reference price = warning ·</span></span> <span class="baris"><span data-mulai="10.1">counter closed (paused) = warning</span></span></p>
-  <p class="teks-layar" id="teks-A3"><span class="baris"><span data-mulai="15.5">Siren: score ≥50 &amp; ≥5 stocks ·</span> <span data-mulai="16.6">4 updates in a row ·</span></span> <span class="baris"><span data-mulai="21.1">Exit: always open</span></span></p>
+  <p class="teks-layar" id="teks-A1"><span class="baris"><span data-mulai="0.2">Tokenized stock ≈ a receipt ·</span></span> <span class="baris"><span data-mulai="0.7">shares held by a custodian</span></span></p>
+  <p class="teks-layar" id="teks-A2"><span class="baris"><span data-mulai="7.9">≥3% below reference price = warning ·</span></span> <span class="baris"><span data-mulai="8.4">counter closed (paused) = warning</span></span></p>
+  <p class="teks-layar" id="teks-A3"><span class="baris"><span data-mulai="17.3">Siren: score ≥50 &amp; ≥5 stocks ·</span> <span data-mulai="17.8">4 updates in a row ·</span></span> <span class="baris"><span data-mulai="18.3">Exit: always open</span></span></p>
 
   <div id="kendali">
     <button id="tombol-putar" type="button">Play</button>
     <div id="pilihan" role="group" aria-label="Scene">
-      <button type="button" data-adegan="semua" aria-pressed="true">All (24 s)</button>
+      <button type="button" data-adegan="semua" aria-pressed="true">All (27 s)</button>
       <button type="button" data-adegan="A1" aria-pressed="false">A1 only</button>
       <button type="button" data-adegan="A2" aria-pressed="false">A2 only</button>
       <button type="button" data-adegan="A3" aria-pressed="false">A3 only</button>
@@ -285,8 +288,17 @@
 <script>
 'use strict'
 // ---------- jadwal ----------
-const ADEGAN = { A1: [0, 7], A2: [7, 15], A3: [15, 24], semua: [0, 24] }
-const DURASI = 24
+// Diselaraskan dengan narasi (sesi 9H2). Kalimat narasi pada detik video:
+//   a1 (mulai 0,00):  "A tokenized stock ... custodian's vault." 0,00–4,81 · "You can't see inside the vault." 5,47–7,15
+//   a2 (mulai 7,60):  "But you can watch the market." 7,60–9,8 · "When receipts trade three percent below the
+//                     reference price," 10,2–13,4 · "or the counter closes," 13,75–15,2 · "clouds gather." 15,6–16,6
+//   a3 (mulai 17,00): "If at least half of them stay cloudy for four checks in a row," 17,14–20,47 ·
+//                     "a siren sounds," 20,66–21,73 · "and the door asks before you step in." 21,89–23,96 ·
+//                     "The exit is always open." 24,43–26,20
+const ADEGAN = { A1: [0, 7.6], A2: [7.6, 17], A3: [17, 27], semua: [0, 27] }
+const DURASI = 27
+const A2 = 7.6 // awal adegan A2
+const A3 = 17 // awal adegan A3
 
 // ---------- alat bantu gerak ----------
 const batas = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
@@ -366,10 +378,12 @@ const DALAM_TURUN = [472, 0, 486, 458, 0, 478, 462, 0] // hanya dipakai untuk ya
 // awan (koordinat papan): posisi di A2 (berkumpul di atas) dan di A3 (menutup kuitansi)
 const BENTUK_AWAN = 'M-96 40H96a38 38 0 0 0 0 -76a52 52 0 0 0 -88 -26a58 58 0 0 0 -96 34a36 36 0 0 0 -8 68Z'
 const AWAN = [
-  { dari: [-160, 140], a2: [560, 140], a3: [560, 385], s2: 0.72, s3: 1.6, mulai: 12.0 },
-  { dari: [860, -140], a2: [860, 128], a3: [845, 405], s2: 0.78, s3: 1.7, mulai: 12.5 },
-  { dari: [1460, 140], a2: [1140, 140], a3: [1100, 385], s2: 0.72, s3: 1.5, mulai: 13.0 },
+  // berkumpul saat "clouds gather" (±15,6–16,6)
+  { dari: [-160, 140], a2: [560, 140], a3: [560, 385], s2: 0.72, s3: 1.6, mulai: 15.35 },
+  { dari: [860, -140], a2: [860, 128], a3: [845, 405], s2: 0.78, s3: 1.7, mulai: 15.55 },
+  { dari: [1460, 140], a2: [1140, 140], a3: [1100, 385], s2: 0.72, s3: 1.5, mulai: 15.75 },
 ]
+const LAMA_AWAN = 1.3
 $('awan').innerHTML = AWAN.map((_, j) => `<g id="awan-${j}" style="opacity: 0"><g class="hujan"></g><path d="${BENTUK_AWAN}" style="fill: var(--abu-latar); stroke: var(--teks); stroke-width: 4; stroke-linejoin: round"/></g>`).join('')
 AWAN.forEach((a, j) => {
   a.g = $('awan-' + j)
@@ -378,8 +392,14 @@ AWAN.forEach((a, j) => {
 })
 
 // 4 lampu "Toward alert" (seperti di situs: padam = garis, menyala = penuh + cincin luar, nomor selalu tertulis)
-const WAKTU_LAMPU = [16.6, 17.75, 18.9, 20.05]
-const SIRENE_NYALA = 20.6
+// lampu 1→4 selama "...stay cloudy for four checks in a row" (±18,0–20,4); sirene tepat saat "a siren sounds"
+const WAKTU_LAMPU = [18.0, 18.7, 19.4, 20.1]
+const SIRENE_NYALA = 20.7
+// "and the door asks before you step in" → papan "I understand the risk?"; "The exit is always open" → pintu keluar
+const PINTU_MASUK = 21.95
+const PINTU_KELUAR_TONJOL = 24.4
+// A1: pintu brankas menutup saat "You can't see inside the vault" (±5,5–7,1)
+const BRANKAS_TUTUP = [5.5, 6.3]
 $('deret-lampu').innerHTML = [0, 1, 2, 3].map((i) => {
   const cx = 834 + i * 124
   return `<g id="lampu-${i}"><circle class="cincin-lampu" cx="${cx}" cy="508" r="49" style="fill: none; stroke: var(--siaga); stroke-width: 5; opacity: 0"/>
@@ -396,7 +416,7 @@ $('cincin').innerHTML = [0, 1].map(() => `<circle cx="960" cy="196" r="70" style
 
 // ---------- peta papan: A3 mengecilkan papan ke kiri ----------
 function petaPapan(t) {
-  const k = halus(bagian(t, 15, 15.9))
+  const k = halus(bagian(t, A3, A3 + 0.9))
   return { s: 1 - 0.44 * k, x: -6 * k, y: 140 * k }
 }
 const diPapan = (m, x, y) => [m.x + x * m.s, m.y + y * m.s]
@@ -410,41 +430,50 @@ function gambar(t) {
     el.style.width = bagian(t, a, b) * 100 + '%'
   })
 
+  // A1: pintu brankas berayun menutup ("You can't see inside the vault")
+  const tutup = halus(bagian(t, BRANKAS_TUTUP[0], BRANKAS_TUTUP[1]))
+  const tepi = antara(66, 616, tutup)
+  const [yAtas, yBawah] = [antara(166, 124, tutup), antara(526, 568, tutup)]
+  $('pintu-brankas').setAttribute('points', `170,124 ${tepi},${yAtas} ${tepi},${yBawah} 170,568`)
+  const lebarRoda = Math.min(1, Math.abs(tepi - 170) / 104)
+  const putarRoda = t < A2 ? t * 26 + 160 * tutup : A2 * 26 + 160
+
   // A1 → A2: brankas dan 2 loket memudar, loket ke-3 bergeser
-  const pudar = halus(bagian(t, 7, 7.7))
+  const pudar = halus(bagian(t, A2, A2 + 0.7))
   $('brankas').style.opacity = 1 - pudar
   $('brankas').setAttribute('transform', `translate(${-60 * pudar} 0)`)
   $('pasar').style.opacity = 1 - pudar
-  $('roda').setAttribute('transform', `translate(118 346) rotate(${t < 7 ? t * 26 : 182})`)
+  $('roda').setAttribute('transform', `translate(${(170 + tepi) / 2} 346) scale(${Math.max(lebarRoda, 0.001)} 1) rotate(${putarRoda})`)
   $('label-kuitansi').style.opacity = bagian(t, 1.6, 2.0)
-  const geserLoket = -100 * halus(bagian(t, 7, 8))
-  const hilangLoket = halus(bagian(t, 15, 15.6))
+  const geserLoket = -100 * halus(bagian(t, A2, A2 + 1))
+  const hilangLoket = halus(bagian(t, A3, A3 + 0.6))
   $('loket-2').style.opacity = 1 - hilangLoket
   $('loket-2').setAttribute('transform', `translate(${geserLoket + 120 * hilangLoket} 0)`)
 
-  // rana turun (A2)
-  const rana = pegasTurun(bagian(t, 10.0, 11.3))
+  // rana turun saat "or the counter closes" (±13,75–15,2)
+  const rana = pegasTurun(bagian(t, 13.85, 15.0))
   $('rana-tirai').setAttribute('height', 270 * rana)
   $('rana-batang').setAttribute('y', 292 + 270 * rana - 8 * rana)
-  $('rana-batang').style.opacity = bagian(t, 9.7, 10.0)
-  muncul($('papan-jeda'), t, 11.3, 1660, 421, 0.5)
+  $('rana-batang').style.opacity = bagian(t, 13.55, 13.85)
+  muncul($('papan-jeda'), t, 14.9, 1660, 421, 0.5)
 
-  // papan harga
+  // papan harga muncul saat "But you can watch the market" (±7,6–9,8)
   const m = petaPapan(t)
-  const pMuncul = keluar(bagian(t, 7.05, 7.8))
+  const pMuncul = keluar(bagian(t, A2 + 0.05, A2 + 0.8))
   $('papan').style.opacity = pMuncul
   $('papan').setAttribute('transform', `translate(${m.x} ${m.y + 40 * (1 - pMuncul)}) scale(${m.s})`)
-  $('label-acuan').style.opacity = bagian(t, 7.6, 8.0)
-  $('zona-bawah').style.opacity = bagian(t, 8.3, 8.9)
-  $('garis-3').style.opacity = bagian(t, 8.3, 8.7)
-  $('label-3').style.opacity = bagian(t, 8.3, 8.7)
+  $('label-acuan').style.opacity = bagian(t, 8.4, 8.8)
+  // garis −3% saat "When receipts trade three percent below the reference price" (±10,2–13,4)
+  $('zona-bawah').style.opacity = bagian(t, 10.3, 10.9)
+  $('garis-3').style.opacity = bagian(t, 10.3, 10.7)
+  $('label-3').style.opacity = bagian(t, 10.3, 10.7)
 
   // kuitansi
   KUITANSI.forEach((k, i) => {
     let x, y, sk, rot = 0, tampak = 1
     const mulai = 1.0 + i * 0.5
     const [tx, ty] = [TUJUAN_PASAR[i], 380]
-    if (t < 7) {
+    if (t < A2) {
       const p = halus(bagian(t, mulai, mulai + 1.05))
       tampak = t < mulai ? 0 : 1
       const [x0, y0, cx, cy] = [400, 360, (400 + tx) / 2, -20]
@@ -456,11 +485,12 @@ function gambar(t) {
     } else {
       // ke papan
       const [px, py] = [470 + 100 * i, 250]
-      const pindah = halus(bagian(t, 7 + i * 0.04, 7.9 + i * 0.04))
+      const pindah = halus(bagian(t, A2 + i * 0.04, A2 + 0.9 + i * 0.04))
       const urut = DIPERINGATKAN.indexOf(i)
       let by = py
       if (urut >= 0) {
-        const d = 8.5 + urut * 0.5
+        // turun ≥3% satu per satu selama "...three percent below the reference price" (±10,6–13,3)
+        const d = 10.6 + urut * 0.48
         const turun = halus(bagian(t, d, d + 0.8))
         by = antara(py, DALAM_TURUN[i], turun)
         const w = bagian(t, d + 0.45, d + 0.7)
@@ -474,8 +504,8 @@ function gambar(t) {
         k.segitiga.style.opacity = batas(ps * 4)
         k.segitiga.setAttribute('transform', `translate(0 -86) scale(${ps === 0 ? 0.001 : pegas(ps)}) translate(0 86)`)
       } else {
-        by = py + Math.sin(t * 2.2 + i) * 5 * bagian(t, 8, 8.5)
-        const pb = bagian(t, 8.3 + i * 0.05, 8.8 + i * 0.05)
+        by = py + Math.sin(t * 2.2 + i) * 5 * bagian(t, A2 + 1, A2 + 1.5)
+        const pb = bagian(t, 10.5 + i * 0.05, 11.0 + i * 0.05)
         k.bulat.style.opacity = batas(pb * 4)
         k.bulat.setAttribute('transform', `translate(0 -78) scale(${pb === 0 ? 0.001 : pegas(pb)}) translate(0 78)`)
       }
@@ -486,15 +516,15 @@ function gambar(t) {
       if (pindah < 1) sk = 0.85
       rot = Math.sin(pindah * Math.PI) * 8
     }
-    if (t < 7) { k.siaga.style.opacity = 0; k.segitiga.style.opacity = 0; k.bulat.style.opacity = 0; k.jejak.style.opacity = 0 }
+    if (t < A2) { k.siaga.style.opacity = 0; k.segitiga.style.opacity = 0; k.bulat.style.opacity = 0; k.jejak.style.opacity = 0 }
     k.g.style.opacity = tampak
     k.g.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sk})`)
   })
 
   // awan
   AWAN.forEach((a) => {
-    const p = keluar(bagian(t, a.mulai, a.mulai + 1.8))
-    const q = halus(bagian(t, 15.2, 16.6))
+    const p = keluar(bagian(t, a.mulai, a.mulai + LAMA_AWAN))
+    const q = halus(bagian(t, A3 + 0.2, A3 + 1.6))
     let [x, y] = [antara(a.dari[0], a.a2[0], p), antara(a.dari[1], a.a2[1], p)]
     x = antara(x, a.a3[0], q)
     y = antara(y, a.a3[1], q)
@@ -507,8 +537,8 @@ function gambar(t) {
   })
 
   // sirene + kartu lampu (A3)
-  muncul($('kartu-lampu'), t, 15.4, 1040, 447, 0.6)
-  muncul($('sirene-grup'), t, 15.7, 960, 230, 0.6)
+  muncul($('kartu-lampu'), t, A3 + 0.4, 1040, 447, 0.6)
+  muncul($('sirene-grup'), t, A3 + 0.7, 960, 230, 0.6)
   let nyala = 0
   WAKTU_LAMPU.forEach((w, i) => {
     const p = bagian(t, w, w + 0.45)
@@ -543,9 +573,14 @@ function gambar(t) {
   $('kubah').setAttribute('transform', `rotate(${goyang} 960 232)`)
 
   // pintu (A3)
-  muncul($('pintu-masuk'), t, 21.0, 1500, 357, 0.6)
-  muncul($('pintu-keluar'), t, 21.3, 1770, 357, 0.6)
-  const buka = halus(bagian(t, 21.6, 22.3))
+  // pintu masuk saat "the door asks before you step in"; pintu keluar ikut muncul (tertutup, biasa saja)
+  muncul($('pintu-masuk'), t, PINTU_MASUK, 1500, 357, 0.6)
+  muncul($('pintu-keluar'), t, PINTU_MASUK + 0.3, 1770, 357, 0.6)
+  // "The exit is always open": pintu keluar ditonjolkan (membesar sebentar, bingkai hijau, daun pintu terbuka)
+  const sorot = bagian(t, PINTU_KELUAR_TONJOL, PINTU_KELUAR_TONJOL + 0.7)
+  if (sorot > 0) $('pintu-keluar').setAttribute('transform', skalaDi(1770, 357, 1 + 0.09 * Math.sin(sorot * Math.PI)))
+  $('sorot-keluar').style.opacity = keluar(bagian(t, PINTU_KELUAR_TONJOL, PINTU_KELUAR_TONJOL + 0.35))
+  const buka = halus(bagian(t, PINTU_KELUAR_TONJOL + 0.2, PINTU_KELUAR_TONJOL + 0.9))
   $('daun-keluar').setAttribute('points', `1855,272 ${1855 + 47 * buka + 1},${272 - 20 * buka} ${1855 + 47 * buka + 1},${582 + 20 * buka} 1855,582`)
   $('daun-keluar').style.opacity = buka > 0 ? 1 : 0
   $('panah-keluar').setAttribute('transform', `translate(${buka * 10 * Math.sin(t * 4)} 0)`)

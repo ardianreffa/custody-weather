@@ -6,6 +6,11 @@
       "rinci": "true,true,true"
     },
     {
+      "nama": "durasi animasi di halaman 27 dtk",
+      "ok": true,
+      "rinci": "27"
+    },
+    {
       "nama": "teks layar A1 persis",
       "ok": true,
       "rinci": "Tokenized stock ≈ a receipt · shares held by a custodian"
@@ -36,6 +41,31 @@
       "rinci": "Analogy (simplified)|1"
     },
     {
+      "nama": "sirene masih off di 20,65 dan ON di 20,75 (\"a siren sounds\" mulai 20,66)",
+      "ok": true,
+      "rinci": "off→ON"
+    },
+    {
+      "nama": "4 lampu menyala sebelum sirene",
+      "ok": true,
+      "rinci": "4 of 4 updates"
+    },
+    {
+      "nama": "rana loket mulai turun sesudah 13,8 dan tertutup di 15,1",
+      "ok": true,
+      "rinci": "0→270"
+    },
+    {
+      "nama": "papan \"I understand the risk?\" muncul sesudah 21,9",
+      "ok": true,
+      "rinci": "0→1"
+    },
+    {
+      "nama": "pintu keluar ditonjolkan mulai 24,4",
+      "ok": true,
+      "rinci": "0→1"
+    },
+    {
       "nama": "tombol Play terlihat sebelum diputar",
       "ok": true,
       "rinci": ""
@@ -46,19 +76,54 @@
       "rinci": ""
     },
     {
-      "nama": "setelah A1 saja (7 dtk) tombol berubah menjadi Replay",
+      "nama": "setelah A1 saja (7,6 dtk) tombol berubah menjadi Replay",
       "ok": true,
       "rinci": ""
     },
     {
-      "nama": "mp4 berukuran 1920×1080",
+      "nama": "analogi.mp4 berukuran 1920×1080, 30 fps",
+      "ok": true,
+      "rinci": "h264 1920×1080 30/1"
+    },
+    {
+      "nama": "analogi.mp4 berdurasi 27 dtk",
+      "ok": true,
+      "rinci": "27"
+    },
+    {
+      "nama": "analogi-suara.mp4 berukuran 1920×1080, 30 fps",
+      "ok": true,
+      "rinci": "h264 1920×1080 30/1"
+    },
+    {
+      "nama": "analogi-suara.mp4 berdurasi 27 dtk",
+      "ok": true,
+      "rinci": "27"
+    },
+    {
+      "nama": "analogi.mp4 tanpa suara",
       "ok": true,
       "rinci": ""
     },
     {
-      "nama": "mp4 berdurasi 24 dtk",
+      "nama": "analogi-suara.mp4 bersuara AAC",
       "ok": true,
-      "rinci": "24"
+      "rinci": "aac 48000 Hz 2 kanal"
+    },
+    {
+      "nama": "suara tidak pecah (puncak di bawah −1 dB)",
+      "ok": true,
+      "rinci": "puncak -2.6 dB, rata-rata -21.9 dB"
+    },
+    {
+      "nama": "narasi a2.mp3 mulai di detik 7.6",
+      "ok": true,
+      "rinci": "terukur 7.723229"
+    },
+    {
+      "nama": "narasi a3.mp3 mulai di detik 17",
+      "ok": true,
+      "rinci": "terukur 17.137167"
     },
     {
       "nama": "tidak ada permintaan ke luar komputer",
@@ -76,69 +141,126 @@
   "tangkapan": [
     {
       "berkas": "A1-1-awal.png",
-      "detik": 0.7
+      "detik": 0.9
     },
     {
       "berkas": "A1-2-tengah.png",
-      "detik": 3.6
+      "detik": 6.5
     },
     {
       "berkas": "A1-3-akhir.png",
-      "detik": 6.95
+      "detik": 7.55
     },
     {
       "berkas": "A2-1-awal.png",
-      "detik": 8.1
+      "detik": 9
     },
     {
       "berkas": "A2-2-tengah.png",
-      "detik": 11.2
+      "detik": 13.4
     },
     {
       "berkas": "A2-3-akhir.png",
-      "detik": 14.95
+      "detik": 16.95
     },
     {
       "berkas": "A3-1-awal.png",
-      "detik": 16.2
+      "detik": 19
     },
     {
       "berkas": "A3-2-tengah.png",
-      "detik": 19.6
+      "detik": 21.2
     },
     {
       "berkas": "A3-3-akhir.png",
-      "detik": 23.95
+      "detik": 26.95
+    },
+    {
+      "berkas": "kunci-1-brankas-tutup.png",
+      "detik": 6.4,
+      "kalimat": "\"You can't see inside the vault\""
+    },
+    {
+      "berkas": "kunci-2-papan-harga.png",
+      "detik": 8.9,
+      "kalimat": "\"But you can watch the market\""
+    },
+    {
+      "berkas": "kunci-3-turun-3persen.png",
+      "detik": 12.6,
+      "kalimat": "\"...three percent below the reference price\""
+    },
+    {
+      "berkas": "kunci-4-loket-tutup.png",
+      "detik": 15.1,
+      "kalimat": "\"or the counter closes\""
+    },
+    {
+      "berkas": "kunci-5-awan.png",
+      "detik": 16.6,
+      "kalimat": "\"clouds gather\""
+    },
+    {
+      "berkas": "kunci-6-lampu-4.png",
+      "detik": 20.4,
+      "kalimat": "\"...four checks in a row\""
+    },
+    {
+      "berkas": "kunci-7-sirene.png",
+      "detik": 21,
+      "kalimat": "\"a siren sounds\""
+    },
+    {
+      "berkas": "kunci-8-pintu-tanya.png",
+      "detik": 22.8,
+      "kalimat": "\"and the door asks before you step in\""
+    },
+    {
+      "berkas": "kunci-9-pintu-keluar.png",
+      "detik": 25.2,
+      "kalimat": "\"The exit is always open\""
     }
   ],
   "video": {
-    "mentah": "analogi-mentah.webm",
-    "jedaAwalDetik": 0.88,
-    "dipotong": [
-      "analogi.mp4",
-      "analogi.webm"
-    ],
+    "cara": "bingkai demi bingkai, 810 bingkai",
     "ffmpeg": "/opt/homebrew/bin/ffmpeg",
-    "analogi-mentah.webm": {
-      "codec": "vp9",
-      "lebar": 1920,
-      "tinggi": 1080,
-      "fps": "25/1",
-      "durasi": 25.8
-    },
     "analogi.mp4": {
-      "codec": "h264",
+      "video": "h264 1920×1080 30/1",
+      "audio": null,
       "lebar": 1920,
       "tinggi": 1080,
       "fps": "30/1",
-      "durasi": 24
+      "durasi": 27
+    },
+    "analogi-suara.mp4": {
+      "video": "h264 1920×1080 30/1",
+      "audio": "aac 48000 Hz 2 kanal",
+      "lebar": 1920,
+      "tinggi": 1080,
+      "fps": "30/1",
+      "durasi": 27
     },
     "analogi.webm": {
-      "codec": "vp9",
+      "video": "vp9 1920×1080 30/1",
+      "audio": null,
       "lebar": 1920,
       "tinggi": 1080,
       "fps": "30/1",
-      "durasi": 24
+      "durasi": 27
+    },
+    "suara": {
+      "puncakDb": -2.6,
+      "rataDb": -21.9,
+      "awalBunyiSesudahJeda": [
+        5.482354,
+        7.723229,
+        10.214167,
+        13.760146,
+        15.587208,
+        17.137167,
+        24.432042,
+        27
+      ]
     }
   }
 }

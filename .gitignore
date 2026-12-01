@@ -23,6 +23,8 @@ penjaga/*.hitung
 # video hasil ekspor animasi (besar; dibuat ulang dengan `npm run animasi:rekam` dari web/)
 video/animasi/hasil/*.mp4
 video/animasi/hasil/*.webm
+# suara narasi (ElevenLabs, milik pemilik); tidak dimasukkan ke git (sesi 9H2)
+video/suara/
 # paket kiriman ke VPS (dibuat ulang dari folder penjaga/)
 penjaga.tar.gz
 # catatan siaran Foundry (forge script --broadcast); tidak dimasukkan ke git
