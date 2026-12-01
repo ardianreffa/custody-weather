@@ -81,6 +81,11 @@
       "rinci": ""
     },
     {
+      "nama": "semua berkas efek suara ada di video/sfx/",
+      "ok": true,
+      "rinci": "15 bunyi"
+    },
+    {
       "nama": "analogi.mp4 berukuran 1920×1080, 30 fps",
       "ok": true,
       "rinci": "h264 1920×1080 30/1"
@@ -101,6 +106,16 @@
       "rinci": "27"
     },
     {
+      "nama": "analogi-suara-sfx.mp4 berukuran 1920×1080, 30 fps",
+      "ok": true,
+      "rinci": "h264 1920×1080 30/1"
+    },
+    {
+      "nama": "analogi-suara-sfx.mp4 berdurasi 27 dtk",
+      "ok": true,
+      "rinci": "27"
+    },
+    {
       "nama": "analogi.mp4 tanpa suara",
       "ok": true,
       "rinci": ""
@@ -109,6 +124,96 @@
       "nama": "analogi-suara.mp4 bersuara AAC",
       "ok": true,
       "rinci": "aac 48000 Hz 2 kanal"
+    },
+    {
+      "nama": "analogi-suara-sfx.mp4 bersuara AAC 48 kHz",
+      "ok": true,
+      "rinci": "aac 48000 Hz 2 kanal"
+    },
+    {
+      "nama": "versi efek: puncak di bawah −1 dB",
+      "ok": true,
+      "rinci": "puncak -2.63 dB"
+    },
+    {
+      "nama": "kekerasan narasi di bagian bicara bergeser ≤ ±1 dB",
+      "ok": true,
+      "rinci": "beda terbesar 0.64 dB"
+    },
+    {
+      "nama": "efek kertas.wav di 1 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-35.3 dB (narasi di jendela itu -13.8 dB)"
+    },
+    {
+      "nama": "efek brankas.wav di 6.3 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-28.3 dB (narasi di jendela itu -18.1 dB)"
+    },
+    {
+      "nama": "efek turun.wav di 11.05 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-32.5 dB (narasi di jendela itu -14.9 dB)"
+    },
+    {
+      "nama": "efek turun.wav di 11.53 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-27.9 dB (narasi di jendela itu -16.6 dB)"
+    },
+    {
+      "nama": "efek turun.wav di 12.01 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-32.8 dB (narasi di jendela itu -12.5 dB)"
+    },
+    {
+      "nama": "efek turun.wav di 12.49 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-33.8 dB (narasi di jendela itu -14.3 dB)"
+    },
+    {
+      "nama": "efek turun.wav di 12.97 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-26.8 dB (narasi di jendela itu -25.9 dB)"
+    },
+    {
+      "nama": "efek rana.wav di 15 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-27.3 dB (narasi di jendela itu -14.7 dB)"
+    },
+    {
+      "nama": "efek awan.wav di 15.35 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-28.6 dB (narasi di jendela itu -18.4 dB)"
+    },
+    {
+      "nama": "efek lampu.wav di 18 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-32.0 dB (narasi di jendela itu -16.4 dB)"
+    },
+    {
+      "nama": "efek lampu.wav di 18.7 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-28.9 dB (narasi di jendela itu -18.8 dB)"
+    },
+    {
+      "nama": "efek lampu.wav di 19.4 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-33.4 dB (narasi di jendela itu -19.9 dB)"
+    },
+    {
+      "nama": "efek lampu.wav di 20.1 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-33.7 dB (narasi di jendela itu -16.8 dB)"
+    },
+    {
+      "nama": "efek sirene.wav di 20.7 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-26.6 dB (narasi di jendela itu -12.6 dB)"
+    },
+    {
+      "nama": "efek pintu.wav di 25.2 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-29.1 dB (narasi di jendela itu -15.8 dB)"
     },
     {
       "nama": "suara tidak pecah (puncak di bawah −1 dB)",
@@ -240,6 +345,14 @@
       "fps": "30/1",
       "durasi": 27
     },
+    "analogi-suara-sfx.mp4": {
+      "video": "h264 1920×1080 30/1",
+      "audio": "aac 48000 Hz 2 kanal",
+      "lebar": 1920,
+      "tinggi": 1080,
+      "fps": "30/1",
+      "durasi": 27
+    },
     "analogi.webm": {
       "video": "vp9 1920×1080 30/1",
       "audio": null,
@@ -262,5 +375,352 @@
         27
       ]
     }
+  },
+  "efek": {
+    "hilang": [],
+    "daftar": [
+      {
+        "berkas": "kertas.wav",
+        "mulai": 1,
+        "hentakan": 1,
+        "akhir": 4,
+        "db": 9,
+        "nada": 0,
+        "kejadian": "kuitansi terbang (1,0); habis sebelum 4,5",
+        "terukur": {
+          "jendela": [
+            0.85,
+            4
+          ],
+          "rmsPuncakDb": -35.3,
+          "puncakDb": -15.9,
+          "narasiRmsPuncakDb": -13.8
+        }
+      },
+      {
+        "berkas": "brankas.wav",
+        "mulai": 5.51,
+        "hentakan": 6.3,
+        "akhir": 6.99,
+        "db": -5,
+        "nada": 0,
+        "kejadian": "pintu brankas tertutup rapat (BRANKAS_TUTUP 6,3)",
+        "terukur": {
+          "jendela": [
+            5.51,
+            6.99
+          ],
+          "rmsPuncakDb": -28.3,
+          "puncakDb": -13.1,
+          "narasiRmsPuncakDb": -18.1
+        }
+      },
+      {
+        "berkas": "turun.wav",
+        "mulai": 10.76,
+        "hentakan": 11.05,
+        "akhir": 11.247,
+        "db": 5,
+        "nada": 0,
+        "kejadian": "kuitansi ke-1 berubah merah",
+        "terukur": {
+          "jendela": [
+            10.76,
+            11.25
+          ],
+          "rmsPuncakDb": -32.5,
+          "puncakDb": -20.9,
+          "narasiRmsPuncakDb": -14.9
+        }
+      },
+      {
+        "berkas": "turun.wav",
+        "mulai": 11.24,
+        "hentakan": 11.53,
+        "akhir": 11.726,
+        "db": 5,
+        "nada": 0,
+        "kejadian": "kuitansi ke-2 berubah merah",
+        "terukur": {
+          "jendela": [
+            11.24,
+            11.73
+          ],
+          "rmsPuncakDb": -27.9,
+          "puncakDb": -15.7,
+          "narasiRmsPuncakDb": -16.6
+        }
+      },
+      {
+        "berkas": "turun.wav",
+        "mulai": 11.72,
+        "hentakan": 12.01,
+        "akhir": 12.207,
+        "db": 5,
+        "nada": 0,
+        "kejadian": "kuitansi ke-3 berubah merah",
+        "terukur": {
+          "jendela": [
+            11.72,
+            12.21
+          ],
+          "rmsPuncakDb": -32.8,
+          "puncakDb": -21.4,
+          "narasiRmsPuncakDb": -12.5
+        }
+      },
+      {
+        "berkas": "turun.wav",
+        "mulai": 12.2,
+        "hentakan": 12.49,
+        "akhir": 12.687,
+        "db": 5,
+        "nada": 0,
+        "kejadian": "kuitansi ke-4 berubah merah",
+        "terukur": {
+          "jendela": [
+            12.2,
+            12.69
+          ],
+          "rmsPuncakDb": -33.8,
+          "puncakDb": -22.7,
+          "narasiRmsPuncakDb": -14.3
+        }
+      },
+      {
+        "berkas": "turun.wav",
+        "mulai": 12.68,
+        "hentakan": 12.97,
+        "akhir": 13.167,
+        "db": 5,
+        "nada": 0,
+        "kejadian": "kuitansi ke-5 berubah merah",
+        "terukur": {
+          "jendela": [
+            12.68,
+            13.17
+          ],
+          "rmsPuncakDb": -26.8,
+          "puncakDb": -14,
+          "narasiRmsPuncakDb": -25.9
+        }
+      },
+      {
+        "berkas": "rana.wav",
+        "mulai": 13.75,
+        "hentakan": 15,
+        "akhir": 15.23,
+        "db": -3,
+        "nada": 0,
+        "kejadian": "rana loket tertutup (15,0)",
+        "terukur": {
+          "jendela": [
+            13.75,
+            15.23
+          ],
+          "rmsPuncakDb": -27.3,
+          "puncakDb": -16.2,
+          "narasiRmsPuncakDb": -14.7
+        }
+      },
+      {
+        "berkas": "awan.wav",
+        "mulai": 15.35,
+        "hentakan": 15.35,
+        "akhir": 17.35,
+        "db": -5,
+        "nada": 0,
+        "kejadian": "awan pertama mulai berkumpul (15,35)",
+        "terukur": {
+          "jendela": [
+            15.2,
+            17.35
+          ],
+          "rmsPuncakDb": -28.6,
+          "puncakDb": -20.9,
+          "narasiRmsPuncakDb": -18.4
+        }
+      },
+      {
+        "berkas": "lampu.wav",
+        "mulai": 17.83,
+        "hentakan": 18,
+        "akhir": 18.316,
+        "db": 15,
+        "nada": 0,
+        "kejadian": "lampu 1 mulai menyala",
+        "terukur": {
+          "jendela": [
+            17.83,
+            18.32
+          ],
+          "rmsPuncakDb": -32,
+          "puncakDb": -9.2,
+          "narasiRmsPuncakDb": -16.4
+        }
+      },
+      {
+        "berkas": "lampu.wav",
+        "mulai": 18.549,
+        "hentakan": 18.7,
+        "akhir": 18.982,
+        "db": 15,
+        "nada": 2,
+        "kejadian": "lampu 2 mulai menyala",
+        "terukur": {
+          "jendela": [
+            18.55,
+            18.98
+          ],
+          "rmsPuncakDb": -28.9,
+          "puncakDb": -11.9,
+          "narasiRmsPuncakDb": -18.8
+        }
+      },
+      {
+        "berkas": "lampu.wav",
+        "mulai": 19.265,
+        "hentakan": 19.4,
+        "akhir": 19.651,
+        "db": 15,
+        "nada": 4,
+        "kejadian": "lampu 3 mulai menyala",
+        "terukur": {
+          "jendela": [
+            19.25,
+            19.65
+          ],
+          "rmsPuncakDb": -33.4,
+          "puncakDb": -10.1,
+          "narasiRmsPuncakDb": -19.9
+        }
+      },
+      {
+        "berkas": "lampu.wav",
+        "mulai": 19.973,
+        "hentakan": 20.1,
+        "akhir": 20.337,
+        "db": 15,
+        "nada": 5,
+        "kejadian": "lampu 4 mulai menyala",
+        "terukur": {
+          "jendela": [
+            19.95,
+            20.34
+          ],
+          "rmsPuncakDb": -33.7,
+          "puncakDb": -9.3,
+          "narasiRmsPuncakDb": -16.8
+        }
+      },
+      {
+        "berkas": "sirene.wav",
+        "mulai": 20.7,
+        "hentakan": 20.7,
+        "akhir": 22.7,
+        "db": -5,
+        "nada": 0,
+        "kejadian": "sirene ON (SIRENE_NYALA 20,7); habis 22,7",
+        "terukur": {
+          "jendela": [
+            20.55,
+            22.7
+          ],
+          "rmsPuncakDb": -26.6,
+          "puncakDb": -21,
+          "narasiRmsPuncakDb": -12.6
+        }
+      },
+      {
+        "berkas": "pintu.wav",
+        "mulai": 23.65,
+        "hentakan": 25.2,
+        "akhir": 25.65,
+        "db": 3,
+        "nada": 0,
+        "kejadian": "daun pintu keluar terbuka (24,6–25,3)",
+        "terukur": {
+          "jendela": [
+            23.65,
+            25.65
+          ],
+          "rmsPuncakDb": -29.1,
+          "puncakDb": -13.5,
+          "narasiRmsPuncakDb": -15.8
+        }
+      }
+    ],
+    "bicara": [
+      {
+        "dari": 0,
+        "sampai": 4.81,
+        "sfx": -20.83,
+        "narasi": -20.84,
+        "beda": 0
+      },
+      {
+        "dari": 5.47,
+        "sampai": 7.15,
+        "sfx": -25.08,
+        "narasi": -25.23,
+        "beda": 0.14
+      },
+      {
+        "dari": 7.6,
+        "sampai": 9.8,
+        "sfx": -23,
+        "narasi": -23,
+        "beda": 0
+      },
+      {
+        "dari": 10.2,
+        "sampai": 13.4,
+        "sfx": -18.26,
+        "narasi": -18.3,
+        "beda": 0.04
+      },
+      {
+        "dari": 13.75,
+        "sampai": 15.2,
+        "sfx": -21.07,
+        "narasi": -21.19,
+        "beda": 0.12
+      },
+      {
+        "dari": 15.6,
+        "sampai": 16.6,
+        "sfx": -23.85,
+        "narasi": -24.49,
+        "beda": 0.64
+      },
+      {
+        "dari": 17.14,
+        "sampai": 20.47,
+        "sfx": -21.48,
+        "narasi": -21.53,
+        "beda": 0.05
+      },
+      {
+        "dari": 20.66,
+        "sampai": 21.73,
+        "sfx": -22.25,
+        "narasi": -22.32,
+        "beda": 0.08
+      },
+      {
+        "dari": 21.89,
+        "sampai": 23.96,
+        "sfx": -21.34,
+        "narasi": -21.43,
+        "beda": 0.09
+      },
+      {
+        "dari": 24.43,
+        "sampai": 26.2,
+        "sfx": -21.15,
+        "narasi": -21.23,
+        "beda": 0.07
+      }
+    ]
   }
 }

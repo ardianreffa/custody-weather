@@ -25,6 +25,8 @@ video/animasi/hasil/*.mp4
 video/animasi/hasil/*.webm
 # suara narasi (ElevenLabs, milik pemilik); tidak dimasukkan ke git (sesi 9H2)
 video/suara/
+# efek suara (ElevenLabs, milik pemilik); tidak dimasukkan ke git (sesi 9H4)
+video/sfx/
 # paket kiriman ke VPS (dibuat ulang dari folder penjaga/)
 penjaga.tar.gz
 # catatan siaran Foundry (forge script --broadcast); tidak dimasukkan ke git

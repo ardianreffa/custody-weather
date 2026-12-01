@@ -1,6 +1,6 @@
 # Cara memutar dan merekam animasi analogi (adegan A1–A3)
 
-Panduan ini untuk pemilik. Animasi ini adalah pembuka video demo: **27 detik**, ukuran **1920×1080 (16:9)**. Sejak sesi 9H2 waktunya **mengikuti suara narasi** (`video/suara/a1.mp3`, `a2.mp3`, `a3.mp3`). Ekspor menghasilkan dua video: satu tanpa suara, satu dengan narasi sudah ditempel. Semuanya lokal: halaman tidak memuat apa pun dari internet.
+Panduan ini untuk pemilik. Animasi ini adalah pembuka video demo: **27 detik**, ukuran **1920×1080 (16:9)**. Sejak sesi 9H2 waktunya **mengikuti suara narasi** (`video/suara/a1.mp3`, `a2.mp3`, `a3.mp3`). Ekspor menghasilkan tiga video: satu tanpa suara, satu dengan narasi, dan (sejak sesi 9H4) satu dengan narasi + efek suara. Semuanya lokal: halaman tidak memuat apa pun dari internet.
 
 Ibaratnya: halaman ini **kertas gambar yang bisa bergerak sendiri**. Gambarnya dihitung dari jam (detik ke berapa), jadi setiap kali diputar hasilnya sama persis. Narasinya seperti **lagu pengiring**: gambar sudah diatur supaya jatuh pas di ketukan kalimatnya.
 
@@ -38,6 +38,29 @@ Waktu kalimat diukur dari jeda hening di berkas suara (ffmpeg `silencedetect`). 
 - `web/scripts/rekam-animasi.mjs` — skrip ekspor otomatis (video + tangkapan layar + cek).
 - `video/animasi/hasil/` — hasilnya (lihat di bawah).
 - `video/suara/a1.mp3`, `a2.mp3`, `a3.mp3` — suara narasi (ElevenLabs, milik pemilik). **Tidak masuk git** (ada di `.gitignore`), jadi simpan cadangannya sendiri. Kalau berkas ini tidak ada, ekspor video bersuara gagal.
+- `video/sfx/*.wav` — efek suara (ElevenLabs, milik pemilik): kertas, brankas, turun, rana, awan, lampu, sirene, pintu. **Tidak masuk git** juga, jadi simpan cadangannya sendiri. Kalau salah satu tidak ada, efek itu dilewati (skrip menulis GAGAL pada cek "semua berkas efek suara ada", tetapi video tetap dibuat tanpa efek itu).
+
+## Efek suara (sesi 9H4)
+
+Ibaratnya: narasi adalah **penyanyi**, efek suara adalah **perkusi kecil** di belakangnya. Setiap ketukan perkusi jatuh tepat saat sesuatu terjadi di gambar. Saat penyanyi bersuara, perkusinya otomatis dipelankan (*ducking*), tetapi tidak dimatikan.
+
+| Berkas | Mulai di video | Hentakan terdengar di | Volume (penguat tetap) | Kejadian di gambar |
+|---|---|---|---|---|
+| kertas.wav | 1,00 (habis 4,00, fade-out 1 dtk) | sepanjang berkas, pelan | +9 dB | kuitansi terbang |
+| brankas.wav | 5,51 | 6,30 ("klonk") | −5 dB | pintu brankas tertutup rapat |
+| turun.wav (5×) | 10,76 · 11,24 · 11,72 · 12,20 · 12,68 | 11,05 · 11,53 · 12,01 · 12,49 · 12,97 | +5 dB | kuitansi ke-1…5 berubah merah |
+| rana.wav | 13,75 | 15,00 (hentakan) | −3 dB | rana loket tertutup |
+| awan.wav | 15,35 (habis 17,35) | gemuruh, paling tebal ±15,9–16,65 | −5 dB | awan berkumpul |
+| lampu.wav (4×, nada naik 0 · 2 · 4 · 5 semiton) | 17,83 · 18,55 · 19,27 · 19,97 | 18,0 · 18,7 · 19,4 · 20,1 (awal bip) | +15 dB | lampu 1…4 mulai menyala |
+| sirene.wav | 20,70 (habis 22,70, fade-out 0,45 dtk) | raungan 1 di 20,7; raungan 2 ±21,65–22,7 | −5 dB | sirene ON |
+| pintu.wav | 23,65 (derit sangat pelan) | 25,20 ("ting") | +3 dB | daun pintu keluar terbuka |
+
+- **Volume**: penguat tetap di kolom "Volume" menyamakan kekerasan antar-efek (berkas brankas aslinya jauh lebih keras, jadi dikecilkan; bip lampu aslinya sangat pelan, jadi dikeraskan). Sesudah itu semua efek dipelankan otomatis saat narasi berbunyi (ffmpeg `sidechaincompress`, rasio 2,5). Hasilnya efek terdengar sekitar 10–20 dB lebih pelan dari narasi. Tiap bunyi diberi fade-in dan fade-out pendek supaya tidak ada "klik", dan ada pengaman puncak (`alimiter`) di −1,5 dB.
+- **Cek otomatis** (di `hasil.json`, bagian `efek`): puncak di bawah −1 dB; kekerasan narasi di tiap bagian bicara tidak bergeser lebih dari ±1 dB dibanding `analogi-suara.mp4`; durasi 27,0 dtk; dan tiap efek diukur di jendela waktunya sendiri (sesudah dipelankan) harus lebih keras dari −45 dB.
+- Detik-detik di atas dihitung skrip dari tabel `EFEK` di `web/scripts/rekam-animasi.mjs` (detik kejadian + titik hentakan di dalam berkas). Kalau gambar atau narasi diubah, ubah tabel itu.
+- Menyusun ulang suara saja (tanpa merender gambar lagi, ±20 dtk): `node scripts/rekam-animasi.mjs suara` dari `web/`.
+
+**Catatan jujur.** Efek suara **hanya untuk bagian analogi** (animasi ini). Rekaman situs dan simulasi sirene di fork (sesi 9G) **tidak diberi efek suara**, karena situs aslinya tidak berbunyi; menambahkan bunyi di sana bisa memberi kesan keliru bahwa situsnya bersuara. Halaman `analogi.html` sendiri juga tetap tanpa suara; efek hanya ada di berkas video `analogi-suara-sfx.mp4`.
 
 ## 1. Membuka halaman
 
@@ -74,14 +97,15 @@ Lamanya sekitar 2 menit. Skrip membuka Chromium Playwright tanpa layar dengan pr
 
 | Berkas | Format | Keterangan |
 |---|---|---|
-| `analogi-suara.mp4` | MP4 (H.264 + AAC 48 kHz), 1920×1080, 30 fps, **tepat 27,0 dtk** | **Video jadi dengan narasi** (a1 di 0,00 · a2 di 7,60 · a3 di 17,00). Puncak suara −2,6 dB, sama dengan berkas asli (tidak pecah). |
+| `analogi-suara-sfx.mp4` | MP4 (H.264 + AAC 48 kHz), 1920×1080, 30 fps, **tepat 27,0 dtk** | **Video jadi dengan narasi + efek suara** (lihat bagian "Efek suara" di atas). |
+| `analogi-suara.mp4` | MP4 (H.264 + AAC 48 kHz), 1920×1080, 30 fps, **tepat 27,0 dtk** | **Video jadi dengan narasi saja** (a1 di 0,00 · a2 di 7,60 · a3 di 17,00). Puncak suara −2,6 dB, sama dengan berkas asli (tidak pecah). |
 | `analogi.mp4` | MP4 (H.264), 1920×1080, 30 fps, 27,0 dtk, **tanpa suara** | Untuk menyunting sendiri (CapCut, iMovie, Premiere, dll.) |
 | `analogi.webm` | WebM (VP9), 1920×1080, 30 fps, 27,0 dtk, tanpa suara | Sama, format web |
 | `A1-1-awal.png` … `A3-3-akhir.png` | PNG 1920×1080 | Tangkapan awal, tengah, akhir tiap adegan |
 | `kunci-1-brankas-tutup.png` … `kunci-9-pintu-keluar.png` | PNG 1920×1080 | Tangkapan di saat-saat kunci narasi (lihat tabel kejadian di atas) |
 | `hasil.json` | teks | Hasil cek otomatis (termasuk detik mulai a2/a3 yang terukur di video bersuara) |
 
-Hanya tangkapan layar: `node scripts/rekam-animasi.mjs tangkap`. Hanya video: `node scripts/rekam-animasi.mjs video`.
+Hanya tangkapan layar: `node scripts/rekam-animasi.mjs tangkap`. Hanya video: `node scripts/rekam-animasi.mjs video`. Hanya suara (narasi + efek) dari `analogi.mp4` yang sudah ada: `node scripts/rekam-animasi.mjs suara`.
 
 **Catatan jujur soal ffmpeg.** Menyusun bingkai menjadi MP4 dan menempel suara memakai **ffmpeg yang sudah terpasang di Mac ini** (`/opt/homebrew/bin/ffmpeg`); tidak ada yang dipasang baru. Kalau ffmpeg tidak ada, skrip menulis GAGAL dan tidak membuat video; pakai cara cadangan di bawah.
 
