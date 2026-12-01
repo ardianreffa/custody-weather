@@ -1,89 +1,9 @@
 {
   "cek": [
     {
-      "nama": "huruf situs termuat (Display, Text, Mono)",
-      "ok": true,
-      "rinci": "true,true,true"
-    },
-    {
-      "nama": "durasi animasi di halaman 27 dtk",
-      "ok": true,
-      "rinci": "27"
-    },
-    {
-      "nama": "teks layar A1 persis",
-      "ok": true,
-      "rinci": "Tokenized stock ≈ a receipt · shares held by a custodian"
-    },
-    {
-      "nama": "label \"Analogy (simplified)\" terlihat di A1",
-      "ok": true,
-      "rinci": "Analogy (simplified)|1"
-    },
-    {
-      "nama": "teks layar A2 persis",
-      "ok": true,
-      "rinci": "≥3% below reference price = warning · counter closed (paused) = warning"
-    },
-    {
-      "nama": "label \"Analogy (simplified)\" terlihat di A2",
-      "ok": true,
-      "rinci": "Analogy (simplified)|1"
-    },
-    {
-      "nama": "teks layar A3 persis",
-      "ok": true,
-      "rinci": "Siren: score ≥50 & ≥5 stocks · 4 updates in a row · Exit: always open"
-    },
-    {
-      "nama": "label \"Analogy (simplified)\" terlihat di A3",
-      "ok": true,
-      "rinci": "Analogy (simplified)|1"
-    },
-    {
-      "nama": "sirene masih off di 20,65 dan ON di 20,75 (\"a siren sounds\" mulai 20,66)",
-      "ok": true,
-      "rinci": "off→ON"
-    },
-    {
-      "nama": "4 lampu menyala sebelum sirene",
-      "ok": true,
-      "rinci": "4 of 4 updates"
-    },
-    {
-      "nama": "rana loket mulai turun sesudah 13,8 dan tertutup di 15,1",
-      "ok": true,
-      "rinci": "0→270"
-    },
-    {
-      "nama": "papan \"I understand the risk?\" muncul sesudah 21,9",
-      "ok": true,
-      "rinci": "0→1"
-    },
-    {
-      "nama": "pintu keluar ditonjolkan mulai 24,4",
-      "ok": true,
-      "rinci": "0→1"
-    },
-    {
-      "nama": "tombol Play terlihat sebelum diputar",
-      "ok": true,
-      "rinci": ""
-    },
-    {
-      "nama": "tombol tersembunyi selama diputar",
-      "ok": true,
-      "rinci": ""
-    },
-    {
-      "nama": "setelah A1 saja (7,6 dtk) tombol berubah menjadi Replay",
-      "ok": true,
-      "rinci": ""
-    },
-    {
       "nama": "semua berkas efek suara ada di video/sfx/",
       "ok": true,
-      "rinci": "15 bunyi"
+      "rinci": "22 bunyi"
     },
     {
       "nama": "analogi.mp4 berukuran 1920×1080, 30 fps",
@@ -133,7 +53,7 @@
     {
       "nama": "versi efek: puncak di bawah −1 dB",
       "ok": true,
-      "rinci": "puncak -2.63 dB"
+      "rinci": "puncak -2.60 dB"
     },
     {
       "nama": "kekerasan narasi di bagian bicara bergeser ≤ ±1 dB",
@@ -141,9 +61,84 @@
       "rinci": "beda terbesar 0.64 dB"
     },
     {
-      "nama": "efek kertas.wav di 1 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "nama": "efek kertas-satu.wav di 1.525 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
       "ok": true,
-      "rinci": "-35.3 dB (narasi di jendela itu -13.8 dB)"
+      "rinci": "-26.1 dB (narasi di jendela itu -16.5 dB)"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 1.525 dtk 10–14 dB di bawah narasi",
+      "ok": true,
+      "rinci": "12.3 dB"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 2.025 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-25.4 dB (narasi di jendela itu -13.8 dB)"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 2.025 dtk 10–14 dB di bawah narasi",
+      "ok": true,
+      "rinci": "11.6 dB"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 2.525 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-26.4 dB (narasi di jendela itu -14.1 dB)"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 2.525 dtk 10–14 dB di bawah narasi",
+      "ok": true,
+      "rinci": "12.6 dB"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 3.025 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-26.0 dB (narasi di jendela itu -14.3 dB)"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 3.025 dtk 10–14 dB di bawah narasi",
+      "ok": true,
+      "rinci": "12.1 dB"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 3.525 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-26.8 dB (narasi di jendela itu -15.7 dB)"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 3.525 dtk 10–14 dB di bawah narasi",
+      "ok": true,
+      "rinci": "12.6 dB"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 4.025 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-28.3 dB (narasi di jendela itu -17.0 dB)"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 4.025 dtk 10–14 dB di bawah narasi",
+      "ok": true,
+      "rinci": "12.6 dB"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 4.525 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-28.5 dB (narasi di jendela itu -18.7 dB)"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 4.525 dtk 10–14 dB di bawah narasi",
+      "ok": true,
+      "rinci": "11.5 dB"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 5.025 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
+      "ok": true,
+      "rinci": "-29.3 dB (narasi di jendela itu -31.2 dB)"
+    },
+    {
+      "nama": "efek kertas-satu.wav di 5.025 dtk 10–14 dB di bawah narasi",
+      "ok": true,
+      "rinci": "11.2 dB"
     },
     {
       "nama": "efek brankas.wav di 6.3 dtk terdengar (RMS puncak > −45 dB sesudah ducking)",
@@ -243,91 +238,9 @@
   ],
   "luar": [],
   "galatKonsol": [],
-  "tangkapan": [
-    {
-      "berkas": "A1-1-awal.png",
-      "detik": 0.9
-    },
-    {
-      "berkas": "A1-2-tengah.png",
-      "detik": 6.5
-    },
-    {
-      "berkas": "A1-3-akhir.png",
-      "detik": 7.55
-    },
-    {
-      "berkas": "A2-1-awal.png",
-      "detik": 9
-    },
-    {
-      "berkas": "A2-2-tengah.png",
-      "detik": 13.4
-    },
-    {
-      "berkas": "A2-3-akhir.png",
-      "detik": 16.95
-    },
-    {
-      "berkas": "A3-1-awal.png",
-      "detik": 19
-    },
-    {
-      "berkas": "A3-2-tengah.png",
-      "detik": 21.2
-    },
-    {
-      "berkas": "A3-3-akhir.png",
-      "detik": 26.95
-    },
-    {
-      "berkas": "kunci-1-brankas-tutup.png",
-      "detik": 6.4,
-      "kalimat": "\"You can't see inside the vault\""
-    },
-    {
-      "berkas": "kunci-2-papan-harga.png",
-      "detik": 8.9,
-      "kalimat": "\"But you can watch the market\""
-    },
-    {
-      "berkas": "kunci-3-turun-3persen.png",
-      "detik": 12.6,
-      "kalimat": "\"...three percent below the reference price\""
-    },
-    {
-      "berkas": "kunci-4-loket-tutup.png",
-      "detik": 15.1,
-      "kalimat": "\"or the counter closes\""
-    },
-    {
-      "berkas": "kunci-5-awan.png",
-      "detik": 16.6,
-      "kalimat": "\"clouds gather\""
-    },
-    {
-      "berkas": "kunci-6-lampu-4.png",
-      "detik": 20.4,
-      "kalimat": "\"...four checks in a row\""
-    },
-    {
-      "berkas": "kunci-7-sirene.png",
-      "detik": 21,
-      "kalimat": "\"a siren sounds\""
-    },
-    {
-      "berkas": "kunci-8-pintu-tanya.png",
-      "detik": 22.8,
-      "kalimat": "\"and the door asks before you step in\""
-    },
-    {
-      "berkas": "kunci-9-pintu-keluar.png",
-      "detik": 25.2,
-      "kalimat": "\"The exit is always open\""
-    }
-  ],
+  "tangkapan": [],
   "video": {
-    "cara": "bingkai demi bingkai, 810 bingkai",
+    "cara": "hanya suara disusun ulang dari analogi.mp4 yang sudah ada",
     "ffmpeg": "/opt/homebrew/bin/ffmpeg",
     "analogi.mp4": {
       "video": "h264 1920×1080 30/1",
@@ -380,21 +293,195 @@
     "hilang": [],
     "daftar": [
       {
-        "berkas": "kertas.wav",
-        "mulai": 1,
-        "hentakan": 1,
-        "akhir": 4,
-        "db": 9,
+        "berkas": "kertas-satu.wav",
+        "mulai": 1.076,
+        "hentakan": 1.525,
+        "akhir": 1.562,
+        "db": 4,
         "nada": 0,
-        "kejadian": "kuitansi terbang (1,0); habis sebelum 4,5",
+        "potong": 0.2,
+        "selisihNarasi": [
+          10,
+          14
+        ],
+        "kejadian": "kuitansi ke-1 paling cepat (berangkat 1.0)",
         "terukur": {
           "jendela": [
-            0.85,
-            4
+            1.08,
+            1.67
           ],
-          "rmsPuncakDb": -35.3,
-          "puncakDb": -15.9,
-          "narasiRmsPuncakDb": -13.8
+          "rmsPuncakDb": -26.1,
+          "puncakDb": -9,
+          "narasiRmsPuncakDb": -16.5,
+          "selisihNarasiDb": 12.3
+        }
+      },
+      {
+        "berkas": "kertas-satu.wav",
+        "mulai": 1.594,
+        "hentakan": 2.025,
+        "akhir": 2.061,
+        "db": 5,
+        "nada": 0.7,
+        "potong": 0.2,
+        "selisihNarasi": [
+          10,
+          14
+        ],
+        "kejadian": "kuitansi ke-2 paling cepat (berangkat 1.5)",
+        "terukur": {
+          "jendela": [
+            1.59,
+            2.17
+          ],
+          "rmsPuncakDb": -25.4,
+          "puncakDb": -8.2,
+          "narasiRmsPuncakDb": -13.8,
+          "selisihNarasiDb": 11.6
+        }
+      },
+      {
+        "berkas": "kertas-satu.wav",
+        "mulai": 2.06,
+        "hentakan": 2.525,
+        "akhir": 2.564,
+        "db": 3.5,
+        "nada": -0.6,
+        "potong": 0.2,
+        "selisihNarasi": [
+          10,
+          14
+        ],
+        "kejadian": "kuitansi ke-3 paling cepat (berangkat 2.0)",
+        "terukur": {
+          "jendela": [
+            2.06,
+            2.67
+          ],
+          "rmsPuncakDb": -26.4,
+          "puncakDb": -9.5,
+          "narasiRmsPuncakDb": -14.1,
+          "selisihNarasiDb": 12.6
+        }
+      },
+      {
+        "berkas": "kertas-satu.wav",
+        "mulai": 2.601,
+        "hentakan": 3.025,
+        "akhir": 3.06,
+        "db": 4.5,
+        "nada": 1,
+        "potong": 0.2,
+        "selisihNarasi": [
+          10,
+          14
+        ],
+        "kejadian": "kuitansi ke-4 paling cepat (berangkat 2.5)",
+        "terukur": {
+          "jendela": [
+            2.6,
+            3.17
+          ],
+          "rmsPuncakDb": -26,
+          "puncakDb": -8.5,
+          "narasiRmsPuncakDb": -14.3,
+          "selisihNarasiDb": 12.1
+        }
+      },
+      {
+        "berkas": "kertas-satu.wav",
+        "mulai": 3.052,
+        "hentakan": 3.525,
+        "akhir": 3.565,
+        "db": 3,
+        "nada": -0.9,
+        "potong": 0.2,
+        "selisihNarasi": [
+          10,
+          14
+        ],
+        "kejadian": "kuitansi ke-5 paling cepat (berangkat 3.0)",
+        "terukur": {
+          "jendela": [
+            3.05,
+            3.67
+          ],
+          "rmsPuncakDb": -26.8,
+          "puncakDb": -10.2,
+          "narasiRmsPuncakDb": -15.7,
+          "selisihNarasiDb": 12.6
+        }
+      },
+      {
+        "berkas": "kertas-satu.wav",
+        "mulai": 3.586,
+        "hentakan": 4.025,
+        "akhir": 4.062,
+        "db": 2,
+        "nada": 0.4,
+        "potong": 0.2,
+        "selisihNarasi": [
+          10,
+          14
+        ],
+        "kejadian": "kuitansi ke-6 paling cepat (berangkat 3.5)",
+        "terukur": {
+          "jendela": [
+            3.59,
+            4.18
+          ],
+          "rmsPuncakDb": -28.3,
+          "puncakDb": -11.2,
+          "narasiRmsPuncakDb": -17,
+          "selisihNarasiDb": 12.6
+        }
+      },
+      {
+        "berkas": "kertas-satu.wav",
+        "mulai": 4.068,
+        "hentakan": 4.525,
+        "akhir": 4.563,
+        "db": 1.5,
+        "nada": -0.3,
+        "potong": 0.2,
+        "selisihNarasi": [
+          10,
+          14
+        ],
+        "kejadian": "kuitansi ke-7 paling cepat (berangkat 4.0)",
+        "terukur": {
+          "jendela": [
+            4.07,
+            4.68
+          ],
+          "rmsPuncakDb": -28.5,
+          "puncakDb": -11.5,
+          "narasiRmsPuncakDb": -18.7,
+          "selisihNarasiDb": 11.5
+        }
+      },
+      {
+        "berkas": "kertas-satu.wav",
+        "mulai": 4.596,
+        "hentakan": 5.025,
+        "akhir": 5.061,
+        "db": 1,
+        "nada": 0.8,
+        "potong": 0.2,
+        "selisihNarasi": [
+          10,
+          14
+        ],
+        "kejadian": "kuitansi ke-8 paling cepat (berangkat 4.5)",
+        "terukur": {
+          "jendela": [
+            4.6,
+            5.18
+          ],
+          "rmsPuncakDb": -29.3,
+          "puncakDb": -12.2,
+          "narasiRmsPuncakDb": -31.2,
+          "selisihNarasiDb": 11.2
         }
       },
       {
@@ -404,6 +491,7 @@
         "akhir": 6.99,
         "db": -5,
         "nada": 0,
+        "potong": 0,
         "kejadian": "pintu brankas tertutup rapat (BRANKAS_TUTUP 6,3)",
         "terukur": {
           "jendela": [
@@ -422,6 +510,7 @@
         "akhir": 11.247,
         "db": 5,
         "nada": 0,
+        "potong": 0,
         "kejadian": "kuitansi ke-1 berubah merah",
         "terukur": {
           "jendela": [
@@ -440,6 +529,7 @@
         "akhir": 11.726,
         "db": 5,
         "nada": 0,
+        "potong": 0,
         "kejadian": "kuitansi ke-2 berubah merah",
         "terukur": {
           "jendela": [
@@ -458,6 +548,7 @@
         "akhir": 12.207,
         "db": 5,
         "nada": 0,
+        "potong": 0,
         "kejadian": "kuitansi ke-3 berubah merah",
         "terukur": {
           "jendela": [
@@ -476,6 +567,7 @@
         "akhir": 12.687,
         "db": 5,
         "nada": 0,
+        "potong": 0,
         "kejadian": "kuitansi ke-4 berubah merah",
         "terukur": {
           "jendela": [
@@ -494,6 +586,7 @@
         "akhir": 13.167,
         "db": 5,
         "nada": 0,
+        "potong": 0,
         "kejadian": "kuitansi ke-5 berubah merah",
         "terukur": {
           "jendela": [
@@ -512,6 +605,7 @@
         "akhir": 15.23,
         "db": -3,
         "nada": 0,
+        "potong": 0,
         "kejadian": "rana loket tertutup (15,0)",
         "terukur": {
           "jendela": [
@@ -530,6 +624,7 @@
         "akhir": 17.35,
         "db": -5,
         "nada": 0,
+        "potong": 0,
         "kejadian": "awan pertama mulai berkumpul (15,35)",
         "terukur": {
           "jendela": [
@@ -548,6 +643,7 @@
         "akhir": 18.316,
         "db": 15,
         "nada": 0,
+        "potong": 0,
         "kejadian": "lampu 1 mulai menyala",
         "terukur": {
           "jendela": [
@@ -566,6 +662,7 @@
         "akhir": 18.982,
         "db": 15,
         "nada": 2,
+        "potong": 0,
         "kejadian": "lampu 2 mulai menyala",
         "terukur": {
           "jendela": [
@@ -584,6 +681,7 @@
         "akhir": 19.651,
         "db": 15,
         "nada": 4,
+        "potong": 0,
         "kejadian": "lampu 3 mulai menyala",
         "terukur": {
           "jendela": [
@@ -602,6 +700,7 @@
         "akhir": 20.337,
         "db": 15,
         "nada": 5,
+        "potong": 0,
         "kejadian": "lampu 4 mulai menyala",
         "terukur": {
           "jendela": [
@@ -620,6 +719,7 @@
         "akhir": 22.7,
         "db": -5,
         "nada": 0,
+        "potong": 0,
         "kejadian": "sirene ON (SIRENE_NYALA 20,7); habis 22,7",
         "terukur": {
           "jendela": [
@@ -638,6 +738,7 @@
         "akhir": 25.65,
         "db": 3,
         "nada": 0,
+        "potong": 0,
         "kejadian": "daun pintu keluar terbuka (24,6–25,3)",
         "terukur": {
           "jendela": [
@@ -654,9 +755,9 @@
       {
         "dari": 0,
         "sampai": 4.81,
-        "sfx": -20.83,
+        "sfx": -20.73,
         "narasi": -20.84,
-        "beda": 0
+        "beda": 0.11
       },
       {
         "dari": 5.47,
@@ -684,7 +785,7 @@
         "sampai": 15.2,
         "sfx": -21.07,
         "narasi": -21.19,
-        "beda": 0.12
+        "beda": 0.11
       },
       {
         "dari": 15.6,
@@ -710,7 +811,7 @@
       {
         "dari": 21.89,
         "sampai": 23.96,
-        "sfx": -21.34,
+        "sfx": -21.35,
         "narasi": -21.43,
         "beda": 0.09
       },

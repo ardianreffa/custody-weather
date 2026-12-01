@@ -38,7 +38,7 @@ Waktu kalimat diukur dari jeda hening di berkas suara (ffmpeg `silencedetect`). 
 - `web/scripts/rekam-animasi.mjs` — skrip ekspor otomatis (video + tangkapan layar + cek).
 - `video/animasi/hasil/` — hasilnya (lihat di bawah).
 - `video/suara/a1.mp3`, `a2.mp3`, `a3.mp3` — suara narasi (ElevenLabs, milik pemilik). **Tidak masuk git** (ada di `.gitignore`), jadi simpan cadangannya sendiri. Kalau berkas ini tidak ada, ekspor video bersuara gagal.
-- `video/sfx/*.wav` — efek suara (ElevenLabs, milik pemilik): kertas, brankas, turun, rana, awan, lampu, sirene, pintu. **Tidak masuk git** juga, jadi simpan cadangannya sendiri. Kalau salah satu tidak ada, efek itu dilewati (skrip menulis GAGAL pada cek "semua berkas efek suara ada", tetapi video tetap dibuat tanpa efek itu).
+- `video/sfx/*.wav` — efek suara (ElevenLabs, milik pemilik): kertas-satu, brankas, turun, rana, awan, lampu, sirene, pintu. **Tidak masuk git** juga, jadi simpan cadangannya sendiri. Kalau salah satu tidak ada, efek itu dilewati (skrip menulis GAGAL pada cek "semua berkas efek suara ada", tetapi video tetap dibuat tanpa efek itu).
 
 ## Efek suara (sesi 9H4)
 
@@ -46,7 +46,7 @@ Ibaratnya: narasi adalah **penyanyi**, efek suara adalah **perkusi kecil** di be
 
 | Berkas | Mulai di video | Hentakan terdengar di | Volume (penguat tetap) | Kejadian di gambar |
 |---|---|---|---|---|
-| kertas.wav | 1,00 (habis 4,00, fade-out 1 dtk) | sepanjang berkas, pelan | +9 dB | kuitansi terbang |
+| kertas-satu.wav (8×, satu "wuss" per kuitansi; nada +0 · +0,7 · −0,6 · +1 · −0,9 · +0,4 · −0,3 · +0,8 semiton; **tanpa ducking**) | 1,08 · 1,59 · 2,06 · 2,60 · 3,05 · 3,59 · 4,07 · 4,60 (habis ±37 ms sesudah puncak) | 1,525 · 2,025 · 2,525 · 3,025 · 3,525 · 4,025 · 4,525 · 5,025 (puncak wuss = kuitansi melaju paling cepat) | +4 · +5 · +3,5 · +4,5 · +3 · +2 · +1,5 · +1 dB | kuitansi ke-1…8 terbang (berangkat 1,0 + 0,5 × urutan, terbang 1,05 dtk) |
 | brankas.wav | 5,51 | 6,30 ("klonk") | −5 dB | pintu brankas tertutup rapat |
 | turun.wav (5×) | 10,76 · 11,24 · 11,72 · 12,20 · 12,68 | 11,05 · 11,53 · 12,01 · 12,49 · 12,97 | +5 dB | kuitansi ke-1…5 berubah merah |
 | rana.wav | 13,75 | 15,00 (hentakan) | −3 dB | rana loket tertutup |
@@ -56,7 +56,8 @@ Ibaratnya: narasi adalah **penyanyi**, efek suara adalah **perkusi kecil** di be
 | pintu.wav | 23,65 (derit sangat pelan) | 25,20 ("ting") | +3 dB | daun pintu keluar terbuka |
 
 - **Volume**: penguat tetap di kolom "Volume" menyamakan kekerasan antar-efek (berkas brankas aslinya jauh lebih keras, jadi dikecilkan; bip lampu aslinya sangat pelan, jadi dikeraskan). Sesudah itu semua efek dipelankan otomatis saat narasi berbunyi (ffmpeg `sidechaincompress`, rasio 2,5). Hasilnya efek terdengar sekitar 10–20 dB lebih pelan dari narasi. Tiap bunyi diberi fade-in dan fade-out pendek supaya tidak ada "klik", dan ada pengaman puncak (`alimiter`) di −1,5 dB.
-- **Cek otomatis** (di `hasil.json`, bagian `efek`): puncak di bawah −1 dB; kekerasan narasi di tiap bagian bicara tidak bergeser lebih dari ±1 dB dibanding `analogi-suara.mp4`; durasi 27,0 dtk; dan tiap efek diukur di jendela waktunya sendiri (sesudah dipelankan) harus lebih keras dari −45 dB.
+- **Kertas (sesi 9H5)**: `kertas.wav` (satu bunyi panjang, hanya terdengar di kuitansi pertama) diganti 8 "wuss" `kertas-satu.wav`. Kresek pelan di awal berkas (0–0,20 dtk) dibuang; desis kecil ±0,25–0,35 tetap sebagai ancang-ancang. Ujungnya diberi fade-out 35 ms (berkasnya terpotong saat bunyi masih ±−26 dB, jadi tanpa fade akan "klik"). Nada (±1 semiton) dan volume (±2 dB) sedikit berbeda tiap kuitansi supaya tidak terdengar seperti mesin. Kertas **tidak ikut ducking**: dengan ducking, wuss jadi 19–29 dB di bawah narasi dan naik-turun mengikuti kalimat; sekarang volumenya tetap dan diatur ±11–13 dB di bawah narasi. Variasi volumenya sedikit menurun ke belakang karena kalimat a1 makin pelan di ujungnya. `kertas.wav` tidak dipakai lagi (berkasnya tetap di folder).
+- **Cek otomatis** (di `hasil.json`, bagian `efek`): puncak di bawah −1 dB; kekerasan narasi di tiap bagian bicara tidak bergeser lebih dari ±1 dB dibanding `analogi-suara.mp4`; durasi 27,0 dtk; tiap efek diukur di jendela waktunya sendiri (sesudah dipelankan) harus lebih keras dari −45 dB; dan tiap wuss kertas harus 10–14 dB di bawah narasi (RMS puncak narasi di detik puncak ± 1 dtk, supaya wuss ke-8 yang jatuh di jeda napas 4,81–5,47 tetap dibandingkan dengan kalimat di sekitarnya).
 - Detik-detik di atas dihitung skrip dari tabel `EFEK` di `web/scripts/rekam-animasi.mjs` (detik kejadian + titik hentakan di dalam berkas). Kalau gambar atau narasi diubah, ubah tabel itu.
 - Menyusun ulang suara saja (tanpa merender gambar lagi, ±20 dtk): `node scripts/rekam-animasi.mjs suara` dari `web/`.
 

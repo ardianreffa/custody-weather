@@ -45,11 +45,24 @@ const BICARA = [[0.0, 4.81], [5.47, 7.15], [7.6, 9.8], [10.2, 13.4], [13.75, 15.
 //   db    = penguat tetap supaya kekerasan antar-efek setara (brankas paling keras di berkas aslinya → dikecilkan)
 //   nada  = naik setengah nada (semiton); hanya lampu, supaya tiap lampu terdengar sedikit lebih tinggi
 //   masuk / keluar = lama fade-in / fade-out (detik) supaya tidak ada bunyi "klik"
-// Sesudah itu SEMUA efek dikecilkan otomatis saat narasi berbunyi (DUCKING di bawah).
+//   potong = detik awal berkas yang dibuang (titik tetap dihitung dari awal berkas asli)
+//   tanpaDucking = efek tidak ikut dikecilkan saat narasi (kertas); selisihNarasi = rentang dB di bawah narasi yang dicek
+// Sesudah itu efek lain dikecilkan otomatis saat narasi berbunyi (DUCKING di bawah).
 const DIPERINGATKAN_URUT = [0, 1, 2, 3, 4] // 5 kuitansi berubah merah: d = 10,6 + 0,48 × urutan, merah mulai d + 0,45
 const LAMPU = [18.0, 18.7, 19.4, 20.1] // WAKTU_LAMPU di analogi.html
+// Kertas (sesi 9H5): satu "wuss" kertas-satu.wav per kuitansi. Kuitansi ke-i (0–7) berangkat di 1,0 + 0,5 × i dan
+// terbang 1,05 dtk dengan gerak halus(); laju layarnya paling cepat tepat di tengah (berangkat + 0,525, dihitung per
+// 0,5 ms dari rumus kurva di analogi.html). Puncak wuss (0,649 di berkas) jatuh di detik itu.
+// Bagian awal 0–0,20 (kresek pelan) dibuang; desis kecil ±0,25–0,35 tetap sebagai ancang-ancang.
+// Nada dan volume sedikit berbeda tiap kuitansi supaya tidak terdengar seperti mesin.
+const KERTAS_NADA = [0, 0.7, -0.6, 1, -0.9, 0.4, -0.3, 0.8] // semiton
+// Kertas TIDAK ikut ducking (volumenya tetap, tidak naik-turun mengikuti narasi). Volumenya diatur supaya tiap wuss
+// ±10–14 dB di bawah narasi di sekitarnya; narasi a1 makin pelan di akhir kalimat, jadi variasi ±2 dB dipilih yang
+// sedikit menurun ke belakang.
+const KERTAS_DB = [1, 2, 0.5, 1.5, 0, -1, -1.5, -2] // selisih dari KERTAS_DASAR_DB (±2 dB)
+const KERTAS_DASAR_DB = 3
 const EFEK = [
-  { berkas: 'kertas.wav', saat: 1.0, titik: 0, db: 9, masuk: 0.4, keluar: 1.0, kejadian: 'kuitansi terbang (1,0); habis sebelum 4,5' },
+  ...KERTAS_NADA.map((n, i) => ({ berkas: 'kertas-satu.wav', saat: +(1.525 + 0.5 * i).toFixed(3), titik: 0.649, potong: 0.2, db: KERTAS_DASAR_DB + KERTAS_DB[i], nada: n, masuk: 0.05, keluar: 0.035, tanpaDucking: true, selisihNarasi: [10, 14], kejadian: `kuitansi ke-${i + 1} paling cepat (berangkat ${(1 + 0.5 * i).toFixed(1)})` })),
   { berkas: 'brankas.wav', saat: 6.3, titik: 0.79, db: -5, masuk: 0.02, keluar: 0.25, kejadian: 'pintu brankas tertutup rapat (BRANKAS_TUTUP 6,3)' },
   ...DIPERINGATKAN_URUT.map((u) => ({ berkas: 'turun.wav', saat: +(10.6 + 0.48 * u + 0.45).toFixed(2), titik: 0.29, db: 5, masuk: 0.01, keluar: 0.08, kejadian: `kuitansi ke-${u + 1} berubah merah` })),
   { berkas: 'rana.wav', saat: 15.0, titik: 1.25, db: -3, masuk: 0.05, keluar: 0.15, kejadian: 'rana loket tertutup (15,0)' },
@@ -249,17 +262,28 @@ if (buatVideo || mode === 'suara') {
       const n0 = 1 + NARASI.length
       const rantai = efekAda.map((e, i) => {
         const laju = Math.pow(2, (e.nada ?? 0) / 12) // naik nada = diputar sedikit lebih cepat
-        const lama = durasiBerkas(join(folderSfx, e.berkas)) / laju
-        const mulai = e.saat - e.titik / laju
-        hasil.efek.daftar.push({ berkas: e.berkas, mulai: +mulai.toFixed(3), hentakan: e.saat, akhir: +(mulai + lama).toFixed(3), db: e.db, nada: e.nada ?? 0, kejadian: e.kejadian })
+        const potong = e.potong ?? 0 // detik awal berkas yang dibuang
+        const lama = (durasiBerkas(join(folderSfx, e.berkas)) - potong) / laju
+        const mulai = e.saat - (e.titik - potong) / laju
+        hasil.efek.daftar.push({ berkas: e.berkas, mulai: +mulai.toFixed(3), hentakan: e.saat, akhir: +(mulai + lama).toFixed(3), db: e.db, nada: e.nada ?? 0, potong, selisihNarasi: e.selisihNarasi, kejadian: e.kejadian })
         const nada = laju === 1 ? '' : `asetrate=${Math.round(48000 * laju)},aresample=48000,`
-        return `[${n0 + i}:a]aresample=48000,${nada}volume=${e.db}dB,afade=t=in:d=${e.masuk},afade=t=out:st=${(lama - e.keluar).toFixed(3)}:d=${e.keluar},adelay=${Math.round(mulai * 1000)}:all=1[e${i}]`
+        const buang = potong ? `atrim=start=${potong},asetpts=PTS-STARTPTS,` : ''
+        return `[${n0 + i}:a]aresample=48000,${buang}${nada}volume=${e.db}dB,afade=t=in:d=${e.masuk},afade=t=out:st=${(lama - e.keluar).toFixed(3)}:d=${e.keluar},adelay=${Math.round(mulai * 1000)}:all=1[e${i}]`
       })
+      // dua kelompok: efek biasa (di-duck) dan efek tanpaDucking (kertas; volumenya sudah diatur di bawah narasi)
+      const kelompok = (pilih) => efekAda.map((e, i) => (pilih(e) ? `[e${i}]` : '')).filter(Boolean)
+      const diDuck = kelompok((e) => !e.tanpaDucking), bebas = kelompok((e) => e.tanpaDucking)
+      const gabung = (label, nama) => `${label.join('')}amix=inputs=${label.length}:normalize=0:dropout_transition=0,apad[${nama}]`
+      const bus = []
+      if (diDuck.length) bus.push(gabung(diDuck, 'efekA'), `[efekA][pemicu]${DUCKING}[efekD]`)
+      else bus.push('[pemicu]anullsink')
+      if (bebas.length) bus.push(gabung(bebas, 'efekB'))
+      const keduanya = [diDuck.length && '[efekD]', bebas.length && '[efekB]'].filter(Boolean)
       const graf = [
         `${narasi},asplit=2[nar][pemicu]`,
         ...rantai,
-        `${efekAda.map((_, i) => `[e${i}]`).join('')}amix=inputs=${efekAda.length}:normalize=0:dropout_transition=0,apad[efek]`,
-        `[efek][pemicu]${DUCKING},asplit=2[efek1][efek2]`,
+        ...bus,
+        keduanya.length === 2 ? `[efekD][efekB]amix=inputs=2:normalize=0:dropout_transition=0,asplit=2[efek1][efek2]` : `${keduanya[0]}asplit=2[efek1][efek2]`,
         // pengaman puncak: hanya bekerja kalau ada puncak di atas −1,5 dB (level=0: tidak menaikkan volume)
         `[nar][efek1]amix=inputs=2:normalize=0:dropout_transition=0,alimiter=limit=0.84:level=0:attack=5:release=50[suara]`,
       ].join(';')
@@ -302,6 +326,13 @@ if (buatVideo || mode === 'suara') {
         const narJendela = ukurJendela(nar, a, b)
         d.terukur = { jendela: [+a.toFixed(2), +b.toFixed(2)], rmsPuncakDb: +m.rmsPuncak.toFixed(1), puncakDb: +m.puncak.toFixed(1), narasiRmsPuncakDb: +narJendela.rmsPuncak.toFixed(1) }
         cek(`efek ${d.berkas} di ${d.hentakan} dtk terdengar (RMS puncak > −45 dB sesudah ducking)`, m.rmsPuncak > -45, `${m.rmsPuncak.toFixed(1)} dB (narasi di jendela itu ${narJendela.rmsPuncak.toFixed(1)} dB)`)
+        if (d.selisihNarasi) {
+          // efek yang harus jelas di bawah narasi (kertas): selisih RMS puncak narasi (hentakan ± 1 dtk, supaya wuss
+          // yang jatuh di jeda napas tetap dibandingkan dengan kalimat di sekitarnya) − RMS puncak efek di jendelanya
+          const s = ukurJendela(nar, Math.max(0, d.hentakan - 1), d.hentakan + 1).rmsPuncak - m.rmsPuncak
+          d.terukur.selisihNarasiDb = +s.toFixed(1)
+          cek(`efek ${d.berkas} di ${d.hentakan} dtk ${d.selisihNarasi[0]}–${d.selisihNarasi[1]} dB di bawah narasi`, s >= d.selisihNarasi[0] && s <= d.selisihNarasi[1], `${s.toFixed(1)} dB`)
+        }
       }
     }
     const ukur = ukurSuara('analogi-suara.mp4')
