@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analogy animation</title>
+<!--
+  ANIMASI ANALOGI untuk video demo (sesi 9H). Adegan A1 (0–7 dtk), A2 (7–15 dtk), A3 (15–24 dtk). 1920×1080, tanpa suara.
+  Semua gambar digambar sendiri (SVG). Huruf diambil dari berkas di repo (web/node_modules/@fontsource-variable),
+  tidak ada yang dimuat dari internet. Warna disalin dari token mode terang situs (web/src/gaya.css).
+
+  Pemakaian (lihat video/cara-rekam-animasi.md):
+    analogi.html              → tampil gambar awal + tombol Play
+    analogi.html?adegan=A2    → pilihan adegan sudah A2
+    analogi.html?auto=1       → langsung diputar
+    analogi.html?t=12.5       → berhenti di detik 12,5 (untuk tangkapan layar)
+    analogi.html?rekam=1      → tombol tidak pernah tampil (dipakai skrip ekspor)
+  Gambar tiap saat dihitung dari waktu t saja (fungsi gambar(t)), jadi hasilnya selalu sama tiap diputar.
+-->
+<style>
+  @font-face {
+    font-family: 'Red Hat Display Variable';
+    src: url('../../web/node_modules/@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2') format('woff2-variations');
+    font-weight: 300 900;
+    unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+  }
+  @font-face {
+    font-family: 'Red Hat Text Variable';
+    src: url('../../web/node_modules/@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2') format('woff2-variations');
+    font-weight: 300 700;
+    unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+  }
+  @font-face {
+    font-family: 'Red Hat Mono Variable';
+    src: url('../../web/node_modules/@fontsource-variable/red-hat-mono/files/red-hat-mono-latin-wght-normal.woff2') format('woff2-variations');
+    font-weight: 300 700;
+    unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+  }
+
+  /* token warna = mode terang situs (web/src/gaya.css). Video selalu terang. */
+  :root {
+    --latar: oklch(96% 0.011 85);
+    --kartu: oklch(99.5% 0.005 85);
+    --latar-3: oklch(92% 0.016 85);
+    --teks: oklch(18% 0.006 60);
+    --teks-2: oklch(28% 0.008 60);
+    --redup: oklch(44% 0.012 60);
+    --garis: oklch(88% 0.013 85);
+    --kisi: oklch(93% 0.012 85);
+    --aksen: oklch(70% 0.19 40);
+    --cerah: oklch(40% 0.09 150);
+    --cerah-latar: oklch(93.5% 0.026 140);
+    --siaga: oklch(43% 0.14 30);
+    --siaga-latar: oklch(93% 0.026 35);
+    --abu: oklch(44% 0.012 60);
+    --abu-latar: oklch(91% 0.008 85);
+    --huruf-judul: 'Red Hat Display Variable', 'Red Hat Text Variable', ui-sans-serif, system-ui, sans-serif;
+    --huruf-teks: 'Red Hat Text Variable', ui-sans-serif, system-ui, sans-serif;
+    --huruf-mono: 'Red Hat Mono Variable', ui-monospace, Menlo, monospace;
+    color-scheme: light;
+  }
+
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--teks); }
+
+  #panggung {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1920px;
+    height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--skala, 1));
+    background-color: var(--latar);
+    background-image:
+      linear-gradient(var(--kisi) 2px, transparent 2px),
+      linear-gradient(90deg, var(--kisi) 2px, transparent 2px);
+    background-size: 64px 64px;
+    background-position: 32px 20px;
+    overflow: hidden;
+    color: var(--teks);
+    font-family: var(--huruf-teks);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* label kecil yang selalu terlihat selama A1–A3 */
+  #label-analogi {
+    position: absolute;
+    left: 64px;
+    top: 36px;
+    padding: 6px 20px 8px;
+    border: 3px solid var(--teks);
+    border-radius: 6px;
+    background: var(--kartu);
+    font-weight: 600;
+    font-size: 34px;
+    letter-spacing: -0.01em;
+  }
+
+  /* penanda kemajuan 3 adegan; jingga hanya di sini (seperti penanda menu aktif di situs) */
+  #kemajuan { position: absolute; right: 64px; top: 58px; display: flex; gap: 12px; }
+  #kemajuan span { width: 120px; height: 8px; border-radius: 4px; background: var(--garis); overflow: hidden; }
+  #kemajuan i { display: block; height: 100%; width: 0; background: var(--aksen); }
+
+  #dunia { position: absolute; left: 0; top: 100px; width: 1920px; height: 700px; overflow: visible; }
+
+  #garis-teks { position: absolute; left: 64px; right: 64px; top: 812px; height: 4px; background: var(--teks); }
+
+  .teks-layar {
+    position: absolute;
+    left: 96px;
+    right: 96px;
+    top: 846px;
+    margin: 0;
+    font-family: var(--huruf-judul);
+    font-weight: 600;
+    font-size: 64px;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+  }
+  .teks-layar span { display: inline-block; opacity: 0; will-change: transform, opacity; }
+  .teks-layar .baris { display: block; opacity: 1; }
+
+  /* tulisan di dalam gambar */
+  svg text { font-family: var(--huruf-teks); fill: var(--teks); }
+  .t-judul { font-family: var(--huruf-judul); font-weight: 600; letter-spacing: -0.02em; }
+  .t-mono { font-family: var(--huruf-mono); }
+
+  /* tombol (tersembunyi selama diputar) */
+  #kendali {
+    position: absolute;
+    left: 50%;
+    top: 430px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 34px 44px;
+    background: var(--kartu);
+    border: 3px solid var(--teks);
+    border-radius: 14px;
+    box-shadow: 0 2px 4px oklch(18% 0.006 60 / 0.1), 0 30px 60px -24px oklch(18% 0.006 60 / 0.45);
+    z-index: 5;
+  }
+  #kendali[hidden] { display: none; }
+  #kendali button {
+    font: 600 30px/1 var(--huruf-teks);
+    color: var(--teks);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  #tombol-putar { padding: 18px 56px; background: var(--aksen); border: 3px solid var(--teks); }
+  #pilihan { display: flex; gap: 10px; }
+  #pilihan button { padding: 12px 22px; background: var(--kartu); border: 2px solid var(--teks); }
+  #pilihan button[aria-pressed='true'] { background: var(--teks); color: var(--kartu); }
+  #kendali p { margin: 0; font-size: 22px; color: var(--redup); }
+  #kendali button:focus-visible { outline: 4px solid oklch(56% 0.19 40); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div id="panggung" role="img" aria-label="Analogy animation: custodian vault, receipts, price board, warning lights and exit door">
+  <div id="label-analogi">Analogy (simplified)</div>
+  <div id="kemajuan" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+
+  <svg id="dunia" viewBox="0 0 1920 700" aria-hidden="true">
+    <defs>
+      <pattern id="pola-rana" width="24" height="20" patternUnits="userSpaceOnUse">
+        <rect width="24" height="20" style="fill: var(--latar-3)" />
+        <line x1="0" y1="18" x2="24" y2="18" style="stroke: var(--teks); stroke-width: 3" />
+      </pattern>
+      <pattern id="pola-kisi-papan" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" style="fill: none; stroke: var(--kisi); stroke-width: 2" />
+      </pattern>
+      <pattern id="pola-arsir" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="22" height="22" style="fill: var(--siaga-latar)" />
+        <line x1="0" y1="0" x2="0" y2="22" style="stroke: oklch(43% 0.14 30 / 0.16); stroke-width: 6" />
+      </pattern>
+    </defs>
+
+    <!-- ===== A1: brankas kustodian ===== -->
+    <g id="brankas">
+      <rect x="200" y="578" width="70" height="26" rx="4" style="fill: var(--teks)" />
+      <rect x="530" y="578" width="70" height="26" rx="4" style="fill: var(--teks)" />
+      <rect x="170" y="110" width="460" height="472" rx="20" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 6" />
+      <rect x="205" y="145" width="390" height="402" rx="10" style="fill: var(--latar-3); stroke: var(--teks); stroke-width: 3" />
+      <line x1="205" y1="330" x2="595" y2="330" style="stroke: var(--teks); stroke-width: 4" />
+      <line x1="205" y1="490" x2="595" y2="490" style="stroke: var(--teks); stroke-width: 4" />
+      <g id="tumpukan"></g>
+      <text x="400" y="196" text-anchor="middle" class="t-mono" style="font-size: 32px; fill: var(--teks-2)">shares</text>
+      <!-- pintu brankas terbuka ke kiri -->
+      <polygon points="170,124 66,166 66,526 170,568" style="fill: var(--latar-3); stroke: var(--teks); stroke-width: 5; stroke-linejoin: round" />
+      <g id="roda" transform="translate(118 346)">
+        <circle r="36" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 5" />
+        <circle r="8" style="fill: var(--teks)" />
+        <path d="M0 -36V36M-36 0H36M-25 -25L25 25M25 -25L-25 25" style="stroke: var(--teks); stroke-width: 4" />
+      </g>
+      <text x="400" y="664" text-anchor="middle" class="t-judul" style="font-size: 46px">Custodian</text>
+    </g>
+
+    <!-- ===== A1: pasar dengan 3 loket ===== -->
+    <g id="pasar">
+      <line x1="980" y1="582" x2="1830" y2="582" style="stroke: var(--teks); stroke-width: 4" />
+      <g id="loket-0"></g>
+      <g id="loket-1"></g>
+      <text id="label-kuitansi" x="1390" y="200" text-anchor="middle" class="t-mono" style="font-size: 32px; fill: var(--teks-2)">receipts</text>
+      <text id="label-pasar" x="1390" y="664" text-anchor="middle" class="t-judul" style="font-size: 46px">Market</text>
+    </g>
+    <!-- loket ke-3 ikut ke A2 (rananya turun) -->
+    <g id="loket-2"></g>
+
+    <!-- ===== A2/A3: papan harga ===== -->
+    <g id="papan">
+      <rect x="100" y="30" width="1160" height="620" rx="12" style="fill: var(--kartu)" />
+      <rect x="100" y="30" width="1160" height="620" rx="12" style="fill: url(#pola-kisi-papan)" />
+      <rect id="zona-bawah" x="103" y="360" width="1154" height="287" style="fill: url(#pola-arsir); opacity: 0" />
+      <path d="M100 100V42a12 12 0 0 1 12-12H1248a12 12 0 0 1 12 12V100Z" style="fill: var(--teks)" />
+      <text x="134" y="78" class="t-judul" style="font-size: 38px; fill: var(--kartu)">Price board</text>
+      <rect x="100" y="30" width="1160" height="620" rx="12" style="fill: none; stroke: var(--teks); stroke-width: 5" />
+      <line id="garis-acuan" x1="424" y1="250" x2="1232" y2="250" style="stroke: var(--teks); stroke-width: 5; stroke-dasharray: 22 12" />
+      <text id="label-acuan" x="134" y="263" class="t-judul" style="font-size: 38px">reference price</text>
+      <line id="garis-3" x1="128" y1="360" x2="1232" y2="360" style="stroke: var(--siaga); stroke-width: 3" />
+      <text id="label-3" x="1226" y="346" text-anchor="end" class="t-mono" style="font-size: 34px; font-weight: 600; fill: var(--siaga)">−3%</text>
+    </g>
+
+    <!-- jejak turun + kuitansi (koordinat dunia) -->
+    <g id="jejak"></g>
+    <g id="kuitansi"></g>
+
+    <!-- awan (koordinat papan) -->
+    <g id="awan"></g>
+
+    <!-- ===== A3: sirene + lampu "Toward alert" ===== -->
+    <g id="sirene-grup">
+      <g id="cincin"></g>
+      <g id="sinar" style="opacity: 0"></g>
+      <rect x="880" y="232" width="160" height="34" rx="6" style="fill: var(--teks)" />
+      <path id="kubah" d="M900 232V180a60 60 0 0 1 120 0V232Z" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 6; stroke-linejoin: round" />
+      <path id="kilap" d="M928 214V184a32 32 0 0 1 22 -30" style="fill: none; stroke: var(--kartu); stroke-width: 8; stroke-linecap: round; opacity: 0" />
+      <text x="1110" y="190" class="t-judul" style="font-size: 44px">Siren</text>
+      <text id="sirene-status" x="1110" y="238" class="t-mono" style="font-size: 34px; fill: var(--redup)">off</text>
+    </g>
+    <g id="kartu-lampu">
+      <rect x="760" y="322" width="560" height="250" rx="14" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 5" />
+      <text x="794" y="380" style="font-size: 40px; font-weight: 700">Toward alert</text>
+      <text id="hitungan" x="794" y="424" class="t-mono" style="font-size: 32px">0 of 4 updates</text>
+      <g id="deret-lampu"></g>
+    </g>
+
+    <!-- ===== A3: pintu masuk dan pintu keluar ===== -->
+    <g id="pintu-masuk">
+      <rect x="1385" y="132" width="230" height="104" rx="8" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 4; stroke-dasharray: 14 8" />
+      <text x="1500" y="176" text-anchor="middle" style="font-size: 33px; font-weight: 600">I understand</text>
+      <text x="1500" y="216" text-anchor="middle" style="font-size: 33px; font-weight: 600">the risk?</text>
+      <rect x="1415" y="272" width="170" height="310" style="fill: var(--latar-3); stroke: var(--teks); stroke-width: 5" />
+      <rect x="1427" y="284" width="146" height="298" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 3; stroke-dasharray: 12 8" />
+      <rect id="kotak-centang" x="1478" y="402" width="44" height="44" rx="5" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 4" />
+      <circle cx="1556" cy="438" r="8" style="fill: var(--teks)" />
+    </g>
+    <g id="pintu-keluar">
+      <rect x="1655" y="132" width="230" height="104" rx="8" style="fill: var(--kartu); stroke: var(--cerah); stroke-width: 5" />
+      <text x="1770" y="176" text-anchor="middle" style="font-size: 33px; font-weight: 600">Exit:</text>
+      <text x="1770" y="216" text-anchor="middle" style="font-size: 33px; font-weight: 600">always open</text>
+      <rect x="1685" y="272" width="170" height="310" style="fill: var(--cerah-latar); stroke: var(--teks); stroke-width: 5" />
+      <path id="panah-keluar" d="M1712 430H1822M1794 402L1822 430L1794 458" style="fill: none; stroke: var(--cerah); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round" />
+      <polygon id="daun-keluar" points="1855,272 1902,252 1902,602 1855,582" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 5; stroke-linejoin: round" />
+    </g>
+  </svg>
+
+  <div id="garis-teks"></div>
+  <p class="teks-layar" id="teks-A1"><span class="baris"><span data-mulai="0.2">Tokenized stock ≈ a receipt ·</span></span> <span class="baris"><span data-mulai="1.3">shares held by a custodian</span></span></p>
+  <p class="teks-layar" id="teks-A2"><span class="baris"><span data-mulai="8.3">≥3% below reference price = warning ·</span></span> <span class="baris"><span data-mulai="10.1">counter closed (paused) = warning</span></span></p>
+  <p class="teks-layar" id="teks-A3"><span class="baris"><span data-mulai="15.5">Siren: score ≥50 &amp; ≥5 stocks ·</span> <span data-mulai="16.6">4 updates in a row ·</span></span> <span class="baris"><span data-mulai="21.1">Exit: always open</span></span></p>
+
+  <div id="kendali">
+    <button id="tombol-putar" type="button">Play</button>
+    <div id="pilihan" role="group" aria-label="Scene">
+      <button type="button" data-adegan="semua" aria-pressed="true">All (24 s)</button>
+      <button type="button" data-adegan="A1" aria-pressed="false">A1 only</button>
+      <button type="button" data-adegan="A2" aria-pressed="false">A2 only</button>
+      <button type="button" data-adegan="A3" aria-pressed="false">A3 only</button>
+    </div>
+    <p>Space = play · buttons hide while playing</p>
+  </div>
+</div>
+
+<script>
+'use strict'
+// ---------- jadwal ----------
+const ADEGAN = { A1: [0, 7], A2: [7, 15], A3: [15, 24], semua: [0, 24] }
+const DURASI = 24
+
+// ---------- alat bantu gerak ----------
+const batas = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const bagian = (t, a, b) => batas((t - a) / (b - a))
+const keluar = (x) => 1 - Math.pow(1 - x, 3)
+const halus = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+const pegas = (x) => { const c1 = 1.5, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2) }
+const antara = (a, b, p) => a + (b - a) * p
+const $ = (id) => document.getElementById(id)
+const skalaDi = (cx, cy, s, dx = 0, dy = 0) => `translate(${cx + dx} ${cy + dy}) scale(${s}) translate(${-cx} ${-cy})`
+// muncul dengan pegas (sedikit melewati ukuran lalu mendarat)
+function muncul(el, t, mulai, cx, cy, lama = 0.55) {
+  const p = bagian(t, mulai, mulai + lama)
+  el.style.opacity = batas(p * 4)
+  el.setAttribute('transform', skalaDi(cx, cy, p === 0 ? 0.001 : pegas(p)))
+}
+
+// ---------- membangun gambar yang berulang ----------
+// tumpukan lembar saham di dalam brankas
+;(() => {
+  let s = ''
+  const rak = [[318, [228, 340, 452]], [478, [228, 340, 452]]]
+  for (const [dasar, xs] of rak) for (const x of xs) for (let k = 2; k >= 0; k--) {
+    const y = dasar - 66 - k * 9
+    s += `<rect x="${x + k * 6}" y="${y}" width="104" height="62" rx="3" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 3"/>`
+    if (k === 0) s += `<path d="M${x + 16} ${y + 20}H${x + 88}M${x + 16} ${y + 34}H${x + 70}M${x + 16} ${y + 48}H${x + 78}" style="stroke: var(--teks-2); stroke-width: 3"/>`
+  }
+  $('tumpukan').innerHTML = s
+})()
+
+// loket pasar (atap bergaris, tiang, meja)
+const PUSAT_LOKET = [1120, 1390, 1660]
+PUSAT_LOKET.forEach((cx, i) => {
+  let s = `<rect x="${cx - 132}" y="228" width="264" height="24" rx="4" style="fill: var(--teks)"/>`
+  s += `<path d="M${cx - 125} 252H${cx + 125}V300` + [0, 1, 2, 3, 4].map(() => 'a25 20 0 0 1 -50 0').join('') + 'Z" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 4; stroke-linejoin: round"/>'
+  for (let k = 1; k < 5; k += 2) s += `<rect x="${cx - 125 + k * 50}" y="252" width="50" height="48" style="fill: var(--latar-3); stroke: var(--teks); stroke-width: 3"/>`
+  s += `<path d="M${cx - 108} 318V442M${cx + 108} 318V442" style="stroke: var(--teks); stroke-width: 6"/>`
+  s += `<rect x="${cx - 125}" y="442" width="250" height="138" rx="4" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 4"/>`
+  s += `<path d="M${cx - 105} 480H${cx + 105}" style="stroke: var(--teks); stroke-width: 3"/>`
+  if (i === 2) {
+    s += `<g id="rana"><rect id="rana-tirai" x="${cx - 112}" y="300" width="224" height="0" style="fill: url(#pola-rana); stroke: var(--teks); stroke-width: 4"/>`
+    s += `<rect id="rana-batang" x="${cx - 118}" y="292" width="236" height="14" rx="3" style="fill: var(--teks)"/></g>`
+    s += `<g id="papan-jeda"><rect x="${cx - 104}" y="388" width="208" height="66" rx="8" style="fill: var(--kartu); stroke: var(--siaga); stroke-width: 5"/>`
+    s += `<path d="M${cx - 76} 405L${cx - 58} 437H${cx - 94}Z" style="fill: var(--siaga)"/>`
+    s += `<text x="${cx + 14}" y="433" text-anchor="middle" class="t-mono" style="font-size: 32px; font-weight: 700; fill: var(--siaga)">Paused</text></g>`
+  }
+  $('loket-' + i).innerHTML = s
+})
+
+// kuitansi: kertas bergerigi di bawah, 3 baris, cap bulat
+const BENTUK_KUITANSI = 'M-38 -48H38V40' + [0, 1, 2, 3].map(() => 'l-9.5 8 -9.5 -8').join('') + 'Z'
+const KUITANSI = []
+const TUJUAN_PASAR = [1045, 1120, 1195, 1315, 1390, 1465, 1620, 1700]
+const DIPERINGATKAN = [0, 2, 3, 5, 6] // turun ≥3% di A2
+const DALAM_TURUN = [472, 0, 486, 458, 0, 478, 462, 0] // hanya dipakai untuk yang diperingatkan
+;(() => {
+  let jejak = '', s = ''
+  for (let i = 0; i < 8; i++) {
+    jejak += `<line id="jejak-${i}" style="stroke: var(--siaga); stroke-width: 4; stroke-dasharray: 8 8; opacity: 0"/>`
+    s += `<g id="kw-${i}" style="opacity: 0">
+      <path d="${BENTUK_KUITANSI}" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 4; stroke-linejoin: round"/>
+      <path class="kw-siaga" d="${BENTUK_KUITANSI}" style="fill: var(--siaga-latar); stroke: var(--siaga); stroke-width: 5; stroke-linejoin: round; opacity: 0"/>
+      <path d="M-24 -28H24M-24 -12H14M-24 4H20" style="stroke: var(--teks-2); stroke-width: 4; stroke-linecap: round"/>
+      <circle cx="18" cy="24" r="9" style="fill: none; stroke: var(--teks-2); stroke-width: 3"/>
+      <path class="kw-segitiga" d="M0 -104L21 -68H-21Z" style="fill: var(--siaga); stroke: var(--kartu); stroke-width: 3; opacity: 0"/>
+      <circle class="kw-bulat" cx="0" cy="-78" r="12" style="fill: var(--cerah); stroke: var(--kartu); stroke-width: 3; opacity: 0"/>
+    </g>`
+  }
+  $('jejak').innerHTML = jejak
+  $('kuitansi').innerHTML = s
+  for (let i = 0; i < 8; i++) {
+    const g = $('kw-' + i)
+    KUITANSI.push({ g, siaga: g.querySelector('.kw-siaga'), segitiga: g.querySelector('.kw-segitiga'), bulat: g.querySelector('.kw-bulat'), jejak: $('jejak-' + i) })
+  }
+})()
+
+// awan (koordinat papan): posisi di A2 (berkumpul di atas) dan di A3 (menutup kuitansi)
+const BENTUK_AWAN = 'M-96 40H96a38 38 0 0 0 0 -76a52 52 0 0 0 -88 -26a58 58 0 0 0 -96 34a36 36 0 0 0 -8 68Z'
+const AWAN = [
+  { dari: [-160, 140], a2: [560, 140], a3: [560, 385], s2: 0.72, s3: 1.6, mulai: 12.0 },
+  { dari: [860, -140], a2: [860, 128], a3: [845, 405], s2: 0.78, s3: 1.7, mulai: 12.5 },
+  { dari: [1460, 140], a2: [1140, 140], a3: [1100, 385], s2: 0.72, s3: 1.5, mulai: 13.0 },
+]
+$('awan').innerHTML = AWAN.map((_, j) => `<g id="awan-${j}" style="opacity: 0"><g class="hujan"></g><path d="${BENTUK_AWAN}" style="fill: var(--abu-latar); stroke: var(--teks); stroke-width: 4; stroke-linejoin: round"/></g>`).join('')
+AWAN.forEach((a, j) => {
+  a.g = $('awan-' + j)
+  a.hujan = a.g.querySelector('.hujan')
+  a.hujan.innerHTML = [-60, -20, 20, 60].map((x) => `<line x1="${x}" y1="52" x2="${x - 8}" y2="72" style="stroke: var(--abu); stroke-width: 4; stroke-linecap: round"/>`).join('')
+})
+
+// 4 lampu "Toward alert" (seperti di situs: padam = garis, menyala = penuh + cincin luar, nomor selalu tertulis)
+const WAKTU_LAMPU = [16.6, 17.75, 18.9, 20.05]
+const SIRENE_NYALA = 20.6
+$('deret-lampu').innerHTML = [0, 1, 2, 3].map((i) => {
+  const cx = 834 + i * 124
+  return `<g id="lampu-${i}"><circle class="cincin-lampu" cx="${cx}" cy="508" r="49" style="fill: none; stroke: var(--siaga); stroke-width: 5; opacity: 0"/>
+    <circle class="badan-lampu" cx="${cx}" cy="508" r="40" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 4"/>
+    <text class="nomor-lampu" x="${cx}" y="520" text-anchor="middle" style="font-family: var(--huruf-mono); font-size: 32px">${i + 1}</text></g>`
+}).join('')
+// sinar sirene
+$('sinar').innerHTML = Array.from({ length: 10 }, (_, k) => {
+  const a = (k / 10) * Math.PI * 2
+  const x1 = 960 + Math.cos(a) * 84, y1 = 196 + Math.sin(a) * 84, x2 = 960 + Math.cos(a) * 116, y2 = 196 + Math.sin(a) * 116
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke: var(--siaga); stroke-width: 8; stroke-linecap: round"/>`
+}).join('')
+$('cincin').innerHTML = [0, 1].map(() => `<circle cx="960" cy="196" r="70" style="fill: none; stroke: var(--siaga); stroke-width: 5; opacity: 0"/>`).join('')
+
+// ---------- peta papan: A3 mengecilkan papan ke kiri ----------
+function petaPapan(t) {
+  const k = halus(bagian(t, 15, 15.9))
+  return { s: 1 - 0.44 * k, x: -6 * k, y: 140 * k }
+}
+const diPapan = (m, x, y) => [m.x + x * m.s, m.y + y * m.s]
+
+// ---------- gambar(t): seluruh keadaan dihitung dari waktu t ----------
+let modeTeks = 'semua'
+function gambar(t) {
+  // kemajuan
+  document.querySelectorAll('#kemajuan i').forEach((el, i) => {
+    const [a, b] = ADEGAN['A' + (i + 1)]
+    el.style.width = bagian(t, a, b) * 100 + '%'
+  })
+
+  // A1 → A2: brankas dan 2 loket memudar, loket ke-3 bergeser
+  const pudar = halus(bagian(t, 7, 7.7))
+  $('brankas').style.opacity = 1 - pudar
+  $('brankas').setAttribute('transform', `translate(${-60 * pudar} 0)`)
+  $('pasar').style.opacity = 1 - pudar
+  $('roda').setAttribute('transform', `translate(118 346) rotate(${t < 7 ? t * 26 : 182})`)
+  $('label-kuitansi').style.opacity = bagian(t, 1.6, 2.0)
+  const geserLoket = -100 * halus(bagian(t, 7, 8))
+  const hilangLoket = halus(bagian(t, 15, 15.6))
+  $('loket-2').style.opacity = 1 - hilangLoket
+  $('loket-2').setAttribute('transform', `translate(${geserLoket + 120 * hilangLoket} 0)`)
+
+  // rana turun (A2)
+  const rana = pegasTurun(bagian(t, 10.0, 11.3))
+  $('rana-tirai').setAttribute('height', 270 * rana)
+  $('rana-batang').setAttribute('y', 292 + 270 * rana - 8 * rana)
+  $('rana-batang').style.opacity = bagian(t, 9.7, 10.0)
+  muncul($('papan-jeda'), t, 11.3, 1660, 421, 0.5)
+
+  // papan harga
+  const m = petaPapan(t)
+  const pMuncul = keluar(bagian(t, 7.05, 7.8))
+  $('papan').style.opacity = pMuncul
+  $('papan').setAttribute('transform', `translate(${m.x} ${m.y + 40 * (1 - pMuncul)}) scale(${m.s})`)
+  $('label-acuan').style.opacity = bagian(t, 7.6, 8.0)
+  $('zona-bawah').style.opacity = bagian(t, 8.3, 8.9)
+  $('garis-3').style.opacity = bagian(t, 8.3, 8.7)
+  $('label-3').style.opacity = bagian(t, 8.3, 8.7)
+
+  // kuitansi
+  KUITANSI.forEach((k, i) => {
+    let x, y, sk, rot = 0, tampak = 1
+    const mulai = 1.0 + i * 0.5
+    const [tx, ty] = [TUJUAN_PASAR[i], 380]
+    if (t < 7) {
+      const p = halus(bagian(t, mulai, mulai + 1.05))
+      tampak = t < mulai ? 0 : 1
+      const [x0, y0, cx, cy] = [400, 360, (400 + tx) / 2, -20]
+      x = (1 - p) * (1 - p) * x0 + 2 * (1 - p) * p * cx + p * p * tx
+      y = (1 - p) * (1 - p) * y0 + 2 * (1 - p) * p * cy + p * p * ty
+      sk = 0.3 + 0.55 * keluar(p)
+      rot = Math.sin(p * Math.PI) * -14
+      if (p >= 1) y += Math.sin(t * 2.4 + i) * 3
+    } else {
+      // ke papan
+      const [px, py] = [470 + 100 * i, 250]
+      const pindah = halus(bagian(t, 7 + i * 0.04, 7.9 + i * 0.04))
+      const urut = DIPERINGATKAN.indexOf(i)
+      let by = py
+      if (urut >= 0) {
+        const d = 8.5 + urut * 0.5
+        const turun = halus(bagian(t, d, d + 0.8))
+        by = antara(py, DALAM_TURUN[i], turun)
+        const w = bagian(t, d + 0.45, d + 0.7)
+        k.siaga.style.opacity = w
+        k.jejak.style.opacity = w
+        const [jx1, jy1] = diPapan(m, px, py)
+        const [jx2, jy2] = diPapan(m, px, by - 50)
+        k.jejak.setAttribute('x1', jx1); k.jejak.setAttribute('y1', jy1)
+        k.jejak.setAttribute('x2', jx2); k.jejak.setAttribute('y2', Math.max(jy1, jy2))
+        const ps = bagian(t, d + 0.6, d + 1.1)
+        k.segitiga.style.opacity = batas(ps * 4)
+        k.segitiga.setAttribute('transform', `translate(0 -86) scale(${ps === 0 ? 0.001 : pegas(ps)}) translate(0 86)`)
+      } else {
+        by = py + Math.sin(t * 2.2 + i) * 5 * bagian(t, 8, 8.5)
+        const pb = bagian(t, 8.3 + i * 0.05, 8.8 + i * 0.05)
+        k.bulat.style.opacity = batas(pb * 4)
+        k.bulat.setAttribute('transform', `translate(0 -78) scale(${pb === 0 ? 0.001 : pegas(pb)}) translate(0 78)`)
+      }
+      const [wx, wy] = diPapan(m, px, by)
+      x = antara(tx, wx, pindah)
+      y = antara(ty, wy, pindah)
+      sk = antara(0.85, 0.85 * m.s, 1) // ukuran mengikuti papan
+      if (pindah < 1) sk = 0.85
+      rot = Math.sin(pindah * Math.PI) * 8
+    }
+    if (t < 7) { k.siaga.style.opacity = 0; k.segitiga.style.opacity = 0; k.bulat.style.opacity = 0; k.jejak.style.opacity = 0 }
+    k.g.style.opacity = tampak
+    k.g.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sk})`)
+  })
+
+  // awan
+  AWAN.forEach((a) => {
+    const p = keluar(bagian(t, a.mulai, a.mulai + 1.8))
+    const q = halus(bagian(t, 15.2, 16.6))
+    let [x, y] = [antara(a.dari[0], a.a2[0], p), antara(a.dari[1], a.a2[1], p)]
+    x = antara(x, a.a3[0], q)
+    y = antara(y, a.a3[1], q)
+    const s = antara(a.s2, a.s3, q) * (1 + 0.015 * Math.sin(t * 1.7 + a.mulai))
+    const [wx, wy] = diPapan(m, x, y)
+    a.g.style.opacity = 0.93 * p
+    a.g.setAttribute('transform', `translate(${wx} ${wy}) scale(${s * m.s})`)
+    a.hujan.style.opacity = q
+    a.hujan.setAttribute('transform', `translate(0 ${((t * 40) % 16)})`)
+  })
+
+  // sirene + kartu lampu (A3)
+  muncul($('kartu-lampu'), t, 15.4, 1040, 447, 0.6)
+  muncul($('sirene-grup'), t, 15.7, 960, 230, 0.6)
+  let nyala = 0
+  WAKTU_LAMPU.forEach((w, i) => {
+    const p = bagian(t, w, w + 0.45)
+    const g = $('lampu-' + i)
+    if (t >= w) nyala = i + 1
+    const badan = g.querySelector('.badan-lampu'), cincin = g.querySelector('.cincin-lampu'), nomor = g.querySelector('.nomor-lampu')
+    badan.style.fill = p > 0 ? 'var(--siaga)' : 'var(--kartu)'
+    badan.style.stroke = p > 0 ? 'var(--siaga)' : 'var(--teks)'
+    nomor.style.fill = p > 0 ? 'var(--kartu)' : 'var(--teks)'
+    nomor.style.fontWeight = p > 0 ? 700 : 400
+    cincin.style.opacity = p
+    const cx = 834 + i * 124
+    g.setAttribute('transform', skalaDi(cx, 508, p > 0 ? 1 + 0.25 * Math.sin(p * Math.PI) : 1))
+  })
+  $('hitungan').textContent = `${nyala} of 4 updates`
+  const on = t >= SIRENE_NYALA
+  const pOn = bagian(t, SIRENE_NYALA, SIRENE_NYALA + 0.4)
+  $('kubah').style.fill = on ? 'var(--siaga)' : 'var(--kartu)'
+  $('kubah').style.stroke = on ? 'var(--siaga)' : 'var(--teks)'
+  $('kilap').style.opacity = on ? 0.8 : 0
+  $('sirene-status').textContent = on ? 'ON' : 'off'
+  $('sirene-status').style.fill = on ? 'var(--siaga)' : 'var(--redup)'
+  $('sirene-status').style.fontWeight = on ? 700 : 400
+  $('sinar').style.opacity = pOn
+  $('sinar').setAttribute('transform', `rotate(${(t - SIRENE_NYALA) * 150} 960 196)`)
+  document.querySelectorAll('#cincin circle').forEach((c, j) => {
+    const f = on ? ((t - SIRENE_NYALA) * 1.1 + j * 0.5) % 1 : 0
+    c.setAttribute('r', 70 + 120 * f)
+    c.style.opacity = on ? (1 - f) * 0.7 : 0
+  })
+  const goyang = on ? Math.sin((t - SIRENE_NYALA) * 18) * 2.2 * (1 - bagian(t, SIRENE_NYALA + 1.2, SIRENE_NYALA + 2.2)) : 0
+  $('kubah').setAttribute('transform', `rotate(${goyang} 960 232)`)
+
+  // pintu (A3)
+  muncul($('pintu-masuk'), t, 21.0, 1500, 357, 0.6)
+  muncul($('pintu-keluar'), t, 21.3, 1770, 357, 0.6)
+  const buka = halus(bagian(t, 21.6, 22.3))
+  $('daun-keluar').setAttribute('points', `1855,272 ${1855 + 47 * buka + 1},${272 - 20 * buka} ${1855 + 47 * buka + 1},${582 + 20 * buka} 1855,582`)
+  $('daun-keluar').style.opacity = buka > 0 ? 1 : 0
+  $('panah-keluar').setAttribute('transform', `translate(${buka * 10 * Math.sin(t * 4)} 0)`)
+
+  // teks layar
+  for (const nama of ['A1', 'A2', 'A3']) {
+    const p = $('teks-' + nama)
+    const [, akhir] = ADEGAN[nama]
+    const hilang = modeTeks === 'semua' && nama !== 'A3' ? bagian(t, akhir, akhir + 0.3) : 0
+    const tampil = modeTeks === 'semua' || modeTeks === nama
+    p.style.opacity = tampil ? 1 - hilang : 0
+    p.querySelectorAll('[data-mulai]').forEach((s) => {
+      const q = keluar(bagian(t, +s.dataset.mulai, +s.dataset.mulai + 0.4))
+      s.style.opacity = q
+      s.style.transform = `translateY(${22 * (1 - q)}px)`
+    })
+  }
+}
+// rana: turun lalu memantul sedikit di bawah
+function pegasTurun(x) {
+  if (x <= 0) return 0
+  if (x < 0.8) return keluar(x / 0.8)
+  return 1 - Math.sin(((x - 0.8) / 0.2) * Math.PI) * 0.03
+}
+
+// ---------- pemutar ----------
+const param = new URLSearchParams(location.search)
+const REKAM = param.get('rekam') === '1'
+let pilihan = ADEGAN[param.get('adegan')] ? param.get('adegan') : 'semua'
+let mulaiNyata = 0, bingkai = 0, sedangPutar = false, sudahPutar = false
+
+function aturSkala() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080)
+  document.documentElement.style.setProperty('--skala', s)
+}
+addEventListener('resize', aturSkala)
+aturSkala()
+
+function tandaiPilihan() {
+  document.querySelectorAll('#pilihan button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.adegan === pilihan)))
+}
+function tampilKendali(ya) {
+  $('kendali').hidden = REKAM || !ya
+  if (ya) $('tombol-putar').textContent = sudahPutar ? 'Replay' : 'Play'
+}
+function putar(nama = pilihan) {
+  pilihan = nama
+  tandaiPilihan()
+  modeTeks = nama
+  const [a, b] = ADEGAN[nama]
+  cancelAnimationFrame(bingkai)
+  sedangPutar = true
+  sudahPutar = true
+  tampilKendali(false)
+  mulaiNyata = performance.now()
+  const langkah = (sekarang) => {
+    const t = a + (sekarang - mulaiNyata) / 1000
+    if (t >= b) {
+      gambar(b)
+      sedangPutar = false
+      document.documentElement.dataset.selesai = '1'
+      tampilKendali(true)
+      return
+    }
+    gambar(t)
+    bingkai = requestAnimationFrame(langkah)
+  }
+  delete document.documentElement.dataset.selesai
+  gambar(a)
+  bingkai = requestAnimationFrame(langkah)
+}
+function bekukan(t, nama = 'semua') {
+  cancelAnimationFrame(bingkai)
+  sedangPutar = false
+  modeTeks = nama
+  tampilKendali(false)
+  gambar(t)
+}
+
+$('tombol-putar').addEventListener('click', () => putar())
+document.querySelectorAll('#pilihan button').forEach((b) => b.addEventListener('click', () => {
+  pilihan = b.dataset.adegan
+  tandaiPilihan()
+  modeTeks = pilihan
+  gambar(ADEGAN[pilihan][0])
+}))
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && !sedangPutar) { e.preventDefault(); putar() }
+})
+
+window.animasi = { putar, bekukan, gambar, ADEGAN, DURASI }
+
+tandaiPilihan()
+modeTeks = pilihan
+gambar(ADEGAN[pilihan][0])
+tampilKendali(!REKAM)
+document.fonts.ready.then(() => {
+  document.documentElement.dataset.siap = '1'
+  if (param.has('t')) bekukan(+param.get('t'), pilihan)
+  else if (param.get('auto') === '1') putar()
+})
+</script>
+</body>
+</html>

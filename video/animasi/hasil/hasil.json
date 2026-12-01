@@ -1,0 +1,144 @@
+{
+  "cek": [
+    {
+      "nama": "huruf situs termuat (Display, Text, Mono)",
+      "ok": true,
+      "rinci": "true,true,true"
+    },
+    {
+      "nama": "teks layar A1 persis",
+      "ok": true,
+      "rinci": "Tokenized stock ≈ a receipt · shares held by a custodian"
+    },
+    {
+      "nama": "label \"Analogy (simplified)\" terlihat di A1",
+      "ok": true,
+      "rinci": "Analogy (simplified)|1"
+    },
+    {
+      "nama": "teks layar A2 persis",
+      "ok": true,
+      "rinci": "≥3% below reference price = warning · counter closed (paused) = warning"
+    },
+    {
+      "nama": "label \"Analogy (simplified)\" terlihat di A2",
+      "ok": true,
+      "rinci": "Analogy (simplified)|1"
+    },
+    {
+      "nama": "teks layar A3 persis",
+      "ok": true,
+      "rinci": "Siren: score ≥50 & ≥5 stocks · 4 updates in a row · Exit: always open"
+    },
+    {
+      "nama": "label \"Analogy (simplified)\" terlihat di A3",
+      "ok": true,
+      "rinci": "Analogy (simplified)|1"
+    },
+    {
+      "nama": "tombol Play terlihat sebelum diputar",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "tombol tersembunyi selama diputar",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "setelah A1 saja (7 dtk) tombol berubah menjadi Replay",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "mp4 berukuran 1920×1080",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "mp4 berdurasi 24 dtk",
+      "ok": true,
+      "rinci": "24"
+    },
+    {
+      "nama": "tidak ada permintaan ke luar komputer",
+      "ok": true,
+      "rinci": ""
+    },
+    {
+      "nama": "tidak ada galat di konsol",
+      "ok": true,
+      "rinci": ""
+    }
+  ],
+  "luar": [],
+  "galatKonsol": [],
+  "tangkapan": [
+    {
+      "berkas": "A1-1-awal.png",
+      "detik": 0.7
+    },
+    {
+      "berkas": "A1-2-tengah.png",
+      "detik": 3.6
+    },
+    {
+      "berkas": "A1-3-akhir.png",
+      "detik": 6.95
+    },
+    {
+      "berkas": "A2-1-awal.png",
+      "detik": 8.1
+    },
+    {
+      "berkas": "A2-2-tengah.png",
+      "detik": 11.2
+    },
+    {
+      "berkas": "A2-3-akhir.png",
+      "detik": 14.95
+    },
+    {
+      "berkas": "A3-1-awal.png",
+      "detik": 16.2
+    },
+    {
+      "berkas": "A3-2-tengah.png",
+      "detik": 19.6
+    },
+    {
+      "berkas": "A3-3-akhir.png",
+      "detik": 23.95
+    }
+  ],
+  "video": {
+    "mentah": "analogi-mentah.webm",
+    "jedaAwalDetik": 0.88,
+    "dipotong": [
+      "analogi.mp4",
+      "analogi.webm"
+    ],
+    "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+    "analogi-mentah.webm": {
+      "codec": "vp9",
+      "lebar": 1920,
+      "tinggi": 1080,
+      "fps": "25/1",
+      "durasi": 25.8
+    },
+    "analogi.mp4": {
+      "codec": "h264",
+      "lebar": 1920,
+      "tinggi": 1080,
+      "fps": "30/1",
+      "durasi": 24
+    },
+    "analogi.webm": {
+      "codec": "vp9",
+      "lebar": 1920,
+      "tinggi": 1080,
+      "fps": "30/1",
+      "durasi": 24
+    }
+  }
+}

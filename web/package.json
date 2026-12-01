@@ -17,7 +17,8 @@
     "sim:dorong": "node scripts/simulasi-sirene.mjs dorong",
     "sim:update": "node scripts/simulasi-sirene.mjs update",
     "sim:maju60": "node scripts/simulasi-sirene.mjs maju60",
-    "sim:reset": "node scripts/simulasi-sirene.mjs reset"
+    "sim:reset": "node scripts/simulasi-sirene.mjs reset",
+    "animasi:rekam": "node scripts/rekam-animasi.mjs"
   },
   "dependencies": {
     "@base-org/account": "2.6.0",
