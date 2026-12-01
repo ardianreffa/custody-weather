@@ -258,13 +258,13 @@
       <circle cx="1556" cy="438" r="8" style="fill: var(--teks)" />
     </g>
     <g id="pintu-keluar">
-      <rect id="sorot-keluar" x="1636" y="114" width="268" height="500" rx="16" style="fill: none; stroke: var(--cerah); stroke-width: 7; opacity: 0" />
+      <rect id="sorot-keluar" x="1644" y="114" width="252" height="510" rx="16" style="fill: none; stroke: var(--cerah); stroke-width: 5; opacity: 0" />
       <rect x="1655" y="132" width="230" height="104" rx="8" style="fill: var(--kartu); stroke: var(--cerah); stroke-width: 5" />
       <text x="1770" y="176" text-anchor="middle" style="font-size: 33px; font-weight: 600">Exit:</text>
       <text x="1770" y="216" text-anchor="middle" style="font-size: 33px; font-weight: 600">always open</text>
       <rect x="1685" y="272" width="170" height="310" style="fill: var(--cerah-latar); stroke: var(--teks); stroke-width: 5" />
       <path id="panah-keluar" d="M1712 430H1822M1794 402L1822 430L1794 458" style="fill: none; stroke: var(--cerah); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round" />
-      <polygon id="daun-keluar" points="1855,272 1902,252 1902,602 1855,582" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 5; stroke-linejoin: round" />
+      <polygon id="daun-keluar" points="1855,272 1881,252 1881,602 1855,582" style="fill: var(--kartu); stroke: var(--teks); stroke-width: 5; stroke-linejoin: round" />
     </g>
   </svg>
 
@@ -578,10 +578,12 @@ function gambar(t) {
   muncul($('pintu-keluar'), t, PINTU_MASUK + 0.3, 1770, 357, 0.6)
   // "The exit is always open": pintu keluar ditonjolkan (membesar sebentar, bingkai hijau, daun pintu terbuka)
   const sorot = bagian(t, PINTU_KELUAR_TONJOL, PINTU_KELUAR_TONJOL + 0.7)
-  if (sorot > 0) $('pintu-keluar').setAttribute('transform', skalaDi(1770, 357, 1 + 0.09 * Math.sin(sorot * Math.PI)))
+  // pusat pembesaran x 1840 (bukan 1770): saat membesar 9% bingkai hijau tetap ≥16 px dari tepi kanan layar
+  // dan tidak menyentuh papan "I understand the risk?" di kirinya
+  if (sorot > 0) $('pintu-keluar').setAttribute('transform', skalaDi(1840, 357, 1 + 0.09 * Math.sin(sorot * Math.PI)))
   $('sorot-keluar').style.opacity = keluar(bagian(t, PINTU_KELUAR_TONJOL, PINTU_KELUAR_TONJOL + 0.35))
   const buka = halus(bagian(t, PINTU_KELUAR_TONJOL + 0.2, PINTU_KELUAR_TONJOL + 0.9))
-  $('daun-keluar').setAttribute('points', `1855,272 ${1855 + 47 * buka + 1},${272 - 20 * buka} ${1855 + 47 * buka + 1},${582 + 20 * buka} 1855,582`)
+  $('daun-keluar').setAttribute('points', `1855,272 ${1855 + 25 * buka + 1},${272 - 20 * buka} ${1855 + 25 * buka + 1},${582 + 20 * buka} 1855,582`)
   $('daun-keluar').style.opacity = buka > 0 ? 1 : 0
   $('panah-keluar').setAttribute('transform', `translate(${buka * 10 * Math.sin(t * 4)} 0)`)
 
