@@ -252,7 +252,31 @@ Local fork (simulation, with a "SIMULATION / LOCAL FORK" banner and simulation c
 cd web && npm run dev           # terminal 2
 ```
 
-Last run for this README (30 Nov 2026): `forge test` 131 passed, 0 failed (3 fork suites skipped); `npm test` with the local fork running: 342 passed, 0 skipped, 0 failed.
+Last run for this README (2 Dec 2026, no local fork running): `forge test` 131 passed, 0 failed (3 fork suites skipped); `npm test` 317 passed, 33 skipped (fork tests), 0 failed.
+
+### Local fork simulation (demo video only)
+
+The siren scene in the demo video was recorded on a **local copy of Base (anvil fork) on the owner's computer, not on mainnet**. In fork mode the site shows a large banner, **"SIMULATION · local fork of Base, not mainnet"**; the mainnet build does not contain it.
+
+- **Real:** the locked contracts (`IndeksCuaca`, `PintuCuaca`), the stock tokens, the Chainlink feeds, and the Aerodrome pools as they were at the fork block. Pool prices drop because of **real sales into the copied pools** (the pool's own swap function), not because numbers were edited. Chainlink prices are not touched.
+- **Not realistic:**
+  - The tokens that are sold are borrowed from the balance of the Aave Hub (a large holder) without its key. This is only possible on a local fork and **impossible on mainnet**.
+  - There are no other traders in the fork, so nobody buys back the 4% gap. On a real market such a gap is usually closed quickly by arbitrage. The video shows **how the siren works**, not that this is likely to happen.
+  - Fork time is skipped forward between steps (about 2 hours of fork time in a few commands).
+
+Commands (from `web/`, with the fork and the site running):
+
+```bash
+./web/scripts/fork-lokal.sh     # terminal 1 (from the repo root): local copy of Base, wait for "SIAP."
+cd web && npm run dev           # terminal 2: site at http://localhost:5173
+npm run sim:status              # read only: the 10 stocks, score, lamps, siren, safe time left
+npm run sim:dorong              # sell 6 stocks into their pools to 4% below Chainlink, +30 min, update #1
+npm run sim:update              # +30 min, next update (run 3 times: the 4th update switches the siren on)
+npm run sim:maju60              # +60 seconds of fork time (the risk-statement wait)
+npm run sim:reset               # back to the fork's starting state
+```
+
+The scripts only talk to `127.0.0.1` and stop if the server is not an anvil fork of Base. Full step-by-step guide (Indonesian): `video/cara-rekam-simulasi.md`; script: `web/scripts/simulasi-sirene.mjs`.
 
 ## 11. Known limitations right now
 
