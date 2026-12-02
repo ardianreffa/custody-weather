@@ -56,5 +56,7 @@ ea5df8f53bb2fe180f93f844ad04ad865442de08 -> b610524d1c1f1778dca5aa23583de1c299f6
 d90ba16757f0aaa0ed521e37229e8b9ec365007e -> 002a0c90f5e65f5f2cd96afdde33e48282d8158f  Sesi 9H4: efek suara untuk animasi analogi (video/sfx/*.wav, tidak di
 7cd17cde160d3e20ef93458f0a6d17e78d83c228 -> 1a0b00bb5f97d9c45462817b15253720a2307040  Sesi 9H5: satu "wuss" kertas per kuitansi di analogi-suara-sfx.mp4
 161a721c5f4b4b9abce6278f2a2cd4fea48814df -> feb555b5513af6950cbb6da12e71145ede672dc1  Sesi 9J: README bagian Local fork simulation (demo video only): yang a
+d8480f69242e936a3fccb3efa87214e1b55df97e -> 7297daa2060b3704a245f3421f5656750096e82b  Sesi 9J: catatan pasangan kode commit asli -> publik untuk 9F (catatan
+fab29ff38c2fc6978763c21e32e0080af9dbab00 -> b2be37684bed98bdf84a11183c929b1b22a1fdd9  Sesi 9K: "Last update" tampil "just now"/"baru saja" saat jam blok sit
 Sejak sinkron sesi 9F (30 Nov 2026), tanggal committer di salinan = waktu cherry-pick; tanggal penulis tetap sama.
 Commit yang memperbarui catatan ini sendiri tidak bisa mencatat pasangannya; lihat commit berikutnya.
