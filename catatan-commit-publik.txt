@@ -58,5 +58,7 @@ d90ba16757f0aaa0ed521e37229e8b9ec365007e -> 002a0c90f5e65f5f2cd96afdde33e48282d8
 161a721c5f4b4b9abce6278f2a2cd4fea48814df -> feb555b5513af6950cbb6da12e71145ede672dc1  Sesi 9J: README bagian Local fork simulation (demo video only): yang a
 d8480f69242e936a3fccb3efa87214e1b55df97e -> 7297daa2060b3704a245f3421f5656750096e82b  Sesi 9J: catatan pasangan kode commit asli -> publik untuk 9F (catatan
 fab29ff38c2fc6978763c21e32e0080af9dbab00 -> b2be37684bed98bdf84a11183c929b1b22a1fdd9  Sesi 9K: "Last update" tampil "just now"/"baru saja" saat jam blok sit
+f44db52fdbba6d0dd0c4be895a2364bf0de0d42b -> d7b34dd2c410cbf74710d8e8cf5eeace12fa4b99  Sesi 9K: catatan pasangan kode commit asli -> publik untuk 9J (catata
+93b2248e8e97ff5df4e638eeef731b727cd7fee4 -> d9508d87d1f9563caa997651be0d411c55865f33  Sesi 9L: README EN/ID: poin kelayakan di Before you try it / Sebelum
 Sejak sinkron sesi 9F (30 Nov 2026), tanggal committer di salinan = waktu cherry-pick; tanggal penulis tetap sama.
 Commit yang memperbarui catatan ini sendiri tidak bisa mencatat pasangannya; lihat commit berikutnya.
