@@ -48,7 +48,9 @@ export function PapanCuaca({
   const berubah = useStatusBerubah(r.status)
   const varian = varianStatus(r)
   const pasar = keadaanPasar(r, bursaTutup)
-  const umur = r.waktuUpdateTerakhir ? waktuBlok - r.waktuUpdateTerakhir : -1
+  // Sesi 9K: -1 HANYA berarti "belum pernah ada update". Kalau update terakhir ada tetapi jam blok yang dipegang situs
+  // masih tertinggal (umur negatif sesaat, mis. ringkasan sudah dari blok baru), umur dianggap 0 = "baru saja".
+  const umur = r.waktuUpdateTerakhir ? Math.max(0, waktuBlok - r.waktuUpdateTerakhir) : -1
   const teksUmur =
     umur < 0
       ? t.papan.belumPernah

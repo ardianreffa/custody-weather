@@ -1,5 +1,19 @@
 Catatan lama (24 Nov 2026), sebelum pemasangan ke mainnet. Keadaan terbaru ada di README.md (bahasa Inggris); ringkasannya di bawah.
 
+## Masalahnya, singkat
+
+Saham tokenisasi (misalnya `NVDAc`) adalah kuitansi on-chain untuk saham sungguhan yang disimpan kustodian. Kalau orang mulai ragu kuitansi itu bisa ditukar, biasanya muncul dua tanda: token diperdagangkan di bawah harga saham sungguhan di pool on-chain, atau token dijeda oleh penerbitnya. Custody Weather adalah "stasiun cuaca" publik untuk dua tanda itu, ditambah "penjaga pintu" yang bisa dipasang aplikasi di depan setoran.
+
+Yang paling berkepentingan adalah pemasok USDC di pasar Aave v4 Mag-7, yang pinjamannya dijamin 7 dari 10 saham tokenisasi yang dipantau di sini; Custody Weather dibuat untuk memperingatkan mereka sebelum menambah setoran.
+
+## Sebelum mencoba
+
+- **Pakai jumlah kecil.** Kontraknya belum diaudit pihak luar.
+- **Kontrak proyek tidak pernah memegang dana.** Setoran masuk ke pasar Mag-7 Aave v4 (reserve USDC di Mag-7 Spoke), jadi risiko dana adalah risiko pasar itu. Penarikan langsung ke Aave dan tidak pernah lewat pintu, tetapi penarikan tetap bisa gagal atau harus menunggu: misalnya kalau sebagian besar USDC di pasar sedang dipinjam, kalau Aave menjeda pasar, atau kalau hub menghentikan Spoke ini. Situs menampilkan berapa USDC yang bebas ditarik saat ini.
+- **Periksa layar wallet.** Untuk setoran, situs meminta tepat tiga panggilan dalam satu paket atomik: `PintuCuaca.cek()`, `approve` USDC sejumlah setoran ke Aave Mag-7 Spoke, dan `supply`. Sebagian wallet menambahkan panggilannya sendiri untuk biaya jaringan. Contohnya Coinbase Wallet (Base Account) bisa menambahkan izin USDC supaya biaya jaringan dibayar dengan USDC; layar wallet lalu bisa menulis "Unlimited USDC". Izin itu untuk pembayaran biaya oleh wallet dan tidak berasal dari situs ini. Kalau wallet Anda membolehkan membayar biaya dengan ETH, Anda bisa memilih itu.
+- **MetaMask:** kalau wallet melaporkan bahwa akun Anda harus di-upgrade (EIP-7702) sebelum bisa menjalankan paket, wallet akan meminta persetujuan upgrade itu lebih dulu. Dalam uji mainnet pemilik, MetaMask meng-upgrade akun menjadi smart account miliknya sendiri sebelum setoran. Upgrade itu ditawarkan dan dijalankan oleh wallet, bukan oleh situs ini, dan mengubah cara kerja akun Anda di blockchain. Bacalah penjelasan wallet sebelum memutuskan.
+- **Kalau wallet menampilkan peringatan keamanan, berhenti** dan laporkan lewat [GitHub Issues](https://github.com/ardianreffa/custody-weather/issues).
+
 ## Pembaruan singkat (30 Nov 2026)
 
 - **Terpasang di Base mainnet** 28 Nov 2026: IndeksCuaca `0x36DbBf8e5D376A537d69Da99b076ABffb51A9151`, PintuCuaca `0x2cfa3a1202677aCf555F03a51A52fB2978D08c57`. Isi `src/` tetap sama dengan tanda `v1-dikunci`.
@@ -62,3 +76,48 @@ yang bisa membaca token B20 asli.
 `cek()` dan `nyatakanPahamRisiko()` harus dipanggil **langsung dari wallet pengguna** di dalam
 paket atomiknya, **bukan** lewat perantara bersama seperti Multicall atau router.
 Lihat `rancangan-pintu.md` Bagian 2.
+
+## Untuk builder: memasang pintu
+
+Aplikasi apa pun yang mengirim setoran dari smart wallet milik pengguna bisa memasang pintu di depannya. Proyek tidak memungut biaya (hanya gas). Kontraknya **belum diaudit pihak luar**.
+
+| Kontrak (Base mainnet, jaringan 8453) | Alamat |
+|---|---|
+| IndeksCuaca (indeks) | `0x36DbBf8e5D376A537d69Da99b076ABffb51A9151` |
+| PintuCuaca (pintu) | `0x2cfa3a1202677aCf555F03a51A52fB2978D08c57` |
+
+**Fungsi baca** (nama persis di `src/`):
+
+- `IndeksCuaca.siagaAktif() returns (bool)`: apakah sirene (sakelar Siaga) menyala?
+- `PintuCuaca.bolehSetor(address pengguna) returns (bool boleh, bool siaga, bool pernyataanBerlaku)`: apakah `cek()` akan lolos untuk alamat ini sekarang (`boleh`), apakah sirene menyala, dan apakah alamat itu punya pernyataan paham risiko yang sudah aktif dan masih berlaku?
+- `PintuCuaca.berlakuSampai(address pengguna) returns (uint64)` dan `PintuCuaca.pernyataan(address pengguna) returns (uint64 waktu, uint64 aktifMulai)`: kapan pernyataan terakhir berakhir, dan kapan dibuat / mulai aktif.
+
+**Paket atomik** (EIP-5792 `wallet_sendCalls`): `PintuCuaca.cek()` lebih dulu, lalu panggilan setoran milik aplikasi. Ini ringkasan dari kode situs sendiri (`web/src/lib/setor.ts` `kirimPaketSetor`, panggilannya disusun di `web/src/lib/dompet.ts` `susunPaketSetor`), bukan pustaka yang diuji terpisah:
+
+```ts
+import { sendCalls } from '@wagmi/core'
+import { encodeFunctionData, erc20Abi, parseAbi } from 'viem'
+
+const PINTU = '0x2cfa3a1202677aCf555F03a51A52fB2978D08c57'
+const pintuAbi = parseAbi(['function cek() view'])
+// USDC, SPOKE, spokeAbi, amount, user, config: nilai milik aplikasi Anda sendiri.
+
+const calls = [
+  { to: PINTU, data: encodeFunctionData({ abi: pintuAbi, functionName: 'cek' }) }, // 1. pintu, selalu pertama
+  // 2. lalu panggilan setoran milik aplikasi; situs memakai approve sejumlah pas + supply ke Aave Mag-7 Spoke:
+  { to: USDC, data: encodeFunctionData({ abi: erc20Abi, functionName: 'approve', args: [SPOKE, amount] }) },
+  { to: SPOKE, data: encodeFunctionData({ abi: spokeAbi, functionName: 'supply', args: [7n, amount, user] }) },
+]
+
+// `forceAtomic: true` di wagmi dikirim ke wallet sebagai `atomicRequired: true` di wallet_sendCalls.
+const { id } = await sendCalls(config, { calls, chainId: 8453, forceAtomic: true })
+```
+
+Sebelum mengirim, situs menanyakan kemampuan EIP-5792 wallet dan hanya lanjut kalau `atomic` bernilai `"supported"` atau `"ready"` (`web/src/lib/atomik.ts`); selain itu tidak ada yang dikirim.
+
+**Peringatan:**
+
+- `cek()` memeriksa **`msg.sender`**. Ia harus dipanggil **langsung dari akun pengguna sendiri** di dalam paket pengguna, tidak lewat kontrak aplikasi, router, atau multicall bersama. Kalau lewat perantara, yang diperiksa adalah perantara itu, dan satu pernyataan oleh siapa pun lewat perantara itu berlaku untuk semua penggunanya.
+- Paket **harus atomik**. Kalau panggilan dikirim satu per satu, penolakan `cek()` tidak menghentikan langkah setor.
+- **Pernyataan paham risiko:** selama sirene menyala, pengguna memanggil `PintuCuaca.nyatakanPahamRisiko()` sebagai **transaksi tersendiri** (gagal kalau sirene padam). Pernyataan baru aktif sesudah **60 detik** (`JEDA_AKTIF`) dan berlaku **24 jam** sejak dibuat (`MASA_BERLAKU`). Memperbarui pernyataan yang belum kedaluwarsa tetap memakai waktu aktif yang lama.
+- Lolos dari pintu bukan jaminan aman. Pintu hanya memeriksa sirene.

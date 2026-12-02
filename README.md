@@ -9,6 +9,14 @@
 
 > Not financial advice. Not audited by a third party. Not affiliated with Coinbase, Base, Aave, Chainlink, Aerodrome, or any token issuer.
 
+### Before you try it
+
+- **Use a small amount.** The contracts have not been audited by a third party.
+- **The project's contracts never hold funds.** A deposit goes to Aave v4's Mag-7 market (USDC reserve of the Mag-7 Spoke), so the risk to your funds is that market's risk. Withdrawals go directly to Aave and never pass through the gate, but a withdrawal can still fail or have to wait: for example when most of the market's USDC is lent out, when Aave pauses the market, or when the hub halts this Spoke. The site shows how much USDC is free to withdraw right now.
+- **Check your wallet screen.** For a deposit the site asks for exactly three calls, as one atomic package: `PintuCuaca.cek()`, a USDC `approve` for exactly the deposit amount to the Aave Mag-7 Spoke, and `supply`. Some wallets add a call of their own for the network fee. For example, Coinbase Wallet (Base Account) can add a USDC permission so the fee can be paid in USDC; the wallet screen may then say "Unlimited USDC". That permission is for the wallet's fee payment and does not come from this site. If your wallet lets you pay the fee in ETH, you can choose that.
+- **MetaMask:** if your wallet reports that it must upgrade your account (EIP-7702) before it can run the package, it will ask you to approve that upgrade first. In the owner's mainnet test, MetaMask upgraded the account to its own smart account before the deposit. The upgrade is offered and run by your wallet, not by this site, and it changes how your account works onchain. Read your wallet's explanation before you decide.
+- **If your wallet shows a security warning, stop** and report it in [GitHub Issues](https://github.com/ardianreffa/custody-weather/issues).
+
 ---
 
 ## 1. The problem
@@ -19,6 +27,8 @@ A tokenized stock (for example `NVDAc`) is a receipt onchain for a real share he
 2. **The token is paused** by its issuer (transfer, mint, or burn stopped).
 
 We did not find a public onchain signal that watches these signs across all stocks at once. And for a user, depositing into a lending market looks the same on a calm day and on a bad day: nothing at the deposit step shows these signs. Custody Weather is a public "weather station" for these two signs, and a "door guard" that apps can put in front of a deposit.
+
+The people with the most at stake are the USDC suppliers in Aave v4's Mag-7 market, whose loans are backed by 7 of the 10 tokenized stocks watched here; Custody Weather is meant to warn them before they add more.
 
 ## 2. How it works
 
@@ -139,6 +149,51 @@ Source of all values: [`web/src/data/bukti.ts`](web/src/data/bukti.ts) (checked 
 - **Never holds funds.** No payable function and no token transfer in either contract. (As with any contract, ETH could be forced in from outside, e.g. via `selfdestruct`; it would be stuck and would not change behavior.)
 - The deployed code is the git tag `v1-dikunci` ("v1-locked", 24 Nov 2026). `src/` has not changed since: `git diff v1-dikunci -- src/` is empty.
 
+## For builders: add the gate
+
+Any app that sends deposits from a user's own smart wallet can put the gate in front of them. It costs nothing to use (only gas); the project charges no fee. The contracts have **not been audited by a third party**.
+
+| Contract (Base mainnet, chain 8453) | Address |
+|---|---|
+| IndeksCuaca (index) | `0x36DbBf8e5D376A537d69Da99b076ABffb51A9151` |
+| PintuCuaca (gate) | `0x2cfa3a1202677aCf555F03a51A52fB2978D08c57` |
+
+**Read functions** (exact names in `src/`):
+
+- `IndeksCuaca.siagaAktif() returns (bool)`: is the siren (alert switch) on?
+- `PintuCuaca.bolehSetor(address pengguna) returns (bool boleh, bool siaga, bool pernyataanBerlaku)`: would `cek()` pass for this address right now (`boleh`), is the siren on, and does the address have an active, valid risk statement?
+- `PintuCuaca.berlakuSampai(address pengguna) returns (uint64)` and `PintuCuaca.pernyataan(address pengguna) returns (uint64 waktu, uint64 aktifMulai)`: when the last risk statement expires, and when it was made / becomes active.
+
+**Atomic package** (EIP-5792 `wallet_sendCalls`): `PintuCuaca.cek()` first, then your app's own deposit calls. This is a summary of the site's own code (`web/src/lib/setor.ts` `kirimPaketSetor`, calls built in `web/src/lib/dompet.ts` `susunPaketSetor`), not a separately tested library:
+
+```ts
+import { sendCalls } from '@wagmi/core'
+import { encodeFunctionData, erc20Abi, parseAbi } from 'viem'
+
+const PINTU = '0x2cfa3a1202677aCf555F03a51A52fB2978D08c57'
+const pintuAbi = parseAbi(['function cek() view'])
+// USDC, SPOKE, spokeAbi, amount, user, config: your app's own values.
+
+const calls = [
+  { to: PINTU, data: encodeFunctionData({ abi: pintuAbi, functionName: 'cek' }) }, // 1. the gate, always first
+  // 2. then your app's own deposit calls; the site uses an exact-amount approve + Aave Mag-7 Spoke supply:
+  { to: USDC, data: encodeFunctionData({ abi: erc20Abi, functionName: 'approve', args: [SPOKE, amount] }) },
+  { to: SPOKE, data: encodeFunctionData({ abi: spokeAbi, functionName: 'supply', args: [7n, amount, user] }) },
+]
+
+// wagmi's `forceAtomic: true` is sent to the wallet as `atomicRequired: true` in wallet_sendCalls.
+const { id } = await sendCalls(config, { calls, chainId: 8453, forceAtomic: true })
+```
+
+Before sending, the site asks the wallet for its EIP-5792 capabilities and only continues if `atomic` is `"supported"` or `"ready"` (`web/src/lib/atomik.ts`); otherwise it sends nothing.
+
+**Warnings:**
+
+- `cek()` checks **`msg.sender`**. It must be called **directly from the user's own account** inside the user's batch, not through your app's contract, a router, or a shared multicall. Otherwise the gate checks that middleman, and one risk statement by anyone through it would count for everyone who uses it.
+- The package **must be atomic**. If the calls are sent one by one, a failing `cek()` does not stop the deposit step.
+- **Risk statement:** while the siren is on, the user calls `PintuCuaca.nyatakanPahamRisiko()` as a **separate transaction** (it fails when the siren is off). A new statement becomes active after **60 seconds** (`JEDA_AKTIF`) and is valid for **24 hours** from when it was made (`MASA_BERLAKU`). Renewing an unexpired statement keeps its original activation time.
+- Passing the gate is not a guarantee of safety. The gate only checks the siren.
+
 ## 6. Proof
 
 Shown live on the site: **https://custody-weather.pages.dev/#bukti** (About → "Proof on Base mainnet").
@@ -252,7 +307,7 @@ Local fork (simulation, with a "SIMULATION / LOCAL FORK" banner and simulation c
 cd web && npm run dev           # terminal 2
 ```
 
-Last run for this README (2 Dec 2026, no local fork running): `forge test` 131 passed, 0 failed (3 fork suites skipped); `npm test` 317 passed, 33 skipped (fork tests), 0 failed.
+Last run for this README (2 Dec 2026, no local fork running): `forge test` 131 passed, 0 failed (3 fork suites skipped); `npm test` 319 passed, 33 skipped (fork tests), 0 failed.
 
 ### Local fork simulation (demo video only)
 

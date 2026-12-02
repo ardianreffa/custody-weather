@@ -48,6 +48,22 @@ describe('Papan cuaca', () => {
     expect(screen.getByTestId('peringatan-lemah')).toBeTruthy()
   })
 
+  it('sesi 9K: umur update negatif (jam blok situs tertinggal) tampil "just now", bukan "never"', () => {
+    papan(dasar, { waktu: WAKTU - 1800 })
+    expect(screen.getByTestId('update-terakhir').textContent).toBe('just now')
+    cleanup()
+    papan(dasar, { waktu: WAKTU - 1800, bahasa: 'id' })
+    expect(screen.getByTestId('update-terakhir').textContent).toBe('baru saja')
+  })
+
+  it('sesi 9K: "never" hanya kalau belum pernah ada update', () => {
+    papan({ ...dasar, waktuUpdateTerakhir: 0 })
+    expect(screen.getByTestId('update-terakhir').textContent).toContain('never')
+    cleanup()
+    papan({ ...dasar, waktuUpdateTerakhir: 0 }, { bahasa: 'id' })
+    expect(screen.getByTestId('update-terakhir').textContent).toContain('belum pernah')
+  })
+
   it('"Cerah" biasa tidak punya peringatan pool lemah', () => {
     papan(dasar)
     expect(screen.getByTestId('kartu-status').dataset.varian).toBe('cerah')
