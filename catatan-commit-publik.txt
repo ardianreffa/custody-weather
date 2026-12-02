@@ -48,5 +48,13 @@ fc33c31d8275154d1ace72d46c50d5e659359e16 -> 7aa0d879e0d2ded12b98390494b9ff40b4c7
 5ca33172ac69f9e208a352d0be2e4578df8ad8ac -> dedbb1048bb70791a818d3c0a44e1e8822ae4e19  Sesi 9B: catatan pasangan kode commit asli -> publik dan petunjuk sinkr
 388144b4e01aef21c849001be024bf100ea446c2 -> 2dc0ae420202fd9f2be1c23b58b37ad03efc1493  Sesi 9E: wallet diminta pindah ke Base saat tombol aksi ditekan, penand
 918fbab1fbec3dd4e969cf917a1e61a610b478c5 -> 45dc5363a83586893b12055e1bdf6cb62b05ae06  Sesi 9F: teks waktu sirene jujur (sekitar 2 sampai 4 jam, tergantung ja
+79b912d618e846bf222b25f37bd92dc11ea72868 -> 1cb2fca0739c8b4f8eaac9e240f7e7572ce2d04a  Sesi 9F: catatan pasangan kode commit asli -> publik untuk 9B, 9E, 9F
+8ec0e44bda4019115d834087785ac54c434703eb -> 1b42948105d357332fa24bcf53c0ee4afdaaf305  Sesi 9G: simulasi sirene di fork lokal untuk video demo (jual 6 saham
+71341785dddb68aa42d6d2c15b879acd2ce22c5c -> 54c6f51e0128844d8c181aef126d6f502ef4a8db  Sesi 9H: animasi analogi untuk video demo (A1 brankas dan kuitansi, A2
+d3fdf5036f28922f850d482b7140f7047376ea6b -> d5e6c11bb143e372791b41f57eadc9e5323580dd  Sesi 9H2: animasi analogi diselaraskan dengan narasi (27 dtk: A1 0-7,6
+ea5df8f53bb2fe180f93f844ad04ad865442de08 -> b610524d1c1f1778dca5aa23583de1c299f69520  Sesi 9H3: daun pintu keluar selalu utuh di dalam bingkai hijau (bingka
+d90ba16757f0aaa0ed521e37229e8b9ec365007e -> 002a0c90f5e65f5f2cd96afdde33e48282d8158f  Sesi 9H4: efek suara untuk animasi analogi (video/sfx/*.wav, tidak di
+7cd17cde160d3e20ef93458f0a6d17e78d83c228 -> 1a0b00bb5f97d9c45462817b15253720a2307040  Sesi 9H5: satu "wuss" kertas per kuitansi di analogi-suara-sfx.mp4
+161a721c5f4b4b9abce6278f2a2cd4fea48814df -> feb555b5513af6950cbb6da12e71145ede672dc1  Sesi 9J: README bagian Local fork simulation (demo video only): yang a
 Sejak sinkron sesi 9F (30 Nov 2026), tanggal committer di salinan = waktu cherry-pick; tanggal penulis tetap sama.
 Commit yang memperbarui catatan ini sendiri tidak bisa mencatat pasangannya; lihat commit berikutnya.
